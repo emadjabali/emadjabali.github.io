@@ -1,8 +1,12 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>خلية الأمن السيبراني</title>
-<meta name="claude:viewport-fit-sides" content="cover">
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>خلية الأمن السيبراني - الوحدة الأولى</title>
+<link rel="icon" href="../favicon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;800&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap">
 <style>
+:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}
+img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
 /* layout: copper vault header, 10x8 lock map, one lesson open at a time, badges, challenge, reward */
 :root{--bg:#f3f0ff;--card:#fff;--ink:#1d0f4a;--mute:#5d4f92;--line:#cfc5f2;--copper:#4f2ab8;--peach:#55e0d8;--hero-ink:#12083a;--head-ink:#fff;--cell:#ddd5f7;--ok:#136b48;--no:#a8222f;color-scheme:light}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#170c3a;--card:#231553;--ink:#f1edff;--mute:#bdb1e8;--line:#46338c;--cell:#35247a;--ok:#74e3a8;--no:#ff9a9a;color-scheme:dark}}
@@ -13,7 +17,8 @@ body{background:var(--bg);color:var(--ink);font:16px/1.75 "IBM Plex Sans Arabic"
 h1,h2,h3{font-family:Alexandria,Tahoma,sans-serif;line-height:1.35;margin:0 0 10px;text-wrap:balance}
 h1{font-size:clamp(2rem,9vw,3.4rem);font-weight:800;color:#55e0d8}h2{font-size:1.3rem}h3{font-size:1.05rem}
 header{background:var(--copper);color:var(--head-ink);padding-block:18px 52px;clip-path:polygon(0 0,100% 0,100% calc(100% - 30px),75% 100%,50% calc(100% - 30px),25% 100%,0 calc(100% - 30px))}
-.top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:600}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:600;flex-wrap:wrap;margin-bottom:10px}
+.top-actions{display:flex;gap:8px;align-items:center}
 section{margin-block:38px}
 button,input,a.btn{font:inherit;color:inherit}
 button,a.btn{cursor:pointer;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:4px 14px;padding:7px 14px;text-decoration:none;display:inline-block}
@@ -23,7 +28,7 @@ button:disabled{opacity:.55;cursor:default}
 .hud div{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .bar{height:12px;background:var(--cell);margin-block:8px;overflow:hidden;border-radius:9px}.bar i{display:block;height:100%;background:var(--peach);transition:width .4s}
 .mute{color:var(--mute);font-size:.9rem}
-.map{display:grid;grid-template-columns:44px repeat(7,minmax(0,1fr));gap:4px;align-items:center}
+.map{display:grid;grid-template-columns:44px repeat(8,minmax(0,1fr));gap:4px;align-items:center}
 .map b{text-align:center;font-size:.8rem}
 .map button{padding:0;aspect-ratio:1;min-width:0;max-height:46px;width:100%;background:var(--cell);border:0;border-radius:0;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
 .map button:focus-visible{clip-path:none}
@@ -33,10 +38,10 @@ button:disabled{opacity:.55;cursor:default}
 .tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:14px}.tabs button{padding:6px 2px}
 .tabs button[aria-pressed="true"]{background:var(--peach);color:var(--hero-ink);border-color:var(--hero-ink);font-weight:600}
 .steps{list-style:none;padding:0;margin:0;display:grid;gap:8px}
-.steps li{display:flex;align-items:center;gap:10px;background:var(--card);border:2px solid var(--line);border-radius:30px;padding:10px 12px}
+.steps li{display:flex;align-items:center;gap:10px;background:var(--card);border:2px solid var(--line);border-radius:30px;padding:10px 12px;flex-wrap:wrap}
 .n{flex:none;width:34px;height:34px;border-radius:50%;border:4px solid var(--c);display:grid;place-items:center;font-weight:600}
 .steps li.on{border-color:var(--c)}.steps li.on .n{background:var(--c);color:#fff;text-shadow:0 0 3px #000}
-.steps .t{flex:1;min-width:0;font-weight:600}.steps button,.steps a{padding:5px 10px;font-size:.9rem}
+.steps .t{flex:1;min-width:140px;font-weight:600}.steps button,.steps a{padding:5px 10px;font-size:.9rem}
 .badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
 .badge{border:2px dashed var(--line);padding:12px;text-align:center;border-radius:40px 40px 10px 10px;color:var(--mute)}
 .badge.on{border:2px solid var(--hero-ink);background:var(--peach);color:var(--hero-ink)}.badge strong{display:block}.badge small{display:block;line-height:1.5}
@@ -49,11 +54,18 @@ input{width:100%;background:var(--bg);color:var(--ink);border:2px solid var(--li
 footer{background:var(--copper);color:var(--head-ink);padding-block:22px;text-align:center;font-weight:600}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
+</head><body>
 <div dir="rtl" lang="ar">
 <header><div class="w">
-<div class="top"><span>الصف الأول الثانوي · الوحدة الأولى</span><button id="theme" type="button">تبديل المظهر</button></div>
+<div class="top">
+  <span>الصف الأول الثانوي · الوحدة الأولى</span>
+  <div class="top-actions">
+    <a class="btn" href="../index.html">الرئيسية</a>
+    <button id="theme" type="button">تبديل المظهر</button>
+  </div>
+</div>
 <h1>أضئ خلايا الأمن السيبراني</h1>
-<p>9 دروس، في كل درس 7 خطوات. كل خطوة تنجزها تضيء خلية في خريطتك.</p>
+<p>10 دروس، في كل درس 8 خطوات تشمل المختبر التفاعلي. كل خطوة تنجزها تضيء خلية في خريطتك.</p>
 </div></header>
 <main class="w">
 <div class="hud" aria-live="polite"><div><strong id="rank"></strong><span id="xp"></span></div><div class="bar"><i id="xpbar"></i></div><div class="mute"><span id="count"></span><span id="next"></span></div></div>
@@ -66,7 +78,7 @@ footer{background:var(--copper);color:var(--head-ink);padding-block:22px;text-al
 <li>تُسجَّل الخطوة عند الضغط على رابطها، ويمكنك تحديدها أو إلغاءها يدويًا. إذا كان للخطوة رابطان فافتحهما معًا لتُسجَّل.</li></ul>
 <p id="nostore" hidden style="color:var(--no)"><strong>تنبيه: متصفحك لا يسمح بالحفظ الآن، وسيضيع تقدّمك عند إغلاق الصفحة.</strong></p></section>
 
-<section><h2>خريطة الخلايا</h2><p class="mute">الصفوف هي الدروس والأعمدة هي الخطوات. اضغط أي خلية للانتقال إليها.</p><div class="map" id="map"></div><div class="legend" id="legend"></div></section>
+<section><h2>خريطة الخلايا</h2><p class="mute">الصفوف هي الدروس (1 إلى 10) والأعمدة هي الخطوات (1 إلى 8). اضغط أي خلية للانتقال إليها.</p><div class="map" id="map"></div><div class="legend" id="legend"></div></section>
 
 <section id="lesson"><h2 id="ltitle"></h2><div class="tabs" id="tabs"></div><ol class="steps" id="steps"></ol></section>
 
@@ -80,10 +92,12 @@ footer{background:var(--copper);color:var(--head-ink);padding-block:22px;text-al
 <label for="name">اسمك الثلاثي</label><input id="name" autocomplete="name">
 <p id="status" style="font-weight:600" aria-live="polite"></p></section>
 
-<section><h2>روابط الوحدة</h2><div class="links">
+<section><h2>روابط الوحدة والمصادر</h2><div class="links">
+<a class="btn" href="unit1.pdf" target="_blank" rel="noopener">كتاب / ملخص الوحدة الأولى (PDF)</a>
 <a class="btn" target="_blank" rel="noopener" href="https://forms.cloud.microsoft/pages/responsepage.aspx?id=vtDXcIBcikyxBWMi6kVagN85vyapF2dGjR2JTSkmYctUNlQxS0tNUE9HTVRMUjg0VjBWNjlZNVNUUS4u&amp;route=shorturl">اختبار شامل للوحدة</a>
 <a class="btn" target="_blank" rel="noopener" href="https://teams.cloud.microsoft/l/team/19%3AUkgWbyauvTd8ozxMtkBsFN5kodDWtPMYMre5VRWTdMc1%40thread.tacv2/conversations?groupId=3263766a-a5aa-4edf-8a72-d368338f3628&amp;tenantId=70d7d0be-5c80-4c8a-b105-6322ea455a80">الانضمام إلى فريق التيمز</a>
-<a class="btn" target="_blank" rel="noopener" href="https://linktr.ee/emadjabali?utm_source=linktree_profile_share&amp;ltsid=80c437ed-5c6c-402a-9827-dac3791f6310">التواصل مع المعلم</a></div>
+<a class="btn" target="_blank" rel="noopener" href="https://linktr.ee/emadjabali?utm_source=linktree_profile_share&amp;ltsid=80c437ed-5c6c-402a-9827-dac3791f6310">التواصل مع المعلم</a>
+<a class="btn" href="../index.html">العودة للصفحة الرئيسية</a></div>
 <p class="mute">الاختبار الشامل غير محسوب ضمن شروط المكافأة. رأيك ومقترحاتك لتطوير هذا العمل مهمة.</p></section>
 
 <section><button id="reset" type="button">إعادة ضبط التقدّم</button>
@@ -92,74 +106,13 @@ footer{background:var(--copper);color:var(--head-ink);padding-block:22px;text-al
 <footer><div class="w">معلم المادة: أ. عماد جبلي | ثانوية الموهوبين التقنية- جازان | مدير المدرسة: أ. أحمد الرفاعي</div></footer>
 </div>
 <script>
-const L=[[["https://drive.google.com/file/d/1Imj0z9A3kcF-nNaSEZyq3ulx9fb3DuP2/view?usp=sharing"], ["https://notebooklm.link.google/VssSK6BqjIp5"], ["https://notebooklm.link.google/MkZhn2sdzyJU"], ["https://notebooklm.link.google/6saozMB6Kf71"], ["https://notebooklm.link.google/fWTxCiiQiZac", "https://notebooklm.link.google/b0QlSfCwikgf"], ["https://notebooklm.link.google/fuhbjP6zvmly"], ["https://notebooklm.link.google/SbjmjEyV50kw"]], [["https://drive.google.com/file/d/1SQTYfHkElI2ZHpNHuZpcRAc_OBTawJfg/view?usp=sharing"], ["https://notebooklm.link.google/9ZUApgnYfQ2t"], ["https://notebooklm.link.google/AWL1TXd0W9ux"], ["https://notebooklm.link.google/n5KgMFJ8dX5F"], ["https://notebooklm.link.google/jZ1FSLa2NuFX", "https://notebooklm.link.google/okFeiF15g8wy"], ["https://notebooklm.link.google/pS1Y4s1BN9Pg"], ["https://notebooklm.link.google/NCicy2gz7xHT"]], [["https://drive.google.com/file/d/1fbJZ60emz5bRPp0Vw2wQ6CS3gZrH6LIk/view?usp=sharing"], ["https://notebooklm.link.google/X2ptJpJjCw6g"], ["https://notebooklm.link.google/nSCf6uZpQKVN"], ["https://notebooklm.link.google/ac2o0tDjBxc0"], ["https://notebooklm.link.google/50ecRMrHJ1Om", "https://notebooklm.link.google/LfoOTWfKG1xe"], ["https://notebooklm.link.google/O6UHMwR8VpyU"], ["https://notebooklm.link.google/5j5JM48wadCT"]], [["https://drive.google.com/file/d/1A6SMhbH32D2lTM6pKfcmpTHMsAstXde-/view?usp=sharing"], ["https://notebooklm.link.google/X8EOeULESliG"], ["https://notebooklm.link.google/X8EOeULESliG"], ["https://notebooklm.link.google/sSYxLu2ZNpmm"], ["https://notebooklm.link.google/LMz5efqEG54e", "https://notebooklm.link.google/Tl8pxU9OHs2q"], ["https://notebooklm.link.google/2noGlihVbKBV"], ["https://notebooklm.link.google/j7ca3lIUs805"]], [["https://drive.google.com/file/d/1wK4YOoauZQDmjrQeDgiVyhTsXHCRwGIf/view?usp=sharing"], ["https://notebooklm.link.google/AjDgAyRPGceT"], ["https://notebooklm.link.google/AjDgAyRPGceT"], ["https://notebooklm.link.google/oqMxAHXHLasv"], ["https://notebooklm.link.google/yIfA25yqJmto"], ["https://notebooklm.link.google/RWetl4ZAHSLp"], ["https://notebooklm.link.google/o6GD5Ixu62mu"]], [["https://drive.google.com/file/d/1yk8iztltEZ8puRD936ntOHqoMRle5L7S/view?usp=sharing"], ["https://notebooklm.link.google/V0uZSZ93v9dD"], ["https://notebooklm.link.google/UcrOlycC9XTV"], ["https://notebooklm.link.google/yBVGvFmo8Z0A"], ["https://notebooklm.link.google/L1e8P7Qtlsbp", "https://notebooklm.link.google/kcFXuVOfFJm1"], ["https://notebooklm.link.google/cul0lHuLrOxA"], ["https://notebooklm.link.google/fUDXbT6W0SeG"]], [["https://drive.google.com/file/d/19rLjX5wJL27FW8rCHZNzzRTMv1sBXz4S/view?usp=sharing"], ["https://notebooklm.link.google/MVuHXbw16fyA"], ["https://notebooklm.link.google/ZDZHe4KaBYdM"], ["https://notebooklm.link.google/7sxY6XIG6Kb3"], ["https://notebooklm.link.google/2QF1e8zztKcc", "https://notebooklm.link.google/08976iZVgB6q"], ["https://notebooklm.link.google/dpH0cXQooNZQ"], ["https://notebooklm.link.google/tdEF1Q1gwpI9"]], [["https://drive.google.com/file/d/1aFzGvrMvD5_MXy__S-AI94QVKju1HjRN/view?usp=sharing"], ["https://notebooklm.link.google/nbJUwvMQMiIF"], ["https://notebooklm.link.google/rPV4r5GuLNfu"], ["https://notebooklm.link.google/SRC6cUXsdP5U"], ["https://notebooklm.link.google/Klloxax5v70W"], ["https://notebooklm.link.google/U0eqpqgnt80m"], ["https://notebooklm.link.google/sVo2nfRITV2E"]], [["https://drive.google.com/file/d/1-wM6MvDTeDZ4GuqgjEdn2xAiEUD9fT8p/view?usp=sharing"], ["https://notebooklm.link.google/u2mVuUZVc1pK"], ["https://notebooklm.link.google/ivq8F9UsGvSb"], ["https://notebooklm.link.google/zZaSRvTx5bt6"], ["https://notebooklm.link.google/j6RmqynbhtaH"], ["https://notebooklm.link.google/gXhCBDD6W8jp"], ["https://notebooklm.link.google/HjfhYWJKPB4a"]]];
-const S=["الدرس PDF","الفيديو","العرض التقديمي","المصطلحات","إنفوجرافيك","خريطة ذهنية","الاختبار"];
-const C=["#f2b705","#f07d00","#e04a14","#d9168f","#b24ac0","#8b6fe0","#2c8fdc"];
-const R=[[0,"مبتدئ"],[80,"مستكشف"],[250,"مراقب"],[450,"مدافع"],[700,"حارس الشبكة"],[910,"سيّد الأمن"]];
-const Q=[
-["سُرّبت درجات الطلاب واطّلع عليها شخص غير مخوّل. أي مبدأ انتُهك؟",["السرية","التوافر","السلامة (عدم التلاعب)"],"السرية تعني ألا يطّلع على المعلومة إلا المخوّلون."],
-["غيّر شخص درجة في النظام دون إذن. أي مبدأ انتُهك؟",["السلامة (عدم التلاعب)","التوافر","سرعة الشبكة"],"السلامة تعني حماية المعلومة من التعديل غير المصرّح به."],
-["تعطّلت منصة الاختبار وقت الاختبار بسبب هجوم. أي مبدأ تأثر؟",["التوافر","السرية","الخصوصية الشخصية فقط"],"التوافر يعني أن تصل إلى الخدمة حين تحتاجها."],
-["وصلتك رسالة تقول: حسابك سيُغلق خلال ساعة، اضغط الرابط. ماذا تفعل؟",["لا أضغط، وأتحقق من الموقع الرسمي بنفسي","أضغط بسرعة قبل انتهاء المهلة","أرسلها لزملائي ليجربوا الرابط"],"الاستعجال والتهديد من علامات التصيّد."],
-["أي كلمة مرور أفضل؟",["عبارة طويلة لا يسهل تخمينها ولا تستخدمها في موقع آخر","اسمك مع سنة ميلادك","123456"],"الطول وعدم التكرار يصعّبان التخمين وإعادة الاستخدام."],
-["ما فائدة التحقق متعدد العوامل؟",["يضيف حاجزًا آخر إذا عُرفت كلمة المرور","يغني عن الحذر من الروابط","يسرّع الإنترنت"],"معرفة كلمة المرور وحدها لا تكفي حينئذ، لكن الحذر يبقى لازمًا."],
-["ظهر تنبيه بتحديث رسمي لنظام جوالك. ما الأفضل؟",["أثبّته من إعدادات الجهاز","أؤجله دائمًا","أنزّل التحديث من رابط وصلني من مجهول"],"التحديثات تعالج ثغرات معروفة، وتؤخذ من مصدرها الرسمي."],
-["وجدت ذاكرة USB مجهولة في ممر المدرسة. ماذا تفعل؟",["أسلّمها للمسؤول دون توصيلها","أوصلها لأعرف صاحبها","أوصلها بجهاز المعمل"],"قد تحمل برمجيات ضارة."],
-["متصل يقول إنه من الدعم الفني ويطلب كلمة مرورك. هذا مثال على:",["الهندسة الاجتماعية","النسخ الاحتياطي","التشفير"],"الهندسة الاجتماعية تخدع الإنسان ليكشف معلومة. لا تعطِ كلمة مرورك."],
-["ما الذي يساعدك على استعادة ملفاتك إذا تلف جهازك؟",["نسخة احتياطية محفوظة في مكان منفصل","خلفية جديدة","حذف سجل المتصفح"],"النسخة المنفصلة تبقى سليمة عند تلف الجهاز أو فقده."]];
-const $=id=>document.getElementById(id);
-const el=(t,p,txt,cls)=>{const e=document.createElement(t);if(txt!=null)e.textContent=txt;if(cls)e.className=cls;p&&p.append(e);return e};
-const KEY="cyber-u1-v1";let canStore=true;
-const blank=()=>({done:{},seen:{},best:0,name:"",lesson:0,theme:""});
-let st=blank();
-try{st=Object.assign(blank(),JSON.parse(localStorage.getItem(KEY)||"{}"));localStorage.setItem(KEY+"t","1")}catch(e){canStore=false}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){$("nostore").hidden=false}};
-const on=(l,s)=>!!st.done[l+"-"+s];
-const full=l=>S.every((_,s)=>on(l,s));
-const lessons=()=>L.filter((_,l)=>full(l)).length;
-const col=s=>L.filter((_,l)=>on(l,s)).length;
-const total=()=>Object.values(st.done).filter(Boolean).length;
-const xp=()=>total()*10+lessons()*20+st.best*10;
-const B=[["الخلية الأولى","أنجز أي خطوة",()=>total()>0],["أول درس","أكمل درسًا بخطواته السبع",()=>lessons()>=1],["منتصف الطريق","أكمل 5 دروس",()=>lessons()>=5],["راسم الخرائط","أنجز الخريطة الذهنية في الدروس التسعة",()=>col(5)==9],["المُختبَر","أنجز خطوة الاختبار في الدروس التسعة",()=>col(6)==9],["الخلية كاملة","أكمل الدروس التسعة",()=>lessons()==9],["عين الحارس","8 من 10 أو أكثر في التحدّي",()=>st.best>=8]];
-function mark(l,s,v){st.done[l+"-"+s]=v;save();render()}
-function go(l,s){st.lesson=l;save();render();const t=s==null?$("lesson"):$("steps").children[s];t.scrollIntoView({behavior:"smooth",block:s==null?"start":"center"});if(s!=null)t.querySelector("a").focus({preventScroll:true})}
-function render(){
- const a=document.activeElement&&document.activeElement.dataset.k;
- const x=xp();let i=R.length-1;while(x<R[i][0])i--;
- $("rank").textContent="رتبتك: "+R[i][1];$("xp").textContent=x+" XP من 910";$("xpbar").style.width=x/9.1+"%";
- $("count").textContent=`أنجزت ${total()} من 63 خطوة. `;$("next").textContent=R[i+1]?`الرتبة التالية «${R[i+1][1]}» عند ${R[i+1][0]} XP`:"وصلت أعلى رتبة";
- const m=$("map");m.textContent="";el("b",m,"درس");S.forEach((_,s)=>el("b",m,s+1));
- L.forEach((_,l)=>{const r=el("button",m,l+1,"row");r.dataset.k="r"+l;r.setAttribute("aria-label","الدرس "+(l+1));r.onclick=()=>go(l);
-  S.forEach((n,s)=>{const c=el("button",m,null,on(l,s)?"on":"");c.dataset.k=`c${l}-${s}`;c.style.setProperty("--c",C[s]);c.setAttribute("aria-label",`الدرس ${l+1}، ${n}، ${on(l,s)?"منجزة":"غير منجزة"}`);c.onclick=()=>go(l,s)})});
- const t=$("tabs");t.textContent="";L.forEach((_,l)=>{const b=el("button",t,"درس "+(l+1)+(full(l)?" ✓":""));b.dataset.k="t"+l;b.setAttribute("aria-pressed",l==st.lesson);b.onclick=()=>{st.lesson=l;save();render()}});
- const l=st.lesson;$("ltitle").textContent=`الدرس ${l+1}: ${S.filter((_,s)=>on(l,s)).length} من 7 خطوات`;
- const o=$("steps");o.textContent="";S.forEach((n,s)=>{const li=el("li",o,null,on(l,s)?"on":"");li.style.setProperty("--c",C[s]);el("span",li,s+1,"n");el("span",li,n,"t");
-  L[l][s].forEach((u,j,all)=>{const k=el("a",li,all.length>1?"افتح "+(j+1):"افتح","btn");k.href=u;k.target="_blank";k.rel="noopener";k.dataset.k="a"+s+"-"+j;
-   const rec=()=>setTimeout(()=>{st.seen[l+"-"+s+"-"+j]=true;if(all.every((_,i)=>st.seen[l+"-"+s+"-"+i]))mark(l,s,true);else save()},50);k.onclick=rec;k.onauxclick=e=>{if(e.button==1)rec()}});
-  const d=el("button",li,on(l,s)?"منجزة ✓":"تحديد");d.dataset.k="d"+s;d.setAttribute("aria-pressed",on(l,s));d.onclick=()=>{if(on(l,s))L[l][s].forEach((_,j)=>delete st.seen[l+"-"+s+"-"+j]);mark(l,s,!on(l,s))}});
- const bg=$("badges");bg.textContent="";B.forEach(([n,d,f])=>{const ok=f(),c=el("div",bg,null,"badge"+(ok?" on":""));el("strong",c,n);el("small",c,d);el("small",c,ok?"مفتوحة":"مقفلة")});
- const got=B.filter(b=>b[2]()).length,cd=$("conds");cd.textContent="";
- [[`إنجاز الخطوات السبع في الدروس التسعة (${lessons()} من 9)`,lessons()==9],[`اجتياز التحدّي بـ 8 من 10 على الأقل (أفضل نتيجة: ${st.best})`,st.best>=8],[`فتح الشارات السبع كلها (${got} من 7)`,got==7]].forEach(([s,ok])=>el("li",cd,s+(ok?" — تحقق":" — لم يتحقق بعد")));
- $("status").textContent=got==7?`مبروك${st.name?" "+st.name:""}! حققت الشروط. صوّر الشاشة الآن وأرسلها للمعلم. (${new Date().toLocaleDateString("ar-SA-u-ca-gregory-nu-latn")})`:"لم تكتمل الشروط بعد.";
- if(a){const f=document.querySelector(`[data-k="${a}"]`);f&&f.focus({preventScroll:true})}
-}
-let qi=0,score=0,order=[];
-function intro(){const q=$("quiz");q.textContent="";if(st.best)el("p",q,`أفضل نتيجة لك: ${st.best} من 10`);el("button",q,st.best?"أعد التحدّي":"ابدأ التحدّي").onclick=()=>{qi=0;score=0;ask()}}
-function ask(){const q=$("quiz");q.textContent="";const[text,op,why]=Q[qi];el("p",q,`الموقف ${qi+1} من 10`,"mute");el("h3",q,text);
- const box=el("div",q,null,"opts"),fb=el("div",q);fb.setAttribute("aria-live","polite");
- order=op.map((o,i)=>[Math.random(),o,i]).sort((a,b)=>a[0]-b[0]);
- order.forEach(([,o,i])=>{const b=el("button",box,o);b.type="button";b.dataset.i=i;b.onclick=()=>{
-  [...box.children].forEach(c=>{c.disabled=true;if(c.dataset.i=="0"){c.className="good";c.textContent+=" ✓"}});
-  if(i==0)score++;else{b.className="bad";b.textContent+=" ✗"}
-  el("p",fb,(i==0?"إجابة صحيحة. ":"ليست هذه. ")+why);
-  el("button",fb,qi<9?"التالي":"اعرض النتيجة").onclick=()=>{qi++;if(qi<10)ask();else{st.best=Math.max(st.best,score);save();render();intro();$("quiz").prepend(Object.assign(document.createElement("h3"),{textContent:`نتيجتك ${score} من 10. ${score>=8?"اجتزت التحدّي.":"تحتاج 8 للاجتياز، حاول مرة أخرى."}`}))}}}})}
-S.forEach((n,s)=>el("span",$("legend"),`${s+1} ${n}`).style.setProperty("--c",C[s]));
-const root=document.documentElement;if(st.theme)root.dataset.theme=st.theme;
-$("theme").onclick=()=>{const dark=root.dataset.theme?root.dataset.theme=="dark":matchMedia("(prefers-color-scheme:dark)").matches;st.theme=root.dataset.theme=dark?"light":"dark";save()};
-$("name").value=st.name;$("name").oninput=e=>{st.name=e.target.value;save();render()};
-$("reset").onclick=()=>$("confirm").hidden=false;$("no").onclick=()=>$("confirm").hidden=true;
-$("yes").onclick=()=>{const th=st.theme;st=blank();st.theme=th;save();$("name").value="";$("confirm").hidden=true;render();intro()};
-$("nostore").hidden=canStore;render();intro();
-</script>
-
-</body></html>
+const L=[
+  [["https://drive.google.com/file/d/1Imj0z9A3kcF-nNaSEZyq3ulx9fb3DuP2/view?usp=sharing"], ["https://notebooklm.link.google/VssSK6BqjIp5"], ["https://notebooklm.link.google/MkZhn2sdzyJU"], ["https://notebooklm.link.google/6saozMB6Kf71"], ["https://notebooklm.link.google/fWTxCiiQiZac", "https://notebooklm.link.google/b0QlSfCwikgf"], ["https://notebooklm.link.google/fuhbjP6zvmly"], ["https://notebooklm.link.google/SbjmjEyV50kw"], ["../labs/Class_01.html"]],
+  [["https://drive.google.com/file/d/1SQTYfHkElI2ZHpNHuZpcRAc_OBTawJfg/view?usp=sharing"], ["https://notebooklm.link.google/9ZUApgnYfQ2t"], ["https://notebooklm.link.google/AWL1TXd0W9ux"], ["https://notebooklm.link.google/n5KgMFJ8dX5F"], ["https://notebooklm.link.google/jZ1FSLa2NuFX", "https://notebooklm.link.google/okFeiF15g8wy"], ["https://notebooklm.link.google/pS1Y4s1BN9Pg"], ["https://notebooklm.link.google/NCicy2gz7xHT"], ["../labs/Class_02.html"]],
+  [["https://drive.google.com/file/d/1fbJZ60emz5bRPp0Vw2wQ6CS3gZrH6LIk/view?usp=sharing"], ["https://notebooklm.link.google/X2ptJpJjCw6g"], ["https://notebooklm.link.google/nSCf6uZpQKVN"], ["https://notebooklm.link.google/ac2o0tDjBxc0"], ["https://notebooklm.link.google/50ecRMrHJ1Om", "https://notebooklm.link.google/LfoOTWfKG1xe"], ["https://notebooklm.link.google/O6UHMwR8VpyU"], ["https://notebooklm.link.google/5j5JM48wadCT"], ["../labs/Class_03.html"]],
+  [["https://drive.google.com/file/d/1A6SMhbH32D2lTM6pKfcmpTHMsAstXde-/view?usp=sharing"], ["https://notebooklm.link.google/X8EOeULESliG"], ["https://notebooklm.link.google/X8EOeULESliG"], ["https://notebooklm.link.google/sSYxLu2ZNpmm"], ["https://notebooklm.link.google/LMz5efqEG54e", "https://notebooklm.link.google/Tl8pxU9OHs2q"], ["https://notebooklm.link.google/2noGlihVbKBV"], ["https://notebooklm.link.google/j7ca3lIUs805"], ["../labs/Class_04.html"]],
+  [["https://drive.google.com/file/d/1wK4YOoauZQDmjrQeDgiVyhTsXHCRwGIf/view?usp=sharing"], ["https://notebooklm.link.google/AjDgAyRPGceT"], ["https://notebooklm.link.google/AjDgAyRPGceT"], ["https://notebooklm.link.google/oqMxAHXHLasv"], ["https://notebooklm.link.google/yIfA25yqJmto"], ["https://notebooklm.link.google/RWetl4ZAHSLp"], ["https://notebooklm.link.google/o6GD5Ixu62mu"], ["../labs/Class_05.html"]],
+  [["https://drive.google.com/file/d/1yk8iztltEZ8puRD936ntOHqoMRle5L7S/view?usp=sharing"], ["https://notebooklm.link.google/V0uZSZ93v9dD"], ["https://notebooklm.link.google/UcrOlycC9XTV"], ["https://notebooklm.link.google/yBVGvFmo8Z0A"], ["https://notebooklm.link.google/L1e8P7Qtlsbp", "https://notebooklm.link.google/kcFXuVOfFJm1"], ["https://notebooklm.link.google/cul0lHuLrOxA"], ["https://notebooklm.link.google/fUDXbT6W0SeG"], ["../labs/Class_06.html"]],
+  [["https://drive.google.com/file/d/19rLjX5wJL27FW8rCHZNzzRTMv1sBXz4S/view?usp=sharing"], ["https://notebooklm.link.google/MVuHXbw16fyA"], ["https://notebooklm.link.google/ZDZHe4KaBYdM"], ["https://notebooklm.link.google/7sxY6XIG6Kb3"], ["https://notebooklm.link.google/2QF1e8zztKcc", "https://notebooklm.link.google/08976iZVgB6q"], ["https://notebooklm.link.google/dpH0cXQooNZQ"], ["https://notebooklm.link.google/tdEF1Q1gwpI9"], ["../labs/Class_07.html"]],
+  [["https://drive.google.com/file/d/1aFzGvrMvD5_MXy__S-AI94QVKju1HjRN/view?usp=sharing"], ["https://notebooklm.link.google/nbJUwvMQMiIF"], ["https://notebooklm.link.google/rPV4r5GuLNfu"], ["https://notebooklm.link.google/SRC6cUXsdP5U"], ["https://notebooklm.link.google/Klloxax5v70W"], ["https://notebooklm.link.google/U0eqpqgnt80m"], ["https://notebooklm.link.google/sVo2nfRITV2E"], ["../labs/Class_08.html"]],
+  [["https://drive.google.com/file/d/1-wM6MvDTeDZ4GuqgjEdn2xAiEUD9fT8p/view?usp=sharing"], ["https://notebooklm.link.google/u2mVuUZVc1pK"], ["https://notebooklm.link.google/ivq8F9UsGvSb"], ["
