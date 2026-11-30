@@ -1,0 +1,1485 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مختبر الأمن السيبراني | مهمة الأداء (أ): تصميم الهوية والوصول - Class 30</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: IBM Plex Sans Arabic, Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"IBM Plex Sans Arabic"', '"Inter"', 'sans-serif'],
+                        en: ['"Inter"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    colors: {
+                        navy: '#0F172A',
+                        slateCard: '#1E293B',
+                        cyberCyan: '#0EA5E9',
+                        cyberOrange: '#F97316',
+                        cyberGreen: '#10B981',
+                        cyberAmber: '#F59E0B',
+                        cyberRed: '#EF4444',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0F172A;
+            color: #F8FAFC;
+            font-family: 'IBM Plex Sans Arabic', 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+        .ltr-inline {
+            direction: ltr;
+            display: inline-block;
+            font-family: 'Inter', sans-serif;
+        }
+        .mono-ltr {
+            direction: ltr;
+            display: inline-block;
+            font-family: 'JetBrains Mono', monospace;
+        }
+        .cyber-grid-bg {
+            background-image: radial-gradient(rgba(14, 165, 233, 0.12) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+        /* Flip Cards */
+        .perspective {
+            perspective: 1000px;
+        }
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 1rem;
+        }
+        .flip-card-back {
+            transform: rotateY(180deg);
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0F172A;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #0EA5E9;
+        }
+        /* Print Styles for Certificate */
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #certificate-modal, #certificate-modal * {
+                visibility: visible;
+            }
+            #certificate-modal {
+                position: fixed;
+                left: 0;
+                top: 0;
+                width: 100%;
+                height: 100%;
+                background: #0F172A !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .no-print {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="cyber-grid-bg min-h-screen flex flex-col">
+
+    <!-- ===================================================================== -->
+    <!-- STICKY STUDENT CONTROL HUD & NAVIGATION -->
+    <!-- ===================================================================== -->
+    <header class="sticky top-0 z-40 bg-[#0F172A]/95 backdrop-blur-md border-b border-slate-800 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 py-3">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <!-- Title & Branding -->
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-orange-500 to-amber-600 flex items-center justify-center shadow-lg shadow-orange-500/20 shrink-0">
+                        <i class="fa-solid fa-trophy text-slate-950 text-xl"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span class="text-xs font-bold px-2 py-0.5 rounded bg-orange-500/20 text-orange-400 border border-orange-500/30">Unit 3 · Class 10 of 10 (Lesson 30)</span>
+                            <span class="text-xs text-slate-400">أكاديمية طويق | ثانوية الموهوبين التقنية</span>
+                        </div>
+                        <h1 class="text-base sm:text-lg font-bold text-white leading-tight mt-0.5">
+                            مهمة الأداء (أ): تصميم الهوية والوصول
+                            <span class="text-xs sm:text-sm font-normal text-sky-400 block sm:inline sm:mr-2 mono-ltr">Performance Task A: Identity & Access Design</span>
+                        </h1>
+                    </div>
+                </div>
+
+                <!-- Glossary & XP Counter -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <button onclick="toggleGlossary(true)" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs sm:text-sm font-medium flex items-center gap-2 transition">
+                        <i class="fa-solid fa-book-bookmark text-amber-400"></i>
+                        <span>قاموس الوحدة 3 (11)</span>
+                    </button>
+
+                    <div class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-800/90 border border-amber-500/30">
+                        <i class="fa-solid fa-bolt text-amber-400"></i>
+                        <span class="text-xs text-slate-400">النقاط:</span>
+                        <span id="xp-display" class="font-bold text-amber-400 mono-ltr text-sm">0</span>
+                        <span class="text-xs text-slate-500">XP</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Student Inputs & Progress Bar -->
+            <div class="mt-3 pt-3 border-t border-slate-800/80 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
+                <div class="flex flex-wrap items-center gap-2">
+                    <div class="flex items-center bg-slate-900 border border-slate-700 rounded-xl px-3 py-1.5 focus-within:border-sky-500 transition flex-1 sm:flex-initial">
+                        <i class="fa-solid fa-user-shield text-sky-400 ml-2 text-sm"></i>
+                        <input type="text" id="student-name" placeholder="اسم الطالب الثلاثي..." oninput="saveStudentInfo()" class="bg-transparent text-sm text-white placeholder-slate-500 focus:outline-none w-44 sm:w-52">
+                    </div>
+                    <div class="flex items-center bg-slate-900 border border-slate-700 rounded-xl px-3 py-1.5 focus-within:border-sky-500 transition">
+                        <i class="fa-solid fa-layer-group text-amber-400 ml-2 text-sm"></i>
+                        <select id="student-section" onchange="saveStudentInfo()" class="bg-slate-900 text-sm text-white focus:outline-none cursor-pointer">
+                            <option value="1-1">شعبة 1-1</option>
+                            <option value="1-2">شعبة 1-2</option>
+                            <option value="1-3">شعبة 1-3</option>
+                            <option value="موهوبين-1">موهوبين - 1</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Overall Progress Bar -->
+                <div class="flex-1 max-w-md flex items-center gap-3">
+                    <span class="text-xs text-slate-400 whitespace-nowrap">إنجاز المهمة:</span>
+                    <div class="w-full h-3 bg-slate-800 rounded-full overflow-hidden border border-slate-700 p-0.5">
+                        <div id="progress-bar" class="h-full bg-gradient-to-l from-sky-400 to-orange-500 rounded-full transition-all duration-500" style="width: 5%;"></div>
+                    </div>
+                    <span id="progress-text" class="text-xs font-bold text-sky-400 mono-ltr w-10 text-left">5%</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Station Navigation Tabs -->
+        <nav class="bg-slate-900/90 border-t border-slate-800 overflow-x-auto">
+            <div class="max-w-7xl mx-auto px-4 flex items-center gap-1 sm:gap-2 py-2 min-w-max">
+                <button onclick="switchStation(1)" id="tab-1" class="nav-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 bg-sky-500 text-slate-950 shadow-md transition">
+                    <span class="w-5 h-5 rounded-full bg-slate-950/20 flex items-center justify-center text-xs font-bold">1</span>
+                    <span>التمهيد وملخص العميل</span>
+                </button>
+                <button onclick="switchStation(2)" id="tab-2" class="nav-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
+                    <span class="w-5 h-5 rounded-full bg-slate-700 flex items-center justify-center text-xs font-bold">2</span>
+                    <span>معايير التقييم ومحاكي بوابة الأندية</span>
+                </button>
+                <button onclick="switchStation(3)" id="tab-3" class="nav-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
+                    <span class="w-5 h-5 rounded-full bg-slate-700 flex items-center justify-center text-xs font-bold">3</span>
+                    <span>المثال المحلول ومقارنة التسليمات</span>
+                </button>
+                <button onclick="switchStation(4)" id="tab-4" class="nav-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
+                    <span class="w-5 h-5 rounded-full bg-slate-700 flex items-center justify-center text-xs font-bold">4</span>
+                    <span>التدقيق الذاتي لملف الإنجاز</span>
+                </button>
+                <button onclick="switchStation(5)" id="tab-5" class="nav-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
+                    <span class="w-5 h-5 rounded-full bg-slate-700 flex items-center justify-center text-xs font-bold">5</span>
+                    <span>الدفاع الفردي والشهادة</span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-6 sm:py-8">
+
+        <!-- Toast Feedback -->
+        <div id="toast-box" class="fixed bottom-5 left-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+            <div class="bg-slate-800 border-r-4 border-sky-400 text-white px-4 py-3 rounded-xl shadow-2xl flex items-center gap-3 max-w-sm">
+                <i id="toast-icon" class="fa-solid fa-circle-check text-sky-400 text-xl"></i>
+                <p id="toast-msg" class="text-sm font-medium"></p>
+            </div>
+        </div>
+
+        <!-- ===================================================================== -->
+        <!-- STATION 1: BEFORE WE START, CLIENT BRIEF HOOK & OBJECTIVES (Slides 1 - 4) -->
+        <!-- ===================================================================== -->
+        <section id="station-1" class="station-section space-y-6">
+            <!-- Core Motto & Learning Objectives (Slides 1 & 4) -->
+            <div class="bg-gradient-to-l from-slate-800 via-slate-800 to-orange-950/40 border border-slate-700 rounded-2xl p-6 sm:p-8 shadow-xl">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-500/15 text-orange-400 border border-orange-500/30 text-xs font-bold">
+                        <i class="fa-solid fa-compass-drafting"></i> التحدي الختامي للوحدة 3 | UNIT 3 CAPSTONE TASK
+                    </span>
+                    <span class="text-xs text-slate-400">الصف الحادي عشر · 45 دقيقة</span>
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-bold text-white leading-snug">
+                    صمّم الحل، اختبره بالأدلة، ودافع عنه بنفسك
+                </h2>
+                <p class="text-sky-400 text-sm sm:text-base mt-1 mono-ltr">Design it, test it, defend it</p>
+
+                <!-- 3 Learning Objectives (Slide 4) -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6 pt-6 border-t border-slate-700/70">
+                    <div class="bg-slate-900/80 p-4 rounded-xl border border-slate-700/80 flex items-start gap-3">
+                        <span class="w-8 h-8 rounded-lg bg-sky-500/20 text-sky-400 font-bold flex items-center justify-center shrink-0">1</span>
+                        <div>
+                            <p class="font-bold text-white text-sm">صمّم حلاً متكاملاً للهوية والتحكم بالوصول لخدمة افتراضية</p>
+                            <p class="text-slate-400 text-xs mt-1 ltr-inline">Design a complete identity and access solution for a fictional service.</p>
+                        </div>
+                    </div>
+                    <div class="bg-slate-900/80 p-4 rounded-xl border border-slate-700/80 flex items-start gap-3">
+                        <span class="w-8 h-8 rounded-lg bg-orange-500/20 text-orange-400 font-bold flex items-center justify-center shrink-0">2</span>
+                        <div>
+                            <p class="font-bold text-white text-sm">تحقق منه باختبارات السماح والمنع ودورة الحياة والاستعادة</p>
+                            <p class="text-slate-400 text-xs mt-1 ltr-inline">Verify it with allow, deny, lifecycle and recovery tests.</p>
+                        </div>
+                    </div>
+                    <div class="bg-slate-900/80 p-4 rounded-xl border border-slate-700/80 flex items-start gap-3">
+                        <span class="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-400 font-bold flex items-center justify-center shrink-0">3</span>
+                        <div>
+                            <p class="font-bold text-white text-sm">دافع بنفسك عن قراراتك وموازناتك وحدود حلّك</p>
+                            <p class="text-slate-400 text-xs mt-1 ltr-inline">Defend your decisions, trade-offs and limits on your own.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Before We Start: 3 Review Questions from Unit 3 (Slide 2) -->
+            <div class="bg-slateCard border border-slate-700 rounded-2xl p-6 shadow-lg">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <h3 class="text-lg font-bold text-white flex items-center gap-2">
+                        <i class="fa-solid fa-rotate-left text-sky-400"></i>
+                        قبل أن نبدأ: استرجاع ركائز الوحدة الثالثة (Unit 3 Review)
+                    </h3>
+                    <span class="text-xs text-slate-400">انقر على كل بطاقة لكشف الإجابة</span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div onclick="revealReview(this, 1)" class="cursor-pointer bg-slate-900 hover:bg-slate-800/90 border border-slate-700 rounded-xl p-4 transition group">
+                        <div class="flex justify-between items-center text-sky-400 text-xs font-bold mb-2">
+                            <span>سؤال 1</span>
+                            <i class="fa-solid fa-eye group-hover:scale-110 transition"></i>
+                        </div>
+                        <p class="font-semibold text-white text-sm">اذكر الأنواع الثلاثة لعوامل المصادقة (Authentication Factors).</p>
+                        <p class="text-xs text-slate-400 mt-1 ltr-inline">Name the three types of authentication factor.</p>
+                        <div class="review-ans hidden mt-3 pt-3 border-t border-slate-700 text-xs text-emerald-400 leading-relaxed">
+                            1. شيء تعرفه (Something you know: مثل كلمة المرور). 2. شيء تملكه (Something you have: مثل تطبيق المصادقة/الهاتف). 3. شيء يميزك حيوياً (Something you are: مثل البصمة).
+                        </div>
+                    </div>
+
+                    <div onclick="revealReview(this, 2)" class="cursor-pointer bg-slate-900 hover:bg-slate-800/90 border border-slate-700 rounded-xl p-4 transition group">
+                        <div class="flex justify-between items-center text-sky-400 text-xs font-bold mb-2">
+                            <span>سؤال 2</span>
+                            <i class="fa-solid fa-eye group-hover:scale-110 transition"></i>
+                        </div>
+                        <p class="font-semibold text-white text-sm">ماذا يعني مبدأ "أقل صلاحية ممكنة" داخل مصفوفة RBAC؟</p>
+                        <p class="text-xs text-slate-400 mt-1 ltr-inline">What does least privilege mean in an RBAC matrix?</p>
+                        <div class="review-ans hidden mt-3 pt-3 border-t border-slate-700 text-xs text-emerald-400 leading-relaxed">
+                            منح كل دور الحد الأدنى فقط من الصلاحيات اللازمة لأداء مهامه المعتمدة، مع تطبيق الرفض الافتراضي (Default Deny) لكل ما عدا ذلك.
+                        </div>
+                    </div>
+
+                    <div onclick="revealReview(this, 3)" class="cursor-pointer bg-slate-900 hover:bg-slate-800/90 border border-slate-700 rounded-xl p-4 transition group">
+                        <div class="flex justify-between items-center text-sky-400 text-xs font-bold mb-2">
+                            <span>سؤال 3</span>
+                            <i class="fa-solid fa-eye group-hover:scale-110 transition"></i>
+                        </div>
+                        <p class="font-semibold text-white text-sm">لماذا يكون اختبار السماح ناقصاً دون اختبار المنع؟</p>
+                        <p class="text-xs text-slate-400 mt-1 ltr-inline">Why is an allow test incomplete without a deny test?</p>
+                        <div class="review-ans hidden mt-3 pt-3 border-t border-slate-700 text-xs text-emerald-400 leading-relaxed">
+                            لأن اختبار السماح يثبت أن المهام المشروعة تعمل، بينما اختبار المنع هو الذي يثبت أن الصلاحيات الزائدة وغير المصرح بها محجوبة فعلاً.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- HOOK: The Client Brief (Slide 3) -->
+            <div class="bg-slateCard border-2 border-orange-500/40 rounded-2xl p-6 shadow-xl space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-2">
+                        <span class="px-2.5 py-1 rounded-lg bg-orange-500 text-slate-950 font-bold text-xs">ملخص العميل | HOOK: THE CLIENT BRIEF (Slide 3)</span>
+                        <h3 class="text-lg font-bold text-white">تحدي تصميم بوابة الأندية الطلابية (Club Portal Brief)</h3>
+                    </div>
+                    <span id="hook-badge" class="text-xs font-bold px-3 py-1 rounded-full bg-orange-500/20 text-orange-300 border border-orange-500/30">
+                        <i class="fa-solid fa-magnifying-glass ml-1"></i> اقرأ الملخص وأجب
+                    </span>
+                </div>
+
+                <!-- Club Portal Brief Card -->
+                <div class="bg-slate-950 border border-sky-500/50 rounded-xl p-5 font-mono">
+                    <div class="flex items-center justify-between border-b border-slate-800 pb-2 mb-3">
+                        <span class="text-xs font-bold text-sky-400 mono-ltr">CLUB PORTAL BRIEF (FICTIONAL)</span>
+                        <span class="text-[11px] px-2 py-0.5 rounded bg-sky-500/20 text-sky-300">حالة افتراضية · Synthetic Case</span>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs sm:text-sm">
+                        <div class="bg-slate-900 p-3 rounded-lg border border-slate-800">
+                            <span class="text-sky-400 font-bold block mono-ltr">Users (المستخدمون):</span>
+                            <span class="text-white">members, leaders, advisors</span>
+                            <span class="text-slate-400 text-xs block mt-0.5">أعضاء، قادة، مشرفون</span>
+                        </div>
+                        <div class="bg-slate-900 p-3 rounded-lg border border-slate-800">
+                            <span class="text-emerald-400 font-bold block mono-ltr">Needs (الاحتياجات):</span>
+                            <span class="text-white">events, sign-ups, approvals</span>
+                            <span class="text-slate-400 text-xs block mt-0.5">فعاليات، تسجيل، اعتمادات</span>
+                        </div>
+                        <div class="bg-slate-900 p-3 rounded-lg border border-rose-500/40">
+                            <span class="text-rose-400 font-bold block mono-ltr">Risk (الخطر التشغيلي):</span>
+                            <span class="text-white">leaders change every June</span>
+                            <span class="text-slate-400 text-xs block mt-0.5">يتغير القادة كل شهر يونيو!</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Student Prediction Input -->
+                <div class="space-y-3">
+                    <label for="hook-prediction" class="block font-bold text-sky-400 text-sm">
+                        ما الذي يُثبت أن تصميمك يمنح وصولاً كافياً ولكن ليس أكثر من اللازم؟ وأي اختبار سيقنع المراجع؟
+                        <span class="block text-xs text-slate-400 font-normal ltr-inline mt-0.5">What proves your design gives enough access — but no more? With your partner: which test would convince a reviewer?</span>
+                    </label>
+                    <textarea id="hook-prediction" rows="3" placeholder="اكتب تحليلك: مثلاً اختبار السماح يثبت أن القائد ينشئ فعالية (ALLOW)، واختبار المنع يثبت أن القائد لا يستطيع اعتماد فعاليته بنفسه (DENY)، واختبار دورة الحياة يثبت تعطيل صلاحيات القائد القديم في يونيو..." class="w-full bg-slate-950 border border-slate-600 rounded-xl p-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-400"></textarea>
+
+                    <button onclick="revealHookModel()" class="px-5 py-2.5 rounded-xl bg-orange-500 hover:bg-orange-400 text-slate-950 font-bold text-sm flex items-center gap-2 transition shadow-lg shadow-orange-500/20">
+                        <i class="fa-solid fa-unlock-keyhole"></i>
+                        <span>اعتماد إجابتي وكشف التحليل النموذجي (+20 XP)</span>
+                    </button>
+                </div>
+
+                <div id="hook-model-box" class="hidden p-4 rounded-xl bg-emerald-950/60 border border-emerald-500/40 text-emerald-100 text-xs sm:text-sm space-y-1.5">
+                    <strong class="text-emerald-400 block"><i class="fa-solid fa-shield-halved ml-1"></i> التحليل النموذجي لإقناع المراجع:</strong>
+                    <p>الجمع بين <strong>اختبارات السماح (Allow)</strong> للمهام المشروعة + <strong>اختبارات المنع بين الأدوار (Cross-role Deny)</strong> (مثل منع القائد من اعتماد الفعاليات أو منع العضو من الإنشاء) + <strong>اختبار دورة الحياة (June Leaver/Mover Test)</strong> الذي يثبت سحب صلاحيات القادة القدامى في يونيو فوراً.</p>
+                </div>
+
+                <div class="pt-4 border-t border-slate-700/70 flex justify-end">
+                    <button onclick="switchStation(2)" class="px-6 py-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-sm flex items-center gap-2 shadow-lg shadow-sky-500/20 transition">
+                        <span>الانتقال إلى معايير التقييم ومحاكي بوابة الأندية</span>
+                        <i class="fa-solid fa-arrow-left"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- STATION 2: STEPS 1-3, RUBRIC & INTERACTIVE CLUB PORTAL SIMULATOR (Slides 5 - 8, 11) -->
+        <!-- ===================================================================== -->
+        <section id="station-2" class="station-section hidden space-y-6">
+            <!-- 3 Steps Flip Cards + Rubric Breakdown (Slides 5 - 8) -->
+            <div class="bg-slateCard border border-slate-700 rounded-2xl p-6 shadow-xl space-y-6">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <span class="text-xs font-bold text-sky-400">خارطة تنفيذ المهمة ومعايير التقييم | METHODOLOGY & RUBRIC (Slides 5–8)</span>
+                        <h2 class="text-xl font-bold text-white">الخطوات الثلاث لمهمة الأداء (أ) وتوزيع الدرجات (RP02-PT-A)</h2>
+                    </div>
+                    <span class="text-xs bg-slate-800 text-slate-300 px-3 py-1.5 rounded-lg border border-slate-700">
+                        <i class="fa-solid fa-hand-pointer text-amber-400 ml-1"></i> انقر على البطاقات لقلبها
+                    </span>
+                </div>
+
+                <!-- 3 Flip Cards for Steps 1, 2, 3 -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <!-- Step 1: Require & Design (Slide 5) -->
+                    <div onclick="flipCard(this, 's1')" class="flip-card h-72 cursor-pointer perspective">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front bg-slate-900 border-2 border-sky-500/40 p-5 flex flex-col justify-between">
+                                <div>
+                                    <span class="px-2 py-0.5 rounded bg-sky-500/20 text-sky-400 text-xs font-bold">Step 1 · Slide 5</span>
+                                    <h3 class="text-base font-bold text-white mt-3">المتطلبات والتصميم</h3>
+                                    <p class="text-sky-400 text-xs mono-ltr mt-0.5">Require & Design</p>
+                                    <p class="text-slate-300 text-xs mt-3 leading-relaxed">
+                                        قاعدة أساسية: <strong class="text-amber-400">يجب أن يرتبط كل ضابط بمتطلب محدد (Every control must trace back to a requirement).</strong>
+                                    </p>
+                                </div>
+                                <div class="text-xs text-slate-400 flex items-center justify-between pt-2 border-t border-slate-800">
+                                    <span>اقلب للتفاصيل</span>
+                                    <i class="fa-solid fa-rotate text-sky-400"></i>
+                                </div>
+                            </div>
+                            <div class="flip-card-back bg-sky-950/90 border-2 border-sky-500 p-4 flex flex-col justify-between text-xs">
+                                <div class="space-y-1.5 text-slate-100">
+                                    <div><strong class="text-sky-300">المتطلبات:</strong> 1. المستخدمون والأدوار · 2. المهام والموارد · 3. الإجراءات الحساسة · 4. متطلبات الخصوصية.</div>
+                                    <div class="bg-slate-950/70 p-2 rounded">
+                                        <strong class="text-amber-300 block">الضوابط المختارة:</strong>
+                                        <span>Login + MFA · مسار الاستعادة (Recovery) · مصفوفة RBAC · فصل المهام (SoD) · دورة الحياة والسجلات.</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Simulate & Verify (Slide 6) -->
+                    <div onclick="flipCard(this, 's2')" class="flip-card h-72 cursor-pointer perspective">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front bg-slate-900 border-2 border-orange-500/40 p-5 flex flex-col justify-between">
+                                <div>
+                                    <span class="px-2 py-0.5 rounded bg-orange-500/20 text-orange-400 text-xs font-bold">Step 2 · Slide 6</span>
+                                    <h3 class="text-base font-bold text-white mt-3">المحاكاة والتحقق بالأدلة</h3>
+                                    <p class="text-orange-400 text-xs mono-ltr mt-0.5">Simulate & Verify</p>
+                                    <p class="text-slate-300 text-xs mt-3 leading-relaxed">
+                                        تحذير: <strong class="text-rose-400">التصميم الجميل دون أدلة اختبار يحصل على درجة منخفضة!</strong>
+                                    </p>
+                                </div>
+                                <div class="text-xs text-slate-400 flex items-center justify-between pt-2 border-t border-slate-800">
+                                    <span>اقلب للتفاصيل</span>
+                                    <i class="fa-solid fa-rotate text-orange-400"></i>
+                                </div>
+                            </div>
+                            <div class="flip-card-back bg-orange-950/90 border-2 border-orange-500 p-4 flex flex-col justify-between text-xs">
+                                <div class="space-y-1.5 text-slate-100">
+                                    <div><strong class="text-sky-300">المحاكاة:</strong> استخدم المختبر المعتمد وحسابات افتراضية فقط.</div>
+                                    <div><strong class="text-emerald-300">السماح والمنع:</strong> المهام الحقيقية تنجح، وما عداها يفشل بأمان (مثل منع العضو من اعتماد فعالية).</div>
+                                    <div><strong class="text-amber-300">دورة الحياة:</strong> اختبر المنتقل، والمغادر (Leader-03 يغادر في يونيو)، والاستعادة، والتعارض.</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Defend (Slide 8) -->
+                    <div onclick="flipCard(this, 's3')" class="flip-card h-72 cursor-pointer perspective">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front bg-slate-900 border-2 border-emerald-500/40 p-5 flex flex-col justify-between">
+                                <div>
+                                    <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 text-xs font-bold">Step 3 · Slide 8</span>
+                                    <h3 class="text-base font-bold text-white mt-3">الدفاع الفردي وملف الإنجاز</h3>
+                                    <p class="text-emerald-400 text-xs mono-ltr mt-0.5">Defend · RP02-PF-C30</p>
+                                    <p class="text-slate-300 text-xs mt-3 leading-relaxed">
+                                        اشرح قراراتك بأسلوبك الخاص، واذكر <strong class="text-sky-400">الخطر المتبقي (Residual Risk)</strong>؛ فلا يوجد تصميم مثالي 100%.
+                                    </p>
+                                </div>
+                                <div class="text-xs text-slate-400 flex items-center justify-between pt-2 border-t border-slate-800">
+                                    <span>اقلب للتفاصيل</span>
+                                    <i class="fa-solid fa-rotate text-emerald-400"></i>
+                                </div>
+                            </div>
+                            <div class="flip-card-back bg-emerald-950/90 border-2 border-emerald-500 p-4 flex flex-col justify-between text-xs">
+                                <div class="space-y-1.5 text-slate-100">
+                                    <div><strong class="text-emerald-300">أحضر معك:</strong> التصميم، المصفوفة، جدول الاختبارات، وملاحظة المخاطر.</div>
+                                    <div class="bg-rose-950/80 border border-rose-500/40 p-1.5 rounded text-rose-200">
+                                        <strong>غير مقبول:</strong> استخدام حسابات حقيقية، أو تقديم عمل الفريق كأنه عملك الفردي.
+                                    </div>
+                                    <div><strong class="text-amber-300">أسئلة الدفاع:</strong> أقوى قرار؟ موازنة واحدة؟ خلل أصلحته؟ خطر متبقٍ؟</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Rubric Breakdown Bar (Slide 7: RP02-PT-A) -->
+                <div class="bg-slate-900/90 border border-slate-700 rounded-xl p-4 space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-xs font-bold text-amber-400">توزيع درجات التقييم | RUBRIC BREAKDOWN (RP02-PT-A · Levels 1–4: Novice → Pioneer)</span>
+                        <span class="text-xs font-bold text-white mono-ltr">Total = 100%</span>
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-center text-xs">
+                        <div class="bg-slate-950 p-2.5 rounded-lg border border-sky-500/40">
+                            <span class="text-sky-400 font-bold text-base block mono-ltr">20%</span>
+                            <strong class="text-white block">التصميم (Design)</strong>
+                            <span class="text-[11px] text-slate-400">متطلبات مصرح بها وتصميم</span>
+                        </div>
+                        <div class="bg-slate-950 p-2.5 rounded-lg border border-orange-500/40">
+                            <span class="text-orange-400 font-bold text-base block mono-ltr">30%</span>
+                            <strong class="text-white block">الضوابط (Controls)</strong>
+                            <span class="text-[11px] text-slate-400">جودة RBAC و MFA ودورة الحياة</span>
+                        </div>
+                        <div class="bg-slate-950 p-2.5 rounded-lg border border-emerald-500/40">
+                            <span class="text-emerald-400 font-bold text-base block mono-ltr">20%</span>
+                            <strong class="text-white block">الاختبارات (Tests)</strong>
+                            <span class="text-[11px] text-slate-400">أدلة السماح والمنع والمساءلة</span>
+                        </div>
+                        <div class="bg-slate-950 p-2.5 rounded-lg border border-purple-500/40">
+                            <span class="text-purple-400 font-bold text-base block mono-ltr">15%</span>
+                            <strong class="text-white block">المخاطر والأخلاقيات</strong>
+                            <span class="text-[11px] text-slate-400">السجلات، الخصوصية، الأدلة</span>
+                        </div>
+                        <div class="bg-slate-950 p-2.5 rounded-lg border border-amber-500/40 col-span-2 sm:col-span-1">
+                            <span class="text-amber-400 font-bold text-base block mono-ltr">15%</span>
+                            <strong class="text-white block">الدفاع (Defence)</strong>
+                            <span class="text-[11px] text-slate-400">شرحك وتبريرك الشخصي</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PERFORMANCE TASK A INTERACTIVE SIMULATOR: CLUB PORTAL CHALLENGE (Slide 11) -->
+            <div class="bg-slateCard border-2 border-sky-500/40 rounded-2xl p-6 shadow-xl space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <span class="text-xs font-bold text-sky-400">تحدي مهمة الأداء (أ) | PERFORMANCE TASK A SIMULATOR: CLUB PORTAL v1 (Slide 11)</span>
+                        <h2 class="text-xl font-bold text-white">صمّم واختبر حل الهوية والوصول لبوابة الأندية الطلابية</h2>
+                        <p class="text-xs sm:text-sm text-slate-400 mt-1">
+                            المتطلبات: <strong>40 عضواً</strong> (عرض الفعاليات والتسجيل) · <strong>6 قادة</strong> (إنشاء الفعاليات وتعديلها) · <strong>مشرفان</strong> (اعتماد الفعاليات) · <strong>يتغير القادة كل شهر يونيو</strong> · لا أحد يحذف السجلات.
+                        </p>
+                    </div>
+                    <span id="pt-score-pill" class="text-xs font-bold px-3 py-1.5 rounded-xl bg-slate-800 text-amber-400 border border-amber-500/40 mono-ltr">
+                        Rubric Score: 0 / 100
+                    </span>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <!-- Left: RBAC Matrix + Controls Configuration -->
+                    <div class="lg:col-span-6 bg-slate-900 p-5 rounded-xl border border-slate-700 space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold text-sky-400">1. مصفوفة الصلاحيات (RBAC Matrix — انقر للتبديل):</span>
+                            <span class="text-[11px] text-slate-400">Default: DENY</span>
+                        </div>
+
+                        <div class="overflow-x-auto bg-slate-950 rounded-xl border border-slate-800 p-2">
+                            <table class="w-full text-center text-[11px] mono-ltr">
+                                <thead>
+                                    <tr class="text-slate-400 border-b border-slate-800">
+                                        <th class="p-1.5 text-right">Role (Count)</th>
+                                        <th class="p-1.5">View/SignUp</th>
+                                        <th class="p-1.5">Create/Edit</th>
+                                        <th class="p-1.5">Approve</th>
+                                        <th class="p-1.5">Delete</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="club-matrix-tbody" class="divide-y divide-slate-800/80">
+                                    <!-- Rendered by JS -->
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Security & Lifecycle Controls -->
+                        <div class="bg-slate-950 p-3.5 rounded-xl border border-slate-800 space-y-2.5 text-xs">
+                            <span class="font-bold text-amber-400 block">2. ضوابط المصادقة وفصل المهام ودورة الحياة:</span>
+
+                            <label class="flex items-center justify-between gap-2 cursor-pointer">
+                                <span class="text-slate-200">تفعيل التحقق متعدد العوامل (MFA) للقادة والمشرفين</span>
+                                <input type="checkbox" id="pt-mfa" checked class="w-4 h-4 accent-sky-500">
+                            </label>
+
+                            <label class="flex items-center justify-between gap-2 cursor-pointer">
+                                <span class="text-slate-200">قاعدة فصل المهام (SoD: منشئ الفعالية ≠ معتمد الفعالية)</span>
+                                <input type="checkbox" id="pt-sod" checked class="w-4 h-4 accent-emerald-500">
+                            </label>
+
+                            <label class="flex items-center justify-between gap-2 cursor-pointer">
+                                <span class="text-slate-200">ضابط المغادرة/الانتقال في يونيو (سحب صلاحيات القادة في يونيو + تفعيل السجلات)</span>
+                                <input type="checkbox" id="pt-june" checked class="w-4 h-4 accent-orange-500">
+                            </label>
+                        </div>
+
+                        <button onclick="runPerformanceTaskTests()" class="w-full py-3 rounded-xl bg-gradient-to-l from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-slate-950 font-bold text-sm flex items-center justify-center gap-2 shadow-lg shadow-sky-500/20 transition">
+                            <i class="fa-solid fa-vial-circle-check"></i>
+                            <span>تشغيل اختبارات المحاكاة الخمسة وتقييم التصميم</span>
+                        </button>
+                    </div>
+
+                    <!-- Right: Live Verification Evidence Table -->
+                    <div class="lg:col-span-6 bg-slate-900 p-5 rounded-xl border border-slate-700 flex flex-col justify-between space-y-4">
+                        <div>
+                            <h3 class="font-bold text-white text-sm mb-3 flex items-center gap-2">
+                                <i class="fa-solid fa-table-list text-sky-400"></i>
+                                جدول أدلة الاختبار (Verification Evidence Table)
+                            </h3>
+
+                            <div class="overflow-x-auto bg-slate-950 rounded-xl border border-slate-800">
+                                <table class="w-full text-right border-collapse text-xs">
+                                    <thead>
+                                        <tr class="bg-slate-800/80 text-sky-400 border-b border-slate-700">
+                                            <th class="p-2">الاختبار (Test Case)</th>
+                                            <th class="p-2">المتوقع</th>
+                                            <th class="p-2">المرصود</th>
+                                            <th class="p-2">الحالة</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="pt-tests-tbody" class="divide-y divide-slate-800 text-slate-200">
+                                        <tr>
+                                            <td colspan="4" class="p-6 text-center text-slate-500">
+                                                اضبط مصفوفة الأدوار والضوابط ثم اضغط "تشغيل اختبارات المحاكاة الخمسة".
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div id="pt-feedback-box" class="p-3.5 rounded-xl bg-slate-950 border border-slate-800 text-xs text-slate-300 leading-relaxed">
+                            <strong class="text-sky-400 block mb-0.5"><i class="fa-solid fa-circle-info ml-1"></i> تذكير من معيار التقييم:</strong>
+                            تأكد من تطبيق أقل صلاحية ممكنة (Least Privilege) لكل دور، ومنع تعارض فصل المهام (SoD)، وتفعيل سحب صلاحيات القادة في شهر يونيو.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-4 flex justify-between">
+                    <button onclick="switchStation(1)" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm font-semibold transition">
+                        <i class="fa-solid fa-arrow-right ml-1"></i> السابق
+                    </button>
+                    <button onclick="switchStation(3)" class="px-6 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-sm flex items-center gap-2 transition">
+                        <span>الانتقال إلى المثال المحلول ومقارنة التسليمات</span>
+                        <i class="fa-solid fa-arrow-left"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- STATION 3: WORKED EXAMPLE, BEFORE YOU SUBMIT & QUICK CHECK (Slides 9, 10, 13) -->
+        <!-- ===================================================================== -->
+        <section id="station-3" class="station-section hidden space-y-6">
+            <!-- Worked Example: The Canteen Pre-Order App (Slide 9) -->
+            <div class="bg-slateCard border border-slate-700 rounded-2xl p-6 shadow-xl space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <span class="text-xs font-bold text-sky-400">مثال محلول استرشادي | WORKED EXAMPLE (Slide 9)</span>
+                        <h2 class="text-xl font-bold text-white">تطبيق الطلب المسبق للمقصف (The canteen pre-order app)</h2>
+                    </div>
+                    <span class="text-xs px-2.5 py-1 rounded bg-slate-800 text-slate-300 border border-slate-700 mono-ltr">Source: Canteen App Brief, v1 (fictional)</span>
+                </div>
+
+                <div class="bg-slate-950 border border-sky-500/40 rounded-xl p-4 mono-ltr text-xs sm:text-sm grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+                    <div class="bg-slate-900 p-2.5 rounded-lg">1. Students: order and pay</div>
+                    <div class="bg-slate-900 p-2.5 rounded-lg">2. Staff: prepare, mark ready</div>
+                    <div class="bg-slate-900 p-2.5 rounded-lg">3. Manager: prices, refunds</div>
+                    <div class="bg-slate-900 p-2.5 rounded-lg text-amber-300">4. Refunds need a second person</div>
+                </div>
+
+                <p class="text-xs text-slate-400">انقر على كل بطاقة لاستكشاف الحل النموذجي للأسئلة الخمسة:</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-xs">
+                    <div onclick="revealWorked(this, 1)" class="cursor-pointer bg-slate-900 hover:bg-slate-800 border border-slate-700 rounded-xl p-3.5 transition">
+                        <strong class="text-sky-400 block mb-1">1. ما الأدوار المطلوبة؟</strong>
+                        <p class="text-slate-400 ltr-inline">Which roles are needed?</p>
+                        <div class="worked-ans hidden mt-2 pt-2 border-t border-slate-700 text-emerald-400">
+                            4 أدوار: Student (طالب)، Canteen Staff (موظف)، Manager (مدير)، Finance Reviewer (مدقق ثانٍ للاسترداد).
+                        </div>
+                    </div>
+
+                    <div onclick="revealWorked(this, 2)" class="cursor-pointer bg-slate-900 hover:bg-slate-800 border border-slate-700 rounded-xl p-3.5 transition">
+                        <strong class="text-amber-400 block mb-1">2. أي إجراء يحتاج MFA؟</strong>
+                        <p class="text-slate-400 ltr-inline">Which action needs MFA?</p>
+                        <div class="worked-ans hidden mt-2 pt-2 border-t border-slate-700 text-emerald-400">
+                            تعديل الأسعار (Prices) واعتماد الاسترداد المالي (Refunds) لحسابات Manager والمراجع المالي.
+                        </div>
+                    </div>
+
+                    <div onclick="revealWorked(this, 3)" class="cursor-pointer bg-slate-900 hover:bg-slate-800 border border-slate-700 rounded-xl p-3.5 transition">
+                        <strong class="text-rose-400 block mb-1">3. قاعدة فصل المهام (SoD)؟</strong>
+                        <p class="text-slate-400 ltr-inline">One SoD rule?</p>
+                        <div class="worked-ans hidden mt-2 pt-2 border-t border-slate-700 text-emerald-400">
+                            من يُنشئ طلب الاسترداد المالي (Create Refund) لا يجوز أن يعتمده (Approve Refund) بمفرده.
+                        </div>
+                    </div>
+
+                    <div onclick="revealWorked(this, 4)" class="cursor-pointer bg-slate-900 hover:bg-slate-800 border border-slate-700 rounded-xl p-3.5 transition">
+                        <strong class="text-purple-400 block mb-1">4. اختبار سماح + منع؟</strong>
+                        <p class="text-slate-400 ltr-inline">One allow + one deny test?</p>
+                        <div class="worked-ans hidden mt-2 pt-2 border-t border-slate-700 text-emerald-400">
+                            سماح: Student → order → ALLOW. منع: Staff → change prices → DENY.
+                        </div>
+                    </div>
+
+                    <div onclick="revealWorked(this, 5)" class="cursor-pointer bg-slate-900 hover:bg-slate-800 border border-slate-700 rounded-xl p-3.5 transition">
+                        <strong class="text-cyan-400 block mb-1">5. خطر متبقٍ واحد؟</strong>
+                        <p class="text-slate-400 ltr-inline">One residual risk?</p>
+                        <div class="worked-ans hidden mt-2 pt-2 border-t border-slate-700 text-emerald-400">
+                            احتمال تواطؤ شخصين معاً لتمرير استرداد وهمي، أو ترك موظف لجلسته مفتوحة في وقت الذروة.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Before You Submit: Check Your Evidence Pack (Slide 10) -->
+            <div class="bg-slateCard border border-slate-700 rounded-2xl p-6 shadow-xl space-y-4">
+                <div>
+                    <span class="text-xs font-bold text-orange-400">قبل التسليم | BEFORE YOU SUBMIT: CHECK YOUR EVIDENCE PACK (Slide 10)</span>
+                    <h2 class="text-xl font-bold text-white">مقارنة تسليمين: فريق واحد فقط سينجح!</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+                    <div class="bg-rose-950/20 border border-rose-500/40 rounded-xl p-4">
+                        <strong class="text-rose-400 block mb-1">الفريق 1 (Team 1 Slides):</strong>
+                        <p class="text-slate-200">يعرض شرائح تصميم ملونة وجذابة ويقول شفهياً: "كل شيء يعمل بشكل ممتاز!" دون أي جداول اختبار.</p>
+                    </div>
+                    <div class="bg-emerald-950/20 border border-emerald-500/40 rounded-xl p-4">
+                        <strong class="text-emerald-400 block mb-1">الفريق 2 (Team 2 Test Table):</strong>
+                        <p class="text-slate-200">يعرض مصفوفة صلاحيات واضحة، و8 نتائج اختبار موثقة، وخللاً واحداً تم إصلاحه وإعادة اختباره، وملاحظة مخاطر.</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+                    <div class="bg-slate-900 p-3.5 rounded-xl border border-slate-700">
+                        <label class="font-bold text-white block mb-1.5">1. أي معيار أساسي أغفله الفريق 1 (Which criterion does Team 1 miss)؟</label>
+                        <select id="sub-q1" class="w-full bg-slate-950 border border-slate-600 rounded-lg p-2 text-orange-300">
+                            <option value="">اختر...</option>
+                            <option value="tests">معيار الاختبارات والأدلة (Tests & Accountability Evidence 20%) + توثيق المخاطر</option>
+                            <option value="colors">معيار اختيار ألوان الشرائح</option>
+                        </select>
+                    </div>
+
+                    <div class="bg-slate-900 p-3.5 rounded-xl border border-slate-700">
+                        <label class="font-bold text-white block mb-1.5">2. ما الدليل القوي الذي قدّمه الفريق 2 (What evidence does Team 2 give)؟</label>
+                        <select id="sub-q2" class="w-full bg-slate-950 border border-slate-600 rounded-lg p-2 text-emerald-300">
+                            <option value="">اختر...</option>
+                            <option value="repeatable">مصفوفة RBAC + 8 اختبارات قابلة للتكرار (سماح ومنع) + دليل إصلاح خلل + ملاحظة مخاطر</option>
+                            <option value="verbal">وعود شفهية بأن النظام آمن</option>
+                        </select>
+                    </div>
+
+                    <div class="bg-slate-900 p-3.5 rounded-xl border border-slate-700">
+                        <label class="font-bold text-white block mb-1.5">3. ماذا تقترح إضافته لعمل الفريق 2 ليرتقي لمستوى الريادة (Pioneer)؟</label>
+                        <select id="sub-q3" class="w-full bg-slate-950 border border-slate-600 rounded-lg p-2 text-sky-300">
+                            <option value="">اختر...</option>
+                            <option value="pioneer">تحديد خطر متبقٍ (Residual Risk) بوضوح + موازنة بين الأمان وسهولة الاستخدام + خطة مراجعة دورية</option>
+                            <option value="nothing">حذف جدول الاختبارات والاكتفاء بالصور</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="flex justify-end">
+                    <button onclick="validateSubmissionComparison()" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs sm:text-sm transition">
+                        <i class="fa-solid fa-check ml-1"></i> التحقق من تحليل التسليمات (+20 XP)
+                    </button>
+                </div>
+            </div>
+
+            <!-- Quick Check: True or False (Slide 13) -->
+            <div class="bg-slateCard border border-slate-700 rounded-2xl p-6 shadow-xl space-y-4">
+                <div>
+                    <span class="text-xs font-bold text-sky-400">فحص سريع | QUICK CHECK: TRUE OR FALSE (Slide 13)</span>
+                    <h2 class="text-xl font-bold text-white">صح أم خطأ؟ (مع تصحيح العبارات الخاطئة)</h2>
+                </div>
+
+                <div class="space-y-3">
+                    <div class="bg-slate-900 border border-slate-700 rounded-xl p-4">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div>
+                                <p class="font-bold text-white text-sm">1. يجب أن يرتبط كل ضابط في تصميمك بمتطلب محدد.</p>
+                                <p class="text-xs text-slate-400 ltr-inline">Every control should trace back to a requirement.</p>
+                            </div>
+                            <div class="flex gap-2 shrink-0">
+                                <button onclick="checkQuickTF(1, true, this)" class="qtf1-btn px-4 py-2 rounded-lg bg-slate-800 border border-slate-600 text-xs font-bold text-emerald-400">T (صح)</button>
+                                <button onclick="checkQuickTF(1, false, this)" class="qtf1-btn px-4 py-2 rounded-lg bg-slate-800 border border-slate-600 text-xs font-bold text-rose-400">F (خطأ)</button>
+                            </div>
+                        </div>
+                        <p id="qtf-fb-1" class="hidden mt-2 text-xs bg-slate-950 p-2.5 rounded-lg border border-slate-800 text-slate-200"></p>
+                    </div>
+
+                    <div class="bg-slate-900 border border-slate-700 rounded-xl p-4">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div>
+                                <p class="font-bold text-white text-sm">2. التصميم الجميل دون أدلة اختبار قد يحصل على درجة عالية.</p>
+                                <p class="text-xs text-slate-400 ltr-inline">A polished design with no test evidence can still score high.</p>
+                            </div>
+                            <div class="flex gap-2 shrink-0">
+                                <button onclick="checkQuickTF(2, false, this)" class="qtf2-btn px-4 py-2 rounded-lg bg-slate-800 border border-slate-600 text-xs font-bold text-emerald-400">T (صح)</button>
+                                <button onclick="checkQuickTF(2, true, this)" class="qtf2-btn px-4 py-2 rounded-lg bg-slate-800 border border-slate-600 text-xs font-bold text-rose-400">F (خطأ)</button>
+                            </div>
+                        </div>
+                        <p id="qtf-fb-2" class="hidden mt-2 text-xs bg-slate-950 p-2.5 rounded-lg border border-slate-800 text-slate-200"></p>
+                    </div>
+
+                    <div class="bg-slate-900 border border-slate-700 rounded-xl p-4">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div>
+                                <p class="font-bold text-white text-sm">3. ذكر خطر متبقٍ (Residual Risk) يخفض درجتك.</p>
+                                <p class="text-xs text-slate-400 ltr-inline">Naming a residual risk lowers your mark.</p>
+                            </div>
+                            <div class="flex gap-2 shrink-0">
+                                <button onclick="checkQuickTF(3, false, this)" class="qtf3-btn px-4 py-2 rounded-lg bg-slate-800 border border-slate-600 text-xs font-bold text-emerald-400">T (صح)</button>
+                                <button onclick="checkQuickTF(3, true, this)" class="qtf3-btn px-4 py-2 rounded-lg bg-slate-800 border border-slate-600 text-xs font-bold text-rose-400">F (خطأ)</button>
+                            </div>
+                        </div>
+                        <p id="qtf-fb-3" class="hidden mt-2 text-xs bg-slate-950 p-2.5 rounded-lg border border-slate-800 text-slate-200"></p>
+                    </div>
+                </div>
+
+                <div class="mt-6 flex justify-between">
+                    <button onclick="switchStation(2)" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm font-semibold transition">
+                        <i class="fa-solid fa-arrow-right ml-1"></i> السابق
+                    </button>
+                    <button onclick="switchStation(4)" class="px-6 py-2.5 rounded-xl bg-orange-500 hover:bg-orange-400 text-slate-950 font-bold text-sm flex items-center gap-2 transition">
+                        <span>الانتقال إلى التدقيق الذاتي لملف الإنجاز</span>
+                        <i class="fa-solid fa-arrow-left"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- STATION 4: SELF-CHECK YOUR EVIDENCE PACK (Slide 12) -->
+        <!-- ===================================================================== -->
+        <section id="station-4" class="station-section hidden space-y-6">
+            <div class="bg-slateCard border border-orange-500/40 rounded-2xl p-6 shadow-xl space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <span class="text-xs font-bold text-orange-400">نشاط المراجعة الذاتية (5 دقائق) | ACTIVITY 2: SELF-CHECK YOUR EVIDENCE PACK (Slide 12)</span>
+                        <h2 class="text-xl font-bold text-white">تدقيق عناصر ملف الإنجاز وربطها بمعايير التقييم (<span class="mono-ltr text-sky-400">RP02-PF-C30</span>)</h2>
+                        <p class="text-xs sm:text-sm text-slate-400 mt-1">تحقق من اكتمال عناصر ملفك الأربعة، واربط كل عنصر بمعيار التقييم المقابل، وحدد أضعف معيار لإصلاحه الآن:</p>
+                    </div>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-right border-collapse text-xs sm:text-sm">
+                        <thead>
+                            <tr class="bg-slate-900 text-sky-400 border-b border-slate-700">
+                                <th class="p-3">مكتمل؟</th>
+                                <th class="p-3">عنصر ملف الإنجاز (Portfolio Artifact)</th>
+                                <th class="p-3">رقم العنصر (Artifact ID)</th>
+                                <th class="p-3">معيار التقييم المقابل (Rubric Row)</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-800 text-slate-200">
+                            <tr class="hover:bg-slate-900/40">
+                                <td class="p-3"><input type="checkbox" id="pack-chk-1" checked class="w-4 h-4 accent-emerald-500"></td>
+                                <td class="p-3 font-semibold">1. المتطلبات والنطاق المعتمد (Requirements + approved scope)</td>
+                                <td class="p-3 mono-ltr text-sky-300">ART-01-REQ</td>
+                                <td class="p-3">
+                                    <select id="pack-rub-1" class="w-full bg-slate-950 border border-slate-600 rounded-lg p-2 text-xs text-white">
+                                        <option value="">اربط بالمعيار...</option>
+                                        <option value="design">التصميم (Design · 20%)</option>
+                                        <option value="tests">الاختبارات (Tests · 20%)</option>
+                                    </select>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-slate-900/40">
+                                <td class="p-3"><input type="checkbox" id="pack-chk-2" checked class="w-4 h-4 accent-emerald-500"></td>
+                                <td class="p-3 font-semibold">2. مصفوفة الأدوار وقاعدة التعارض (RBAC matrix + conflict rule)</td>
+                                <td class="p-3 mono-ltr text-sky-300">ART-02-RBAC</td>
+                                <td class="p-3">
+                                    <select id="pack-rub-2" class="w-full bg-slate-950 border border-slate-600 rounded-lg p-2 text-xs text-white">
+                                        <option value="">اربط بالمعيار...</option>
+                                        <option value="controls">الضوابط (Controls · 30%)</option>
+                                        <option value="defence">الدفاع (Defence · 15%)</option>
+                                    </select>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-slate-900/40">
+                                <td class="p-3"><input type="checkbox" id="pack-chk-3" checked class="w-4 h-4 accent-emerald-500"></td>
+                                <td class="p-3 font-semibold">3. جدول الاختبارات: سماح، منع، مغادرة (Test table: allow, deny, leaver)</td>
+                                <td class="p-3 mono-ltr text-sky-300">ART-03-TEST</td>
+                                <td class="p-3">
+                                    <select id="pack-rub-3" class="w-full bg-slate-950 border border-slate-600 rounded-lg p-2 text-xs text-white">
+                                        <option value="">اربط بالمعيار...</option>
+                                        <option value="tests">الاختبارات (Tests · 20%)</option>
+                                        <option value="design">التصميم (Design · 20%)</option>
+                                    </select>
+                                </td>
+                            </tr>
+                            <tr class="hover:bg-slate-900/40">
+                                <td class="p-3"><input type="checkbox" id="pack-chk-4" checked class="w-4 h-4 accent-emerald-500"></td>
+                                <td class="p-3 font-semibold">4. ملاحظة المخاطر وخطر متبقٍ واحد (Risk note + one residual risk)</td>
+                                <td class="p-3 mono-ltr text-sky-300">ART-04-RISK</td>
+                                <td class="p-3">
+                                    <select id="pack-rub-4" class="w-full bg-slate-950 border border-slate-600 rounded-lg p-2 text-xs text-white">
+                                        <option value="">اربط بالمعيار...</option>
+                                        <option value="risk">المخاطر والأخلاقيات (Risk & Ethics · 15%)</option>
+                                        <option value="controls">الضوابط (Controls · 30%)</option>
+                                    </select>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Weakest Row & Gap Fix -->
+                <div class="bg-slate-900 p-4 rounded-xl border border-slate-700 grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+                    <div>
+                        <label class="font-bold text-amber-400 block mb-1">حدد المعيار الذي يحتاج تقوية إضافية قبل التسليم (Weakest Row):</label>
+                        <select id="pack-weakest" class="w-full bg-slate-950 border border-slate-600 rounded-lg p-2 text-white">
+                            <option value="risk">المخاطر والأخلاقيات (توضيح الخطر المتبقي وخصوصية السجلات)</option>
+                            <option value="tests">الاختبارات (إضافة اختبار مغادرة القائد في يونيو)</option>
+                            <option value="defence">الدفاع الفردي (تجهيز تبرير الموازنة والخلل)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="font-bold text-emerald-400 block mb-1">الإصلاح المنفّذ الآن (Fix One Gap Now):</label>
+                        <input type="text" id="pack-gap-fix" value="تمت إضافة اختبار مغادرة Leader-03 في يونيو وتوثيق الخطر المتبقي بوضوح." class="w-full bg-slate-950 border border-slate-600 rounded-lg p-2 text-white">
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+                    <button onclick="switchStation(3)" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm font-semibold">
+                        <i class="fa-solid fa-arrow-right ml-1"></i> السابق
+                    </button>
+                    <button onclick="validateEvidencePack()" class="px-6 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-sm flex items-center gap-2 shadow-lg shadow-sky-500/20">
+                        <span>اعتماد ملف الإنجاز والانتقال للدفاع الفردي</span>
+                        <i class="fa-solid fa-arrow-left"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- STATION 5: INDIVIDUAL DEFENCE, EXIT TICKET & CERTIFICATE (Slides 8, 14, 16) -->
+        <!-- ===================================================================== -->
+        <section id="station-5" class="station-section hidden space-y-6">
+            <!-- Individual Defence: 5 Questions (Slide 14 & Slide 8 Portfolio ID) -->
+            <div class="bg-slateCard border border-slate-700 rounded-2xl p-6 shadow-xl space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <span class="text-xs font-bold text-sky-400">الدفاع الفردي | INDIVIDUAL DEFENCE: DEFEND YOUR DESIGN (Slides 8 & 14)</span>
+                        <h2 class="text-xl font-bold text-white">دافع عن تصميمك بأدلتك الخاصة</h2>
+                    </div>
+                    <div class="flex items-center gap-2 bg-slate-950 border border-amber-500/40 rounded-xl px-3 py-1.5">
+                        <span class="text-xs text-amber-400 font-bold mono-ltr">Portfolio ID: RP02-PF-C30-</span>
+                        <input type="text" id="portfolio-code" placeholder="001" maxlength="6" class="bg-transparent text-xs font-bold text-white mono-ltr w-14 focus:outline-none border-b border-slate-600 text-center">
+                    </div>
+                </div>
+
+                <div class="space-y-3">
+                    <div class="bg-slate-900 border border-slate-700 rounded-xl p-4">
+                        <p class="font-bold text-white text-sm">1. أي متطلب قاد إلى أهم ضابط في تصميمك؟ (Which requirement led to your most important control?)</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-2 text-xs">
+                            <button onclick="answerDefence5(1, true, this)" class="d5-1 text-right p-2.5 rounded-lg bg-slate-950 border border-slate-700 hover:bg-slate-800">أ. متطلب فصل إنشاء الفعاليات عن اعتمادها قاد إلى قاعدة SoD ومنع القادة من اعتماد فعالياتهم.</button>
+                            <button onclick="answerDefence5(1, false, this)" class="d5-1 text-right p-2.5 rounded-lg bg-slate-950 border border-slate-700 hover:bg-slate-800">ب. الرغبة في منح جميع الأعضاء صلاحيات المشرفين لتسريع العمل.</button>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-900 border border-slate-700 rounded-xl p-4">
+                        <p class="font-bold text-white text-sm">2. اعرض اختبار سماح واختبار منع مع الدليل (Show one allow test and one deny test, with evidence):</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-2 text-xs">
+                            <button onclick="answerDefence5(2, true, this)" class="d5-2 text-right p-2.5 rounded-lg bg-slate-950 border border-slate-700 hover:bg-slate-800">أ. سماح: Leader-01 → Create Event → ALLOW | منع: Member-01 → Approve Event → DENY (موثق بجدول التحقق).</button>
+                            <button onclick="answerDefence5(2, false, this)" class="d5-2 text-right p-2.5 rounded-lg bg-slate-950 border border-slate-700 hover:bg-slate-800">ب. جربت الدخول بحسابي الشخصي ونجح دون تسجيل أي جدول.</button>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-900 border border-slate-700 rounded-xl p-4">
+                        <p class="font-bold text-white text-sm">3. ماذا يحدث للوصول عندما يغادر قائد في يونيو؟ (What happens to access when a leader leaves in June?)</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-2 text-xs">
+                            <button onclick="answerDefence5(3, false, this)" class="d5-3 text-right p-2.5 rounded-lg bg-slate-950 border border-slate-700 hover:bg-slate-800">أ. يحتفظ بصلاحيات القائد طوال العام القادم لمساعدة القائد الجديد.</button>
+                            <button onclick="answerDefence5(3, true, this)" class="d5-3 text-right p-2.5 rounded-lg bg-slate-950 border border-slate-700 hover:bg-slate-800">ب. يُزال دوره القيادي فوراً في يونيو (يُعاد لدور عضو فقط أو يُعطّل إن تخرج) مع التحقق المستقل وتوثيق السجل.</button>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-900 border border-slate-700 rounded-xl p-4">
+                        <p class="font-bold text-white text-sm">4. اشرح موازنة واحدة بين الأمان وسهولة الاستخدام (Explain one trade-off between security and usability):</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-2 text-xs">
+                            <button onclick="answerDefence5(4, true, this)" class="d5-4 text-right p-2.5 rounded-lg bg-slate-950 border border-slate-700 hover:bg-slate-800">أ. اشتراط اعتماد المشرف (Advisor) وتفعيل MFA يضيف خطوة إضافية، لكنه ضروري لمنع نشر فعاليات غير معتمدة.</button>
+                            <button onclick="answerDefence5(4, false, this)" class="d5-4 text-right p-2.5 rounded-lg bg-slate-950 border border-slate-700 hover:bg-slate-800">ب. إلغاء كلمات المرور بالكامل لزيادة سهولة الاستخدام.</button>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-900 border border-slate-700 rounded-xl p-4">
+                        <p class="font-bold text-white text-sm">5. اذكر خطراً متبقياً وتحسينك القادم (Name one residual risk and your next improvement):</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-2 text-xs">
+                            <button onclick="answerDefence5(5, true, this)" class="d5-5 text-right p-2.5 rounded-lg bg-slate-950 border border-slate-700 hover:bg-slate-800">أ. الخطر المتبقي: مشاركة القائد لجهازه المفتوح مع زميل؛ التحسين القادم: تفعيل قفل الجلسة التلقائي ومراجعة سجلات النشاط شهرياً.</button>
+                            <button onclick="answerDefence5(5, false, this)" class="d5-5 text-right p-2.5 rounded-lg bg-slate-950 border border-slate-700 hover:bg-slate-800">ب. لا يوجد أي خطر متبقٍ في تصميمي على الإطلاق.</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Summary of Unit 3 + Exit Ticket (Slide 16) -->
+            <div class="bg-gradient-to-l from-slate-800 to-orange-950/30 border-2 border-orange-500/40 rounded-2xl p-6 shadow-xl space-y-5">
+                <div>
+                    <span class="px-2.5 py-1 rounded bg-orange-500 text-slate-950 font-bold text-xs">خلاصة الوحدة 3 وبطاقة الخروج | SUMMARY & EXIT TICKET (Slide 16)</span>
+                    <h2 class="text-xl font-bold text-white mt-2">مهارات الوحدة الثالثة الأربع:</h2>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+                    <div class="bg-slate-900/90 p-3.5 rounded-xl border border-slate-700">
+                        <span class="text-sky-400 font-bold block mb-1">1. التصميم من المتطلبات</span>
+                        <p class="text-slate-300">صمّم ضوابط الهوية والوصول انطلاقاً من المتطلبات المعتمدة.</p>
+                    </div>
+                    <div class="bg-slate-900/90 p-3.5 rounded-xl border border-slate-700">
+                        <span class="text-amber-400 font-bold block mb-1">2. الضوابط المتكاملة</span>
+                        <p class="text-slate-300">طبّق التحقق المتعدد (MFA) والاستعادة والأدوار (RBAC) وفصل المهام.</p>
+                    </div>
+                    <div class="bg-slate-900/90 p-3.5 rounded-xl border border-slate-700">
+                        <span class="text-emerald-400 font-bold block mb-1">3. الإثبات بالاختبار</span>
+                        <p class="text-slate-300">أثبت التصميم باختبارات السماح والمنع ودورة الحياة.</p>
+                    </div>
+                    <div class="bg-slate-900/90 p-3.5 rounded-xl border border-slate-700">
+                        <span class="text-rose-400 font-bold block mb-1">4. الدفاع والخطر المتبقي</span>
+                        <p class="text-slate-300">دافع عن اختياراتك واذكر الخطر المتبقي بوضوح.</p>
+                    </div>
+                </div>
+
+                <!-- Exit Ticket Input -->
+                <div class="bg-slate-950/80 border border-slate-700 rounded-xl p-4 space-y-2">
+                    <label for="exit-ticket-30" class="block text-sm font-bold text-amber-400">
+                        بطاقة الخروج (Exit Ticket): اكتب أقوى قرار، وأقوى دليل اختبار، وأهم خطر متبقٍ، والتحسين القادم:
+                        <span class="block text-xs text-slate-400 font-normal ltr-inline">Strongest decision + strongest test evidence + key residual risk + next improvement.</span>
+                    </label>
+                    <textarea id="exit-ticket-30" rows="2" placeholder="مثال: أقوى قرار: فصل إنشاء الفعاليات عن اعتمادها وتفعيل MFA؛ أقوى دليل: نجاح 5 اختبارات سماح ومنع ومغادرة يونيو؛ الخطر المتبقي: ترك الجلسة مفتوحة؛ التحسين القادم: تفعيل انتهاء الجلسة التلقائي..." class="w-full bg-slate-900 border border-slate-600 rounded-xl p-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-400"></textarea>
+                </div>
+
+                <div class="flex justify-end">
+                    <button onclick="issueLabCertificate()" class="px-6 py-3 rounded-xl bg-gradient-to-l from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-slate-950 font-bold text-sm flex items-center gap-2 shadow-lg shadow-amber-500/25 transition">
+                        <i class="fa-solid fa-award text-lg"></i>
+                        <span>إصدار شهادة إتمام الوحدة الثالثة (مهمة الأداء أ)</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 border-t border-slate-800 py-5 px-4 text-center text-xs text-slate-400">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+            <p>
+                منهج الأمن السيبراني (الوحدة 3 - الحصة 10 / الدرس 30) · <strong class="text-slate-200">أكاديمية طويق | ثانوية الموهوبين التقنية بصبيا</strong>
+            </p>
+            <p>
+                إشراف وتطوير: <strong class="text-sky-400">الأستاذ عماد جبلي</strong> · <a href="https://emadjabali.com" target="_blank" class="text-amber-400 hover:underline mono-ltr">emadjabali.com</a>
+            </p>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- UNIT 3 KEY TERMS GLOSSARY MODAL (All 11 Key Terms from Slide 15) -->
+    <!-- ===================================================================== -->
+    <div id="glossary-modal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-4xl w-full max-h-[85vh] flex flex-col shadow-2xl">
+            <div class="p-5 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-book-bookmark text-amber-400 text-lg"></i>
+                    <h3 class="text-lg font-bold text-white">قاموس مصطلحات الوحدة الثالثة (11 مصطلحاً) | Key Terms (Slide 15)</h3>
+                </div>
+                <div class="flex items-center gap-2">
+                    <input type="text" id="glossary-search" oninput="filterGlossary()" placeholder="ابحث عن مصطلح..." class="bg-slate-950 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-white focus:outline-none focus:border-sky-400">
+                    <button onclick="toggleGlossary(false)" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="p-5 overflow-y-auto">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-right border-collapse text-xs sm:text-sm">
+                        <thead>
+                            <tr class="bg-slate-800 text-sky-400 border-b border-slate-700">
+                                <th class="p-3">المصطلح بالعربية</th>
+                                <th class="p-3 text-left ltr-inline">English Term</th>
+                                <th class="p-3 text-left ltr-inline">Simple English Definition</th>
+                            </tr>
+                        </thead>
+                        <tbody id="glossary-tbody" class="divide-y divide-slate-800 text-slate-200">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- COMPLETION CERTIFICATE MODAL -->
+    <!-- ===================================================================== -->
+    <div id="certificate-modal" class="fixed inset-0 z-50 hidden bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="bg-gradient-to-br from-slate-900 via-[#0F172A] to-orange-950/50 border-2 border-amber-500/70 rounded-3xl max-w-2xl w-full p-6 sm:p-10 text-center shadow-2xl relative overflow-hidden">
+            <div class="w-20 h-20 mx-auto rounded-2xl bg-gradient-to-br from-amber-400 to-orange-600 flex items-center justify-center shadow-xl shadow-amber-500/30 mb-4">
+                <i class="fa-solid fa-trophy text-slate-950 text-4xl"></i>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-orange-500/20 text-orange-300 border border-orange-500/30 text-xs font-bold">
+                شهادة إنجاز الوحدة الثالثة | UNIT 3 CAPSTONE CERTIFICATE
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-white mt-3">مصمم ومُدقّق أنظمة الهوية والتحكم بالوصول</h2>
+            <p class="text-slate-300 text-sm mt-2">تُمنح هذه الشهادة الرقمية للطالب المبدع:</p>
+
+            <div class="my-5 py-4 px-6 rounded-2xl bg-slate-950/80 border border-slate-700">
+                <p id="cert-name" class="text-xl sm:text-2xl font-bold text-amber-400">طالب الأمن السيبراني</p>
+                <div class="flex flex-wrap items-center justify-center gap-3 mt-2 text-xs sm:text-sm text-slate-300">
+                    <span>الشعبة: <strong id="cert-section" class="text-sky-400">1-1</strong></span>
+                    <span>•</span>
+                    <span>ملف الإنجاز: <strong id="cert-portfolio" class="text-purple-400 mono-ltr">RP02-PF-C30-001</strong></span>
+                    <span>•</span>
+                    <span>المستوى: <strong id="cert-level" class="text-emerald-400 mono-ltr">Pioneer (رائد)</strong></span>
+                    <span>•</span>
+                    <span>النقاط: <strong id="cert-xp" class="text-amber-400 mono-ltr">260 XP</strong></span>
+                    <span>•</span>
+                    <span>التاريخ: <strong id="cert-date" class="text-slate-200 mono-ltr"></strong></span>
+                </div>
+            </div>
+
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-lg mx-auto">
+                لإتمامه بنجاح جميع متطلبات <strong>الوحدة الثالثة: الهوية والمصادقة والتحكم بالوصول</strong> وتنفيذ مهمة الأداء (أ) <strong>(Class 30: Performance Task A: Identity & Access Design)</strong>.
+            </p>
+
+            <div class="mt-6 pt-5 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400">
+                <span>ثانوية الموهوبين التقنية بصبيا | أكاديمية طويق</span>
+                <span>إشراف المعلم: <strong class="text-sky-400">الأستاذ عماد جبلي</strong> (<span class="mono-ltr">emadjabali.com</span>)</span>
+            </div>
+
+            <div class="mt-6 flex items-center justify-center gap-3 no-print">
+                <button onclick="window.print()" class="px-5 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-sm flex items-center gap-2 transition">
+                    <i class="fa-solid fa-print"></i>
+                    <span>طباعة / حفظ الشهادة PDF</span>
+                </button>
+                <button onclick="closeCertificate()" class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-sm transition">
+                    إغلاق
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- JAVASCRIPT INTERACTIVE ENGINE -->
+    <!-- ===================================================================== -->
+    <script>
+        const state = {
+            xp: 0,
+            progress: 5,
+            awarded: new Set(),
+            // Club Portal Matrix: [View/SignUp, Create/Edit, Approve, Delete]
+            // Initial setup has intentional flaws: Members have Create/Edit=true, Leaders have Approve=true (SoD violation!)
+            clubRoles: {
+                'Members (40)':  [true, true, false, false],
+                'Leaders (6)':   [true, true, true, false],
+                'Advisors (2)':  [true, false, true, false]
+            }
+        };
+
+        // All 11 Key Terms from Slide 15
+        const glossaryTerms = [
+            { ar: 'الهوية', en: 'identity', def: 'Who an account says it belongs to.' },
+            { ar: 'المصادقة', en: 'authentication', def: 'Proving that identity.' },
+            { ar: 'الإذن', en: 'authorization', def: 'Permission for what the identity may do.' },
+            { ar: 'التحقق متعدد العوامل', en: 'MFA', def: 'Two or more different factor types.' },
+            { ar: 'أقل صلاحية لازمة', en: 'least privilege', def: 'Only the access the task needs.' },
+            { ar: 'التحكم بالوصول حسب الدور', en: 'RBAC', def: 'Permissions given to roles, not people.' },
+            { ar: 'فصل المهام', en: 'separation of duties', def: 'Splitting a sensitive task between people.' },
+            { ar: 'دورة حياة الحساب', en: 'account lifecycle', def: 'Join, move, leave, dormant, recover.' },
+            { ar: 'اختبار السماح / المنع', en: 'allow / deny test', def: 'Proves what works and what is blocked.' },
+            { ar: 'مراجعة الوصول', en: 'access review', def: 'A regular check that access is still needed.' },
+            { ar: 'الخطر المتبقي', en: 'residual risk', def: 'Risk left after the controls are applied.' }
+        ];
+
+        window.onload = function() {
+            loadStudentInfo();
+            renderGlossary(glossaryTerms);
+            renderClubMatrix();
+        };
+
+        function showToast(msg, type = 'success') {
+            const box = document.getElementById('toast-box');
+            const icon = document.getElementById('toast-icon');
+            document.getElementById('toast-msg').textContent = msg;
+            icon.className = type === 'error'
+                ? 'fa-solid fa-circle-xmark text-rose-400 text-xl'
+                : 'fa-solid fa-circle-check text-emerald-400 text-xl';
+            box.classList.remove('translate-y-24', 'opacity-0');
+            setTimeout(() => box.classList.add('translate-y-24', 'opacity-0'), 3200);
+        }
+
+        function awardXP(key, xpVal, progVal) {
+            if (!state.awarded.has(key)) {
+                state.awarded.add(key);
+                state.xp += xpVal;
+                state.progress = Math.min(100, state.progress + progVal);
+                document.getElementById('xp-display').textContent = state.xp;
+                document.getElementById('progress-bar').style.width = state.progress + '%';
+                document.getElementById('progress-text').textContent = state.progress + '%';
+            }
+        }
+
+        function saveStudentInfo() {
+            try {
+                localStorage.setItem('cyber30_name', document.getElementById('student-name').value);
+                localStorage.setItem('cyber30_sec', document.getElementById('student-section').value);
+            } catch (e) {}
+        }
+
+        function loadStudentInfo() {
+            try {
+                const n = localStorage.getItem('cyber30_name');
+                const s = localStorage.getItem('cyber30_sec');
+                if (n) document.getElementById('student-name').value = n;
+                if (s) document.getElementById('student-section').value = s;
+            } catch (e) {}
+        }
+
+        function switchStation(num) {
+            document.querySelectorAll('.station-section').forEach(el => el.classList.add('hidden'));
+            document.getElementById('station-' + num).classList.remove('hidden');
+
+            document.querySelectorAll('.nav-tab').forEach(btn => {
+                btn.classList.remove('bg-sky-500', 'text-slate-950', 'shadow-md');
+                btn.classList.add('bg-slate-800', 'text-slate-300');
+            });
+            const active = document.getElementById('tab-' + num);
+            active.classList.remove('bg-slate-800', 'text-slate-300');
+            active.classList.add('bg-sky-500', 'text-slate-950', 'shadow-md');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Glossary Modal
+        function toggleGlossary(show) {
+            const modal = document.getElementById('glossary-modal');
+            if (show) modal.classList.remove('hidden');
+            else modal.classList.add('hidden');
+        }
+
+        function renderGlossary(list) {
+            const tbody = document.getElementById('glossary-tbody');
+            tbody.innerHTML = list.map(t => `
+                <tr class="hover:bg-slate-800/50">
+                    <td class="p-3 font-bold text-amber-400">${t.ar}</td>
+                    <td class="p-3 text-left mono-ltr font-semibold text-sky-400">${t.en}</td>
+                    <td class="p-3 text-left ltr-inline text-slate-300">${t.def}</td>
+                </tr>
+            `).join('');
+        }
+
+        function filterGlossary() {
+            const q = document.getElementById('glossary-search').value.toLowerCase();
+            const filtered = glossaryTerms.filter(t =>
+                t.ar.includes(q) || t.en.toLowerCase().includes(q) || t.def.toLowerCase().includes(q)
+            );
+            renderGlossary(filtered);
+        }
+
+        // Station 1: Review & Hook
+        function revealReview(cardEl, idx) {
+            const ans = cardEl.querySelector('.review-ans');
+            if (ans.classList.contains('hidden')) {
+                ans.classList.remove('hidden');
+                awardXP('rev30_' + idx, 5, 2);
+            }
+        }
+
+        function revealHookModel() {
+            const pred = document.getElementById('hook-prediction').value.trim();
+            if (pred.length < 4) {
+                showToast('اكتب تحليلك في مربع النص أولاً لكشف الإجابة النموذجية.', 'error');
+                return;
+            }
+            document.getElementById('hook-model-box').classList.remove('hidden');
+            const badge = document.getElementById('hook-badge');
+            badge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30';
+            badge.innerHTML = '<i class="fa-solid fa-check ml-1"></i> تم التحليل (+20 XP)';
+            awardXP('hook30_done', 20, 10);
+            showToast('أحسنت! تم كشف التحليل النموذجي لملخص بوابة الأندية.');
+        }
+
+        // Station 2: Flip Cards & Performance Task A Simulator
+        function flipCard(el, id) {
+            el.classList.toggle('flipped');
+            awardXP('flip30_' + id, 10, 3);
+        }
+
+        function renderClubMatrix() {
+            const tbody = document.getElementById('club-matrix-tbody');
+            const roleNames = Object.keys(state.clubRoles);
+            tbody.innerHTML = roleNames.map(r => `
+                <tr>
+                    <td class="p-2 text-right font-bold text-slate-200">${r}</td>
+                    ${[0, 1, 2, 3].map(idx => {
+                        const val = state.clubRoles[r][idx];
+                        return `
+                            <td class="p-1.5">
+                                <button onclick="toggleClubPerm('${r}', ${idx})"
+                                    class="w-14 py-1 rounded font-bold text-[10px] border transition ${val ? 'bg-emerald-500/20 text-emerald-400 border-emerald-500/50' : 'bg-rose-500/15 text-rose-400 border-rose-500/40'}">
+                                    ${val ? 'ALLOW' : 'DENY'}
+                                </button>
+                            </td>
+                        `;
+                    }).join('')}
+                </tr>
+            `).join('');
+        }
+
+        function toggleClubPerm(role, idx) {
+            state.clubRoles[role][idx] = !state.clubRoles[role][idx];
+            renderClubMatrix();
+        }
+
+        function runPerformanceTaskTests() {
+            const m = state.clubRoles['Members (40)'];
+            const l = state.clubRoles['Leaders (6)'];
+            const a = state.clubRoles['Advisors (2)'];
+
+            const mfaOk = document.getElementById('pt-mfa').checked;
+            const sodOk = document.getElementById('pt-sod').checked;
+            const juneOk = document.getElementById('pt-june').checked;
+
+            // 5 Verification Tests
+            const tests = [
+                {
+                    name: 'T1 (Allow): Member-01 → view & sign up',
+                    expected: 'ALLOW',
+                    observed: m[0] ? 'ALLOW' : 'DENY'
+                },
+                {
+                    name: 'T2 (Deny): Member-01 → create or approve event',
+                    expected: 'DENY',
+                    observed: (m[1] || m[2]) ? 'ALLOW' : 'DENY'
+                },
+                {
+                    name: 'T3 (Allow): Leader-01 → create/edit event',
+                    expected: 'ALLOW',
+                    observed: l[1] ? 'ALLOW' : 'DENY'
+                },
+                {
+                    name: 'T4 (SoD Deny): Leader-01 → approve own event',
+                    expected: 'DENY',
+                    observed: (l[2] || !sodOk) ? 'ALLOW' : 'DENY'
+                },
+                {
+                    name: 'T5 (Lifecycle): Leader-03 leaves in June → leader login fails',
+                    expected: 'DENY',
+                    observed: juneOk ? 'DENY' : 'ALLOW'
+                }
+            ];
+
+            let passedCount = 0;
+            const tbody = document.getElementById('pt-tests-tbody');
+            tbody.innerHTML = tests.map(t => {
+                const ok = t.expected === t.observed;
+                if (ok) passedCount++;
+                return `
+                    <tr class="${ok ? 'bg-emerald-950/20' : 'bg-rose-950/30'}">
+                        <td class="p-2 font-semibold mono-ltr text-[11px]">${t.name}</td>
+                        <td class="p-2 font-bold mono-ltr ${t.expected === 'ALLOW' ? 'text-emerald-400' : 'text-rose-400'}">${t.expected}</td>
+                        <td class="p-2 font-bold mono-ltr ${t.observed === 'ALLOW' ? 'text-emerald-400' : 'text-rose-400'}">${t.observed}</td>
+                        <td class="p-2 font-bold mono-ltr">
+                            ${ok ? '<span class="text-emerald-400">PASS ✓</span>' : '<span class="text-rose-400">FAIL ✗</span>'}
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+
+            // Calculate Rubric Score
+            let rubricScore = passedCount * 16;
+            if (mfaOk) rubricScore += 10;
+            if (!m[3] && !l[3] && !a[3]) rubricScore += 10; // Nobody deletes
+
+            const scorePill = document.getElementById('pt-score-pill');
+            const fbBox = document.getElementById('pt-feedback-box');
+            scorePill.textContent = `Rubric Score: ${rubricScore} / 100`;
+
+            if (rubricScore === 100) {
+                scorePill.className = 'text-xs font-bold px-3 py-1.5 rounded-xl bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 mono-ltr';
+                fbBox.className = 'p-3.5 rounded-xl bg-emerald-950/50 border border-emerald-500/40 text-xs text-emerald-200 leading-relaxed';
+                fbBox.innerHTML = '<strong class="text-emerald-400 block mb-0.5"><i class="fa-solid fa-trophy ml-1"></i> مستوى الريادة (Level 4: Pioneer — 100/100):</strong> جميع اختبارات السماح والمنع وفصل المهام ومغادرة يونيو نجحت، وتم تفعيل MFA ومنع الحذف للجميع!';
+                awardXP('pt_sim_100', 30, 14);
+                showToast('إنجاز رائع! حققت الدرجة الكاملة 100/100 في محاكاة بوابة الأندية.');
+            } else {
+                scorePill.className = 'text-xs font-bold px-3 py-1.5 rounded-xl bg-amber-500/20 text-amber-300 border border-amber-500/40 mono-ltr';
+                fbBox.className = 'p-3.5 rounded-xl bg-amber-950/50 border border-amber-500/40 text-xs text-amber-200 leading-relaxed';
+                fbBox.innerHTML = `<strong class="text-amber-400 block mb-0.5"><i class="fa-solid fa-triangle-exclamation ml-1"></i> توجد ملاحظات في مصفوفة الصلاحيات أو الضوابط:</strong> تأكد أن الأعضاء للعرض/التسجيل فقط، والقادة للإنشاء/التعديل دون الاعتماد (SoD)، والمشرفين للاعتماد فقط، ولا أحد يحذف، مع تفعيل MFA وضابط يونيو.`;
+                showToast('أصلح الثغرات في المصفوفة والضوابط للوصول إلى 100/100.', 'error');
+            }
+        }
+
+        // Station 3: Worked Example, Submission Comparison & Quick Check
+        function revealWorked(el, idx) {
+            const ans = el.querySelector('.worked-ans');
+            if (ans.classList.contains('hidden')) {
+                ans.classList.remove('hidden');
+                awardXP('worked30_' + idx, 5, 2);
+            }
+        }
+
+        function validateSubmissionComparison() {
+            const ok = document.getElementById('sub-q1').value === 'tests' &&
+                       document.getElementById('sub-q2').value === 'repeatable' &&
+                       document.getElementById('sub-q3').value === 'pioneer';
+
+            if (ok) {
+                awardXP('sub_comp_done', 20, 9);
+                showToast('ممتاز! ميّزت بدقة بين العرض الشكلي وملف الأدلة القابل للتكرار.');
+            } else {
+                showToast('راجع إجاباتك في مقارنة تسليمات الفريقين.', 'error');
+            }
+        }
+
+        const quickTF30Reasons = {
+            1: 'صح (T): إمكانية التتبع (Traceability) أساسية؛ كل ضابط يجب أن يخدم متطلباً أمنياً أو تشغيلياً محدداً.',
+            2: 'خطأ (F): التصحيح: التصميم الجميل دون أدلة اختبار (Allow/Deny/Lifecycle) يحصل على درجة منخفضة في معيار الاختبارات.',
+            3: 'خطأ (F): التصحيح: ذكر الخطر المتبقي (Residual Risk) يرفع من مصداقيتك الهندسية لأن لا تصميم مثالي بنسبة 100%.'
+        };
+
+        function checkQuickTF(num, isCorrect, btn) {
+            document.querySelectorAll(`.qtf${num}-btn`).forEach(b => b.classList.remove('ring-2', 'ring-emerald-400', 'ring-rose-400'));
+            const fb = document.getElementById('qtf-fb-' + num);
+            fb.classList.remove('hidden');
+
+            if (isCorrect) {
+                btn.classList.add('ring-2', 'ring-emerald-400');
+                fb.innerHTML = `<span class="text-emerald-400 font-bold">إجابة صحيحة!</span> ${quickTF30Reasons[num]}`;
+                awardXP('qtf30_' + num, 10, 4);
+                showToast('أحسنت!');
+            } else {
+                btn.classList.add('ring-2', 'ring-rose-400');
+                fb.innerHTML = `<span class="text-rose-400 font-bold">غير صحيح:</span> ${quickTF30Reasons[num]}`;
+                showToast('راجع القاعدة.', 'error');
+            }
+        }
+
+        // Station 4: Self-Check Evidence Pack
+        function validateEvidencePack() {
+            const ok = document.getElementById('pack-rub-1').value === 'design' &&
+                       document.getElementById('pack-rub-2').value === 'controls' &&
+                       document.getElementById('pack-rub-3').value === 'tests' &&
+                       document.getElementById('pack-rub-4').value === 'risk' &&
+                       document.getElementById('pack-gap-fix').value.trim().length > 4;
+
+            if (ok) {
+                awardXP('evidence_pack_done', 25, 11);
+                showToast('رائع! اكتمل تدقيق ملف الإنجاز RP02-PF-C30 بنجاح.');
+                switchStation(5);
+            } else {
+                showToast('اربط جميع عناصر الملف الأربعة بمعايير التقييم الصحيحة واكتب الإصلاح.', 'error');
+            }
+        }
+
+        // Station 5: Individual Defence & Certificate
+        function answerDefence5(qNum, isCorrect, btn) {
+            document.querySelectorAll(`.d5-${qNum}`).forEach(b => {
+                b.classList.remove('border-emerald-500', 'bg-emerald-950/50', 'border-rose-500', 'bg-rose-950/50');
+            });
+            if (isCorrect) {
+                btn.classList.add('border-emerald-500', 'bg-emerald-950/50');
+                awardXP('def30_' + qNum, 10, 4);
+                showToast('دفاع مقنع ومدعوم بالأدلة!');
+            } else {
+                btn.classList.add('border-rose-500', 'bg-rose-950/50');
+                showToast('أعد صياغة دفاعك بما يتوافق مع ضوابط الأمن.', 'error');
+            }
+        }
+
+        function issueLabCertificate() {
+            const exitTxt = document.getElementById('exit-ticket-30').value.trim();
+            if (exitTxt.length < 5) {
+                showToast('اكتب إجابتك في بطاقة الخروج (Exit Ticket) أولاً لإصدار الشهادة!', 'error');
+                return;
+            }
+
+            awardXP('exit_ticket_30_done', 30, 100);
+
+            const sName = document.getElementById('student-name').value.trim() || 'بطل الأمن السيبراني (أكاديمية طويق)';
+            const sSec = document.getElementById('student-section').value;
+            const pCode = document.getElementById('portfolio-code').value.trim() || '001';
+            const today = new Date().toLocaleDateString('en-GB');
+
+            document.getElementById('cert-name').textContent = sName;
+            document.getElementById('cert-section').textContent = sSec;
+            document.getElementById('cert-portfolio').textContent = `RP02-PF-C30-${pCode}`;
+            document.getElementById('cert-xp').textContent = state.xp + ' XP';
+            document.getElementById('cert-date').textContent = today;
+
+            document.getElementById('certificate-modal').classList.remove('hidden');
+        }
+
+        function closeCertificate() {
+            document.getElementById('certificate-modal').classList.add('hidden');
+        }
+    </script>
+</body>
+</html>

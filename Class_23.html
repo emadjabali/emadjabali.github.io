@@ -1,0 +1,1551 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مختبر الأمن السيبراني | عبارات المرور ومديرو كلمات المرور - Class 23</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: IBM Plex Sans Arabic, Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"IBM Plex Sans Arabic"', '"Inter"', 'sans-serif'],
+                        en: ['"Inter"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    colors: {
+                        navy: '#0F172A',
+                        slateCard: '#1E293B',
+                        cyberCyan: '#0EA5E9',
+                        cyberOrange: '#F97316',
+                        cyberGreen: '#10B981',
+                        cyberRed: '#EF4444',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0F172A;
+            color: #F8FAFC;
+            font-family: 'IBM Plex Sans Arabic', 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+        .ltr-inline {
+            direction: ltr;
+            display: inline-block;
+            font-family: 'Inter', sans-serif;
+        }
+        .mono-ltr {
+            direction: ltr;
+            display: inline-block;
+            font-family: 'JetBrains Mono', monospace;
+        }
+        .cyber-grid-bg {
+            background-image: radial-gradient(rgba(14, 165, 233, 0.12) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+        /* Flip Cards */
+        .perspective {
+            perspective: 1000px;
+        }
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 1rem;
+        }
+        .flip-card-back {
+            transform: rotateY(180deg);
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0F172A;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #0EA5E9;
+        }
+        /* Print Styles for Certificate */
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #certificate-modal, #certificate-modal * {
+                visibility: visible;
+            }
+            #certificate-modal {
+                position: fixed;
+                left: 0;
+                top: 0;
+                width: 100%;
+                height: 100%;
+                background: #0F172A !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .no-print {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="cyber-grid-bg min-h-screen flex flex-col">
+
+    <!-- ===================================================================== -->
+    <!-- STICKY STUDENT HUD & NAVIGATION -->
+    <!-- ===================================================================== -->
+    <header class="sticky top-0 z-40 bg-[#0F172A]/95 backdrop-blur-md border-b border-slate-800 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 py-3">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <!-- Title & Branding -->
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-sky-500 to-blue-700 flex items-center justify-center shadow-lg shadow-sky-500/20 shrink-0">
+                        <i class="fa-solid fa-vault text-white text-xl"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span class="text-xs font-bold px-2 py-0.5 rounded bg-sky-500/20 text-sky-400 border border-sky-500/30">Unit 3 · Class 23 · Grade 11</span>
+                            <span class="text-xs text-slate-400">أكاديمية طويق | ثانوية الموهوبين التقنية</span>
+                        </div>
+                        <h1 class="text-base sm:text-lg font-bold text-white leading-tight mt-0.5">
+                            عبارات المرور ومديرو كلمات المرور
+                            <span class="text-xs sm:text-sm font-normal text-sky-400 block sm:inline sm:mr-2 mono-ltr">Passphrases & Password Managers</span>
+                        </h1>
+                    </div>
+                </div>
+
+                <!-- Glossary & XP Counter -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <button onclick="toggleGlossary(true)" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs sm:text-sm font-medium flex items-center gap-2 transition">
+                        <i class="fa-solid fa-book-bookmark text-orange-400"></i>
+                        <span>قاموس المصطلحات (6)</span>
+                    </button>
+
+                    <div class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-800/90 border border-orange-500/30">
+                        <i class="fa-solid fa-bolt text-orange-400"></i>
+                        <span class="text-xs text-slate-400">النقاط:</span>
+                        <span id="xp-display" class="font-bold text-orange-400 mono-ltr text-sm">0</span>
+                        <span class="text-xs text-slate-500">XP</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Student Inputs & Progress Bar -->
+            <div class="mt-3 pt-3 border-t border-slate-800/80 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
+                <div class="flex flex-wrap items-center gap-2">
+                    <div class="flex items-center bg-slate-900 border border-slate-700 rounded-xl px-3 py-1.5 focus-within:border-sky-500 transition flex-1 sm:flex-initial">
+                        <i class="fa-solid fa-user-shield text-sky-400 ml-2 text-sm"></i>
+                        <input type="text" id="student-name" placeholder="اسم الطالب الثلاثي..." oninput="saveStudentInfo()" class="bg-transparent text-sm text-white placeholder-slate-500 focus:outline-none w-44 sm:w-52">
+                    </div>
+                    <div class="flex items-center bg-slate-900 border border-slate-700 rounded-xl px-3 py-1.5 focus-within:border-sky-500 transition">
+                        <i class="fa-solid fa-users-rectangle text-orange-400 ml-2 text-sm"></i>
+                        <select id="student-section" onchange="saveStudentInfo()" class="bg-slate-900 text-sm text-white focus:outline-none cursor-pointer">
+                            <option value="1-1">شعبة 1-1</option>
+                            <option value="1-2">شعبة 1-2</option>
+                            <option value="1-3">شعبة 1-3</option>
+                            <option value="موهوبين-1">موهوبين - 1</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Overall Progress Bar -->
+                <div class="flex-1 max-w-md flex items-center gap-3">
+                    <span class="text-xs text-slate-400 whitespace-nowrap">إنجاز المختبر:</span>
+                    <div class="w-full h-3 bg-slate-800 rounded-full overflow-hidden border border-slate-700 p-0.5">
+                        <div id="progress-bar" class="h-full bg-gradient-to-l from-sky-400 to-orange-500 rounded-full transition-all duration-500" style="width: 5%;"></div>
+                    </div>
+                    <span id="progress-text" class="text-xs font-bold text-sky-400 mono-ltr w-10 text-left">5%</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Station Navigation Tabs -->
+        <nav class="bg-slate-900/90 border-t border-slate-800 overflow-x-auto">
+            <div class="max-w-7xl mx-auto px-4 flex items-center gap-1 sm:gap-2 py-2 min-w-max">
+                <button onclick="switchStation(1)" id="tab-1" class="nav-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 bg-sky-500 text-slate-950 shadow-md transition">
+                    <span class="w-5 h-5 rounded-full bg-slate-950/20 flex items-center justify-center text-xs font-bold">1</span>
+                    <span>التهيئة والمراجعة</span>
+                </button>
+                <button onclick="switchStation(2)" id="tab-2" class="nav-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
+                    <span class="w-5 h-5 rounded-full bg-slate-700 flex items-center justify-center text-xs font-bold">2</span>
+                    <span>الأفكار الأربع ومحاكي الخزنة</span>
+                </button>
+                <button onclick="switchStation(3)" id="tab-3" class="nav-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
+                    <span class="w-5 h-5 rounded-full bg-slate-700 flex items-center justify-center text-xs font-bold">3</span>
+                    <span>الفخاخ الشائعة وقواعد الصف</span>
+                </button>
+                <button onclick="switchStation(4)" id="tab-4" class="nav-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
+                    <span class="w-5 h-5 rounded-full bg-slate-700 flex items-center justify-center text-xs font-bold">4</span>
+                    <span>استوديو خطة المدير والاسترداد</span>
+                </button>
+                <button onclick="switchStation(5)" id="tab-5" class="nav-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
+                    <span class="w-5 h-5 rounded-full bg-slate-700 flex items-center justify-center text-xs font-bold">5</span>
+                    <span>التقويم وتذكرة الخروج والشهادة</span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-6 sm:py-8">
+
+        <!-- Toast Feedback -->
+        <div id="toast-box" class="fixed bottom-5 left-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+            <div class="bg-slate-800 border-r-4 border-sky-400 text-white px-4 py-3 rounded-xl shadow-2xl flex items-center gap-3 max-w-sm">
+                <i id="toast-icon" class="fa-solid fa-circle-check text-sky-400 text-xl"></i>
+                <p id="toast-msg" class="text-sm font-medium"></p>
+            </div>
+        </div>
+
+        <!-- ===================================================================== -->
+        <!-- STATION 1: WARM-UP, REVIEW & LEARNING OBJECTIVES (Slides 2 - 4) -->
+        <!-- ===================================================================== -->
+        <section id="station-1" class="station-section space-y-6">
+            <!-- Learning Objectives Banner (Slide 4) -->
+            <div class="bg-gradient-to-l from-slate-800 via-slate-800 to-sky-950/60 border border-slate-700 rounded-2xl p-6 sm:p-8 shadow-xl">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-500/15 text-sky-400 border border-sky-500/30 text-xs font-bold">
+                        <i class="fa-solid fa-bullseye"></i> أهداف التعلّم | LEARNING OBJECTIVES (Slide 4)
+                    </span>
+                    <span class="text-xs text-slate-400">الصف الحادي عشر · 45 دقيقة</span>
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-bold text-white leading-snug">
+                    بنهاية هذا الدرس ستكون قادراً على...
+                </h2>
+                <p class="text-sky-400 text-sm mt-1 mono-ltr">By the end of this lesson, you will be able to...</p>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6">
+                    <div class="bg-slate-900/80 p-4 rounded-xl border border-slate-700/80 flex items-start gap-3">
+                        <span class="w-8 h-8 rounded-lg bg-sky-500/20 text-sky-400 font-bold flex items-center justify-center shrink-0">1</span>
+                        <div>
+                            <p class="font-bold text-white text-sm">تطبيق مبدأي الطول والتفرد لبناء عبارات مرور قوية وسهلة التذكر</p>
+                            <p class="text-slate-400 text-xs mt-1 ltr-inline">Apply length and uniqueness principles to build strong, memorable passphrases.</p>
+                        </div>
+                    </div>
+                    <div class="bg-slate-900/80 p-4 rounded-xl border border-slate-700/80 flex items-start gap-3">
+                        <span class="w-8 h-8 rounded-lg bg-orange-500/20 text-orange-400 font-bold flex items-center justify-center shrink-0">2</span>
+                        <div>
+                            <p class="font-bold text-white text-sm">شرح كيف يقلل مدير كلمات المرور من إعادة الاستخدام، وما مسؤوليات الاسترداد المصاحبة له</p>
+                            <p class="text-slate-400 text-xs mt-1 ltr-inline">Explain how a password manager reduces password reuse and what recovery responsibilities come with it.</p>
+                        </div>
+                    </div>
+                    <div class="bg-slate-900/80 p-4 rounded-xl border border-slate-700/80 flex items-start gap-3">
+                        <span class="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-400 font-bold flex items-center justify-center shrink-0">3</span>
+                        <div>
+                            <p class="font-bold text-white text-sm">تصميم خطة آمنة للخصوصية لاعتماد كلمات المرور واستردادها دون مشاركة أي كلمة مرور حقيقية</p>
+                            <p class="text-slate-400 text-xs mt-1 ltr-inline">Design a privacy-safe password adoption and recovery plan, without ever sharing a real password.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Review of Previous Lesson (Slide 2) -->
+            <div class="bg-slateCard border border-slate-700 rounded-2xl p-6 shadow-lg">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <h3 class="text-lg font-bold text-white flex items-center gap-2">
+                        <i class="fa-solid fa-rotate-left text-sky-400"></i>
+                        قبل أن نبدأ: مراجعة سريعة للدرس السابق (Class 22 Review — Slide 2)
+                    </h3>
+                    <span class="text-xs text-slate-400">انقر على كل بطاقة لكشف الإجابة</span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div onclick="revealReview(this, 1)" class="cursor-pointer bg-slate-900 hover:bg-slate-800/90 border border-slate-700 rounded-xl p-4 transition group">
+                        <div class="flex justify-between items-center text-sky-400 text-xs font-bold mb-2">
+                            <span>سؤال 1</span>
+                            <i class="fa-solid fa-eye group-hover:scale-110 transition"></i>
+                        </div>
+                        <p class="font-semibold text-white text-sm">ما أنواع العوامل الثلاثة المستخدمة لإثبات الهوية؟ اذكر مثالاً على كل نوع.</p>
+                        <p class="text-xs text-slate-400 mt-1 ltr-inline">What are the three factor types used to prove identity? Give one example of each.</p>
+                        <div class="review-ans hidden mt-3 pt-3 border-t border-slate-700 text-xs text-emerald-400 leading-relaxed">
+                            1. عامل المعرفة (Knowledge: عبارة مرور أو PIN). 2. عامل الحيازة (Possession: تطبيق مصادقة OTP أو مفتاح أمان). 3. عامل الكينونة (Inherence: بصمة الإصبع أو الوجه).
+                        </div>
+                    </div>
+
+                    <div onclick="revealReview(this, 2)" class="cursor-pointer bg-slate-900 hover:bg-slate-800/90 border border-slate-700 rounded-xl p-4 transition group">
+                        <div class="flex justify-between items-center text-sky-400 text-xs font-bold mb-2">
+                            <span>سؤال 2</span>
+                            <i class="fa-solid fa-eye group-hover:scale-110 transition"></i>
+                        </div>
+                        <p class="font-semibold text-white text-sm">لماذا لا تُعدّ كلمة المرور مع سؤال الأمان مصادقة متعددة العوامل حقيقية؟</p>
+                        <p class="text-xs text-slate-400 mt-1 ltr-inline">Why is a password plus a security question NOT true multi-factor authentication?</p>
+                        <div class="review-ans hidden mt-3 pt-3 border-t border-slate-700 text-xs text-emerald-400 leading-relaxed">
+                            لأن كليهما ينتميان إلى نفس فئة العامل (عامل المعرفة - Knowledge)، وMFA الحقيقية تتطلب فئتين مختلفتين على الأقل.
+                        </div>
+                    </div>
+
+                    <div onclick="revealReview(this, 3)" class="cursor-pointer bg-slate-900 hover:bg-slate-800/90 border border-slate-700 rounded-xl p-4 transition group">
+                        <div class="flex justify-between items-center text-sky-400 text-xs font-bold mb-2">
+                            <span>سؤال 3</span>
+                            <i class="fa-solid fa-eye group-hover:scale-110 transition"></i>
+                        </div>
+                        <p class="font-semibold text-white text-sm">كيف يمكن أن يصبح مسار استرداد الحساب باباً خلفياً يتجاوز المصادقة متعددة العوامل؟</p>
+                        <p class="text-xs text-slate-400 mt-1 ltr-inline">Why can an account recovery route become a backdoor around MFA?</p>
+                        <div class="review-ans hidden mt-3 pt-3 border-t border-slate-700 text-xs text-emerald-400 leading-relaxed">
+                            إذا كان الاسترداد يعتمد على وسيلة أضعف من MFA (مثل الرد على بريد إلكتروني أو سؤال أمان سهل)، فإن المهاجم يتجاوز عوامل MFA بالكامل عبر الاسترداد.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- WARM-UP: Think About It Before We Start (Slide 3) -->
+            <div class="bg-slateCard border-2 border-orange-500/40 rounded-2xl p-6 shadow-xl space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-2">
+                        <span class="px-2.5 py-1 rounded-lg bg-orange-500 text-slate-950 font-bold text-xs">نشاط التهيئة | WARM-UP (Slide 3)</span>
+                        <h3 class="text-lg font-bold text-white">فكّر في الأمر قبل أن نبدأ (60 ثانية)</h3>
+                    </div>
+                    <span id="warmup-badge" class="text-xs font-bold px-3 py-1 rounded-full bg-orange-500/20 text-orange-300 border border-orange-500/30">
+                        <i class="fa-solid fa-pen-to-square ml-1"></i> اكتب توقعك أولاً
+                    </span>
+                </div>
+
+                <div class="bg-slate-950 border border-sky-500/40 rounded-xl p-4 space-y-1.5">
+                    <p class="text-white text-sm sm:text-base font-bold leading-relaxed">
+                        لماذا تكون عبارة المرور الطويلة والفريدة أكثر أماناً وأسهل استخداماً من كلمة مرور قصيرة ومعقدة؟
+                    </p>
+                    <p class="text-sky-400 text-xs sm:text-sm ltr-inline">
+                        Why is a long, unique passphrase safer AND easier to use than a short, complex password?
+                    </p>
+                </div>
+
+                <div class="space-y-3">
+                    <label for="warmup-prediction" class="block font-bold text-slate-200 text-xs sm:text-sm">
+                        اكتب فكرتك ومقارنتك قبل كشف الإجابة النموذجية:
+                    </label>
+                    <textarea id="warmup-prediction" rows="3" placeholder="اكتب توقعك: مثلاً عبارة المرور المكونة من عدة كلمات عشوائية يسهل على الإنسان تذكرها، بينما طولها الكبير يجعل تخمينها الآلي مستحيلاً تقريباً مقارنة بكلمة قصيرة مليئة بالرموز..." class="w-full bg-slate-950 border border-slate-600 rounded-xl p-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-400"></textarea>
+
+                    <button onclick="revealWarmupModel()" class="px-5 py-2.5 rounded-xl bg-orange-500 hover:bg-orange-400 text-slate-950 font-bold text-sm flex items-center gap-2 transition shadow-lg shadow-orange-500/20">
+                        <i class="fa-solid fa-unlock-keyhole"></i>
+                        <span>اعتماد إجابتي وكشف التحليل النموذجي (+15 XP)</span>
+                    </button>
+                </div>
+
+                <div id="warmup-model-box" class="hidden p-4 rounded-xl bg-emerald-950/60 border border-emerald-500/40 text-emerald-100 text-xs sm:text-sm space-y-1.5">
+                    <strong class="text-emerald-400 block"><i class="fa-solid fa-shield-halved ml-1"></i> التحليل النموذجي (Length Beats Short & Complex):</strong>
+                    <p>1. <strong>أكثر أماناً:</strong> كل حرف إضافي يزيد عدد الاحتمالات بشكل أُسّي (Exponentially) أمام هجمات التخمين الآلي (Brute-force)، كما أن تفردها يمنع هجمات حشو بيانات الاعتماد (Credential Stuffing).</p>
+                    <p>2. <strong>أسهل استخداماً:</strong> دماغ الإنسان يتذكر الكلمات والصور الذهنية (مثل <span class="mono-ltr text-sky-300">BlueLaptop!Coffee42Mountain</span>) بسهولة تفوق تذكر سلاسل قصيرة مشوهة بالرموز (مثل <span class="mono-ltr text-rose-300">P@ssw0rd!</span>) التي غالباً ما يكتبها الناس على ورق أو يكررونها.</p>
+                </div>
+
+                <div class="pt-4 border-t border-slate-700/70 flex justify-end">
+                    <button onclick="switchStation(2)" class="px-6 py-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-sm flex items-center gap-2 shadow-lg shadow-sky-500/20 transition">
+                        <span>الانتقال إلى الأفكار الأربع ومحاكي الخزنة الحي</span>
+                        <i class="fa-solid fa-arrow-left"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- STATION 2: FOUR CORE IDEAS & LIVE PASSPHRASE/VAULT SIMULATOR (Slides 5 - 7) -->
+        <!-- ===================================================================== -->
+        <section id="station-2" class="station-section hidden space-y-6">
+            <!-- 4 Core Ideas Flip Cards (Slides 5 & 6) -->
+            <div class="bg-slateCard border border-slate-700 rounded-2xl p-6 shadow-xl">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <div>
+                        <span class="text-xs font-bold text-sky-400">الأفكار الأساسية الأربع | FOUR CORE IDEAS (Slides 5–7)</span>
+                        <h2 class="text-xl font-bold text-white">الطول، التفرد، مدير كلمات المرور، وخطة الاسترداد</h2>
+                    </div>
+                    <span class="text-xs bg-slate-800 text-slate-300 px-3 py-1.5 rounded-lg border border-slate-700">
+                        <i class="fa-solid fa-hand-pointer text-orange-400 ml-1"></i> انقر على كل بطاقة لقلبها واستكشاف الأمثلة
+                    </span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <!-- Core Idea 1: Length (Slide 5) -->
+                    <div onclick="flipCard(this, 'idea1')" class="flip-card h-80 cursor-pointer perspective">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front bg-slate-900 border-2 border-sky-500/40 p-5 flex flex-col justify-between">
+                                <div>
+                                    <span class="px-2 py-0.5 rounded bg-sky-500/20 text-sky-400 text-xs font-bold">Core Idea 1 · Slide 5</span>
+                                    <h3 class="text-base font-bold text-white mt-3">1. الطول يتفوق على القصر المعقد</h3>
+                                    <p class="text-sky-400 text-xs mono-ltr mt-0.5">Length: Long Beats Short & Complex</p>
+                                    <p class="text-slate-300 text-xs mt-3 leading-relaxed">
+                                        عبارة مرور من عدة كلمات عشوائية يصعب تخمينها أكثر من كلمة مرور قصيرة ومعقدة، ويسهل تذكرها.
+                                    </p>
+                                </div>
+                                <div class="text-xs text-slate-400 flex items-center justify-between pt-2 border-t border-slate-800">
+                                    <span>اقلب البطاقة للمثال</span>
+                                    <i class="fa-solid fa-rotate text-sky-400"></i>
+                                </div>
+                            </div>
+                            <div class="flip-card-back bg-sky-950/90 border-2 border-sky-500 p-4 flex flex-col justify-between text-xs">
+                                <div class="space-y-2 text-slate-100">
+                                    <div class="bg-slate-950/70 p-2.5 rounded">
+                                        <strong class="text-emerald-400 block">مثال قوي (Passphrase):</strong>
+                                        <span class="mono-ltr text-sky-300 font-bold">"BlueLaptop!Coffee42Mountain"</span>
+                                        <p class="mt-1 text-slate-200">أطول وأسهل تذكراً بكثير من <span class="mono-ltr text-rose-400">"P@ssword!"</span> وأصعب كسراً بملايين المرات.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Core Idea 2: Uniqueness (Slide 5) -->
+                    <div onclick="flipCard(this, 'idea2')" class="flip-card h-80 cursor-pointer perspective">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front bg-slate-900 border-2 border-orange-500/40 p-5 flex flex-col justify-between">
+                                <div>
+                                    <span class="px-2 py-0.5 rounded bg-orange-500/20 text-orange-400 text-xs font-bold">Core Idea 2 · Slide 5</span>
+                                    <h3 class="text-base font-bold text-white mt-3">2. التفرد: حساب واحد، سر واحد</h3>
+                                    <p class="text-orange-400 text-xs mono-ltr mt-0.5">Uniqueness: One Account, One Secret</p>
+                                    <p class="text-slate-300 text-xs mt-3 leading-relaxed">
+                                        لا تُعد استخدام كلمة المرور نفسها في عدة حسابات؛ فإذا اخترق موقع واحد جرّب المهاجمون الكلمة في بقية المواقع.
+                                    </p>
+                                </div>
+                                <div class="text-xs text-slate-400 flex items-center justify-between pt-2 border-t border-slate-800">
+                                    <span>اقلب البطاقة للمثال</span>
+                                    <i class="fa-solid fa-rotate text-orange-400"></i>
+                                </div>
+                            </div>
+                            <div class="flip-card-back bg-orange-950/90 border-2 border-orange-500 p-4 flex flex-col justify-between text-xs">
+                                <div class="space-y-2 text-slate-100">
+                                    <div class="bg-rose-950/80 border border-rose-500/40 p-2.5 rounded">
+                                        <strong class="text-rose-300 block">هجوم حشو بيانات الاعتماد (Credential Stuffing):</strong>
+                                        <span>طالب يستخدم كلمة المرور نفسها لموقع ألعاب ولبريده المدرسي. عند اختراق موقع الألعاب، يصبح بريده المدرسي في خطر فوري!</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Core Idea 3: Password Managers (Slide 6) -->
+                    <div onclick="flipCard(this, 'idea3')" class="flip-card h-80 cursor-pointer perspective">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front bg-slate-900 border-2 border-emerald-500/40 p-5 flex flex-col justify-between">
+                                <div>
+                                    <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 text-xs font-bold">Core Idea 3 · Slide 6</span>
+                                    <h3 class="text-base font-bold text-white mt-3">3. مدير كلمات المرور: أنشئ، خزّن، املأ</h3>
+                                    <p class="text-emerald-400 text-xs mono-ltr mt-0.5">Password Managers: Generate, Store, Fill</p>
+                                    <p class="text-slate-300 text-xs mt-3 leading-relaxed">
+                                        ينشئ مدير كلمات المرور كلمة مرور فريدة وقوية لكل حساب ويخزنها مشفرة ويدخلها تلقائياً.
+                                    </p>
+                                </div>
+                                <div class="text-xs text-slate-400 flex items-center justify-between pt-2 border-t border-slate-800">
+                                    <span>اقلب البطاقة للمثال</span>
+                                    <i class="fa-solid fa-rotate text-emerald-400"></i>
+                                </div>
+                            </div>
+                            <div class="flip-card-back bg-emerald-950/90 border-2 border-emerald-500 p-4 flex flex-col justify-between text-xs">
+                                <div class="space-y-2 text-slate-100">
+                                    <div class="bg-slate-950/70 p-2.5 rounded">
+                                        <strong class="text-emerald-300 block">الخزنة المشفرة (Encrypted Vault):</strong>
+                                        <span>بدلاً من حفظ 20 كلمة مرور في الذاكرة، يفتح الطالب خزنة واحدة مشفرة بعبارة مرور رئيسية قوية وفريدة واحدة.</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Core Idea 4: Recovery Plan (Slide 6) -->
+                    <div onclick="flipCard(this, 'idea4')" class="flip-card h-80 cursor-pointer perspective">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front bg-slate-900 border-2 border-purple-500/40 p-5 flex flex-col justify-between">
+                                <div>
+                                    <span class="px-2 py-0.5 rounded bg-purple-500/20 text-purple-400 text-xs font-bold">Core Idea 4 · Slide 6</span>
+                                    <h3 class="text-base font-bold text-white mt-3">4. الاسترداد: التخطيط لخزنة مقفلة</h3>
+                                    <p class="text-purple-400 text-xs mono-ltr mt-0.5">Recovery: Planning for a Locked-Out Vault</p>
+                                    <p class="text-slate-300 text-xs mt-3 leading-relaxed">
+                                        استخدام المدير يضيف مسؤولية: إذا فقدت الوصول إلى الخزنة، فأنت بحاجة إلى طريقة آمنة تتحقق من هويتك للعودة.
+                                    </p>
+                                </div>
+                                <div class="text-xs text-slate-400 flex items-center justify-between pt-2 border-t border-slate-800">
+                                    <span>اقلب البطاقة للمثال</span>
+                                    <i class="fa-solid fa-rotate text-purple-400"></i>
+                                </div>
+                            </div>
+                            <div class="flip-card-back bg-purple-950/90 border-2 border-purple-500 p-4 flex flex-col justify-between text-xs">
+                                <div class="space-y-2 text-slate-100">
+                                    <div class="bg-slate-950/70 p-2.5 rounded">
+                                        <strong class="text-purple-300 block">خطة الاسترداد (Recovery Plan):</strong>
+                                        <span>قد تستخدم خطة الاسترداد رمزاً احتياطياً غير متصل بالإنترنت (Offline backup code)، وجهازاً موثوقاً، وتأكيد الهوية قبل فتح الخزنة.</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- LIVE SIMULATOR: PASSPHRASE STRENGTH & CREDENTIAL STUFFING / VAULT SIMULATOR -->
+            <div class="bg-slateCard border-2 border-sky-500/40 rounded-2xl p-6 shadow-xl space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <span class="text-xs font-bold text-sky-400">مختبر المحاكاة التفاعلي | LIVE PASSPHRASE & VAULT SIMULATOR</span>
+                        <h2 class="text-xl font-bold text-white">محاكي بناء عبارات المرور الخيالية واختبار إعادة الاستخدام</h2>
+                        <p class="text-xs sm:text-sm text-slate-400 mt-1">
+                            <strong class="text-amber-400">قاعدة الصف:</strong> لا تكتب كلمة مرورك الحقيقية أبداً! جرّب كلمات خيالية تماماً لمقارنة مقاومتها للتخمين.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <!-- Left: Fictional Passphrase Builder & Tester -->
+                    <div class="lg:col-span-6 bg-slate-900 p-5 rounded-xl border border-slate-700 space-y-4">
+                        <div class="flex items-center justify-between">
+                            <label class="text-xs font-bold text-sky-400">1. أدخل أو ولّد عبارة مرور خيالية (Fictional Secret Only):</label>
+                            <button onclick="generateFictionalPassphrase()" class="px-3 py-1.5 rounded-lg bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 border border-sky-500/40 text-xs font-bold transition">
+                                <i class="fa-solid fa-wand-magic-sparkles ml-1"></i> توليد عبارة عشوائية
+                            </button>
+                        </div>
+
+                        <input type="text" id="sim-passphrase" value="P@ssword!" oninput="analyzeFictionalSecret()" class="w-full bg-slate-950 border border-slate-600 rounded-xl px-4 py-3 text-base text-amber-300 mono-ltr focus:outline-none focus:border-sky-400">
+
+                        <!-- Strength & Crack Time Metrics -->
+                        <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 space-y-3">
+                            <div class="flex justify-between items-center text-xs">
+                                <span class="text-slate-400">الطول الفعلي: <strong id="sim-length" class="text-white mono-ltr">9 chars</strong></span>
+                                <span id="sim-strength-label" class="font-bold px-2.5 py-0.5 rounded bg-rose-500/20 text-rose-400">ضعيفة / قصيرة</span>
+                            </div>
+                            <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden">
+                                <div id="sim-strength-bar" class="h-full bg-rose-500 transition-all duration-300" style="width: 20%;"></div>
+                            </div>
+                            <p id="sim-crack-note" class="text-xs text-slate-300 leading-relaxed">
+                                كلمات المرور القصيرة المعقدة (مثل <span class="mono-ltr">P@ssword!</span>) شائعة في قواميس المهاجمين وتُكسر في ثوانٍ معدودة!
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Right: Credential Stuffing vs Encrypted Vault Simulator -->
+                    <div class="lg:col-span-6 bg-slate-900 p-5 rounded-xl border border-slate-700 flex flex-col justify-between space-y-4">
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between">
+                                <h3 class="font-bold text-white text-sm">2. محاكاة تسريب موقع ألعاب (Credential Stuffing Check)</h3>
+                                <label class="flex items-center gap-2 text-xs cursor-pointer bg-slate-950 px-3 py-1.5 rounded-lg border border-slate-700">
+                                    <input type="checkbox" id="sim-use-vault" onchange="simulateBreachImpact()" class="w-4 h-4 accent-emerald-500">
+                                    <span class="text-emerald-400 font-bold">تفعيل مدير كلمات المرور (Vault)</span>
+                                </label>
+                            </div>
+
+                            <p class="text-xs text-slate-400">
+                                تخيّل أن موقع الألعاب (<span class="mono-ltr text-slate-200">game_portal_demo</span>) تعرّض لاختراق وتسربت كلمة مرورك الخيالية. شاهد تأثير ذلك على بقية حساباتك:
+                            </p>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs mono-ltr" id="vault-accounts-grid">
+                                <!-- Rendered by JS -->
+                            </div>
+                        </div>
+
+                        <div id="vault-impact-msg" class="p-3.5 rounded-xl bg-rose-950/50 border border-rose-500/40 text-xs text-rose-200 leading-relaxed">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-4 flex justify-between">
+                    <button onclick="switchStation(1)" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm font-semibold transition">
+                        <i class="fa-solid fa-arrow-right ml-1"></i> السابق
+                    </button>
+                    <button onclick="switchStation(3)" class="px-6 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-sm flex items-center gap-2 transition">
+                        <span>الانتقال إلى الفخاخ الشائعة وقواعد الصف</span>
+                        <i class="fa-solid fa-arrow-left"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- STATION 3: CLASSROOM RULE & COMMON TRAPS TO AVOID (Slides 7 & 9) -->
+        <!-- ===================================================================== -->
+        <section id="station-3" class="station-section hidden space-y-6">
+            <!-- Classroom Rule Banner (Slide 7) -->
+            <div class="bg-gradient-to-l from-rose-950/40 via-slate-800 to-slate-800 border-2 border-rose-500/40 rounded-2xl p-6 shadow-xl">
+                <div class="flex items-start gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-rose-500/20 text-rose-400 flex items-center justify-center shrink-0 text-2xl">
+                        <i class="fa-solid fa-user-secret"></i>
+                    </div>
+                    <div>
+                        <span class="text-xs font-bold text-rose-400 uppercase">قاعدة الصف الذهبية | CLASSROOM RULE · PRIVACY-SAFE PRACTICE (Slide 7)</span>
+                        <h2 class="text-xl font-bold text-white mt-1">لا تشارك كلمات المرور الحقيقية أبداً (Never Share Real Passwords)</h2>
+                        <p class="text-xs sm:text-sm text-slate-300 mt-1 leading-relaxed">
+                            كل نشاط في هذا الدرس يستخدم <strong>حسابات خيالية فقط (Fictional accounts only)</strong>؛ لا تُجمع أو تُعرض أو تُقيّم أي كلمات مرور حقيقية أو بيانات شخصية. بدلاً من كلمة مرور حسابك الفعلي في إنستغرام، اخترع حساباً خيالياً مثل <span class="mono-ltr text-sky-400 font-bold">"user_492"</span> مع عبارة مرور من اختراعك.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Common Traps to Avoid (Slide 9 — Dynamically Shuffled) -->
+            <div class="bg-slateCard border border-slate-700 rounded-2xl p-6 shadow-xl space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <span class="text-xs font-bold text-orange-400">الأخطاء الشائعة | COMMON TRAPS TO AVOID (Slide 9)</span>
+                        <h2 class="text-xl font-bold text-white">طابق كل خطأ شائع بالقاعدة الصحيحة لتجنبه</h2>
+                    </div>
+                    <span class="text-xs bg-slate-800 text-amber-300 px-2.5 py-1 rounded-lg border border-slate-700">
+                        <i class="fa-solid fa-shuffle ml-1"></i> ترتيب مبعثر عشوائياً
+                    </span>
+                </div>
+
+                <div class="space-y-3" id="traps23-container">
+                    <!-- Rendered dynamically in shuffled order by JS -->
+                </div>
+
+                <div class="mt-6 flex justify-between">
+                    <button onclick="switchStation(2)" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm font-semibold transition">
+                        <i class="fa-solid fa-arrow-right ml-1"></i> السابق
+                    </button>
+                    <button onclick="switchStation(4)" class="px-6 py-2.5 rounded-xl bg-orange-500 hover:bg-orange-400 text-slate-950 font-bold text-sm flex items-center gap-2 transition">
+                        <span>دخول استوديو خطة المدير والاسترداد (25 دقيقة)</span>
+                        <i class="fa-solid fa-arrow-left"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- STATION 4: HANDS-ON STUDIO & GIFTED EXTENSION (Slides 8 & 10) -->
+        <!-- ===================================================================== -->
+        <section id="station-4" class="station-section hidden space-y-6">
+            <!-- Studio Header & 4-Step Tabs (Slide 8) -->
+            <div class="bg-gradient-to-l from-slate-800 to-orange-950/30 border border-orange-500/40 rounded-2xl p-6 shadow-xl">
+                <span class="px-2.5 py-1 rounded bg-orange-500/20 text-orange-400 border border-orange-500/30 text-xs font-bold">
+                    نشاط عملي (25 دقيقة) | PASSWORD-MANAGER ADOPTION & RECOVERY PLAN STUDIO (Slide 8)
+                </span>
+                <h2 class="text-2xl font-bold text-white mt-2">استوديو تصميم خطة اعتماد مدير كلمات المرور والاسترداد</h2>
+                <p class="text-slate-300 text-xs sm:text-sm mt-1">أكمل المحطات الأربع لبناء قائمة سياسة بيانات الاعتماد وخطة الاسترداد لحالة افتراضية:</p>
+
+                <!-- 4-Step Studio Tabs -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-5">
+                    <button onclick="switchStudioStep(1)" id="studio-btn-1" class="studio-tab p-3 rounded-xl bg-orange-500 text-slate-950 font-bold text-xs sm:text-sm text-right flex items-center justify-between transition">
+                        <span>1. التدقيق (Audit · 5m)</span>
+                        <i id="studio-icon-1" class="fa-solid fa-circle-dot"></i>
+                    </button>
+                    <button onclick="switchStudioStep(2)" id="studio-btn-2" class="studio-tab p-3 rounded-xl bg-slate-900 text-slate-300 border border-slate-700 font-bold text-xs sm:text-sm text-right flex items-center justify-between transition">
+                        <span>2. التحسين (Improve · 7m)</span>
+                        <i id="studio-icon-2" class="fa-solid fa-circle text-slate-600"></i>
+                    </button>
+                    <button onclick="switchStudioStep(3)" id="studio-btn-3" class="studio-tab p-3 rounded-xl bg-slate-900 text-slate-300 border border-slate-700 font-bold text-xs sm:text-sm text-right flex items-center justify-between transition">
+                        <span>3. الاسترداد (Recover · 7m)</span>
+                        <i id="studio-icon-3" class="fa-solid fa-circle text-slate-600"></i>
+                    </button>
+                    <button onclick="switchStudioStep(4)" id="studio-btn-4" class="studio-tab p-3 rounded-xl bg-slate-900 text-slate-300 border border-slate-700 font-bold text-xs sm:text-sm text-right flex items-center justify-between transition">
+                        <span>4. الفحص (Check · 6m)</span>
+                        <i id="studio-icon-4" class="fa-solid fa-circle text-slate-600"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- STUDIO STEP 1: AUDIT (5 min) -->
+            <div id="studio-step-1" class="studio-panel bg-slateCard border border-slate-700 rounded-2xl p-6 space-y-4">
+                <div>
+                    <h3 class="text-lg font-bold text-white">الخطوة 1: التدقيق (Audit · 5 min) — اكتشف المخاطر في الحالة الافتراضية</h3>
+                    <p class="text-xs sm:text-sm text-slate-400">طالب افتراضي (<span class="mono-ltr text-sky-400">student_77</span>) يكرر كلمة المرور نفسها لـ 6 مواقع، ويحفظها في ملف نصي غير مشفر، ويشاركها مع زميله، ولا يملك رمز استرداد للخزنة. صنّف المخاطر الأربع:</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+                    <div class="bg-slate-900 p-4 rounded-xl border border-slate-700 space-y-1.5">
+                        <label class="font-bold text-rose-400 block">1. خطر تكرار كلمة المرور في 6 مواقع (Reuse Risk):</label>
+                        <select id="aud-1" class="w-full bg-slate-950 border border-slate-600 rounded-lg p-2 text-white">
+                            <option value="">اختر...</option>
+                            <option value="ok">اختراق موقع واحد يعرض جميع الحسابات الأخرى لهجوم حشو بيانات الاعتماد (Credential Stuffing)</option>
+                            <option value="bad">لا يوجد خطر لأن المواقع مختلفة</option>
+                        </select>
+                    </div>
+
+                    <div class="bg-slate-900 p-4 rounded-xl border border-slate-700 space-y-1.5">
+                        <label class="font-bold text-amber-400 block">2. خطر حفظ كلمات المرور في ملف نصي ومشاركتها (Storage & Sharing Risk):</label>
+                        <select id="aud-2" class="w-full bg-slate-950 border border-slate-600 rounded-lg p-2 text-white">
+                            <option value="">اختر...</option>
+                            <option value="ok">انكشاف الأسرار لأي شخص يطلع على الملف أو الجهاز وغياب المساءلة الفردية</option>
+                            <option value="bad">الملف النصي أسرع من الخزنة المشفرة لذا هو آمن</option>
+                        </select>
+                    </div>
+
+                    <div class="bg-slate-900 p-4 rounded-xl border border-slate-700 space-y-1.5 md:col-span-2">
+                        <label class="font-bold text-purple-400 block">3. خطر عدم وجود خطة استرداد للخزنة (Weak Recovery Risk):</label>
+                        <select id="aud-3" class="w-full bg-slate-950 border border-slate-600 rounded-lg p-2 text-white">
+                            <option value="">اختر...</option>
+                            <option value="ok">فقدان الوصول الدائم لجميع الحسابات عند نسيان عبارة المرور الرئيسية أو ضياع الهاتف</option>
+                            <option value="bad">تُفتح الخزنة تلقائياً بدون كلمة مرور بعد يومين</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="flex justify-end">
+                    <button onclick="validateStudioStep1()" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm transition">
+                        <i class="fa-solid fa-check ml-1"></i> اعتماد التدقيق والانتقال للخطوة 2 (+15 XP)
+                    </button>
+                </div>
+            </div>
+
+            <!-- STUDIO STEP 2: IMPROVE (7 min) -->
+            <div id="studio-step-2" class="studio-panel hidden bg-slateCard border border-slate-700 rounded-2xl p-6 space-y-4">
+                <div>
+                    <h3 class="text-lg font-bold text-white">الخطوة 2: التحسين (Improve · 7 min) — تطبيق المبادئ الأربعة</h3>
+                    <p class="text-xs sm:text-sm text-slate-400">اختر الإجراء التحسيني الصحيح لكل مبدأ من مبادئ الحماية:</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+                    <div class="bg-slate-900 p-4 rounded-xl border border-slate-700 space-y-1.5">
+                        <label class="font-bold text-sky-400 block">1. مبدأ الطول (Length Principle):</label>
+                        <select id="imp-1" class="w-full bg-slate-950 border border-slate-600 rounded-lg p-2 text-white">
+                            <option value="">اختر...</option>
+                            <option value="ok">إنشاء عبارة مرور طويلة من عدة كلمات عشوائية لفتح الخزنة (مثل: River!Falcon72Cloud)</option>
+                            <option value="bad">استخدام كلمة من 5 حروف مع رمز تعجب في النهاية</option>
+                        </select>
+                    </div>
+
+                    <div class="bg-slate-900 p-4 rounded-xl border border-slate-700 space-y-1.5">
+                        <label class="font-bold text-amber-400 block">2. مبدأ التفرد (Uniqueness Principle):</label>
+                        <select id="imp-2" class="w-full bg-slate-950 border border-slate-600 rounded-lg p-2 text-white">
+                            <option value="">اختر...</option>
+                            <option value="ok">توليد كلمة مرور عشوائية فريدة لكل موقع وحساب داخل المدير، وعدم تكرار عبارة مرور الخزنة</option>
+                            <option value="bad">استخدام عبارة مرور الخزنة نفسها في البريد الإلكتروني ليسهل تذكرها</option>
+                        </select>
+                    </div>
+
+                    <div class="bg-slate-900 p-4 rounded-xl border border-slate-700 space-y-1.5">
+                        <label class="font-bold text-emerald-400 block">3. استخدام مدير كلمات المرور (Manager Use):</label>
+                        <select id="imp-3" class="w-full bg-slate-950 border border-slate-600 rounded-lg p-2 text-white">
+                            <option value="">اختر...</option>
+                            <option value="ok">حفظ جميع بيانات الاعتماد داخل خزنة مشفرة معتمدة مع تفعيل التعبئة التلقائية الآمنة</option>
+                            <option value="bad">حفظ كلمات المرور في ملاحظات الهاتف المفتوحة للجميع</option>
+                        </select>
+                    </div>
+
+                    <div class="bg-slate-900 p-4 rounded-xl border border-slate-700 space-y-1.5">
+                        <label class="font-bold text-purple-400 block">4. حماية الخزنة بالمصادقة متعددة العوامل (MFA on Vault):</label>
+                        <select id="imp-4" class="w-full bg-slate-950 border border-slate-600 rounded-lg p-2 text-white">
+                            <option value="">اختر...</option>
+                            <option value="ok">تأمين الخزنة بعامل ثانٍ مستقل (تطبيق مصادقة أو مفتاح أمان FIDO2) بجانب عبارة المرور</option>
+                            <option value="bad">إيقاف المصادقة الثنائية عن الخزنة لتسريع الدخول</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="flex justify-end">
+                    <button onclick="validateStudioStep2()" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm transition">
+                        <i class="fa-solid fa-check ml-1"></i> اعتماد التحسينات والانتقال للخطوة 3 (+15 XP)
+                    </button>
+                </div>
+            </div>
+
+            <!-- STUDIO STEP 3: RECOVER (7 min) -->
+            <div id="studio-step-3" class="studio-panel hidden bg-slateCard border border-slate-700 rounded-2xl p-6 space-y-4">
+                <div>
+                    <h3 class="text-lg font-bold text-white">الخطوة 3: الاسترداد (Recover · 7 min) — تصميم مسار العودة الآمن للخزنة</h3>
+                    <p class="text-xs sm:text-sm text-slate-400">حدّد الإجراء الآمن في كل حالة طارئة دون إنشاء باب خلفي يتجاوز التحقق من الهوية:</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+                    <div class="bg-slate-900 p-4 rounded-xl border border-slate-700 space-y-1.5">
+                        <label class="font-bold text-sky-400 block">1. فقدان الجهاز الموثوق (Lost Device):</label>
+                        <select id="rec-1" class="w-full bg-slate-950 border border-slate-600 rounded-lg p-2 text-white">
+                            <option value="">اختر...</option>
+                            <option value="ok">إلغاء صلاحية الجهاز المفقود فوراً، واستخدام الجهاز الاحتياطي الموثق مع إرسال تنبيه للمالك</option>
+                            <option value="bad">إيقاف التحقق من الهوية لمدة أسبوع</option>
+                        </select>
+                    </div>
+
+                    <div class="bg-slate-900 p-4 rounded-xl border border-slate-700 space-y-1.5">
+                        <label class="font-bold text-amber-400 block">2. نسيان عبارة مرور الخزنة (Forgotten Vault Passphrase):</label>
+                        <select id="rec-2" class="w-full bg-slate-950 border border-slate-600 rounded-lg p-2 text-white">
+                            <option value="">اختر...</option>
+                            <option value="ok">استخدام رمز الاسترداد الاحتياطي المحفوظ بعيداً عن الإنترنت (Offline Backup Code) بعد تأكيد الهوية</option>
+                            <option value="bad">طلب إرسال عبارة المرور القديمة في رسالة نصية</option>
+                        </select>
+                    </div>
+
+                    <div class="bg-slate-900 p-4 rounded-xl border border-slate-700 space-y-1.5">
+                        <label class="font-bold text-emerald-400 block">3. الوصول في حالات الطوارئ (Emergency Access):</label>
+                        <select id="rec-3" class="w-full bg-slate-950 border border-slate-600 rounded-lg p-2 text-white">
+                            <option value="">اختر...</option>
+                            <option value="ok">تعيين جهة اتصال طوارئ موثوقة بفترة انتظار زمنية وتنبيه فوري وتسجيل الحدث للمساءلة</option>
+                            <option value="bad">إعطاء نسخة من عبارة المرور لكل الأصدقاء</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="flex justify-end">
+                    <button onclick="validateStudioStep3()" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm transition">
+                        <i class="fa-solid fa-check ml-1"></i> اعتماد خطة الاسترداد والانتقال للخطوة 4 (+15 XP)
+                    </button>
+                </div>
+            </div>
+
+            <!-- STUDIO STEP 4: CHECK & GIFTED EXTENSION (6 min — Slides 8 & 10) -->
+            <div id="studio-step-4" class="studio-panel hidden bg-slateCard border border-slate-700 rounded-2xl p-6 space-y-5">
+                <div>
+                    <h3 class="text-lg font-bold text-white">الخطوة 4: المراجعة النهائية للخصوصية وسهولة الوصول (Check · 6 min)</h3>
+                    <p class="text-xs sm:text-sm text-slate-400">تأكد من خلو خطتك من مخاطر الخصوصية وسهولة الاستخدام والدعم وإساءة الاستخدام:</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+                    <div class="bg-slate-900 p-4 rounded-xl border border-slate-700 space-y-1.5">
+                        <label class="font-bold text-sky-400 block">1. مراجعة الخصوصية (Privacy Check):</label>
+                        <select id="chk-priv" class="w-full bg-slate-950 border border-slate-600 rounded-lg p-2 text-white">
+                            <option value="">اختر...</option>
+                            <option value="ok">التأكد من خلو الخطة والتقارير من أي كلمات مرور حقيقية أو إجابات استرداد أو بيانات شخصية</option>
+                            <option value="bad">إرفاق جدول بكلمات المرور الحقيقية للتحقق من جودتها</option>
+                        </select>
+                    </div>
+
+                    <div class="bg-slate-900 p-4 rounded-xl border border-slate-700 space-y-1.5">
+                        <label class="font-bold text-amber-400 block">2. مراجعة سهولة الوصول والدعم (Accessibility & Support Check):</label>
+                        <select id="chk-acc" class="w-full bg-slate-950 border border-slate-600 rounded-lg p-2 text-white">
+                            <option value="">اختر...</option>
+                            <option value="ok">توفير دليل واضح وتدريب للمستخدمين وبدائل ميسّرة عند تعذر استخدام جهاز معين دون كسر الأمان</option>
+                            <option value="bad">ترك المستخدمين دون أي إرشادات أو بدائل استرداد</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+                    <button onclick="toggleGiftedExtension()" class="px-4 py-2.5 rounded-xl bg-purple-500/20 hover:bg-purple-500/30 text-purple-300 border border-purple-500/40 text-xs sm:text-sm font-bold flex items-center gap-2 transition">
+                        <i class="fa-solid fa-gem"></i>
+                        <span>مهمة إثرائية اختيارية: مقارنة نموذجي مدير كلمات المرور (Slide 10)</span>
+                    </button>
+
+                    <button onclick="validateStudioStep4()" class="px-6 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-sm flex items-center gap-2 shadow-lg shadow-sky-500/20 transition">
+                        <span>إتمام الاستوديو والانتقال للتقويم الختامي (+20 XP)</span>
+                        <i class="fa-solid fa-arrow-left"></i>
+                    </button>
+                </div>
+
+                <!-- Optional Enrichment Extension Task (Slide 10) -->
+                <div id="gifted-panel" class="hidden bg-slate-950 border border-purple-500/40 rounded-xl p-5 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold text-purple-400">مهمة إثرائية اختيارية | OPTIONAL ENRICHMENT: COMPARE TWO DEPLOYMENT MODELS (Slide 10)</span>
+                        <button onclick="toggleGiftedExtension()" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-right border-collapse text-xs sm:text-sm">
+                            <thead>
+                                <tr class="bg-slate-900 text-purple-300 border-b border-slate-800">
+                                    <th class="p-2.5">معيار المقارنة (Criteria)</th>
+                                    <th class="p-2.5 text-sky-400">النموذج أ: مدير المتصفح المدمج (Browser Built-in)</th>
+                                    <th class="p-2.5 text-amber-400">النموذج ب: تطبيق مستقل مشفر (Standalone Vault App)</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-800 text-slate-200">
+                                <tr>
+                                    <td class="p-2.5 font-bold">حدود الثقة (Trust boundary)</td>
+                                    <td class="p-2.5">مرتبط بحساب المتصفح وجلسة نظام التشغيل المفتوحة.</td>
+                                    <td class="p-2.5">خزنة مستقلة مشفرة بمعرفة صفرية (Zero-Knowledge) وعبارة مرور منفصلة.</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-2.5 font-bold">الاسترداد (Recovery)</td>
+                                    <td class="p-2.5">يعتمد على استرداد حساب البريد الإلكتروني للمتصفح.</td>
+                                    <td class="p-2.5">يوفر رموز استرداد غير متصلة بالإنترنت ومفاتيح طوارئ مخصصة.</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-2.5 font-bold">العمل دون اتصال (Offline access)</td>
+                                    <td class="p-2.5">متاح محلياً على الجهاز المسجل به الدخول.</td>
+                                    <td class="p-2.5">يحتفظ بنسخة مشفرة محلية للقراءة حتى عند انقطاع الإنترنت.</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-2.5 font-bold">سهولة الوصول (Accessibility)</td>
+                                    <td class="p-2.5">سهل جداً ومثبت مسبقاً دون الحاجة لتثبيت إضافات.</td>
+                                    <td class="p-2.5">يعمل عبر مختلف المتصفحات والهواتف والتطبيقات، لكنه يتطلب إعداداً أولياً.</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-2.5 font-bold">الدعم المؤسسي (Institutional support)</td>
+                                    <td class="p-2.5">محدود من حيث مشاركة الصلاحيات وتدقيق السجلات المؤسسية.</td>
+                                    <td class="p-2.5">يدعم سياسات المؤسسة وتدوير الأسرار وسجلات التدقيق وحماية الخصوصية.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p class="text-xs text-emerald-400 font-semibold">
+                        التوصية للمدرسة: يُوصى بتطبيق مستقل مشفر (النموذج ب) للحسابات الإدارية والمدرسية لأنه يفصل حدود الثقة عن المتصفح ويوفر استرداداً آمناً ودعماً مؤسسياً متكاملاً.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- STATION 5: FINAL CHECK, EXIT TICKET & CERTIFICATE (Slides 11 - 13) -->
+        <!-- ===================================================================== -->
+        <section id="station-5" class="station-section hidden space-y-6">
+            <!-- End-of-Lesson Questions (Slide 11 — Dynamically Shuffled Options) -->
+            <div class="bg-slateCard border border-slate-700 rounded-2xl p-6 shadow-xl space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <span class="text-xs font-bold text-sky-400">التقويم الختامي | FINAL CHECK: END-OF-LESSON QUESTIONS (Slide 11)</span>
+                        <h2 class="text-xl font-bold text-white">أجب عن الأسئلة الأربعة (ترتيب الخيارات مبعثر تلقائياً)</h2>
+                    </div>
+                    <span id="quiz-score-pill" class="text-xs font-bold px-3 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700">
+                        النتيجة: 0 / 4
+                    </span>
+                </div>
+
+                <div class="space-y-4" id="final-quiz23-container">
+                    <!-- Rendered dynamically with Fisher-Yates shuffled options -->
+                </div>
+            </div>
+
+            <!-- Key Takeaways & One-Sentence Exit Ticket (Slide 13) -->
+            <div class="bg-gradient-to-l from-slate-800 to-orange-950/30 border-2 border-orange-500/40 rounded-2xl p-6 shadow-xl space-y-5">
+                <div>
+                    <span class="px-2.5 py-1 rounded bg-orange-500 text-slate-950 font-bold text-xs">الخلاصة وتذكرة الخروج | KEY TAKEAWAYS & EXIT TICKET (Slide 13)</span>
+                    <h2 class="text-xl font-bold text-white mt-2">تذكرة الخروج: اكتب سياستك في جملة واحدة تربط الأفكار الأربع</h2>
+                </div>
+
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs text-center">
+                    <div class="bg-slate-900 p-2.5 rounded-xl border border-sky-500/30 text-sky-300 font-bold">1. الطول (Length)</div>
+                    <div class="bg-slate-900 p-2.5 rounded-xl border border-orange-500/30 text-orange-300 font-bold">2. التفرد (Uniqueness)</div>
+                    <div class="bg-slate-900 p-2.5 rounded-xl border border-emerald-500/30 text-emerald-300 font-bold">3. المدير (Manager)</div>
+                    <div class="bg-slate-900 p-2.5 rounded-xl border border-purple-500/30 text-purple-300 font-bold">4. الاسترداد (Recovery)</div>
+                </div>
+
+                <!-- Exit Ticket One-Sentence Policy Input -->
+                <div class="bg-slate-950/80 border border-slate-700 rounded-xl p-4 space-y-2">
+                    <label for="exit-ticket-23" class="block text-sm font-bold text-amber-400">
+                        اكتب سياستك في جملة واحدة تربط بين (الطول، التفرد، مدير كلمات المرور، والاسترداد الآمن) دون ذكر أي كلمة مرور حقيقية:
+                        <span class="block text-xs text-slate-400 font-normal ltr-inline">Write your one-sentence policy connecting length, uniqueness, manager, and recovery.</span>
+                    </label>
+                    <textarea id="exit-ticket-23" rows="2" placeholder="مثال: لحماية حساباتنا، ننشئ عبارة مرور طويلة وفريدة لفتح مدير كلمات مرور مشفر يولّد أسراراً مستقلة لكل موقع، مع تأمين مسار استرداد موثّق يحفظ الخصوصية..." class="w-full bg-slate-900 border border-slate-600 rounded-xl p-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-400"></textarea>
+                </div>
+
+                <div class="flex justify-end">
+                    <button onclick="issueLabCertificate()" class="px-6 py-3 rounded-xl bg-gradient-to-l from-orange-500 to-amber-600 hover:from-orange-400 hover:to-amber-500 text-slate-950 font-bold text-sm flex items-center gap-2 shadow-lg shadow-orange-500/25 transition">
+                        <i class="fa-solid fa-award text-lg"></i>
+                        <span>إصدار شهادة إتمام المختبر (Generate Completion Certificate)</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 border-t border-slate-800 py-5 px-4 text-center text-xs text-slate-400">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+            <p>
+                منهج أساسيات الأمن السيبراني (Unit 3 · Class 23 · Grade 11) · <strong class="text-slate-200">أكاديمية طويق | ثانوية الموهوبين التقنية</strong>
+            </p>
+            <p>
+                إشراف المعلم: <strong class="text-sky-400">عِمَاد جَبَلي</strong> · <a href="https://emadjabali.com" target="_blank" class="text-orange-400 hover:underline mono-ltr">emadjabali.com</a>
+            </p>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- LESSON GLOSSARY MODAL (All 6 Key Terms from Slide 12 + Search) -->
+    <!-- ===================================================================== -->
+    <div id="glossary-modal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-4xl w-full max-h-[85vh] flex flex-col shadow-2xl">
+            <div class="p-5 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-book-bookmark text-orange-400 text-lg"></i>
+                    <h3 class="text-lg font-bold text-white">قاموس مصطلحات الدرس (6 مصطلحات) | Lesson Glossary (Slide 12)</h3>
+                </div>
+                <div class="flex items-center gap-2">
+                    <input type="text" id="glossary-search" oninput="filterGlossary()" placeholder="ابحث عن مصطلح..." class="bg-slate-950 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-white focus:outline-none focus:border-sky-400">
+                    <button onclick="toggleGlossary(false)" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="p-5 overflow-y-auto">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-right border-collapse text-xs sm:text-sm">
+                        <thead>
+                            <tr class="bg-slate-800 text-sky-400 border-b border-slate-700">
+                                <th class="p-3">المصطلح بالعربية</th>
+                                <th class="p-3 text-left ltr-inline">English Term</th>
+                                <th class="p-3 text-left ltr-inline">Simple English Definition</th>
+                            </tr>
+                        </thead>
+                        <tbody id="glossary-tbody" class="divide-y divide-slate-800 text-slate-200">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- COMPLETION CERTIFICATE MODAL -->
+    <!-- ===================================================================== -->
+    <div id="certificate-modal" class="fixed inset-0 z-50 hidden bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="bg-gradient-to-br from-slate-900 via-[#0F172A] to-sky-950 border-2 border-orange-500/70 rounded-3xl max-w-2xl w-full p-6 sm:p-10 text-center shadow-2xl relative overflow-hidden">
+            <div class="w-20 h-20 mx-auto rounded-2xl bg-gradient-to-br from-sky-400 to-blue-600 flex items-center justify-center shadow-xl shadow-sky-500/30 mb-4">
+                <i class="fa-solid fa-vault text-slate-950 text-4xl"></i>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-sky-500/20 text-sky-300 border border-sky-500/30 text-xs font-bold">
+                شهادة إنجاز مختبر الأمن السيبراني | CYBERSECURITY LAB CERTIFICATE
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-white mt-3">مصمم سياسات عبارات المرور والخزنات الآمنة</h2>
+            <p class="text-slate-300 text-sm mt-2">تُمنح هذه الشهادة الرقمية للطالب المبدع:</p>
+
+            <div class="my-5 py-4 px-6 rounded-2xl bg-slate-950/80 border border-slate-700">
+                <p id="cert-name" class="text-xl sm:text-2xl font-bold text-orange-400">طالب الأمن السيبراني</p>
+                <div class="flex flex-wrap items-center justify-center gap-3 mt-2 text-xs sm:text-sm text-slate-300">
+                    <span>الشعبة: <strong id="cert-section" class="text-sky-400">1-1</strong></span>
+                    <span>•</span>
+                    <span>الدرس: <strong class="text-white mono-ltr">Unit 3 - Class 23</strong></span>
+                    <span>•</span>
+                    <span>درجة الاختبار: <strong id="cert-quiz" class="text-emerald-400 mono-ltr">4 / 4</strong></span>
+                    <span>•</span>
+                    <span>النقاط: <strong id="cert-xp" class="text-amber-400 mono-ltr">220 XP</strong></span>
+                    <span>•</span>
+                    <span>التاريخ: <strong id="cert-date" class="text-slate-200 mono-ltr"></strong></span>
+                </div>
+            </div>
+
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-lg mx-auto">
+                لإتمامه بنجاح جميع محطات المختبر التفاعلي للدرس 23 <strong>(Class 23: Passphrases and Password Managers)</strong> وتطبيق مبادئ الطول والتفرد وإدارة الخزنة والاسترداد الآمن.
+            </p>
+
+            <div class="mt-6 pt-5 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400">
+                <span>ثانوية الموهوبين التقنية | أكاديمية طويق</span>
+                <span>إشراف المعلم: <strong class="text-sky-400">عِمَاد جَبَلي</strong> | <span class="mono-ltr">emadjabali.com</span></span>
+            </div>
+
+            <div class="mt-6 flex items-center justify-center gap-3 no-print">
+                <button onclick="window.print()" class="px-5 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-sm flex items-center gap-2 transition">
+                    <i class="fa-solid fa-print"></i>
+                    <span>طباعة / حفظ الشهادة PDF</span>
+                </button>
+                <button onclick="closeCertificate()" class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-sm transition">
+                    إغلاق
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- JAVASCRIPT INTERACTIVE ENGINE WITH FISHER-YATES RANDOMIZATION -->
+    <!-- ===================================================================== -->
+    <script>
+        // Fisher-Yates Shuffle Utility (Anti-Pattern Guarantee)
+        function fisherYatesShuffle(array) {
+            const arr = [...array];
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        const state = {
+            xp: 0,
+            progress: 5,
+            awarded: new Set(),
+            quizSolved: new Set(),
+            quizScore: 0
+        };
+
+        // All 6 Key Terms from Slide 12
+        const glossaryTerms = [
+            { ar: 'عبارة المرور', en: 'Passphrase', def: 'Random words used together as a secret.' },
+            { ar: 'حشو بيانات الاعتماد', en: 'Credential Stuffing', def: 'A stolen password tried on other sites.' },
+            { ar: 'مدير كلمات المرور', en: 'Password Manager', def: 'Stores a unique password per site.' },
+            { ar: 'خطة الاسترداد', en: 'Recovery Plan', def: 'A safe, verified way back into a vault.' },
+            { ar: 'المصادقة الثنائية / متعددة العوامل', en: 'MFA', def: 'Uses two or more identity proofs.' },
+            { ar: 'ممارسة آمنة للخصوصية', en: 'Privacy-Safe Practice', def: 'Only fictional data — never real passwords.' }
+        ];
+
+        // Slide 9: Common Traps to Avoid (Dynamically Shuffled)
+        const commonTraps23 = [
+            {
+                id: 'tr_real',
+                trapAr: 'الطلب من الزملاء استعراض كلمات مرورهم الحقيقية',
+                trapEn: 'Asking classmates to demonstrate real passwords',
+                fixValue: 'fictional_only',
+                options: [
+                    { val: 'fictional_only', text: 'استخدام حسابات خيالية وأسرار من اختراعك فقط في الصف (Privacy-Safe Practice).' },
+                    { val: 'unique_vault', text: 'جعل عبارة مرور الخزنة فريدة تماماً وعدم استخدامها في أي موقع آخر.' },
+                    { val: 'verify_rec', text: 'تأكيد هوية الشخص في كل مسار استرداد وعدم تجاوز التحقق.' }
+                ]
+            },
+            {
+                id: 'tr_vault',
+                trapAr: 'استخدام عبارة مرور الخزنة نفسها لحسابات أخرى',
+                trapEn: 'Using one vault secret for other accounts',
+                fixValue: 'unique_vault',
+                options: [
+                    { val: 'fictional_only', text: 'استخدام حسابات خيالية وأسرار من اختراعك فقط في الصف (Privacy-Safe Practice).' },
+                    { val: 'unique_vault', text: 'جعل عبارة مرور الخزنة فريدة تماماً وعدم استخدامها في أي موقع آخر.' },
+                    { val: 'verify_rec', text: 'تأكيد هوية الشخص في كل مسار استرداد وعدم تجاوز التحقق.' }
+                ]
+            },
+            {
+                id: 'tr_bypass',
+                trapAr: 'تصميم مسار استرداد يتجاوز التحقق من الهوية',
+                trapEn: 'Designing recovery that bypasses verification',
+                fixValue: 'verify_rec',
+                options: [
+                    { val: 'fictional_only', text: 'استخدام حسابات خيالية وأسرار من اختراعك فقط في الصف (Privacy-Safe Practice).' },
+                    { val: 'unique_vault', text: 'جعل عبارة مرور الخزنة فريدة تماماً وعدم استخدامها في أي موقع آخر.' },
+                    { val: 'verify_rec', text: 'تأكيد هوية الشخص في كل مسار استرداد وعدم تجاوز التحقق.' }
+                ]
+            }
+        ];
+
+        // Slide 11: Final Check End-of-Lesson Questions (Both questions and options shuffled!)
+        const finalCheck23Questions = [
+            {
+                id: 'q_reuse',
+                qAr: 'اشرح لماذا يُعدّ استخدام كلمة المرور نفسها في عدة حسابات خطراً:',
+                qEn: 'Explain why reusing one password across accounts is risky.',
+                options: [
+                    { text: 'بسبب هجمات حشو بيانات الاعتماد (Credential Stuffing)؛ فإذا اخترق موقع واحد، يجرّب المهاجمون كلمة المرور المسربة على بقية حساباتك.', correct: true },
+                    { text: 'لأن المتصفحات تحذف كلمات المرور المكررة تلقائياً بعد 24 ساعة.', correct: false },
+                    { text: 'لأن طول كلمة المرور يتقلص تلقائياً عند استخدامها في أكثر من موقع.', correct: false },
+                    { text: 'لأن مدير كلمات المرور يرفض العمل إلا بكلمة مرور واحدة للجميع.', correct: false }
+                ]
+            },
+            {
+                id: 'q_compare',
+                qAr: 'قارن بين كلمة مرور قصيرة ومعقدة وعبارة مرور طويلة (Passphrase):',
+                qEn: 'Compare a short complex password with a long passphrase.',
+                options: [
+                    { text: 'عبارة المرور المكونة من عدة كلمات عشوائية أطول بكثير مما يجعل كسرها أصعب أُسّياً، كما يسهل على الإنسان تذكرها مقارنة بكلمة قصيرة مليئة بالرموز.', correct: true },
+                    { text: 'كلمة المرور القصيرة المعقدة دائماً أقوى وأسهل تذكراً من عبارة المرور الطويلة.', correct: false },
+                    { text: 'عبارة المرور الطويلة لا تحتاج إلى التفرد ويمكن تكرارها في جميع المواقع.', correct: false },
+                    { text: 'كلاهما يمتلك نفس عدد الاحتمالات تماماً أمام برامج التخمين الآلي.', correct: false }
+                ]
+            },
+            {
+                id: 'q_locked',
+                qAr: 'حلّل حالة: خزنة كلمات مرور مقفلة بلا خطة استرداد (A locked-out vault with no recovery plan):',
+                qEn: 'Analyse a case: a locked-out vault with no recovery plan.',
+                options: [
+                    { text: 'يفقد المستخدم الوصول إلى جميع حساباته المخزنة بشكل دائم عند نسيان عبارة مرور الخزنة أو فقدان جهازه، لأن الخزنة مشفرة ولا يمكن فتحها دون التحقق.', correct: true },
+                    { text: 'تُرسل الشركة كلمة المرور الرئيسية للمستخدم عبر بريد إلكتروني غير مشفر فوراً.', correct: false },
+                    { text: 'تُفتح الخزنة تلقائياً بمجرد الضغط على زر المساعدة دون إثبات الهوية.', correct: false },
+                    { text: 'لا توجد أي مشكلة لأن مدير كلمات المرور لا يُقفل أبداً.', correct: false }
+                ]
+            },
+            {
+                id: 'q_classmate',
+                qAr: 'استنتج ما يجب فعله إذا أراك زميلك كلمة مروره الحقيقية:',
+                qEn: 'Infer what to do if a classmate shows you their real password.',
+                options: [
+                    { text: 'عدم حفظها أو تصويرها أو مشاركتها، وتنبيه الزميل فوراً لتغييرها بأخرى جديدة وفريدة وفق ممارسات الخصوصية الآمنة.', correct: true },
+                    { text: 'كتابتها في ورقة التدريب لتقديمها كدليل في نشاط الصف.', correct: false },
+                    { text: 'تجربتها على بقية حساباته للتأكد من أنها فريدة.', correct: false },
+                    { text: 'نشرها في مجموعة الفصل لتحذير الطلاب من استخدامها.', correct: false }
+                ]
+            }
+        ];
+
+        window.onload = function() {
+            loadStudentInfo();
+            renderGlossary(glossaryTerms);
+            analyzeFictionalSecret();
+            simulateBreachImpact();
+            renderShuffledTraps23();
+            renderShuffledFinalQuiz23();
+        };
+
+        function showToast(msg, type = 'success') {
+            const box = document.getElementById('toast-box');
+            const icon = document.getElementById('toast-icon');
+            document.getElementById('toast-msg').textContent = msg;
+            icon.className = type === 'error'
+                ? 'fa-solid fa-circle-xmark text-rose-400 text-xl'
+                : 'fa-solid fa-circle-check text-emerald-400 text-xl';
+            box.classList.remove('translate-y-24', 'opacity-0');
+            setTimeout(() => box.classList.add('translate-y-24', 'opacity-0'), 3200);
+        }
+
+        function awardXP(key, xpVal, progVal) {
+            if (!state.awarded.has(key)) {
+                state.awarded.add(key);
+                state.xp += xpVal;
+                state.progress = Math.min(100, state.progress + progVal);
+                document.getElementById('xp-display').textContent = state.xp;
+                document.getElementById('progress-bar').style.width = state.progress + '%';
+                document.getElementById('progress-text').textContent = state.progress + '%';
+            }
+        }
+
+        function saveStudentInfo() {
+            try {
+                localStorage.setItem('cyber23_name', document.getElementById('student-name').value);
+                localStorage.setItem('cyber23_sec', document.getElementById('student-section').value);
+            } catch (e) {}
+        }
+
+        function loadStudentInfo() {
+            try {
+                const n = localStorage.getItem('cyber23_name');
+                const s = localStorage.getItem('cyber23_sec');
+                if (n) document.getElementById('student-name').value = n;
+                if (s) document.getElementById('student-section').value = s;
+            } catch (e) {}
+        }
+
+        function switchStation(num) {
+            document.querySelectorAll('.station-section').forEach(el => el.classList.add('hidden'));
+            document.getElementById('station-' + num).classList.remove('hidden');
+
+            document.querySelectorAll('.nav-tab').forEach(btn => {
+                btn.classList.remove('bg-sky-500', 'text-slate-950', 'shadow-md');
+                btn.classList.add('bg-slate-800', 'text-slate-300');
+            });
+            const active = document.getElementById('tab-' + num);
+            active.classList.remove('bg-slate-800', 'text-slate-300');
+            active.classList.add('bg-sky-500', 'text-slate-950', 'shadow-md');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Glossary Modal
+        function toggleGlossary(show) {
+            const modal = document.getElementById('glossary-modal');
+            if (show) modal.classList.remove('hidden');
+            else modal.classList.add('hidden');
+        }
+
+        function renderGlossary(list) {
+            const tbody = document.getElementById('glossary-tbody');
+            tbody.innerHTML = list.map(t => `
+                <tr class="hover:bg-slate-800/50">
+                    <td class="p-3 font-bold text-orange-400">${t.ar}</td>
+                    <td class="p-3 text-left mono-ltr font-semibold text-sky-400">${t.en}</td>
+                    <td class="p-3 text-left ltr-inline text-slate-300">${t.def}</td>
+                </tr>
+            `).join('');
+        }
+
+        function filterGlossary() {
+            const q = document.getElementById('glossary-search').value.toLowerCase();
+            const filtered = glossaryTerms.filter(t =>
+                t.ar.includes(q) || t.en.toLowerCase().includes(q) || t.def.toLowerCase().includes(q)
+            );
+            renderGlossary(filtered);
+        }
+
+        // Station 1: Review & Warm-Up
+        function revealReview(cardEl, idx) {
+            const ans = cardEl.querySelector('.review-ans');
+            if (ans.classList.contains('hidden')) {
+                ans.classList.remove('hidden');
+                awardXP('rev23_' + idx, 5, 2);
+            }
+        }
+
+        function revealWarmupModel() {
+            const pred = document.getElementById('warmup-prediction').value.trim();
+            if (pred.length < 4) {
+                showToast('اكتب توقعك في مربع النص أولاً لكشف التحليل النموذجي.', 'error');
+                return;
+            }
+            document.getElementById('warmup-model-box').classList.remove('hidden');
+            const badge = document.getElementById('warmup-badge');
+            badge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30';
+            badge.innerHTML = '<i class="fa-solid fa-check ml-1"></i> تم التحليل (+15 XP)';
+            awardXP('warmup23_done', 15, 8);
+            showToast('أحسنت! تم كشف التحليل النموذجي.');
+        }
+
+        // Station 2: Flip Cards & Passphrase/Vault Simulator
+        function flipCard(el, id) {
+            el.classList.toggle('flipped');
+            awardXP('flip23_' + id, 10, 3);
+        }
+
+        function generateFictionalPassphrase() {
+            const words = ['BlueLaptop', 'Coffee42', 'Mountain', 'DesertFalcon', 'CedarTree', 'Rocket89', 'SilverCloud', 'AmberLantern', 'OceanWave'];
+            const picked = fisherYatesShuffle(words).slice(0, 3);
+            document.getElementById('sim-passphrase').value = `${picked[0]}!${picked[1]}#${picked[2]}`;
+            analyzeFictionalSecret();
+            awardXP('sim23_gen', 10, 4);
+        }
+
+        function analyzeFictionalSecret() {
+            const val = document.getElementById('sim-passphrase').value;
+            const len = val.length;
+            const lenEl = document.getElementById('sim-length');
+            const lblEl = document.getElementById('sim-strength-label');
+            const barEl = document.getElementById('sim-strength-bar');
+            const noteEl = document.getElementById('sim-crack-note');
+
+            lenEl.textContent = `${len} chars`;
+
+            if (len < 12) {
+                lblEl.textContent = 'قصيرة / ضعيفة (Short)';
+                lblEl.className = 'font-bold px-2.5 py-0.5 rounded bg-rose-500/20 text-rose-400';
+                barEl.style.width = '22%';
+                barEl.className = 'h-full bg-rose-500 transition-all duration-300';
+                noteEl.innerHTML = 'الطول أقل من 12 حرفاً؛ حتى لو احتوت على رموز معقدة فهي عرضة للتخمين السريع.';
+            } else if (len < 18) {
+                lblEl.textContent = 'متوسطة (Moderate)';
+                lblEl.className = 'font-bold px-2.5 py-0.5 rounded bg-amber-500/20 text-amber-300';
+                barEl.style.width = '58%';
+                barEl.className = 'h-full bg-amber-500 transition-all duration-300';
+                noteEl.innerHTML = 'جيدة، لكن إضافة كلمة عشوائية ثالثة سترفع عدد الاحتمالات بشكل هائل مع سهولة تذكرها.';
+            } else {
+                lblEl.textContent = 'قوية جداً (Strong Passphrase)';
+                lblEl.className = 'font-bold px-2.5 py-0.5 rounded bg-emerald-500/20 text-emerald-400';
+                barEl.style.width = '96%';
+                barEl.className = 'h-full bg-emerald-500 transition-all duration-300';
+                noteEl.innerHTML = 'ممتاز! عبارة مرور طويلة وسهلة التذكر، ومقاومة لهجمات التخمين الآلي (Brute-force).';
+                awardXP('sim23_strong', 10, 4);
+            }
+        }
+
+        function simulateBreachImpact() {
+            const useVault = document.getElementById('sim-use-vault').checked;
+            const grid = document.getElementById('vault-accounts-grid');
+            const msg = document.getElementById('vault-impact-msg');
+
+            if (!useVault) {
+                grid.innerHTML = `
+                    <div class="bg-rose-950/60 border border-rose-500/50 p-3 rounded-xl">
+                        <span class="text-rose-400 font-bold block">game_portal_demo</span>
+                        <span class="text-white block mt-1">Secret: shared_99</span>
+                        <span class="text-[11px] text-rose-300 block mt-1">BREACHED (مخترق)</span>
+                    </div>
+                    <div class="bg-rose-950/60 border border-rose-500/50 p-3 rounded-xl">
+                        <span class="text-rose-400 font-bold block">school_mail_demo</span>
+                        <span class="text-white block mt-1">Secret: shared_99</span>
+                        <span class="text-[11px] text-rose-300 block mt-1">AT RISK! (Credential Stuffing)</span>
+                    </div>
+                    <div class="bg-rose-950/60 border border-rose-500/50 p-3 rounded-xl">
+                        <span class="text-rose-400 font-bold block">cloud_drive_demo</span>
+                        <span class="text-white block mt-1">Secret: shared_99</span>
+                        <span class="text-[11px] text-rose-300 block mt-1">AT RISK! (Credential Stuffing)</span>
+                    </div>
+                `;
+                msg.className = 'p-3.5 rounded-xl bg-rose-950/50 border border-rose-500/40 text-xs text-rose-200 leading-relaxed';
+                msg.innerHTML = '<strong class="text-rose-400 block mb-0.5"><i class="fa-solid fa-triangle-exclamation ml-1"></i> خطر إعادة الاستخدام:</strong> عند تسرب كلمة المرور من موقع الألعاب، يجربها المهاجمون فوراً في البريد المدرسي والسحابة وتنجح عملية الاختراق!';
+            } else {
+                grid.innerHTML = `
+                    <div class="bg-amber-950/50 border border-amber-500/40 p-3 rounded-xl">
+                        <span class="text-amber-400 font-bold block">game_portal_demo</span>
+                        <span class="text-white block mt-1">Secret: x9#Km2!qL8</span>
+                        <span class="text-[11px] text-amber-300 block mt-1">ISOLATED (معزول)</span>
+                    </div>
+                    <div class="bg-emerald-950/50 border border-emerald-500/40 p-3 rounded-xl">
+                        <span class="text-emerald-400 font-bold block">school_mail_demo</span>
+                        <span class="text-white block mt-1">Secret: v4$Wp9@nZ1</span>
+                        <span class="text-[11px] text-emerald-300 block mt-1">SAFE (آمن وفريد)</span>
+                    </div>
+                    <div class="bg-emerald-950/50 border border-emerald-500/40 p-3 rounded-xl">
+                        <span class="text-emerald-400 font-bold block">cloud_drive_demo</span>
+                        <span class="text-white block mt-1">Secret: t7&Rb5*cQ3</span>
+                        <span class="text-[11px] text-emerald-300 block mt-1">SAFE (آمن وفريد)</span>
+                    </div>
+                `;
+                msg.className = 'p-3.5 rounded-xl bg-emerald-950/50 border border-emerald-500/40 text-xs text-emerald-200 leading-relaxed';
+                msg.innerHTML = '<strong class="text-emerald-400 block mb-0.5"><i class="fa-solid fa-shield-check ml-1"></i> حماية فعّالة عبر مدير كلمات المرور:</strong> لكل موقع كلمة مرور عشوائية فريدة مخزنة في الخزنة؛ تسرب حساب الألعاب لا يؤثر إطلاقاً على البريد المدرسي أو السحابة!';
+                awardXP('sim23_vault', 15, 6);
+            }
+        }
+
+        // Station 3: Dynamically Shuffled Common Traps
+        function renderShuffledTraps23() {
+            const container = document.getElementById('traps23-container');
+            const shuffledTraps = fisherYatesShuffle(commonTraps23);
+
+            container.innerHTML = shuffledTraps.map(t => {
+                const shuffledOpts = fisherYatesShuffle(t.options);
+                return `
+                    <div class="bg-slate-900 border border-slate-700 rounded-xl p-4 space-y-2">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="font-bold text-white text-sm"><i class="fa-solid fa-triangle-exclamation text-rose-400 ml-1"></i> ${t.trapAr}</span>
+                            <span class="text-xs text-rose-300 mono-ltr">${t.trapEn}</span>
+                        </div>
+                        <select onchange="checkTrap23('${t.id}', '${t.fixValue}', this.value, this)" class="w-full bg-slate-950 border border-slate-600 rounded-xl px-3 py-2.5 text-xs sm:text-sm text-sky-300">
+                            <option value="">-- اختر القاعدة الوقائية الصحيحة --</option>
+                            ${shuffledOpts.map(o => `<option value="${o.val}">${o.text}</option>`).join('')}
+                        </select>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function checkTrap23(trapId, expectedVal, chosenVal, sel) {
+            if (!chosenVal) return;
+            if (chosenVal === expectedVal) {
+                sel.classList.remove('border-rose-500');
+                sel.classList.add('border-emerald-500', 'text-emerald-400');
+                awardXP(`trap23_${trapId}`, 10, 4);
+                showToast('مطابقة صحيحة للقاعدة الوقائية!');
+            } else {
+                sel.classList.remove('border-emerald-500');
+                sel.classList.add('border-rose-500');
+                showToast('هذا الحل يخص خطأً آخر، أعد المحاولة.', 'error');
+            }
+        }
+
+        // Station 4: Hands-on Studio Navigation & Validation
+        function switchStudioStep(step) {
+            document.querySelectorAll('.studio-panel').forEach(p => p.classList.add('hidden'));
+            document.getElementById('studio-step-' + step).classList.remove('hidden');
+
+            document.querySelectorAll('.studio-tab').forEach((btn, idx) => {
+                const s = idx + 1;
+                btn.classList.remove('bg-orange-500', 'text-slate-950');
+                btn.classList.add('bg-slate-900', 'text-slate-300', 'border', 'border-slate-700');
+                if (s === step) {
+                    btn.classList.remove('bg-slate-900', 'text-slate-300', 'border', 'border-slate-700');
+                    btn.classList.add('bg-orange-500', 'text-slate-950');
+                }
+            });
+        }
+
+        function validateStudioStep1() {
+            const ok = document.getElementById('aud-1').value === 'ok' &&
+                       document.getElementById('aud-2').value === 'ok' &&
+                       document.getElementById('aud-3').value === 'ok';
+            if (ok) {
+                document.getElementById('studio-icon-1').className = 'fa-solid fa-circle-check text-emerald-400';
+                awardXP('st23_1', 15, 7);
+                showToast('رائع! أتممت مرحلة التدقيق.');
+                switchStudioStep(2);
+            } else {
+                showToast('راجع تحليل المخاطر الثلاثة في مرحلة التدقيق.', 'error');
+            }
+        }
+
+        function validateStudioStep2() {
+            const ok = document.getElementById('imp-1').value === 'ok' &&
+                       document.getElementById('imp-2').value === 'ok' &&
+                       document.getElementById('imp-3').value === 'ok' &&
+                       document.getElementById('imp-4').value === 'ok';
+            if (ok) {
+                document.getElementById('studio-icon-2').className = 'fa-solid fa-circle-check text-emerald-400';
+                awardXP('st23_2', 15, 7);
+                showToast('ممتاز! طبقت جميع مبادئ التحسين.');
+                switchStudioStep(3);
+            } else {
+                showToast('تأكد من اختيار الحلول الآمنة في جميع الحقول الأربعة.', 'error');
+            }
+        }
+
+        function validateStudioStep3() {
+            const ok = document.getElementById('rec-1').value === 'ok' &&
+                       document.getElementById('rec-2').value === 'ok' &&
+                       document.getElementById('rec-3').value === 'ok';
+            if (ok) {
+                document.getElementById('studio-icon-3').className = 'fa-solid fa-circle-check text-emerald-400';
+                awardXP('st23_3', 15, 7);
+                showToast('رائع! صممت خطة استرداد آمنة وموثقة.');
+                switchStudioStep(4);
+            } else {
+                showToast('راجع إجراءات الاسترداد في الحالات الثلاث.', 'error');
+            }
+        }
+
+        function validateStudioStep4() {
+            const ok = document.getElementById('chk-priv').value === 'ok' &&
+                       document.getElementById('chk-acc').value === 'ok';
+            if (ok) {
+                document.getElementById('studio-icon-4').className = 'fa-solid fa-circle-check text-emerald-400';
+                awardXP('st23_4', 20, 9);
+                showToast('إنجاز رائع! أتممت جميع محطات الاستوديو.');
+                switchStation(5);
+            } else {
+                showToast('أكمل فحص الخصوصية وسهولة الوصول أولاً.', 'error');
+            }
+        }
+
+        function toggleGiftedExtension() {
+            const panel = document.getElementById('gifted-panel');
+            panel.classList.toggle('hidden');
+            if (!panel.classList.contains('hidden')) {
+                awardXP('gifted23_viewed', 15, 3);
+                panel.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // Station 5: Dynamically Shuffled Final Quiz (Slide 11)
+        function renderShuffledFinalQuiz23() {
+            const container = document.getElementById('final-quiz23-container');
+            const shuffledQuestions = fisherYatesShuffle(finalCheck23Questions);
+
+            container.innerHTML = shuffledQuestions.map((q, idx) => {
+                const shuffledOpts = fisherYatesShuffle(q.options);
+                return `
+                    <div class="bg-slate-900 border border-slate-700 rounded-xl p-4 space-y-2.5">
+                        <div>
+                            <p class="font-bold text-white text-sm">${idx + 1}. ${q.qAr}</p>
+                            <p class="text-xs text-slate-400 ltr-inline">${q.qEn}</p>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                            ${shuffledOpts.map(opt => `
+                                <button onclick="handleShuffledQuiz23('${q.id}', ${opt.correct}, this)"
+                                    class="fqz23-${q.id} text-right p-3 rounded-lg bg-slate-950 hover:bg-slate-800 border border-slate-700 transition leading-relaxed">
+                                    ${opt.text}
+                                </button>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function handleShuffledQuiz23(qId, isCorrect, btnEl) {
+            document.querySelectorAll(`.fqz23-${qId}`).forEach(b => {
+                b.classList.remove('border-emerald-500', 'bg-emerald-950/50', 'border-rose-500', 'bg-rose-950/50');
+            });
+
+            if (isCorrect) {
+                btnEl.classList.add('border-emerald-500', 'bg-emerald-950/50');
+                if (!state.quizSolved.has(qId)) {
+                    state.quizSolved.add(qId);
+                    state.quizScore++;
+                    document.getElementById('quiz-score-pill').textContent = `النتيجة: ${state.quizScore} / 4`;
+                    awardXP(`fqz23_${qId}`, 10, 4);
+                }
+                showToast('إجابة صحيحة!');
+            } else {
+                btnEl.classList.add('border-rose-500', 'bg-rose-950/50');
+                showToast('إجابة غير دقيقة، حاول مرة أخرى.', 'error');
+            }
+        }
+
+        // Certificate Issuance
+        function issueLabCertificate() {
+            const exitTxt = document.getElementById('exit-ticket-23').value.trim();
+            if (exitTxt.length < 8) {
+                showToast('اكتب سياستك في جملة واحدة متكاملة داخل بطاقة الخروج أولاً!', 'error');
+                return;
+            }
+
+            awardXP('exit_ticket_23_done', 30, 100);
+
+            const sName = document.getElementById('student-name').value.trim() || 'بطل الأمن السيبراني (أكاديمية طويق)';
+            const sSec = document.getElementById('student-section').value;
+            const today = new Date().toLocaleDateString('en-GB');
+
+            document.getElementById('cert-name').textContent = sName;
+            document.getElementById('cert-section').textContent = sSec;
+            document.getElementById('cert-quiz').textContent = `${state.quizScore} / 4`;
+            document.getElementById('cert-xp').textContent = state.xp + ' XP';
+            document.getElementById('cert-date').textContent = today;
+
+            document.getElementById('certificate-modal').classList.remove('hidden');
+        }
+
+        function closeCertificate() {
+            document.getElementById('certificate-modal').classList.add('hidden');
+        }
+    </script>
+</body>
+</html>

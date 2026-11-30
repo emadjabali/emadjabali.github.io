@@ -1,0 +1,1480 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مختبر الأمن السيبراني | التسجيل ومراجعة الوصول الدورية - Class 29</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: IBM Plex Sans Arabic, Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"IBM Plex Sans Arabic"', '"Inter"', 'sans-serif'],
+                        en: ['"Inter"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    colors: {
+                        navy: '#0F172A',
+                        slateCard: '#1E293B',
+                        cyberCyan: '#0EA5E9',
+                        cyberOrange: '#F97316',
+                        cyberGreen: '#10B981',
+                        cyberAmber: '#F59E0B',
+                        cyberRed: '#EF4444',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0F172A;
+            color: #F8FAFC;
+            font-family: 'IBM Plex Sans Arabic', 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+        .ltr-inline {
+            direction: ltr;
+            display: inline-block;
+            font-family: 'Inter', sans-serif;
+        }
+        .mono-ltr {
+            direction: ltr;
+            display: inline-block;
+            font-family: 'JetBrains Mono', monospace;
+        }
+        .cyber-grid-bg {
+            background-image: radial-gradient(rgba(14, 165, 233, 0.12) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+        /* Flip Cards */
+        .perspective {
+            perspective: 1000px;
+        }
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 1rem;
+        }
+        .flip-card-back {
+            transform: rotateY(180deg);
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0F172A;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #0EA5E9;
+        }
+        /* Print Styles for Certificate */
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #certificate-modal, #certificate-modal * {
+                visibility: visible;
+            }
+            #certificate-modal {
+                position: fixed;
+                left: 0;
+                top: 0;
+                width: 100%;
+                height: 100%;
+                background: #0F172A !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .no-print {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="cyber-grid-bg min-h-screen flex flex-col">
+
+    <!-- ===================================================================== -->
+    <!-- STICKY STUDENT CONTROL HUD & NAVIGATION -->
+    <!-- ===================================================================== -->
+    <header class="sticky top-0 z-40 bg-[#0F172A]/95 backdrop-blur-md border-b border-slate-800 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 py-3">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <!-- Title & Branding -->
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-sky-500 to-blue-700 flex items-center justify-center shadow-lg shadow-sky-500/20 shrink-0">
+                        <i class="fa-solid fa-file-waveform text-white text-xl"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span class="text-xs font-bold px-2 py-0.5 rounded bg-sky-500/20 text-sky-400 border border-sky-500/30">Unit 3 · Class 9 of 10 (Lesson 29)</span>
+                            <span class="text-xs text-slate-400">أكاديمية طويق | ثانوية الموهوبين التقنية</span>
+                        </div>
+                        <h1 class="text-base sm:text-lg font-bold text-white leading-tight mt-0.5">
+                            التسجيل ومراجعة الوصول الدورية: اقرأ الدليل، ثم تصرّف بتناسب
+                            <span class="text-xs sm:text-sm font-normal text-sky-400 block sm:inline sm:mr-2 mono-ltr">Logging & Periodic Access Review</span>
+                        </h1>
+                    </div>
+                </div>
+
+                <!-- Glossary & XP Counter -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <button onclick="toggleGlossary(true)" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs sm:text-sm font-medium flex items-center gap-2 transition">
+                        <i class="fa-solid fa-book-bookmark text-amber-400"></i>
+                        <span>قاموس المصطلحات (11)</span>
+                    </button>
+
+                    <div class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-800/90 border border-amber-500/30">
+                        <i class="fa-solid fa-bolt text-amber-400"></i>
+                        <span class="text-xs text-slate-400">النقاط:</span>
+                        <span id="xp-display" class="font-bold text-amber-400 mono-ltr text-sm">0</span>
+                        <span class="text-xs text-slate-500">XP</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Student Inputs & Progress Bar -->
+            <div class="mt-3 pt-3 border-t border-slate-800/80 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
+                <div class="flex flex-wrap items-center gap-2">
+                    <div class="flex items-center bg-slate-900 border border-slate-700 rounded-xl px-3 py-1.5 focus-within:border-sky-500 transition flex-1 sm:flex-initial">
+                        <i class="fa-solid fa-user-shield text-sky-400 ml-2 text-sm"></i>
+                        <input type="text" id="student-name" placeholder="اسم الطالب الثلاثي..." oninput="saveStudentInfo()" class="bg-transparent text-sm text-white placeholder-slate-500 focus:outline-none w-44 sm:w-52">
+                    </div>
+                    <div class="flex items-center bg-slate-900 border border-slate-700 rounded-xl px-3 py-1.5 focus-within:border-sky-500 transition">
+                        <i class="fa-solid fa-layer-group text-amber-400 ml-2 text-sm"></i>
+                        <select id="student-section" onchange="saveStudentInfo()" class="bg-slate-900 text-sm text-white focus:outline-none cursor-pointer">
+                            <option value="1-1">شعبة 1-1</option>
+                            <option value="1-2">شعبة 1-2</option>
+                            <option value="1-3">شعبة 1-3</option>
+                            <option value="موهوبين-1">موهوبين - 1</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Overall Progress Bar -->
+                <div class="flex-1 max-w-md flex items-center gap-3">
+                    <span class="text-xs text-slate-400 whitespace-nowrap">إنجاز المختبر:</span>
+                    <div class="w-full h-3 bg-slate-800 rounded-full overflow-hidden border border-slate-700 p-0.5">
+                        <div id="progress-bar" class="h-full bg-gradient-to-l from-sky-400 to-orange-500 rounded-full transition-all duration-500" style="width: 5%;"></div>
+                    </div>
+                    <span id="progress-text" class="text-xs font-bold text-sky-400 mono-ltr w-10 text-left">5%</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Station Navigation Tabs -->
+        <nav class="bg-slate-900/90 border-t border-slate-800 overflow-x-auto">
+            <div class="max-w-7xl mx-auto px-4 flex items-center gap-1 sm:gap-2 py-2 min-w-max">
+                <button onclick="switchStation(1)" id="tab-1" class="nav-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 bg-sky-500 text-slate-950 shadow-md transition">
+                    <span class="w-5 h-5 rounded-full bg-slate-950/20 flex items-center justify-center text-xs font-bold">1</span>
+                    <span>التمهيد والحالة الافتتاحية</span>
+                </button>
+                <button onclick="switchStation(2)" id="tab-2" class="nav-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
+                    <span class="w-5 h-5 rounded-full bg-slate-700 flex items-center justify-center text-xs font-bold">2</span>
+                    <span>المفاهيم ومحاكي السجلات الحي</span>
+                </button>
+                <button onclick="switchStation(3)" id="tab-3" class="nav-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
+                    <span class="w-5 h-5 rounded-full bg-slate-700 flex items-center justify-center text-xs font-bold">3</span>
+                    <span>سيناريوهات واقعية وصح/خطأ</span>
+                </button>
+                <button onclick="switchStation(4)" id="tab-4" class="nav-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
+                    <span class="w-5 h-5 rounded-full bg-slate-700 flex items-center justify-center text-xs font-bold">4</span>
+                    <span>التطبيق العملي وتصميم المراجعة</span>
+                </button>
+                <button onclick="switchStation(5)" id="tab-5" class="nav-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
+                    <span class="w-5 h-5 rounded-full bg-slate-700 flex items-center justify-center text-xs font-bold">5</span>
+                    <span>الفحص النهائي والشهادة</span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-6 sm:py-8">
+
+        <!-- Toast Feedback -->
+        <div id="toast-box" class="fixed bottom-5 left-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+            <div class="bg-slate-800 border-r-4 border-sky-400 text-white px-4 py-3 rounded-xl shadow-2xl flex items-center gap-3 max-w-sm">
+                <i id="toast-icon" class="fa-solid fa-circle-check text-sky-400 text-xl"></i>
+                <p id="toast-msg" class="text-sm font-medium"></p>
+            </div>
+        </div>
+
+        <!-- ===================================================================== -->
+        <!-- STATION 1: BEFORE WE START, HOOK & OBJECTIVES (Slides 1 - 4) -->
+        <!-- ===================================================================== -->
+        <section id="station-1" class="station-section space-y-6">
+            <!-- Core Principle & Learning Objectives (Slides 1 & 4) -->
+            <div class="bg-gradient-to-l from-slate-800 via-slate-800 to-sky-950/60 border border-slate-700 rounded-2xl p-6 sm:p-8 shadow-xl">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-500/15 text-orange-400 border border-orange-500/30 text-xs font-bold">
+                        <i class="fa-solid fa-magnifying-glass-chart"></i> شعار الدرس | LESSON MOTTO
+                    </span>
+                    <span class="text-xs text-slate-400">الصف الحادي عشر · 45 دقيقة</span>
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-bold text-white leading-snug">
+                    اقرأ الدليل بدقة، ثم تصرّف بتناسب مع حجم الخطر
+                </h2>
+                <p class="text-sky-400 text-sm sm:text-base mt-1 mono-ltr">Read the evidence, then act in proportion</p>
+
+                <!-- 3 Learning Objectives (Slide 4) -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6 pt-6 border-t border-slate-700/70">
+                    <div class="bg-slate-900/80 p-4 rounded-xl border border-slate-700/80 flex items-start gap-3">
+                        <span class="w-8 h-8 rounded-lg bg-sky-500/20 text-sky-400 font-bold flex items-center justify-center shrink-0">1</span>
+                        <div>
+                            <p class="font-bold text-white text-sm">فسّر أحداث الدخول والوصول الافتراضية ضمن سياقها</p>
+                            <p class="text-slate-400 text-xs mt-1 ltr-inline">Interpret fictional login and access events in their context.</p>
+                        </div>
+                    </div>
+                    <div class="bg-slate-900/80 p-4 rounded-xl border border-slate-700/80 flex items-start gap-3">
+                        <span class="w-8 h-8 rounded-lg bg-orange-500/20 text-orange-400 font-bold flex items-center justify-center shrink-0">2</span>
+                        <div>
+                            <p class="font-bold text-white text-sm">ميّز النشاط الفاشل وغير المعتاد وغير المصرح به عن النشاط الطبيعي</p>
+                            <p class="text-slate-400 text-xs mt-1 ltr-inline">Tell failed, unusual and unauthorized activity apart from normal activity.</p>
+                        </div>
+                    </div>
+                    <div class="bg-slate-900/80 p-4 rounded-xl border border-slate-700/80 flex items-start gap-3">
+                        <span class="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-400 font-bold flex items-center justify-center shrink-0">3</span>
+                        <div>
+                            <p class="font-bold text-white text-sm">صمّم مراجعة وصول دورية قابلة للتكرار تحمي الخصوصية</p>
+                            <p class="text-slate-400 text-xs mt-1 ltr-inline">Design a repeatable access review that protects privacy.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Before We Start: 3 Review Questions from Units 2 & 3 (Slide 2) -->
+            <div class="bg-slateCard border border-slate-700 rounded-2xl p-6 shadow-lg">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <h3 class="text-lg font-bold text-white flex items-center gap-2">
+                        <i class="fa-solid fa-rotate-left text-sky-400"></i>
+                        قبل أن نبدأ: استرجاع ما نعرفه مسبقاً (Units 2 & 3 Review)
+                    </h3>
+                    <span class="text-xs text-slate-400">انقر على كل بطاقة لكشف الإجابة</span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div onclick="revealReview(this, 1)" class="cursor-pointer bg-slate-900 hover:bg-slate-800/90 border border-slate-700 rounded-xl p-4 transition group">
+                        <div class="flex justify-between items-center text-sky-400 text-xs font-bold mb-2">
+                            <span>سؤال 1</span>
+                            <i class="fa-solid fa-eye group-hover:scale-110 transition"></i>
+                        </div>
+                        <p class="font-semibold text-white text-sm">ما الفرق بين اختبار السماح (Allow Test) واختبار المنع (Deny Test)؟</p>
+                        <p class="text-xs text-slate-400 mt-1 ltr-inline">What is the difference between an allow test and a deny test?</p>
+                        <div class="review-ans hidden mt-3 pt-3 border-t border-slate-700 text-xs text-emerald-400 leading-relaxed">
+                            <strong>اختبار السماح:</strong> يتحقق من نجاح الإجراء المشروع والمصرح به للدور. <strong>اختبار المنع:</strong> يتحقق من فشل وحجب الإجراء غير المصرح به.
+                        </div>
+                    </div>
+
+                    <div onclick="revealReview(this, 2)" class="cursor-pointer bg-slate-900 hover:bg-slate-800/90 border border-slate-700 rounded-xl p-4 transition group">
+                        <div class="flex justify-between items-center text-sky-400 text-xs font-bold mb-2">
+                            <span>سؤال 2</span>
+                            <i class="fa-solid fa-eye group-hover:scale-110 transition"></i>
+                        </div>
+                        <p class="font-semibold text-white text-sm">ما هو الحساب الخامل (Dormant Account)؟</p>
+                        <p class="text-xs text-slate-400 mt-1 ltr-inline">What is a dormant account?</p>
+                        <div class="review-ans hidden mt-3 pt-3 border-t border-slate-700 text-xs text-emerald-400 leading-relaxed">
+                            حساب لم يُستخدم لفترة طويلة؛ يجب تحديد مالكه الحالي ثم تعطيله (Disable) أو إبقائه رسمياً بعد التحقق من الحاجة إليه.
+                        </div>
+                    </div>
+
+                    <div onclick="revealReview(this, 3)" class="cursor-pointer bg-slate-900 hover:bg-slate-800/90 border border-slate-700 rounded-xl p-4 transition group">
+                        <div class="flex justify-between items-center text-sky-400 text-xs font-bold mb-2">
+                            <span>سؤال 3</span>
+                            <i class="fa-solid fa-eye group-hover:scale-110 transition"></i>
+                        </div>
+                        <p class="font-semibold text-white text-sm">ماذا تعني المصطلحات: المرصود (Observed)، المستنتج (Inferred)، وغير المعروف (Unknown)؟</p>
+                        <p class="text-xs text-slate-400 mt-1 ltr-inline">What do observed, inferred and unknown mean?</p>
+                        <div class="review-ans hidden mt-3 pt-3 border-t border-slate-700 text-xs text-emerald-400 leading-relaxed">
+                            <strong>المرصود:</strong> حقيقة مسجلة مباشرة في السجل. <strong>المستنتج:</strong> تفسير محتمل مبني على الأدلة. <strong>غير المعروف:</strong> معلومات غائبة عن السجل (مثل هوية الشخص الحقيقي أو دوافعه).
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- HOOK: Which Line Worries You? (Slide 3) -->
+            <div class="bg-slateCard border-2 border-orange-500/40 rounded-2xl p-6 shadow-xl space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-2">
+                        <span class="px-2.5 py-1 rounded-lg bg-orange-500 text-slate-950 font-bold text-xs">الحالة الافتتاحية | HOOK (Slide 3)</span>
+                        <h3 class="text-lg font-bold text-white">أي سطر يُثير قلقك أكثر؟ (Which line worries you?)</h3>
+                    </div>
+                    <span id="hook-badge" class="text-xs font-bold px-3 py-1 rounded-full bg-orange-500/20 text-orange-300 border border-orange-500/30">
+                        <i class="fa-solid fa-magnifying-glass ml-1"></i> اقرأ السجل وأجب
+                    </span>
+                </div>
+
+                <!-- Fictional Login Log 12 Oct -->
+                <div class="bg-slate-950 border border-sky-500/50 rounded-xl p-5 font-mono">
+                    <div class="flex items-center justify-between border-b border-slate-800 pb-2 mb-3">
+                        <span class="text-xs font-bold text-sky-400 mono-ltr">LOGIN LOG · 12 OCT (FICTIONAL)</span>
+                        <span class="text-[11px] px-2 py-0.5 rounded bg-sky-500/20 text-sky-300">حالة افتراضية · Synthetic Case</span>
+                    </div>
+                    <div class="space-y-2 text-xs sm:text-sm mono-ltr" id="hook-log-lines">
+                        <button onclick="selectHookLine(1, false, this)" class="hook-line-btn w-full text-left flex items-center justify-between bg-slate-900 hover:bg-slate-800 p-3 rounded-lg border border-slate-700 transition">
+                            <span><strong class="text-amber-400">07:58</strong> &nbsp; t.huda &nbsp; 1 failed login</span>
+                            <span class="text-xs text-slate-400">[اختر هذا السطر]</span>
+                        </button>
+                        <button onclick="selectHookLine(2, false, this)" class="hook-line-btn w-full text-left flex items-center justify-between bg-slate-900 hover:bg-slate-800 p-3 rounded-lg border border-slate-700 transition">
+                            <span><strong class="text-emerald-400">07:59</strong> &nbsp; t.huda &nbsp; login succeeded</span>
+                            <span class="text-xs text-slate-400">[اختر هذا السطر]</span>
+                        </button>
+                        <button onclick="selectHookLine(3, true, this)" class="hook-line-btn w-full text-left flex items-center justify-between bg-slate-900 hover:bg-slate-800 p-3 rounded-lg border border-slate-700 transition">
+                            <span><strong class="text-rose-400">02:40</strong> &nbsp; club.chess &nbsp; logged in</span>
+                            <span class="text-xs text-slate-400">[اختر هذا السطر]</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Student Prediction Input -->
+                <div class="space-y-3">
+                    <label for="hook-prediction" class="block font-bold text-sky-400 text-sm">
+                        لماذا يقلقك هذا السطر أكثر؟ وهل محاولة دخول فاشلة واحدة (07:58) تُعدّ دليلاً على هجوم؟
+                        <span class="block text-xs text-slate-400 font-normal ltr-inline mt-0.5">Which line worries you more — and why? With your partner: is one failed login proof of an attack?</span>
+                    </label>
+                    <textarea id="hook-prediction" rows="3" placeholder="اكتب تحليلك: مثلاً سطر 02:40 لحساب نادي الشطرنج يقلقني أكثر لأنه وقت غير معتاد (فجراً) ولحساب نادٍ قد يكون خاملاً، بينما محاولة 07:58 الفاشلة تلاها نجاح بعد دقيقة واحدة فهي غالباً خطأ كتابي..." class="w-full bg-slate-950 border border-slate-600 rounded-xl p-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-400"></textarea>
+
+                    <button onclick="revealHookModel()" class="px-5 py-2.5 rounded-xl bg-orange-500 hover:bg-orange-400 text-slate-950 font-bold text-sm flex items-center gap-2 transition shadow-lg shadow-orange-500/20">
+                        <i class="fa-solid fa-unlock-keyhole"></i>
+                        <span>اعتماد إجابتي وكشف التحليل النموذجي (+20 XP)</span>
+                    </button>
+                </div>
+
+                <div id="hook-model-box" class="hidden p-4 rounded-xl bg-emerald-950/60 border border-emerald-500/40 text-emerald-100 text-xs sm:text-sm space-y-1.5">
+                    <strong class="text-emerald-400 block"><i class="fa-solid fa-shield-halved ml-1"></i> التحليل النموذجي (Context Analysis):</strong>
+                    <p>• السطر الأكثر إثارة للقلق هو <span class="mono-ltr text-rose-300 font-bold">02:40 club.chess logged in</span>؛ لأنه حدث في وقت غير معتاد تماماً (2:40 فجراً) وبحساب نادٍ يُفترض ألا يعمل في هذا الوقت أو قد يكون خاملاً.</p>
+                    <p>• أما محاولة الدخول الفاشلة الواحدة (<span class="mono-ltr text-amber-300">07:58 t.huda 1 failed login</span>) التي تبعها نجاح مباشر في <span class="mono-ltr">07:59</span> فليست دليلاً على هجوم، بل هي غالباً <strong>خطأ إملائي (Typo)</strong> أثناء كتابة كلمة المرور صباحاً قبل بدء الدوام.</p>
+                </div>
+
+                <div class="pt-4 border-t border-slate-700/70 flex justify-end">
+                    <button onclick="switchStation(2)" class="px-6 py-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-sm flex items-center gap-2 shadow-lg shadow-sky-500/20 transition">
+                        <span>الانتقال إلى المفاهيم الأساسية ومحاكي السجلات الحي</span>
+                        <i class="fa-solid fa-arrow-left"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- STATION 2: CORE CONCEPTS & LIVE LOG ANALYZER SIMULATOR (Slides 5 - 8) -->
+        <!-- ===================================================================== -->
+        <section id="station-2" class="station-section hidden space-y-6">
+            <!-- 4 Interactive Flip Cards (Slides 5 - 8) -->
+            <div class="bg-slateCard border border-slate-700 rounded-2xl p-6 shadow-xl">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <div>
+                        <span class="text-xs font-bold text-sky-400">المفاهيم الأساسية | CORE CONCEPTS (Slides 5–8)</span>
+                        <h2 class="text-xl font-bold text-white">قراءة السجلات، تقييم الأدلة، وإغلاق النتائج</h2>
+                    </div>
+                    <span class="text-xs bg-slate-800 text-slate-300 px-3 py-1.5 rounded-lg border border-slate-700">
+                        <i class="fa-solid fa-hand-pointer text-amber-400 ml-1"></i> انقر على كل بطاقة لقلبها واستكشاف القواعد
+                    </span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <!-- Card 1: Reading a Log Event (Slide 5) -->
+                    <div onclick="flipCard(this, 'c1')" class="flip-card h-80 cursor-pointer perspective">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front bg-slate-900 border-2 border-sky-500/40 p-5 flex flex-col justify-between">
+                                <div>
+                                    <span class="px-2 py-0.5 rounded bg-sky-500/20 text-sky-400 text-xs font-bold">Concept 1 · Slide 5</span>
+                                    <h3 class="text-base font-bold text-white mt-3">قراءة حدث السجل والسياق</h3>
+                                    <p class="text-sky-400 text-xs mono-ltr mt-0.5">Reading a Log Event & Context</p>
+                                    <p class="text-slate-300 text-xs mt-3 leading-relaxed">
+                                        قاعدة جوهرية: <strong class="text-amber-400">السجلات تُسجّل الحسابات والإجراءات، لا الأشخاص ولا الدوافع!</strong>
+                                    </p>
+                                </div>
+                                <div class="text-xs text-slate-400 flex items-center justify-between pt-2 border-t border-slate-800">
+                                    <span>اقلب البطاقة للحقول والسياق</span>
+                                    <i class="fa-solid fa-rotate text-sky-400"></i>
+                                </div>
+                            </div>
+                            <div class="flip-card-back bg-sky-950/90 border-2 border-sky-500 p-4 flex flex-col justify-between text-xs">
+                                <div class="space-y-2 text-slate-100">
+                                    <div class="bg-slate-950/70 p-2 rounded">
+                                        <strong class="text-sky-400 block">حقول السجل (LOG FIELDS):</strong>
+                                        <span>1. الوقت (Time) · 2. الحساب (Account) · 3. المورد والإجراء (Resource + action) · 4. النتيجة (Success / Fail).</span>
+                                    </div>
+                                    <div class="bg-slate-950/70 p-2 rounded">
+                                        <strong class="text-amber-400 block">السياق وخط الأساس (CONTEXT & BASELINE):</strong>
+                                        <span>قارن الحدث بالوقت المعتاد، الجهاز المعتاد، الدور في المصفوفة، وأي تغير حديث.</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 2: Failed, Unusual & Unauthorized (Slide 6) -->
+                    <div onclick="flipCard(this, 'c2')" class="flip-card h-80 cursor-pointer perspective">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front bg-slate-900 border-2 border-orange-500/40 p-5 flex flex-col justify-between">
+                                <div>
+                                    <span class="px-2 py-0.5 rounded bg-orange-500/20 text-orange-400 text-xs font-bold">Concept 2 · Slide 6</span>
+                                    <h3 class="text-base font-bold text-white mt-3">فاشل، غير معتاد، وغير مصرح به</h3>
+                                    <p class="text-orange-400 text-xs mono-ltr mt-0.5">Failed · Unusual · Unauthorized</p>
+                                    <p class="text-slate-300 text-xs mt-3 leading-relaxed">
+                                        ليس كل سطر غريب هجوماً: <strong class="text-sky-400">الحدث غير المعتاد سؤال، وليس استنتاجاً!</strong>
+                                    </p>
+                                </div>
+                                <div class="text-xs text-slate-400 flex items-center justify-between pt-2 border-t border-slate-800">
+                                    <span>اقلب البطاقة للفروق الثلاثة</span>
+                                    <i class="fa-solid fa-rotate text-orange-400"></i>
+                                </div>
+                            </div>
+                            <div class="flip-card-back bg-orange-950/90 border-2 border-orange-500 p-4 flex flex-col justify-between text-xs">
+                                <div class="space-y-1.5 text-slate-100">
+                                    <div class="bg-slate-950/70 p-2 rounded">
+                                        <strong class="text-amber-400">محاولة فاشلة (FAILED):</strong> دخول أو إجراء لم ينجح، وغالباً ما يكون خطأً كتابياً (Typo).
+                                    </div>
+                                    <div class="bg-slate-950/70 p-2 rounded">
+                                        <strong class="text-sky-300">غير معتاد (UNUSUAL):</strong> يختلف عن خط الأساس من حيث الوقت أو المكان أو الكمية (يحتاج تحققاً).
+                                    </div>
+                                    <div class="bg-slate-950/70 p-2 rounded">
+                                        <strong class="text-rose-400">غير مصرح به (UNAUTHORIZED):</strong> وصول لا تسمح به مصفوفة الصلاحيات لهذا الدور.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 3: Evidence & Confidence (Slide 7) -->
+                    <div onclick="flipCard(this, 'c3')" class="flip-card h-80 cursor-pointer perspective">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front bg-slate-900 border-2 border-purple-500/40 p-5 flex flex-col justify-between">
+                                <div>
+                                    <span class="px-2 py-0.5 rounded bg-purple-500/20 text-purple-400 text-xs font-bold">Concept 3 · Slide 7</span>
+                                    <h3 class="text-base font-bold text-white mt-3">الدليل ومستوى الثقة</h3>
+                                    <p class="text-purple-400 text-xs mono-ltr mt-0.5">Observed · Inferred · Unknown</p>
+                                    <p class="text-slate-300 text-xs mt-3 leading-relaxed">
+                                        هل رأيته في السجل أم خمنته؟ اذكر دائماً مستوى الثقة (<span class="mono-ltr">High / Medium / Low</span>) مع السبب.
+                                    </p>
+                                </div>
+                                <div class="text-xs text-slate-400 flex items-center justify-between pt-2 border-t border-slate-800">
+                                    <span>اقلب البطاقة للطبقات</span>
+                                    <i class="fa-solid fa-rotate text-purple-400"></i>
+                                </div>
+                            </div>
+                            <div class="flip-card-back bg-purple-950/90 border-2 border-purple-500 p-4 flex flex-col justify-between text-xs">
+                                <div class="space-y-1.5 text-slate-100">
+                                    <div><strong class="text-emerald-300">المرصود (OBSERVED):</strong> دخل حساب <span class="mono-ltr">club.chess</span> الساعة 02:40 وفتح إعدادات الموقع.</div>
+                                    <div><strong class="text-amber-300">الاستنتاج (INFERRED):</strong> ربما يستخدم شخص ما حساباً منسياً.</div>
+                                    <div><strong class="text-rose-300">غير معروف (UNKNOWN):</strong> من استخدم الحساب فعلياً، ولماذا.</div>
+                                    <div class="bg-slate-950/80 p-1.5 rounded text-purple-200 border border-purple-400/30">
+                                        <strong>مستوى الثقة (CONFIDENCE):</strong> عالٍ (أدلة قوية) · متوسط (بعض الفجوات) · منخفض (افتراضات).
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card 4: Decide, Own & Close (Slide 8) -->
+                    <div onclick="flipCard(this, 'c4')" class="flip-card h-80 cursor-pointer perspective">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front bg-slate-900 border-2 border-emerald-500/40 p-5 flex flex-col justify-between">
+                                <div>
+                                    <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 text-xs font-bold">Concept 4 · Slide 8</span>
+                                    <h3 class="text-base font-bold text-white mt-3">القرار، المسؤولية، والإغلاق</h3>
+                                    <p class="text-emerald-400 text-xs mono-ltr mt-0.5">Decide, Own & Close</p>
+                                    <p class="text-slate-300 text-xs mt-3 leading-relaxed">
+                                        <strong class="text-amber-400">لا تُغلق أي نتيجة حتى يتم التحقق من تغيير الوصول!</strong> ولا تجمع أبداً كلمات مرور أو بيانات زائدة.
+                                    </p>
+                                </div>
+                                <div class="text-xs text-slate-400 flex items-center justify-between pt-2 border-t border-slate-800">
+                                    <span>اقلب البطاقة لفحص الإغلاق</span>
+                                    <i class="fa-solid fa-rotate text-emerald-400"></i>
+                                </div>
+                            </div>
+                            <div class="flip-card-back bg-emerald-950/90 border-2 border-emerald-500 p-4 flex flex-col justify-between text-xs">
+                                <div class="space-y-1.5 text-slate-100">
+                                    <div><strong class="text-sky-300">الإجراءات (ACTIONS):</strong> إغلاق (Close)، إزالة (Remove)، تحقق (Verify)، تصعيد (Escalate)، مراقبة (Monitor).</div>
+                                    <div class="bg-rose-950/80 border border-rose-500/40 p-1.5 rounded text-rose-200">
+                                        <strong>ممنوع جمعها (NEVER COLLECT):</strong> كلمات المرور، الرموز (Tokens)، أو بيانات شخصية زائدة.
+                                    </div>
+                                    <div class="bg-slate-950/80 p-1.5 rounded text-emerald-300">
+                                        <strong>فحص الإغلاق (CLOSURE CHECK):</strong> 1. من المسؤول؟ 2. بحلول متى؟ 3. ما الاختبار الذي يثبت الإغلاق؟
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- LIVE LOG EVENT & ACCESS REVIEW ANALYZER SIMULATOR -->
+            <div class="bg-slateCard border-2 border-sky-500/40 rounded-2xl p-6 shadow-xl">
+                <div class="mb-4">
+                    <span class="text-xs font-bold text-sky-400">مختبر المحاكاة التفاعلي | LIVE LOG EVENT & CONTEXT ANALYZER</span>
+                    <h2 class="text-xl font-bold text-white">محاكي تحليل أحداث السجل وتحديد مستوى الثقة والإجراء المتناسب</h2>
+                    <p class="text-xs sm:text-sm text-slate-400 mt-1">اختر خصائص الحدث (الحساب، التوقيت، الإجراء، وحالة المصفوفة) ليقوم المحرك بتحليل السياق وفصل المرصود عن المستنتج وتحديد الإجراء المتناسب.</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <!-- Controls -->
+                    <div class="lg:col-span-5 bg-slate-900 p-5 rounded-xl border border-slate-700 space-y-3.5">
+                        <div>
+                            <label class="block text-xs font-bold text-sky-400 mb-1">1. الحساب والجهة (Account & Role):</label>
+                            <select id="sim-account" onchange="runLogAnalyzer()" class="w-full bg-slate-950 border border-slate-600 rounded-xl px-3 py-2 text-xs sm:text-sm text-white">
+                                <option value="teacher_active">t.huda — معلمة نشطة (Teacher)</option>
+                                <option value="student_active">s.omar — طالب (Student)</option>
+                                <option value="club_dormant">club.chess — حساب نادٍ خامل منذ 150 يوماً</option>
+                                <option value="leaver_tech">lab.tech2 — فني مختبر غادر في أغسطس (Leaver)</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-amber-400 mb-1">2. التوقيت مقارنة بخط الأساس (Time vs Baseline):</label>
+                            <select id="sim-time" onchange="runLogAnalyzer()" class="w-full bg-slate-950 border border-slate-600 rounded-xl px-3 py-2 text-xs sm:text-sm text-white">
+                                <option value="normal_hours">07:59 صباحاً — وقت الدوام المعتاد (Baseline)</option>
+                                <option value="odd_hours">02:40 فجراً — خارج ساعات العمل تماماً (Anomaly)</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-purple-400 mb-1">3. الإجراء والنتيجة (Action & Result):</label>
+                            <select id="sim-action" onchange="runLogAnalyzer()" class="w-full bg-slate-950 border border-slate-600 rounded-xl px-3 py-2 text-xs sm:text-sm text-white">
+                                <option value="typo_then_ok">1 محاولة دخول فاشلة ثم نجاح بعد دقيقة</option>
+                                <option value="open_admin">فتح لوحة تحكم الإدارة (Open Admin Panel)</option>
+                                <option value="cancel_bookings">إلغاء 8 حجوزات مختبرات بعد 5 محاولات فاشلة</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-emerald-400 mb-1">4. هل الإجراء مسموح لهذا الدور في المصفوفة؟</label>
+                            <select id="sim-matrix" onchange="runLogAnalyzer()" class="w-full bg-slate-950 border border-slate-600 rounded-xl px-3 py-2 text-xs sm:text-sm text-white">
+                                <option value="allowed">نعم، مسموح في المصفوفة (Allowed in Matrix)</option>
+                                <option value="denied">لا، غير مصرح به في المصفوفة (Not Allowed in Matrix)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Analytical Output -->
+                    <div class="lg:col-span-7 bg-slate-900 p-5 rounded-xl border border-slate-700 flex flex-col justify-between space-y-4">
+                        <div class="space-y-3">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <span id="sim-class-badge" class="text-xs font-bold px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 mono-ltr">
+                                    NORMAL / LIKELY TYPO
+                                </span>
+                                <span id="sim-conf-badge" class="text-xs font-bold px-3 py-1 rounded-full bg-sky-500/20 text-sky-300 border border-sky-500/40 mono-ltr">
+                                    CONFIDENCE: HIGH
+                                </span>
+                            </div>
+
+                            <!-- Observed / Inferred / Unknown Cards -->
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+                                <div class="bg-slate-950 p-3 rounded-xl border border-emerald-500/30">
+                                    <strong class="text-emerald-400 block mb-1 mono-ltr">OBSERVED (المرصود):</strong>
+                                    <p id="out-observed" class="text-slate-200 leading-relaxed"></p>
+                                </div>
+                                <div class="bg-slate-950 p-3 rounded-xl border border-amber-500/30">
+                                    <strong class="text-amber-400 block mb-1 mono-ltr">INFERRED (الاستنتاج):</strong>
+                                    <p id="out-inferred" class="text-slate-200 leading-relaxed"></p>
+                                </div>
+                                <div class="bg-slate-950 p-3 rounded-xl border border-rose-500/30">
+                                    <strong class="text-rose-400 block mb-1 mono-ltr">UNKNOWN (غير معروف):</strong>
+                                    <p id="out-unknown" class="text-slate-200 leading-relaxed"></p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Proportional Action Recommendation -->
+                        <div id="out-action-box" class="p-4 rounded-xl bg-slate-950 border border-slate-800 text-xs sm:text-sm text-slate-200 leading-relaxed">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-6 flex justify-between">
+                    <button onclick="switchStation(1)" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm font-semibold transition">
+                        <i class="fa-solid fa-arrow-right ml-1"></i> السابق
+                    </button>
+                    <button onclick="switchStation(3)" class="px-6 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-sm flex items-center gap-2 transition">
+                        <span>الانتقال إلى السيناريوهات الواقعية وصح/خطأ</span>
+                        <i class="fa-solid fa-arrow-left"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- STATION 3: REAL-LIFE SCENARIOS 1 & 2 + QUICK CHECK T/F (Slides 9, 10, 13) -->
+        <!-- ===================================================================== -->
+        <section id="station-3" class="station-section hidden space-y-6">
+            <!-- Real-Life Scenario 1: The Monday Login Report (Slide 9) -->
+            <div class="bg-slateCard border border-slate-700 rounded-2xl p-6 shadow-xl space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <span class="text-xs font-bold text-sky-400">سيناريو واقعي 1 | REAL-LIFE SCENARIO 1 (Slide 9)</span>
+                        <h2 class="text-xl font-bold text-white">تقرير الدخول ليوم الاثنين (The Monday login report — 4 lines)</h2>
+                    </div>
+                    <span class="text-xs px-2.5 py-1 rounded bg-slate-800 text-slate-300 border border-slate-700 mono-ltr">Source: School Login Report, 12 Oct</span>
+                </div>
+
+                <div class="bg-slate-950 border border-sky-500/40 rounded-xl p-4 mono-ltr text-xs sm:text-sm space-y-1.5">
+                    <div class="text-sky-400 font-bold mb-1">LOGIN REPORT · MON 12 OCT:</div>
+                    <div class="text-slate-200">1. t.huda: 3 failed, then success (المعلمة هدى: 3 محاولات فاشلة ثم نجاح)</div>
+                    <div class="text-rose-400">2. s.omar: opened admin panel (الطالب عمر: فتح لوحة تحكم الإدارة!)</div>
+                    <div class="text-amber-300">3. club.chess: login at 02:40 (حساب نادي الشطرنج: دخول الساعة 02:40)</div>
+                    <div class="text-emerald-400">4. Context Note: New timetable released Sunday (تم إصدار الجدول الدراسي الجديد يوم الأحد)</div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
+                    <div class="bg-slate-900 p-3.5 rounded-xl border border-slate-700">
+                        <label class="font-bold text-white block mb-1.5">1. صنّف السطر 1 (t.huda: 3 failed, then success):</label>
+                        <select id="mon-q1" class="w-full bg-slate-950 border border-slate-600 rounded-lg p-2 text-sky-300">
+                            <option value="">اختر التصنيف...</option>
+                            <option value="expected">متوقع / إنذار كاذب محتمل (Expected / False positive) — خطأ كتابي صباح الاثنين بعد تحديث الجدول</option>
+                            <option value="unauth">وصول غير مصرح به عالي الخطورة</option>
+                        </select>
+                    </div>
+
+                    <div class="bg-slate-900 p-3.5 rounded-xl border border-slate-700">
+                        <label class="font-bold text-white block mb-1.5">2. صنّف السطر 2 (s.omar: opened admin panel):</label>
+                        <select id="mon-q2" class="w-full bg-slate-950 border border-slate-600 rounded-lg p-2 text-rose-300">
+                            <option value="">اختر التصنيف...</option>
+                            <option value="unauth">غير مصرح به (Unauthorized) — الطالب لا يملك صلاحية لوحة الإدارة في المصفوفة</option>
+                            <option value="normal">نشاط طبيعي ومتوقع للطالب</option>
+                        </select>
+                    </div>
+
+                    <div class="bg-slate-900 p-3.5 rounded-xl border border-slate-700">
+                        <label class="font-bold text-white block mb-1.5">3. صنّف السطر 3 (club.chess: login at 02:40):</label>
+                        <select id="mon-q3" class="w-full bg-slate-950 border border-slate-600 rounded-lg p-2 text-amber-300">
+                            <option value="">اختر التصنيف...</option>
+                            <option value="decide">غير معتاد ويحتاج قراراً (Unusual / Decide) — وقت غير معتاد لحساب نادٍ خامل</option>
+                            <option value="ignore">يُتجاهل تماماً</option>
+                        </select>
+                    </div>
+
+                    <div class="bg-slate-900 p-3.5 rounded-xl border border-slate-700">
+                        <label class="font-bold text-white block mb-1.5">4. تفسير واحد لإنذار كاذب (False-positive explanation):</label>
+                        <select id="mon-q4" class="w-full bg-slate-950 border border-slate-600 rounded-lg p-2 text-emerald-300">
+                            <option value="">اختر التفسير...</option>
+                            <option value="fp">محاولات t.huda الفاشلة الثلاث ناتجة عن نسيان أو خطأ كتابي صباح الاثنين عند التحقق من الجدول الجديد</option>
+                            <option value="bad">دخول الطالب عمر للوحة الإدارة كان بالصدفة</option>
+                        </select>
+                    </div>
+
+                    <div class="bg-slate-900 p-3.5 rounded-xl border border-slate-700 md:col-span-2">
+                        <label class="font-bold text-white block mb-1.5">5. إجراء + مسؤول لنتيجة واحدة (Action + Owner for one finding):</label>
+                        <select id="mon-q5" class="w-full bg-slate-950 border border-slate-600 rounded-lg p-2 text-sky-300">
+                            <option value="">اختر الإجراء والمسؤول...</option>
+                            <option value="act">إزالة صلاحية لوحة الإدارة من s.omar فوراً وتصعيد الحادثة (المسؤول: مسؤول تقنية المعلومات IT Admin + التحقق من مدقق الأمن)</option>
+                            <option value="none">إرسال رسالة شكر لجميع المستخدمين</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="flex justify-end">
+                    <button onclick="validateMondayReport()" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs sm:text-sm transition">
+                        <i class="fa-solid fa-check ml-1"></i> التحقق من تقرير يوم الاثنين (+20 XP)
+                    </button>
+                </div>
+            </div>
+
+            <!-- Real-Life Scenario 2: The Termly Access Review (Slide 10) -->
+            <div class="bg-slateCard border border-slate-700 rounded-2xl p-6 shadow-xl space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <span class="text-xs font-bold text-orange-400">سيناريو واقعي 2 | REAL-LIFE SCENARIO 2 (Slide 10)</span>
+                        <h2 class="text-xl font-bold text-white">مراجعة الوصول الفصلية (The termly access review)</h2>
+                    </div>
+                    <span class="text-xs px-2.5 py-1 rounded bg-slate-800 text-slate-300 border border-slate-700 mono-ltr">Source A: System Export (15) · Source B: Dept List (12)</span>
+                </div>
+
+                <div class="bg-slate-950 border border-orange-500/40 rounded-xl p-4 text-xs sm:text-sm space-y-1">
+                    <strong class="text-orange-400 block">ماذا حدث؟ (WHAT HAPPENED):</strong>
+                    <p class="text-slate-200">في كل فصل دراسي، يؤكد رؤساء الأقسام من لا يزال بحاجة إلى الوصول. قائمة رئيس قسم العلوم (Source B) تضم <strong>12 اسماً</strong>، بينما يُظهر تصدير النظام (Source A) وجود <strong>15 حساباً نشطاً</strong> في مجموعة العلوم!</p>
+                    <p class="text-slate-400 text-xs ltr-inline">The Science head lists 12 people. The system shows 15 active accounts in the Science group.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+                    <div class="bg-slate-900 p-3.5 rounded-xl border border-slate-700">
+                        <label class="font-bold text-white block mb-1.5">1. أي ثلاثة حسابات تحتاج قراراً (Which 3 accounts need a decision)؟</label>
+                        <select id="rev-q1" class="w-full bg-slate-950 border border-slate-600 rounded-lg p-2 text-orange-300">
+                            <option value="">اختر...</option>
+                            <option value="three">الحسابات الثلاثة النشطة في النظام وغير الموجودة في قائمة رئيس قسم العلوم</option>
+                            <option value="all12">الحسابات الـ 12 المؤكدة من رئيس القسم</option>
+                        </select>
+                    </div>
+
+                    <div class="bg-slate-900 p-3.5 rounded-xl border border-slate-700">
+                        <label class="font-bold text-white block mb-1.5">2. إزالة فوراً أم تحقق أولاً (Remove now, or verify first)؟</label>
+                        <select id="rev-q2" class="w-full bg-slate-950 border border-slate-600 rounded-lg p-2 text-orange-300">
+                            <option value="">اختر...</option>
+                            <option value="verify">التحقق أولاً مع رئيس القسم والمالك (Verify first)؛ فقد يكون أحدهم معلماً زائراً أو حساب خدمة مشروعاً، وإن لم يكن مبرراً يُزال ويُعطّل</option>
+                            <option value="delete_blind">حذف الحسابات الثلاثة نهائياً دون سؤال أحد</option>
+                        </select>
+                    </div>
+
+                    <div class="bg-slate-900 p-3.5 rounded-xl border border-slate-700">
+                        <label class="font-bold text-white block mb-1.5">3. حدّ واحد لكل من المصدر أ والمصدر ب (One limit for A & B):</label>
+                        <select id="rev-q3" class="w-full bg-slate-950 border border-slate-600 rounded-lg p-2 text-orange-300">
+                            <option value="">اختر...</option>
+                            <option value="limits">المصدر أ لا يوضح سبب بقاء الحساب أو من وافق عليه؛ والمصدر ب قائمة بشرية قد تنسى المنضمين الجدد أو حسابات الخدمة</option>
+                            <option value="none">لا يوجد أي قصور في المصدرين</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="flex justify-end">
+                    <button onclick="validateTermlyReview()" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs sm:text-sm transition">
+                        <i class="fa-solid fa-check ml-1"></i> التحقق من المراجعة الفصلية (+20 XP)
+                    </button>
+                </div>
+            </div>
+
+            <!-- Quick Check: True or False (Slide 13) -->
+            <div class="bg-slateCard border border-slate-700 rounded-2xl p-6 shadow-xl space-y-4">
+                <div>
+                    <span class="text-xs font-bold text-sky-400">فحص سريع | QUICK CHECK: TRUE OR FALSE (Slide 13)</span>
+                    <h2 class="text-xl font-bold text-white">صح أم خطأ؟ (مع تصحيح العبارات الخاطئة)</h2>
+                </div>
+
+                <div class="space-y-3">
+                    <div class="bg-slate-900 border border-slate-700 rounded-xl p-4">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div>
+                                <p class="font-bold text-white text-sm">1. محاولة دخول فاشلة واحدة تثبت أن أحداً يهاجم الحساب.</p>
+                                <p class="text-xs text-slate-400 ltr-inline">One failed login proves someone is attacking the account.</p>
+                            </div>
+                            <div class="flex gap-2 shrink-0">
+                                <button onclick="checkQuickTF(1, false, this)" class="qtf1-btn px-4 py-2 rounded-lg bg-slate-800 border border-slate-600 text-xs font-bold text-emerald-400">T (صح)</button>
+                                <button onclick="checkQuickTF(1, true, this)" class="qtf1-btn px-4 py-2 rounded-lg bg-slate-800 border border-slate-600 text-xs font-bold text-rose-400">F (خطأ)</button>
+                            </div>
+                        </div>
+                        <p id="qtf-fb-1" class="hidden mt-2 text-xs bg-slate-950 p-2.5 rounded-lg border border-slate-800 text-slate-200"></p>
+                    </div>
+
+                    <div class="bg-slate-900 border border-slate-700 rounded-xl p-4">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div>
+                                <p class="font-bold text-white text-sm">2. السجل يُسجّل الحسابات والإجراءات، لا الأشخاص ولا الدوافع.</p>
+                                <p class="text-xs text-slate-400 ltr-inline">A log records accounts and actions, not people or reasons.</p>
+                            </div>
+                            <div class="flex gap-2 shrink-0">
+                                <button onclick="checkQuickTF(2, true, this)" class="qtf2-btn px-4 py-2 rounded-lg bg-slate-800 border border-slate-600 text-xs font-bold text-emerald-400">T (صح)</button>
+                                <button onclick="checkQuickTF(2, false, this)" class="qtf2-btn px-4 py-2 rounded-lg bg-slate-800 border border-slate-600 text-xs font-bold text-rose-400">F (خطأ)</button>
+                            </div>
+                        </div>
+                        <p id="qtf-fb-2" class="hidden mt-2 text-xs bg-slate-950 p-2.5 rounded-lg border border-slate-800 text-slate-200"></p>
+                    </div>
+
+                    <div class="bg-slate-900 border border-slate-700 rounded-xl p-4">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div>
+                                <p class="font-bold text-white text-sm">3. يمكن إغلاق النتيجة قبل التحقق من تغيير الوصول.</p>
+                                <p class="text-xs text-slate-400 ltr-inline">A finding can be closed before the change is verified.</p>
+                            </div>
+                            <div class="flex gap-2 shrink-0">
+                                <button onclick="checkQuickTF(3, false, this)" class="qtf3-btn px-4 py-2 rounded-lg bg-slate-800 border border-slate-600 text-xs font-bold text-emerald-400">T (صح)</button>
+                                <button onclick="checkQuickTF(3, true, this)" class="qtf3-btn px-4 py-2 rounded-lg bg-slate-800 border border-slate-600 text-xs font-bold text-rose-400">F (خطأ)</button>
+                            </div>
+                        </div>
+                        <p id="qtf-fb-3" class="hidden mt-2 text-xs bg-slate-950 p-2.5 rounded-lg border border-slate-800 text-slate-200"></p>
+                    </div>
+                </div>
+
+                <div class="mt-6 flex justify-between">
+                    <button onclick="switchStation(2)" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm font-semibold transition">
+                        <i class="fa-solid fa-arrow-right ml-1"></i> السابق
+                    </button>
+                    <button onclick="switchStation(4)" class="px-6 py-2.5 rounded-xl bg-orange-500 hover:bg-orange-400 text-slate-950 font-bold text-sm flex items-center gap-2 transition">
+                        <span>الانتقال إلى التطبيق العملي وتصميم المراجعة</span>
+                        <i class="fa-solid fa-arrow-left"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- STATION 4: HANDS-ON ACTIVITIES (Slides 11 & 12) -->
+        <!-- ===================================================================== -->
+        <section id="station-4" class="station-section hidden space-y-6">
+            <!-- Activity 1: Review the Lab-Booking Log (Slide 11) -->
+            <div class="bg-slateCard border border-orange-500/40 rounded-2xl p-6 shadow-xl space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <span class="text-xs font-bold text-orange-400">النشاط العملي 1 (5 دقائق) | HANDS-ON ACTIVITY: REVIEW THE LAB-BOOKING LOG (Slide 11)</span>
+                        <h2 class="text-xl font-bold text-white">مراجعة سجل حجز المختبرات (Lab Booking Log Investigation)</h2>
+                    </div>
+                    <span class="text-xs px-2.5 py-1 rounded bg-slate-800 text-slate-300 border border-slate-700 mono-ltr">Source A: Log 14 Oct · Source B: Leavers List</span>
+                </div>
+
+                <!-- Supplied Evidence Box -->
+                <div class="bg-slate-950 border border-rose-500/40 rounded-xl p-4 mono-ltr text-xs sm:text-sm space-y-1.5">
+                    <div class="text-amber-400 font-bold mb-1">SUPPLIED EVIDENCE (14 OCT, 06:10–06:15):</div>
+                    <div class="text-slate-200">1. 06:10 &nbsp; lab.tech2 &nbsp; 5 failed logins (خمس محاولات دخول فاشلة)</div>
+                    <div class="text-amber-300">2. 06:12 &nbsp; lab.tech2 &nbsp; login succeeded (نجح الدخول)</div>
+                    <div class="text-rose-400">3. 06:15 &nbsp; lab.tech2 &nbsp; cancelled 8 bookings (ألغى 8 حجوزات مختبرات!)</div>
+                    <div class="text-rose-400 font-bold">4. Source B: lab.tech2's owner left in August (صاحب الحساب غادر المدرسة في أغسطس!)</div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
+                    <div class="bg-slate-900 p-3.5 rounded-xl border border-slate-700">
+                        <label class="font-bold text-emerald-400 block mb-1.5">1. ما المعلومة المرصودة (Observed)؟</label>
+                        <select id="lablog-q1" class="w-full bg-slate-950 border border-slate-600 rounded-lg p-2 text-white">
+                            <option value="">اختر...</option>
+                            <option value="obs">حساب lab.tech2 سجّل 5 محاولات فاشلة ثم نجح وألغى 8 حجوزات الساعة 06:15، ومالكه غادر في أغسطس</option>
+                            <option value="guess">أن الموظف السابق يريد الانتقام من المدرسة</option>
+                        </select>
+                    </div>
+
+                    <div class="bg-slate-900 p-3.5 rounded-xl border border-slate-700">
+                        <label class="font-bold text-amber-400 block mb-1.5">2. ما الاستنتاج (Inferred) وما المجهول (Unknown)؟</label>
+                        <select id="lablog-q2" class="w-full bg-slate-950 border border-slate-600 rounded-lg p-2 text-white">
+                            <option value="">اختر...</option>
+                            <option value="inf_unk">المستنتج: استخدام غير مصرح به لحساب مغادر لم يُعطّل؛ المجهول: من الشخص الفعلي الذي استخدم الحساب ولماذا</option>
+                            <option value="none">كل شيء معروف ومؤكد في السجل</option>
+                        </select>
+                    </div>
+
+                    <div class="bg-slate-900 p-3.5 rounded-xl border border-slate-700">
+                        <label class="font-bold text-sky-400 block mb-1.5">3. الربط بدورة حياة الحساب + مستوى الثقة:</label>
+                        <select id="lablog-q3" class="w-full bg-slate-950 border border-slate-600 rounded-lg p-2 text-white">
+                            <option value="">اختر...</option>
+                            <option value="leaver_high">فشل ضابط المغادر (Leaver) في أغسطس؛ مستوى الثقة عالٍ (HIGH) لتطابق السجل مع قائمة المغادرين</option>
+                            <option value="joiner_low">حساب منضم جديد، مستوى الثقة منخفض</option>
+                        </select>
+                    </div>
+
+                    <div class="bg-slate-900 p-3.5 rounded-xl border border-slate-700">
+                        <label class="font-bold text-purple-400 block mb-1.5">4. تفسير واحد لإنذار كاذب محتمل (False-positive):</label>
+                        <select id="lablog-q4" class="w-full bg-slate-950 border border-slate-600 rounded-lg p-2 text-white">
+                            <option value="">اختر...</option>
+                            <option value="fp">استخدام فني بديل للحساب القديم بإذن غير موثق لإلغاء حجوزات صيانة طارئة</option>
+                            <option value="bad">انقطاع التيار الكهربائي</option>
+                        </select>
+                    </div>
+
+                    <div class="bg-slate-900 p-3.5 rounded-xl border border-slate-700 md:col-span-2">
+                        <label class="font-bold text-rose-400 block mb-1.5">5. الإجراء، المسؤول، واختبار الإغلاق (Action, Owner, Closure Test):</label>
+                        <select id="lablog-q5" class="w-full bg-slate-950 border border-slate-600 rounded-lg p-2 text-white">
+                            <option value="">اختر خطة الإغلاق...</option>
+                            <option value="close">تعطيل lab.tech2 فوراً واستعادة الحجوزات (المسؤول: IT Admin)، واختبار الإغلاق: محاولة دخول تجريبية تُنتج DENY وتدقيق مستقل</option>
+                            <option value="wait">الانتظار حتى نهاية الفصل الدراسي لمراجعة الحساب</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="flex justify-end">
+                    <button onclick="validateLabBookingReview()" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs sm:text-sm transition">
+                        <i class="fa-solid fa-check ml-1"></i> اعتماد تحليل سجل المختبرات (+25 XP)
+                    </button>
+                </div>
+            </div>
+
+            <!-- Activity 2: Design the Periodic Access Review (Slide 12) -->
+            <div class="bg-slateCard border border-sky-500/40 rounded-2xl p-6 shadow-xl space-y-5">
+                <div>
+                    <span class="text-xs font-bold text-sky-400">النشاط العملي 2 (25 دقيقة) | ACTIVITY 2: DESIGN THE PERIODIC ACCESS REVIEW (Slide 12)</span>
+                    <h2 class="text-xl font-bold text-white">تصميم خطة مراجعة الوصول الدورية للمدرسة (Periodic Access Review Policy)</h2>
+                    <p class="text-xs sm:text-sm text-slate-400 mt-1">بناءً على ملخص تقنية المعلومات بالمدرسة (المجموعات: <span class="mono-ltr">Teachers, Office, Clubs, Admins</span>، قائمة المغادرين شهرية، السجلات تُحفظ 90 يوماً)، صمّم ضوابط المراجعة:</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 text-xs">
+                    <div class="bg-slate-900 p-4 rounded-xl border border-slate-700 space-y-1.5">
+                        <label class="font-bold text-sky-400 block">1. وتيرة المراجعة للمجموعات العامة (Cadence):</label>
+                        <select id="pol-cadence" class="w-full bg-slate-950 border border-slate-600 rounded-lg p-2 text-white">
+                            <option value="">اختر الوتيرة...</option>
+                            <option value="termly">فصلية (Termly) للمعلمين والإدارة والأندية + مطابقة شهرية مع قائمة المغادرين</option>
+                            <option value="decade">مرة كل 5 سنوات</option>
+                        </select>
+                    </div>
+
+                    <div class="bg-slate-900 p-4 rounded-xl border border-slate-700 space-y-1.5">
+                        <label class="font-bold text-amber-400 block">2. من يعتمد كل مجموعة (Recertification Owners)؟</label>
+                        <select id="pol-owners" class="w-full bg-slate-950 border border-slate-600 rounded-lg p-2 text-white">
+                            <option value="">اختر المعتمدين...</option>
+                            <option value="owners">رؤساء الأقسام للمعلمين، مدير الإدارة للموظفين، رائد النشاط للأندية، ومدير المدرسة/الأمن للمسؤولين</option>
+                            <option value="self">كل مستخدم يعتمد لنفسه</option>
+                        </select>
+                    </div>
+
+                    <div class="bg-slate-900 p-4 rounded-xl border border-slate-700 space-y-1.5">
+                        <label class="font-bold text-rose-400 block">3. هل نراجع حسابات المسؤولين (Admins) بوتيرة أسرع؟</label>
+                        <select id="pol-admins" class="w-full bg-slate-950 border border-slate-600 rounded-lg p-2 text-white">
+                            <option value="">اختر القرار...</option>
+                            <option value="monthly">نعم، شهرياً (Monthly) لأنهم يملكون صلاحية تغيير وصول الجميع (أعلى خطورة)</option>
+                            <option value="no">لا، نراجعهم أقل من الطلاب</option>
+                        </select>
+                    </div>
+
+                    <div class="bg-slate-900 p-4 rounded-xl border border-slate-700 space-y-1.5">
+                        <label class="font-bold text-emerald-400 block">4. ما الدليل المحفوظ؟ ولكم مدة (Evidence & Retention)؟</label>
+                        <select id="pol-evidence" class="w-full bg-slate-950 border border-slate-600 rounded-lg p-2 text-white">
+                            <option value="">اختر الدليل والمدة...</option>
+                            <option value="ev">سجل اعتماد المراجعين، التغييرات المنفذة، واختبارات الإغلاق لمدة دورة تدقيق كاملة (سنة دراسية / 90+ يوماً)</option>
+                            <option value="none">لا نحفظ أي دليل بعد انتهاء المراجعة</option>
+                        </select>
+                    </div>
+
+                    <div class="bg-slate-900 p-4 rounded-xl border border-slate-700 space-y-1.5 md:col-span-2">
+                        <label class="font-bold text-purple-400 block">5. قاعدة حماية الخصوصية (Privacy Rule in Access Review):</label>
+                        <select id="pol-privacy" class="w-full bg-slate-950 border border-slate-600 rounded-lg p-2 text-white">
+                            <option value="">اختر قاعدة الخصوصية...</option>
+                            <option value="priv">جمع الحد الأدنى فقط (الحساب، الدور، والمبرر الوظيفي)، وعدم جمع كلمات المرور أو الرموز أو البيانات الشخصية الحساسة</option>
+                            <option value="all_data">إرفاق السجل الطبي والعائلي وكلمات المرور في تقرير المراجعة</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+                    <button onclick="switchStation(3)" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm font-semibold">
+                        <i class="fa-solid fa-arrow-right ml-1"></i> السابق
+                    </button>
+                    <button onclick="validateAccessReviewDesign()" class="px-6 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-sm flex items-center gap-2 shadow-lg shadow-sky-500/20">
+                        <span>اعتماد خطة المراجعة والانتقال للفحص النهائي</span>
+                        <i class="fa-solid fa-arrow-left"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- STATION 5: FINAL CHECK, SUMMARY, EXIT TICKET & CERTIFICATE (Slides 14, 16) -->
+        <!-- ===================================================================== -->
+        <section id="station-5" class="station-section hidden space-y-6">
+            <!-- Final Check: 5 Questions (Slide 14) -->
+            <div class="bg-slateCard border border-slate-700 rounded-2xl p-6 shadow-xl space-y-4">
+                <div>
+                    <span class="text-xs font-bold text-sky-400">الفحص النهائي | FINAL CHECK: SHOW WHAT YOU CAN DO (Slide 14)</span>
+                    <h2 class="text-xl font-bold text-white">أجب عن الأسئلة الخمسة للتحقق من إتقان مهارات الدرس</h2>
+                </div>
+
+                <div class="space-y-3">
+                    <div class="bg-slate-900 border border-slate-700 rounded-xl p-4">
+                        <p class="font-bold text-white text-sm">1. لماذا تُعدّ محاولة دخول فاشلة واحدة دليلاً لا إثباتاً لهجوم؟ (Why is one failed login evidence, but not proof of an attack?)</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-2 text-xs">
+                            <button onclick="answerFinal5(1, true, this)" class="f5-1 text-right p-2.5 rounded-lg bg-slate-950 border border-slate-700 hover:bg-slate-800">أ. لأنها تسجل وقوع حدث فشل فقط، وغالباً ما يكون سببه خطأ كتابي (Typo) من المستخدم الحقيقي دون نية هجوم.</button>
+                            <button onclick="answerFinal5(1, false, this)" class="f5-1 text-right p-2.5 rounded-lg bg-slate-950 border border-slate-700 hover:bg-slate-800">ب. لأن السجلات لا تسجل أوقات محاولات الدخول الفاشلة.</button>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-900 border border-slate-700 rounded-xl p-4">
+                        <p class="font-bold text-white text-sm">2. ما الفرق بين النشاط غير المعتاد (Unusual) والنشاط غير المصرح به (Unauthorized)؟</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-2 text-xs">
+                            <button onclick="answerFinal5(2, false, this)" class="f5-2 text-right p-2.5 rounded-lg bg-slate-950 border border-slate-700 hover:bg-slate-800">أ. لا فرق بينهما؛ كلاهما يعني اختراق الخادم.</button>
+                            <button onclick="answerFinal5(2, true, this)" class="f5-2 text-right p-2.5 rounded-lg bg-slate-950 border border-slate-700 hover:bg-slate-800">ب. غير المعتاد: يختلف عن خط الأساس في الوقت أو المكان أو الحجم (سؤال للتحقق)؛ غير المصرح به: وصول تمنعه مصفوفة الصلاحيات لهذا الدور.</button>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-900 border border-slate-700 rounded-xl p-4">
+                        <p class="font-bold text-white text-sm">3. من سجل البداية (02:40 club.chess logged in): حدد معلومة مرصودة، واستنتاجاً، وأمراً غير معروف:</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-2 text-xs">
+                            <button onclick="answerFinal5(3, true, this)" class="f5-3 text-right p-2.5 rounded-lg bg-slate-950 border border-slate-700 hover:bg-slate-800">أ. المرصود: دخول الحساب 02:40؛ الاستنتاج: استخدام حساب منسي؛ غير المعروف: من الشخص الفعلي ولماذا دخل.</button>
+                            <button onclick="answerFinal5(3, false, this)" class="f5-3 text-right p-2.5 rounded-lg bg-slate-950 border border-slate-700 hover:bg-slate-800">ب. المرصود: اسم الطالب المخترق ودوافعه الكاملة.</button>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-900 border border-slate-700 rounded-xl p-4">
+                        <p class="font-bold text-white text-sm">4. ماذا يجب أن تتضمن النتيجة (Finding) قبل إغلاقها؟ (What must a finding include before it can be closed?)</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-2 text-xs">
+                            <button onclick="answerFinal5(4, true, this)" class="f5-4 text-right p-2.5 rounded-lg bg-slate-950 border border-slate-700 hover:bg-slate-800">أ. مسؤولاً محدداً، وموعداً للإنجاز، واختبار إغلاق (Closure Test) يثبت أن التغيير تم فعلاً.</button>
+                            <button onclick="answerFinal5(4, false, this)" class="f5-4 text-right p-2.5 rounded-lg bg-slate-950 border border-slate-700 hover:bg-slate-800">ب. الاكتفاء بكتابة عبارة "تم الاطلاع" دون تنفيذ أي إجراء.</button>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-900 border border-slate-700 rounded-xl p-4">
+                        <p class="font-bold text-white text-sm">5. لماذا تتجنب مراجعة الوصول البيانات الشخصية الزائدة؟ (Why should an access review avoid extra personal data?)</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-2 text-xs">
+                            <button onclick="answerFinal5(5, true, this)" class="f5-5 text-right p-2.5 rounded-lg bg-slate-950 border border-slate-700 hover:bg-slate-800">أ. لحماية خصوصية الأفراد وتقليل أثر تسرب التقارير، لأن التحقق من الصلاحية يحتاج الدور والمهمة فقط.</button>
+                            <button onclick="answerFinal5(5, false, this)" class="f5-5 text-right p-2.5 rounded-lg bg-slate-950 border border-slate-700 hover:bg-slate-800">ب. لأن جداول البيانات لا تقبل النصوص الطويلة.</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Summary of 4 Skills + Exit Ticket (Slide 16) -->
+            <div class="bg-gradient-to-l from-slate-800 to-sky-950/40 border-2 border-sky-500/40 rounded-2xl p-6 shadow-xl space-y-5">
+                <div>
+                    <span class="px-2.5 py-1 rounded bg-sky-500 text-slate-950 font-bold text-xs">الخلاصة وبطاقة الخروج | SUMMARY & EXIT TICKET (Slide 16)</span>
+                    <h2 class="text-xl font-bold text-white mt-2">أربع مهارات تأخذها معك من الدرس:</h2>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+                    <div class="bg-slate-900/90 p-3.5 rounded-xl border border-slate-700">
+                        <span class="text-sky-400 font-bold block mb-1">1. قراءة حدث السجل</span>
+                        <p class="text-slate-300">اقرأ حدث السجل: الوقت، الحساب، المورد، الإجراء، النتيجة.</p>
+                    </div>
+                    <div class="bg-slate-900/90 p-3.5 rounded-xl border border-slate-700">
+                        <span class="text-orange-400 font-bold block mb-1">2. المقارنة بخط الأساس</span>
+                        <p class="text-slate-300">قارن بخط الأساس (Baseline) قبل وصف الحدث بالمريب.</p>
+                    </div>
+                    <div class="bg-slate-900/90 p-3.5 rounded-xl border border-slate-700">
+                        <span class="text-purple-400 font-bold block mb-1">3. فصل الدليل والثقة</span>
+                        <p class="text-slate-300">افصل بين المرصود والاستنتاج ومستوى الثقة مع ذكر السبب.</p>
+                    </div>
+                    <div class="bg-slate-900/90 p-3.5 rounded-xl border border-slate-700">
+                        <span class="text-emerald-400 font-bold block mb-1">4. المسؤولية والإغلاق</span>
+                        <p class="text-slate-300">أعطِ كل نتيجة مسؤولاً وموعداً واختبار إغلاق موثق.</p>
+                    </div>
+                </div>
+
+                <!-- Exit Ticket Input -->
+                <div class="bg-slate-950/80 border border-slate-700 rounded-xl p-4 space-y-2">
+                    <label for="exit-ticket-29" class="block text-sm font-bold text-amber-400">
+                        بطاقة الخروج (Exit Ticket): اكتب نتيجة واحدة، وأقوى دليل عليها، والمسؤول عن الإجراء، واختبار الإغلاق:
+                        <span class="block text-xs text-slate-400 font-normal ltr-inline">One finding + its strongest evidence + the action owner + the closure test.</span>
+                    </label>
+                    <textarea id="exit-ticket-29" rows="2" placeholder="مثال: النتيجة: حساب lab.tech2 لا يزال نشطاً وألغى 8 حجوزات؛ الدليل: سجل الدخول 14 أكتوبر + قائمة المغادرين في أغسطس؛ المسؤول: مسؤول تقنية المعلومات (IT Admin)؛ اختبار الإغلاق: تعطيل الحساب ومحاولة تسجيل الدخول للتأكد من رفضها (DENY)..." class="w-full bg-slate-900 border border-slate-600 rounded-xl p-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-400"></textarea>
+                </div>
+
+                <div class="flex justify-end">
+                    <button onclick="issueLabCertificate()" class="px-6 py-3 rounded-xl bg-gradient-to-l from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-slate-950 font-bold text-sm flex items-center gap-2 shadow-lg shadow-amber-500/25 transition">
+                        <i class="fa-solid fa-award text-lg"></i>
+                        <span>إصدار شهادة إتمام المختبر</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 border-t border-slate-800 py-5 px-4 text-center text-xs text-slate-400">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+            <p>
+                منهج الأمن السيبراني (الوحدة 3 - الحصة 9 / الدرس 29) · <strong class="text-slate-200">أكاديمية طويق | ثانوية الموهوبين التقنية بصبيا</strong>
+            </p>
+            <p>
+                إشراف وتطوير: <strong class="text-sky-400">الأستاذ عماد جبلي</strong> · <a href="https://emadjabali.com" target="_blank" class="text-amber-400 hover:underline mono-ltr">emadjabali.com</a>
+            </p>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- LESSON GLOSSARY MODAL (All 11 Key Terms from Slide 15 + Search) -->
+    <!-- ===================================================================== -->
+    <div id="glossary-modal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-4xl w-full max-h-[85vh] flex flex-col shadow-2xl">
+            <div class="p-5 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-book-bookmark text-amber-400 text-lg"></i>
+                    <h3 class="text-lg font-bold text-white">قاموس مصطلحات الدرس (11 مصطلحاً) | Key Terms (Slide 15)</h3>
+                </div>
+                <div class="flex items-center gap-2">
+                    <input type="text" id="glossary-search" oninput="filterGlossary()" placeholder="ابحث عن مصطلح..." class="bg-slate-950 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-white focus:outline-none focus:border-sky-400">
+                    <button onclick="toggleGlossary(false)" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="p-5 overflow-y-auto">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-right border-collapse text-xs sm:text-sm">
+                        <thead>
+                            <tr class="bg-slate-800 text-sky-400 border-b border-slate-700">
+                                <th class="p-3">المصطلح بالعربية</th>
+                                <th class="p-3 text-left ltr-inline">English Term</th>
+                                <th class="p-3 text-left ltr-inline">Simple English Definition</th>
+                            </tr>
+                        </thead>
+                        <tbody id="glossary-tbody" class="divide-y divide-slate-800 text-slate-200">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- COMPLETION CERTIFICATE MODAL -->
+    <!-- ===================================================================== -->
+    <div id="certificate-modal" class="fixed inset-0 z-50 hidden bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="bg-gradient-to-br from-slate-900 via-[#0F172A] to-sky-950 border-2 border-amber-500/60 rounded-3xl max-w-2xl w-full p-6 sm:p-10 text-center shadow-2xl relative overflow-hidden">
+            <div class="w-20 h-20 mx-auto rounded-2xl bg-gradient-to-br from-amber-400 to-orange-600 flex items-center justify-center shadow-xl shadow-amber-500/30 mb-4">
+                <i class="fa-solid fa-file-waveform text-slate-950 text-4xl"></i>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-sky-500/20 text-sky-300 border border-sky-500/30 text-xs font-bold">
+                شهادة إنجاز مختبر الأمن السيبراني | CYBERSECURITY LAB CERTIFICATE
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-white mt-3">محلل سجلات الوصول والمراجعة الدورية</h2>
+            <p class="text-slate-300 text-sm mt-2">تُمنح هذه الشهادة الرقمية للطالب المبدع:</p>
+
+            <div class="my-5 py-4 px-6 rounded-2xl bg-slate-950/80 border border-slate-700">
+                <p id="cert-name" class="text-xl sm:text-2xl font-bold text-amber-400">طالب الأمن السيبراني</p>
+                <div class="flex flex-wrap items-center justify-center gap-3 mt-2 text-xs sm:text-sm text-slate-300">
+                    <span>الشعبة: <strong id="cert-section" class="text-sky-400">1-1</strong></span>
+                    <span>•</span>
+                    <span>نسبة الإنجاز: <strong id="cert-progress" class="text-emerald-400 mono-ltr">100%</strong></span>
+                    <span>•</span>
+                    <span>مجموع النقاط: <strong id="cert-xp" class="text-amber-400 mono-ltr">250 XP</strong></span>
+                    <span>•</span>
+                    <span>التاريخ: <strong id="cert-date" class="text-slate-200 mono-ltr"></strong></span>
+                </div>
+            </div>
+
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-lg mx-auto">
+                لإتمامه بنجاح محطات المختبر التفاعلي للدرس 29 <strong>(Unit 3 Class 9: Logging and Periodic Access Review)</strong> وتفسير سجلات الوصول وتصميم خطة المراجعة الدورية.
+            </p>
+
+            <div class="mt-6 pt-5 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400">
+                <span>ثانوية الموهوبين التقنية بصبيا | أكاديمية طويق</span>
+                <span>إشراف المعلم: <strong class="text-sky-400">الأستاذ عماد جبلي</strong> (<span class="mono-ltr">emadjabali.com</span>)</span>
+            </div>
+
+            <div class="mt-6 flex items-center justify-center gap-3 no-print">
+                <button onclick="window.print()" class="px-5 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-sm flex items-center gap-2 transition">
+                    <i class="fa-solid fa-print"></i>
+                    <span>طباعة / حفظ الشهادة PDF</span>
+                </button>
+                <button onclick="closeCertificate()" class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-sm transition">
+                    إغلاق
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- JAVASCRIPT INTERACTIVE ENGINE -->
+    <!-- ===================================================================== -->
+    <script>
+        const state = {
+            xp: 0,
+            progress: 5,
+            awarded: new Set(),
+            hookLineCorrect: false
+        };
+
+        // All 11 Key Terms from Slide 15
+        const glossaryTerms = [
+            { ar: 'سجل', en: 'log', def: 'A record of events: time, account, action, result.' },
+            { ar: 'حدث مصادقة', en: 'authentication event', def: 'A login attempt and its result.' },
+            { ar: 'حدث وصول', en: 'access event', def: 'A resource used after login.' },
+            { ar: 'خط الأساس', en: 'baseline', def: 'What normal activity looks like.' },
+            { ar: 'حدث غير معتاد', en: 'anomaly', def: 'Something different from the baseline.' },
+            { ar: 'إنذار كاذب', en: 'false positive', def: 'An alert that turns out to be normal.' },
+            { ar: 'نتيجة المراجعة', en: 'finding', def: 'A recorded issue with its evidence.' },
+            { ar: 'مراجعة الوصول', en: 'access review', def: 'A regular check that access is still needed.' },
+            { ar: 'إعادة الاعتماد', en: 'recertification', def: 'Owner confirms access is still needed.' },
+            { ar: 'وتيرة المراجعة', en: 'cadence', def: 'How often the review is repeated.' },
+            { ar: 'إغلاق النتيجة', en: 'closure', def: 'Proof the follow-up action was done.' }
+        ];
+
+        window.onload = function() {
+            loadStudentInfo();
+            renderGlossary(glossaryTerms);
+            runLogAnalyzer();
+        };
+
+        function showToast(msg, type = 'success') {
+            const box = document.getElementById('toast-box');
+            const icon = document.getElementById('toast-icon');
+            document.getElementById('toast-msg').textContent = msg;
+            icon.className = type === 'error'
+                ? 'fa-solid fa-circle-xmark text-rose-400 text-xl'
+                : 'fa-solid fa-circle-check text-emerald-400 text-xl';
+            box.classList.remove('translate-y-24', 'opacity-0');
+            setTimeout(() => box.classList.add('translate-y-24', 'opacity-0'), 3200);
+        }
+
+        function awardXP(key, xpVal, progVal) {
+            if (!state.awarded.has(key)) {
+                state.awarded.add(key);
+                state.xp += xpVal;
+                state.progress = Math.min(100, state.progress + progVal);
+                document.getElementById('xp-display').textContent = state.xp;
+                document.getElementById('progress-bar').style.width = state.progress + '%';
+                document.getElementById('progress-text').textContent = state.progress + '%';
+            }
+        }
+
+        function saveStudentInfo() {
+            try {
+                localStorage.setItem('cyber29_name', document.getElementById('student-name').value);
+                localStorage.setItem('cyber29_sec', document.getElementById('student-section').value);
+            } catch (e) {}
+        }
+
+        function loadStudentInfo() {
+            try {
+                const n = localStorage.getItem('cyber29_name');
+                const s = localStorage.getItem('cyber29_sec');
+                if (n) document.getElementById('student-name').value = n;
+                if (s) document.getElementById('student-section').value = s;
+            } catch (e) {}
+        }
+
+        function switchStation(num) {
+            document.querySelectorAll('.station-section').forEach(el => el.classList.add('hidden'));
+            document.getElementById('station-' + num).classList.remove('hidden');
+
+            document.querySelectorAll('.nav-tab').forEach(btn => {
+                btn.classList.remove('bg-sky-500', 'text-slate-950', 'shadow-md');
+                btn.classList.add('bg-slate-800', 'text-slate-300');
+            });
+            const active = document.getElementById('tab-' + num);
+            active.classList.remove('bg-slate-800', 'text-slate-300');
+            active.classList.add('bg-sky-500', 'text-slate-950', 'shadow-md');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Glossary Modal
+        function toggleGlossary(show) {
+            const modal = document.getElementById('glossary-modal');
+            if (show) modal.classList.remove('hidden');
+            else modal.classList.add('hidden');
+        }
+
+        function renderGlossary(list) {
+            const tbody = document.getElementById('glossary-tbody');
+            tbody.innerHTML = list.map(t => `
+                <tr class="hover:bg-slate-800/50">
+                    <td class="p-3 font-bold text-amber-400">${t.ar}</td>
+                    <td class="p-3 text-left mono-ltr font-semibold text-sky-400">${t.en}</td>
+                    <td class="p-3 text-left ltr-inline text-slate-300">${t.def}</td>
+                </tr>
+            `).join('');
+        }
+
+        function filterGlossary() {
+            const q = document.getElementById('glossary-search').value.toLowerCase();
+            const filtered = glossaryTerms.filter(t =>
+                t.ar.includes(q) || t.en.toLowerCase().includes(q) || t.def.toLowerCase().includes(q)
+            );
+            renderGlossary(filtered);
+        }
+
+        // Station 1: Review & Hook
+        function revealReview(cardEl, idx) {
+            const ans = cardEl.querySelector('.review-ans');
+            if (ans.classList.contains('hidden')) {
+                ans.classList.remove('hidden');
+                awardXP('rev29_' + idx, 5, 2);
+            }
+        }
+
+        function selectHookLine(lineNum, isCorrect, btn) {
+            document.querySelectorAll('.hook-line-btn').forEach(b => b.classList.remove('border-emerald-500', 'bg-emerald-950/40', 'border-rose-500', 'bg-rose-950/40'));
+            if (isCorrect) {
+                btn.classList.add('border-emerald-500', 'bg-emerald-950/40');
+                state.hookLineCorrect = true;
+                awardXP('hook29_line', 10, 4);
+                showToast('اختيار دقيق! دخول club.chess الساعة 02:40 فجراً خارج السياق المعتاد.');
+            } else {
+                btn.classList.add('border-rose-500', 'bg-rose-950/40');
+                showToast('قارن التوقيت والسياق: 07:58/07:59 وقت الدوام الصباحي المعتاد، أما 02:40 فجراً لحساب نادٍ فهو غير معتاد!', 'error');
+            }
+        }
+
+        function revealHookModel() {
+            const pred = document.getElementById('hook-prediction').value.trim();
+            if (!state.hookLineCorrect || pred.length < 4) {
+                showToast('اختر السطر المثير للقلق (02:40) واكتب تحليلك في مربع النص أولاً.', 'error');
+                return;
+            }
+            document.getElementById('hook-model-box').classList.remove('hidden');
+            const badge = document.getElementById('hook-badge');
+            badge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30';
+            badge.innerHTML = '<i class="fa-solid fa-check ml-1"></i> تم التحليل (+20 XP)';
+            awardXP('hook29_model', 20, 6);
+            showToast('أحسنت! تم كشف التحليل النموذجي لسجل الدخول.');
+        }
+
+        // Station 2: Flip Cards & Live Log Analyzer
+        function flipCard(el, id) {
+            el.classList.toggle('flipped');
+            awardXP('flip29_' + id, 10, 3);
+        }
+
+        function runLogAnalyzer() {
+            const acc = document.getElementById('sim-account').value;
+            const time = document.getElementById('sim-time').value;
+            const action = document.getElementById('sim-action').value;
+            const matrix = document.getElementById('sim-matrix').value;
+
+            const classBadge = document.getElementById('sim-class-badge');
+            const confBadge = document.getElementById('sim-conf-badge');
+            const obsEl = document.getElementById('out-observed');
+            const infEl = document.getElementById('out-inferred');
+            const unkEl = document.getElementById('out-unknown');
+            const actBox = document.getElementById('out-action-box');
+
+            if (matrix === 'denied' || action === 'open_admin' && acc === 'student_active') {
+                classBadge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-rose-500/20 text-rose-400 border border-rose-500/40 mono-ltr';
+                classBadge.textContent = 'UNAUTHORIZED · غير مصرح به';
+                confBadge.textContent = 'CONFIDENCE: HIGH (مقارنة بالمصفوفة)';
+                obsEl.textContent = `الحساب (${acc}) نفّذ إجراءً غير مدرج لدوره في مصفوفة الصلاحيات (${time === 'odd_hours' ? '02:40' : '07:59'}).`;
+                infEl.textContent = 'وجود ثغرة في إعداد الصلاحيات (صلاحية زائدة) أو استغلال حساب للوصول لموارد محظورة.';
+                unkEl.textContent = 'كيف حصل الحساب على الصلاحية، وهل تم تعديل أو نسخ أي بيانات حساسة.';
+                actBox.className = 'p-4 rounded-xl bg-rose-950/50 border border-rose-500/40 text-xs sm:text-sm text-rose-100 leading-relaxed';
+                actBox.innerHTML = '<strong class="text-rose-400 block mb-1"><i class="fa-solid fa-triangle-exclamation ml-1"></i> الإجراء المتناسب (Proportional Action):</strong> إزالة الصلاحية غير المصرح بها فوراً، تصعيد النتيجة لمسؤول تقنية المعلومات، وتوثيق اختبار الإغلاق (<span class="mono-ltr">DENY</span>) قبل إغلاق النتيجة.';
+            } else if (acc === 'leaver_tech' || acc === 'club_dormant' || action === 'cancel_bookings' || time === 'odd_hours') {
+                classBadge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-amber-500/20 text-amber-400 border border-amber-500/40 mono-ltr';
+                classBadge.textContent = 'UNUSUAL / ANOMALY · غير معتاد';
+                confBadge.textContent = acc === 'leaver_tech' ? 'CONFIDENCE: HIGH (قائمة المغادرين)' : 'CONFIDENCE: MEDIUM (يحتاج تحقق)';
+                obsEl.textContent = `نشاط غير معتاد للحساب (${acc}) في توقيت (${time === 'odd_hours' ? '02:40 فجراً' : '06:15 صباحاً'}) مع إجراء (${action}).`;
+                infEl.textContent = acc === 'leaver_tech'
+                    ? 'استخدام حساب موظف مغادر لم يُعطّل في موعده لإجراء تغييرات غير مشروعة.'
+                    : 'احتمال استخدام حساب منسي أو نشاط خارج خط الأساس المعتاد.';
+                unkEl.textContent = 'الشخص الحقيقي الذي جلس خلف الجهاز ودوافعه الفعلية.';
+                actBox.className = 'p-4 rounded-xl bg-amber-950/50 border border-amber-500/40 text-xs sm:text-sm text-amber-100 leading-relaxed';
+                actBox.innerHTML = '<strong class="text-amber-400 block mb-1"><i class="fa-solid fa-magnifying-glass ml-1"></i> الإجراء المتناسب (Investigate & Contain):</strong> تواصل مع مالك الحساب/القسم، عطّل الحساب الخامل أو المغادر فوراً، وأعد الحجوزات أو الإعدادات المتأثرة مع اختبار إغلاق موثق.';
+            } else {
+                classBadge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 mono-ltr';
+                classBadge.textContent = 'FAILED → NORMAL (LIKELY TYPO)';
+                confBadge.textContent = 'CONFIDENCE: HIGH (مطابق لخط الأساس)';
+                obsEl.textContent = 'محاولة دخول فاشلة واحدة في 07:58 تبعها نجاح مباشر في 07:59 ضمن ساعات الدوام المعتادة.';
+                infEl.textContent = 'خطأ كتابي عابر (Typo) أثناء إدخال كلمة المرور، وليس هجوماً إلكترونياً.';
+                unkEl.textContent = 'نوع الخطأ الكتابي الدقيق الذي وقع فيه المستخدم (دون الحاجة لمعرفته).';
+                actBox.className = 'p-4 rounded-xl bg-emerald-950/50 border border-emerald-500/40 text-xs sm:text-sm text-emerald-100 leading-relaxed';
+                actBox.innerHTML = '<strong class="text-emerald-400 block mb-1"><i class="fa-solid fa-circle-check ml-1"></i> الإجراء المتناسب (No Escalation Needed):</strong> لا يلزم تصعيد أو حظر الحساب؛ يُصنف الحدث كنشاط طبيعي متوافق مع خط الأساس (Baseline) ويُكتفى بالمراقبة الاعتيادية.';
+            }
+
+            awardXP('sim29_used', 15, 7);
+        }
+
+        // Station 3: Scenarios & Quick Check
+        function validateMondayReport() {
+            const ok = document.getElementById('mon-q1').value === 'expected' &&
+                       document.getElementById('mon-q2').value === 'unauth' &&
+                       document.getElementById('mon-q3').value === 'decide' &&
+                       document.getElementById('mon-q4').value === 'fp' &&
+                       document.getElementById('mon-q5').value === 'act';
+
+            if (ok) {
+                awardXP('mon_rep_done', 20, 9);
+                showToast('رائع! أتممت تحليل تقرير الدخول ليوم الاثنين بدقة.');
+            } else {
+                showToast('راجع تصنيف السطور الأربعة في تقرير يوم الاثنين.', 'error');
+            }
+        }
+
+        function validateTermlyReview() {
+            const ok = document.getElementById('rev-q1').value === 'three' &&
+                       document.getElementById('rev-q2').value === 'verify' &&
+                       document.getElementById('rev-q3').value === 'limits';
+
+            if (ok) {
+                awardXP('term_rev_done', 20, 9);
+                showToast('ممتاز! طبّقت منهجية التحقق قبل الإزالة في المراجعة الفصلية.');
+            } else {
+                showToast('راجع إجاباتك في سيناريو مراجعة قسم العلوم.', 'error');
+            }
+        }
+
+        const quickTF29Reasons = {
+            1: 'خطأ (F): التصحيح: محاولة دخول فاشلة واحدة هي دليل (Evidence) وليست إثباتاً لهجوم؛ وغالباً ما تكون خطأً كتابياً (Typo).',
+            2: 'صح (T): السجلات تسجل الحسابات والأوقات والإجراءات والنتائج، ولا تسجل هوية الشخص الحقيقي أو دوافعه.',
+            3: 'خطأ (F): التصحيح: لا يجوز إغلاق النتيجة قبل تنفيذ التغيير والتحقق منه باختبار إغلاق (Closure Test).'
+        };
+
+        function checkQuickTF(num, isCorrect, btn) {
+            document.querySelectorAll(`.qtf${num}-btn`).forEach(b => b.classList.remove('ring-2', 'ring-emerald-400', 'ring-rose-400'));
+            const fb = document.getElementById('qtf-fb-' + num);
+            fb.classList.remove('hidden');
+
+            if (isCorrect) {
+                btn.classList.add('ring-2', 'ring-emerald-400');
+                fb.innerHTML = `<span class="text-emerald-400 font-bold">إجابة صحيحة!</span> ${quickTF29Reasons[num]}`;
+                awardXP('qtf29_' + num, 10, 4);
+                showToast('أحسنت!');
+            } else {
+                btn.classList.add('ring-2', 'ring-rose-400');
+                fb.innerHTML = `<span class="text-rose-400 font-bold">غير صحيح:</span> ${quickTF29Reasons[num]}`;
+                showToast('راجع القاعدة الأمنية.', 'error');
+            }
+        }
+
+        // Station 4: Hands-on Activities
+        function validateLabBookingReview() {
+            const ok = document.getElementById('lablog-q1').value === 'obs' &&
+                       document.getElementById('lablog-q2').value === 'inf_unk' &&
+                       document.getElementById('lablog-q3').value === 'leaver_high' &&
+                       document.getElementById('lablog-q4').value === 'fp' &&
+                       document.getElementById('lablog-q5').value === 'close';
+
+            if (ok) {
+                awardXP('lablog_done', 25, 11);
+                showToast('تحقيق ممتاز! فككت أدلة سجل المختبرات وحددت خطة الإغلاق بدقة.');
+            } else {
+                showToast('تأكد من إكمال جميع عناصر تحليل سجل حجز المختبرات.', 'error');
+            }
+        }
+
+        function validateAccessReviewDesign() {
+            const ok = document.getElementById('pol-cadence').value === 'termly' &&
+                       document.getElementById('pol-owners').value === 'owners' &&
+                       document.getElementById('pol-admins').value === 'monthly' &&
+                       document.getElementById('pol-evidence').value === 'ev' &&
+                       document.getElementById('pol-privacy').value === 'priv';
+
+            if (ok) {
+                awardXP('pol_design_done', 30, 12);
+                showToast('إنجاز رائع! صممت خطة مراجعة وصول دورية متكاملة وتحمي الخصوصية.');
+                switchStation(5);
+            } else {
+                showToast('راجع بنود تصميم خطة مراجعة الوصول الدورية.', 'error');
+            }
+        }
+
+        // Station 5: Final Check & Certificate
+        function answerFinal5(qNum, isCorrect, btn) {
+            document.querySelectorAll(`.f5-${qNum}`).forEach(b => {
+                b.classList.remove('border-emerald-500', 'bg-emerald-950/50', 'border-rose-500', 'bg-rose-950/50');
+            });
+            if (isCorrect) {
+                btn.classList.add('border-emerald-500', 'bg-emerald-950/50');
+                awardXP('final29_' + qNum, 10, 4);
+                showToast('إجابة صحيحة!');
+            } else {
+                btn.classList.add('border-rose-500', 'bg-rose-950/50');
+                showToast('حاول مرة أخرى.', 'error');
+            }
+        }
+
+        function issueLabCertificate() {
+            const exitTxt = document.getElementById('exit-ticket-29').value.trim();
+            if (exitTxt.length < 5) {
+                showToast('اكتب إجابتك في بطاقة الخروج (Exit Ticket) أولاً لإصدار الشهادة!', 'error');
+                return;
+            }
+
+            awardXP('exit_ticket_29_done', 30, 100);
+
+            const sName = document.getElementById('student-name').value.trim() || 'بطل الأمن السيبراني (أكاديمية طويق)';
+            const sSec = document.getElementById('student-section').value;
+            const today = new Date().toLocaleDateString('en-GB');
+
+            document.getElementById('cert-name').textContent = sName;
+            document.getElementById('cert-section').textContent = sSec;
+            document.getElementById('cert-progress').textContent = state.progress + '%';
+            document.getElementById('cert-xp').textContent = state.xp + ' XP';
+            document.getElementById('cert-date').textContent = today;
+
+            document.getElementById('certificate-modal').classList.remove('hidden');
+        }
+
+        function closeCertificate() {
+            document.getElementById('certificate-modal').classList.add('hidden');
+        }
+    </script>
+</body>
+</html>
