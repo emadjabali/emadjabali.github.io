@@ -54,7 +54,51 @@
     }
     h1 { font-size: 2.2rem; font-weight: 700; color: #fff; margin-bottom: 0.4rem; }
     .subtitle { font-size: 1.05rem; color: #e8833a; font-weight: 600; margin-bottom: 1.3rem; }
-    .bio { color: #9ca3af; font-size: 0.98rem; max-width: 580px; margin: 0 auto 2rem; }
+    .bio { color: #9ca3af; font-size: 0.98rem; max-width: 580px; margin: 0 auto 1.6rem; }
+
+    /* الشريط الإخباري والتنبيهات */
+    .cyber-ticker {
+      background: rgba(232, 131, 58, 0.08);
+      border: 1px solid rgba(232, 131, 58, 0.3);
+      border-radius: 12px;
+      padding: 0.65rem 0.9rem;
+      margin-bottom: 2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      overflow: hidden;
+      text-align: right;
+    }
+    .ticker-badge {
+      background: #e8833a;
+      color: #0f1115;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.25rem 0.65rem;
+      border-radius: 7px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .ticker-viewport {
+      overflow: hidden;
+      white-space: nowrap;
+      flex: 1;
+    }
+    .ticker-track {
+      display: inline-block;
+      padding-right: 100%;
+      animation: tickerScroll 28s linear infinite;
+      font-size: 0.88rem;
+      color: #f3f4f6;
+    }
+    .cyber-ticker:hover .ticker-track {
+      animation-play-state: paused;
+    }
+    @keyframes tickerScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(100%); }
+    }
+
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -70,10 +114,14 @@
     }
     .card h3 { font-size: 1rem; color: #f3f4f6; margin-bottom: 0.35rem; }
     .card p { font-size: 0.86rem; color: #9ca3af; line-height: 1.5; }
-    .units-section {
+
+    .units-section, .labs-section {
       border-top: 1px solid #262b36;
       padding-top: 1.8rem;
       text-align: right;
+    }
+    .labs-section {
+      margin-top: 1.8rem;
     }
     .units-title {
       font-size: 1.15rem;
@@ -119,6 +167,8 @@
       font-weight: 600;
       transition: all 0.2s ease;
       cursor: pointer;
+      border: none;
+      font-family: inherit;
     }
     .btn-primary {
       background: #e8833a;
@@ -135,6 +185,41 @@
     .btn-secondary:hover {
       background: rgba(232,131,58,0.22);
     }
+
+    /* صندوق الوصول السريع للمختبرات */
+    .lab-jump-box {
+      margin-top: 1rem;
+      background: rgba(255,255,255,0.02);
+      border: 1px dashed #262b36;
+      border-radius: 12px;
+      padding: 0.9rem 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.7rem;
+    }
+    .lab-jump-controls {
+      display: flex;
+      flex: 1;
+      min-width: 220px;
+      gap: 0.5rem;
+    }
+    .lab-input {
+      flex: 1;
+      background: #0f1115;
+      border: 1px solid #2b313e;
+      color: #f3f4f6;
+      padding: 0.5rem 0.75rem;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.86rem;
+      outline: none;
+    }
+    .lab-input:focus {
+      border-color: #e8833a;
+    }
+
     .nav-level {
       display: none;
     }
@@ -180,125 +265,4 @@
       font-family: inherit;
       font-size: 0.85rem;
       font-weight: 600;
-      margin-bottom: 1.1rem;
-      transition: all 0.2s ease;
-    }
-    .back-nav-btn:hover {
-      background: rgba(232,131,58,0.2);
-    }
-    .about-link-wrap {
-      margin-top: 1.6rem;
-      padding-top: 1.2rem;
-      border-top: 1px dashed #262b36;
-      text-align: center;
-    }
-    footer {
-      margin-top: 1.8rem;
-      font-size: 0.82rem;
-      color: #6b7280;
-      text-align: center;
-    }
-  </style>
-</head>
-<body>
-  <main class="container">
-    <div class="badge">🛡️ بوابة التعليم الرقمي والأمن السيبراني</div>
-    <img src="emad.png?v=3" alt="عِمَاد جَبَلي" class="avatar">
-    <h1>عِمَاد جَبَلي</h1>
-    <div class="subtitle">معلم ومدرب تقنية المعلومات والأمن السيبراني | أخصائي جودة التعليم الإلكتروني</div>
-    <p class="bio">منصة تعليمية وتدريبية متخصصة في تطوير المحتوى الرقمي التفاعلي، وحقائب الأمن السيبراني، والذكاء الاصطناعي وفق معايير الجودة التعليمية.</p>
-
-    <section class="grid">
-      <div class="card">
-        <h3>🔐 الأمن السيبراني</h3>
-        <p>بناء وتقديم الحقائب التدريبية التفاعلية، والمبادرات الصفية، والمحاكاة التطبيقية للموهوبين.</p>
-      </div>
-      <div class="card">
-        <h3>💻 البرمجة والذكاء الاصطناعي</h3>
-        <p>تصميم تجارب تعلم رقمية في أساسيات البرمجة وتوظيف أدوات الذكاء الاصطناعي في التعليم.</p>
-      </div>
-      <div class="card">
-        <h3>🏅 جودة التعليم الإلكتروني</h3>
-        <p>تطوير الحقائب التدريبية والمقررات الرقمية وفق معايير التصميم التعليمي والاعتماد المؤسسي.</p>
-      </div>
-    </section>
-
-    <section class="units-section">
-      <!-- المستوى 1: المرحلة الدراسية -->
-      <div id="level-stage" class="nav-level active" style="display: block;">
-        <div class="stage-card" onclick="openLevel('level-course')">
-          <div class="stage-icon">🎓</div>
-          <h3>المرحلة الثانوية</h3>
-          <p>اضغط للدخول إلى المقررات الدراسية</p>
-        </div>
-      </div>
-
-      <!-- المستوى 2: المقررات الدراسية -->
-      <div id="level-course" class="nav-level" style="display: none;">
-        <button type="button" class="back-nav-btn" onclick="openLevel('level-stage')">← العودة إلى المراحل الدراسية</button>
-        <div class="stage-card" onclick="openLevel('level-units')">
-          <div class="stage-icon">🛡️</div>
-          <h3>مقرر أساسيات الأمن السيبراني</h3>
-          <p>اضغط لاستعراض وحدات المقرر والأنشطة التفاعلية</p>
-        </div>
-      </div>
-
-      <!-- المستوى 3: وحدات المقرر -->
-      <div id="level-units" class="nav-level" style="display: none;">
-        <button type="button" class="back-nav-btn" onclick="openLevel('level-course')">← العودة إلى المقررات الدراسية</button>
-        <div class="units-title">📚 وحدات مقرر أساسيات الأمن السيبراني</div>
-        <div class="units-grid">
-
-      <div class="unit-box">
-            <h4>الوحدة الأولى</h4>
-            <div class="btn-group">
-              <a href="unit1.html" class="btn btn-primary">🗺️خلية الأمن السيبراني</a>
-              <a href="unit1.pdf" target="_blank" class="btn btn-secondary">📄 دليل الوحدة (PDF)</a>
-            </div>
-          </div>
-
-          <div class="unit-box">
-            <h4>الوحدة الثانية</h4>
-            <div class="btn-group">
-              <a href="unit2.html" class="btn btn-primary">🗺️ خريطة الحماية التفاعلية</a>
-              <a href="unit2.pdf" target="_blank" class="btn btn-secondary">📄 دليل الوحدة (PDF)</a>
-            </div>
-          </div>
-
-          <div class="unit-box">
-            <h4>الوحدة الثالثة</h4>
-            <div class="btn-group">
-              <a href="unit3.html" class="btn btn-primary">🗺️ خزنة الأمن السيبراني</a>
-              <a href="unit3.pdf" target="_blank" class="btn btn-secondary">📄 دليل الوحدة (PDF)</a>
-            </div>
-          </div>
-
-        </div>
-      </div>
-
-      <div class="about-link-wrap">
-        <a href="about.html" class="btn btn-secondary">👤 نبذة عني</a>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div>جميع الحقوق محفوظة &copy; 2026 | emadjabali.com</div>
-  </footer>
-
-  <script>
-    function openLevel(levelId) {
-      var levels = document.querySelectorAll('.nav-level');
-      for (var i = 0; i < levels.length; i++) {
-        levels[i].classList.remove('active');
-        levels[i].style.display = 'none';
-      }
-      var target = document.getElementById(levelId);
-      if (target) {
-        target.classList.add('active');
-        target.style.display = 'block';
-      }
-    }
-  </script>
-</body>
-</html>
+      margin-bottom: 1.1
