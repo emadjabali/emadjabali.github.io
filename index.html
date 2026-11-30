@@ -418,33 +418,33 @@
           <div class="units-grid">
 
             <div class="unit-box">
-              <h4>مختبر الحصة (class_24)</h4>
+              <h4>مختبر الحصة (Class_24)</h4>
               <div class="btn-group">
-                <a href="class_24.html" class="btn btn-primary">🔬 دخول المختبر class_24</a>
+                <a href="Class_24.html" class="btn btn-primary">🔬 دخول المختبر Class_24</a>
               </div>
             </div>
 
             <div class="unit-box">
-              <h4>مختبر الحصة (class_25)</h4>
+              <h4>مختبر الحصة (Class_25)</h4>
               <div class="btn-group">
-                <a href="class_25.html" class="btn btn-primary">🔬 دخول المختبر class_25</a>
+                <a href="Class_25.html" class="btn btn-primary">🔬 دخول المختبر Class_25</a>
               </div>
             </div>
 
             <div class="unit-box">
-              <h4>مختبر الحصة (class_26)</h4>
+              <h4>مختبر الحصة (Class_26)</h4>
               <div class="btn-group">
-                <a href="class_26.html" class="btn btn-primary">🔬 دخول المختبر class_26</a>
+                <a href="Class_26.html" class="btn btn-primary">🔬 دخول المختبر Class_26</a>
               </div>
             </div>
 
           </div>
 
-          <!-- وصول سريع لأي حصة جديدة مرفوعة باسم class_XX.html -->
+          <!-- وصول سريع لأي حصة جديدة مرفوعة باسم Class_XX.html -->
           <form class="lab-jump-box" onsubmit="goToLab(event)">
             <span style="font-size: 0.84rem; color: #cbd5e1; font-weight: 600;">⚡ وصول سريع لملف حصة جديد:</span>
             <div class="lab-jump-controls">
-              <input id="labInput" type="text" class="lab-input" placeholder="اكتب رقم الحصة مثل 27 أو class_27">
+              <input id="labInput" type="text" class="lab-input" placeholder="اكتب رقم الحصة مثل 27 أو Class_27">
               <button type="submit" class="btn btn-secondary">فتح المختبر</button>
             </div>
           </form>
@@ -504,8 +504,8 @@
       if (!raw) return;
       raw = raw.replace(/\.html$/i, '');
       var fileName = /^class_/i.test(raw)
-        ? ('class_' + raw.replace(/^class_/i, ''))
-        : (/^\d+$/.test(raw) ? ('class_' + raw) : raw);
+        ? ('Class_' + raw.replace(/^class_/i, ''))
+        : (/^\d+$/.test(raw) ? ('Class_' + raw) : raw);
       window.location.href = fileName + '.html';
     }
   </script>
