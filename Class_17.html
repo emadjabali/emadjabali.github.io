@@ -1,0 +1,1540 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مختبر الأمن السيبراني | الإبلاغ عن النشاط المريب - Class_17</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-main: #0F172A;
+      --bg-card: #1E293B;
+      --bg-card-hover: #263349;
+      --bg-input: #0B1120;
+      --primary: #0EA5E9;
+      --primary-dark: #0284C7;
+      --accent: #F97316;
+      --accent-dark: #EA580C;
+      --success: #10B981;
+      --danger: #EF4444;
+      --warning: #F59E0B;
+      --text-main: #F8FAFC;
+      --text-muted: #94A3B8;
+      --border: #334155;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'IBM Plex Sans Arabic', sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      line-height: 1.7;
+      padding-top: 94px;
+      padding-bottom: 60px;
+      background-image: radial-gradient(rgba(14, 165, 233, 0.1) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    .en {
+      font-family: 'Inter', sans-serif;
+      direction: ltr;
+      display: inline-block;
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+      direction: ltr;
+      display: inline-block;
+    }
+
+    /* Sticky Student HUD */
+    .hud-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      background: rgba(15, 23, 42, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 20px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.45);
+    }
+
+    .hud-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .hud-student {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .hud-input {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .hud-input:focus { border-color: var(--primary); }
+
+    .hud-stats {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 170px;
+    }
+
+    .progress-track {
+      flex: 1;
+      height: 10px;
+      background: var(--bg-input);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      transition: width 0.4s ease;
+    }
+
+    .xp-badge {
+      background: rgba(249, 115, 22, 0.15);
+      border: 1px solid var(--accent);
+      color: #FDBA74;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+
+    .btn-glossary {
+      background: rgba(14, 165, 233, 0.15);
+      border: 1px solid var(--primary);
+      color: #7DD3FC;
+      padding: 6px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.88rem;
+      transition: all 0.2s;
+    }
+
+    .btn-glossary:hover {
+      background: var(--primary);
+      color: #0F172A;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Station Nav Pills */
+    .station-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+      background: var(--bg-card);
+      padding: 10px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+
+    .nav-pill {
+      flex: 1;
+      min-width: 160px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 9px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.86rem;
+      transition: all 0.2s;
+      text-align: center;
+    }
+
+    .nav-pill:hover { border-color: var(--primary); color: var(--text-main); }
+    .nav-pill.active {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #0F172A;
+      border-color: var(--primary);
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #1E293B 0%, #0F172A 100%);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 30px;
+      margin-bottom: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .tag {
+      font-size: 0.8rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-weight: 600;
+      background: rgba(14, 165, 233, 0.14);
+      color: #38BDF8;
+      border: 1px solid rgba(14, 165, 233, 0.3);
+    }
+
+    .tag.orange {
+      background: rgba(249, 115, 22, 0.14);
+      color: #FB923C;
+      border-color: rgba(249, 115, 22, 0.3);
+    }
+
+    .hero h1 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: #FFFFFF;
+    }
+
+    .hero .subtitle-en {
+      font-family: 'Inter', sans-serif;
+      color: var(--primary);
+      font-size: 1.02rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+      direction: ltr;
+      text-align: right;
+    }
+
+    .big-question-banner {
+      background: rgba(11, 17, 32, 0.9);
+      border-right: 4px solid var(--accent);
+      padding: 14px 18px;
+      border-radius: 10px;
+      margin-top: 12px;
+    }
+
+    .objectives-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .obj-card {
+      background: rgba(11, 17, 32, 0.75);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .obj-num {
+      background: var(--primary);
+      color: #0F172A;
+      font-weight: 700;
+      min-width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+    }
+
+    /* Station Sections */
+    .station {
+      display: none;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 26px;
+      margin-bottom: 24px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+    }
+
+    .station.active { display: block; }
+
+    .station-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 14px;
+      margin-bottom: 20px;
+    }
+
+    .station-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .station-badge {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #0F172A;
+      font-weight: 700;
+      padding: 5px 14px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+    }
+
+    .station-title h2 { font-size: 1.3rem; color: #FFF; }
+
+    /* Buttons & Inputs */
+    .btn {
+      background: var(--primary);
+      color: #0F172A;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn:hover { background: #38BDF8; transform: translateY(-1px); }
+    .btn-accent { background: var(--accent); color: #FFF; }
+    .btn-accent:hover { background: #FB923C; }
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-main);
+    }
+    .btn-outline:hover { border-color: var(--primary); background: rgba(14, 165, 233, 0.1); }
+
+    textarea, select, input[type="text"] {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.94rem;
+      margin-top: 6px;
+      outline: none;
+    }
+
+    textarea:focus, select:focus, input[type="text"]:focus { border-color: var(--primary); }
+
+    .alert-box {
+      background: var(--bg-input);
+      border: 1px solid var(--accent);
+      border-right: 5px solid var(--accent);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin: 14px 0;
+    }
+
+    .feedback-box {
+      margin-top: 14px;
+      padding: 14px 18px;
+      border-radius: 10px;
+      font-size: 0.94rem;
+      display: none;
+    }
+
+    .feedback-box.show { display: block; }
+    .feedback-box.success { background: rgba(16, 185, 129, 0.12); border: 1px solid var(--success); color: #6EE7B7; }
+    .feedback-box.error { background: rgba(239, 68, 68, 0.12); border: 1px solid var(--danger); color: #FCA5A5; }
+    .feedback-box.info { background: rgba(14, 165, 233, 0.12); border: 1px solid var(--primary); color: #BAE6FD; }
+
+    /* 5-Stage Reporting Path Bar */
+    .flow-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 10px;
+      margin: 16px 0 22px;
+    }
+
+    .flow-step {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      text-align: center;
+    }
+
+    .flow-step strong { display: block; color: var(--primary); font-size: 0.95rem; margin-bottom: 4px; }
+    .flow-step span { font-size: 0.83rem; color: var(--text-muted); }
+
+    /* Flip Cards */
+    .flip-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .flip-card {
+      perspective: 1000px;
+      height: 225px;
+      cursor: pointer;
+    }
+
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.6s;
+      transform-style: preserve-3d;
+    }
+
+    .flip-card.flipped .flip-inner { transform: rotateY(180deg); }
+
+    .flip-front, .flip-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      border-radius: 14px;
+      padding: 18px;
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    .flip-front { background: linear-gradient(145deg, #1E293B, #0B1120); }
+    .flip-back {
+      background: #0B1120;
+      border-color: var(--primary);
+      transform: rotateY(180deg);
+      font-size: 0.88rem;
+    }
+
+    /* Simulator */
+    .simulator-box {
+      background: var(--bg-input);
+      border: 1px solid var(--primary);
+      border-radius: 16px;
+      padding: 20px;
+      margin-top: 20px;
+    }
+
+    .sim-toggles {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+      margin: 14px 0;
+    }
+
+    .toggle-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .toggle-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .sim-meters {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin: 14px 0;
+    }
+
+    .meter-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 16px;
+    }
+
+    .report-preview {
+      background: #070C18;
+      border: 1px dashed var(--primary);
+      border-radius: 12px;
+      padding: 16px;
+      margin-top: 12px;
+      font-size: 0.92rem;
+    }
+
+    /* Match & Classifier Rows */
+    .match-row {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 10px;
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 12px;
+      align-items: center;
+    }
+
+    @media (max-width: 720px) {
+      .match-row { grid-template-columns: 1fr; }
+    }
+
+    /* Form Grid */
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    /* Quiz */
+    .quiz-card {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .quiz-options { display: grid; gap: 9px; margin-top: 10px; }
+    .quiz-opt {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 11px 15px;
+      border-radius: 10px;
+      cursor: pointer;
+      text-align: right;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.93rem;
+      transition: all 0.2s;
+    }
+    .quiz-opt:hover { border-color: var(--primary); background: var(--bg-card-hover); }
+    .quiz-opt.correct { border-color: var(--success); background: rgba(16, 185, 129, 0.16); color: #6EE7B7; font-weight: 600; }
+    .quiz-opt.wrong { border-color: var(--danger); background: rgba(239, 68, 68, 0.16); color: #FCA5A5; }
+
+    /* Certificate */
+    .certificate-box {
+      display: none;
+      margin-top: 24px;
+      background: linear-gradient(135deg, #0B1120 0%, #1E293B 100%);
+      border: 3px double var(--accent);
+      border-radius: 18px;
+      padding: 34px 26px;
+      text-align: center;
+    }
+    .certificate-box.show { display: block; }
+    .cert-title { font-size: 1.75rem; color: var(--accent); font-weight: 700; margin-bottom: 6px; }
+    .cert-student-name {
+      font-size: 1.65rem;
+      color: var(--primary);
+      font-weight: 700;
+      margin: 12px 0;
+      border-bottom: 1px dashed var(--border);
+      display: inline-block;
+      padding: 4px 26px;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.85);
+      z-index: 2000;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-content {
+      background: var(--bg-card);
+      border: 1px solid var(--primary);
+      border-radius: 18px;
+      max-width: 780px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 24px;
+    }
+    .glossary-item {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-bottom: 10px;
+    }
+
+    .station-footer-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    @media print {
+      body * { visibility: hidden; }
+      #certificateArea, #certificateArea * { visibility: visible; }
+      #certificateArea {
+        position: fixed;
+        inset: 0;
+        background: #0F172A !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Student HUD -->
+  <header class="hud-bar">
+    <div class="hud-container">
+      <div class="hud-student">
+        <span style="font-weight:700; color:var(--primary);">📢 مختبر Class_17</span>
+        <input type="text" id="studentName" class="hud-input" placeholder="اسم الطالب الثلاثي..." oninput="updateCertPreview()" />
+        <input type="text" id="studentClass" class="hud-input" style="width:125px;" placeholder="الشعبة (مثلاً 1-1)" oninput="updateCertPreview()" />
+      </div>
+      <div class="hud-stats">
+        <div class="progress-wrap">
+          <span style="font-size:0.82rem; color:var(--text-muted);">الإنجاز:</span>
+          <div class="progress-track"><div class="progress-fill" id="progressBar"></div></div>
+          <span id="progressText" style="font-size:0.85rem; font-weight:700;">0%</span>
+        </div>
+        <div class="xp-badge">⚡ <span id="xpCount">0</span> XP</div>
+        <button class="btn-glossary" onclick="toggleGlossary(true)">📖 قاموس المصطلحات (11)</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- Hero & Learning Outcomes -->
+    <section class="hero">
+      <div class="hero-badges">
+        <span class="tag">أكاديمية طويق | Tuwaiq Academy</span>
+        <span class="tag">الوحدة الثانية: التهديدات والعوامل البشرية | Unit 2</span>
+        <span class="tag orange">الدرس 07 من 10 · Class_17 (45 Min)</span>
+      </div>
+      <h1>الإبلاغ عن النشاط المريب</h1>
+      <div class="subtitle-en">Reporting Suspicious Activity — Make reports timely, factual, minimal and useful</div>
+      <p style="color:var(--text-muted);">البلاغ الأمني الجيد ليس سرداً للظنون، وليس نشراً للبيانات الشخصية. في هذا المختبر نتعلم كيف <strong>نسجّل الوقائع، ونحمي الخصوصية، ونطلب الدعم المناسب</strong> عبر القناة المعتمدة.</p>
+
+      <div class="big-question-banner">
+        <div style="color:var(--accent); font-weight:700;">🛡️ القاعدة الذهبية للإبلاغ:</div>
+        <div>اجعل بلاغاتك <strong>فورية، وواقعية، ومختصرة (بأقل بيانات شخصية)، ومفيدة</strong> — ولا تتجاوز دورك المكلف في الإبلاغ!</div>
+        <div class="en" style="color:var(--text-muted); font-size:0.9rem; margin-top:4px;">Make reports timely, factual, minimal and useful. Do not investigate beyond your assigned reporting role.</div>
+      </div>
+
+      <div class="objectives-grid">
+        <div class="obj-card">
+          <div class="obj-num">1</div>
+          <div>
+            <strong>استخدام قناة الإبلاغ المعتمدة</strong>
+            <div style="font-size:0.85rem; color:var(--text-muted);">Use the approved route for a suspicious event.</div>
+          </div>
+        </div>
+        <div class="obj-card">
+          <div class="obj-num">2</div>
+          <div>
+            <strong>تسجيل الملاحظات وتقليل البيانات الشخصية</strong>
+            <div style="font-size:0.85rem; color:var(--text-muted);">Record observations while minimizing personal data.</div>
+          </div>
+        </div>
+        <div class="obj-card">
+          <div class="obj-num">3</div>
+          <div>
+            <strong>الفصل بين الوقائع والإجراء والدعم المطلوب</strong>
+            <div style="font-size:0.85rem; color:var(--text-muted);">Separate what happened, your action and the support needed.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 Interactive Station Navigation Pills -->
+    <nav class="station-nav" aria-label="محطات المختبر">
+      <button class="nav-pill active" id="pill1" onclick="goStation(1)">1. التهيئة ولقطة الشاشة</button>
+      <button class="nav-pill" id="pill2" onclick="goStation(2)">2. مسار الإبلاغ ومحاكي البلاغ</button>
+      <button class="nav-pill" id="pill3" onclick="goStation(3)">3. الملاحظة والتفسير والمزالق</button>
+      <button class="nav-pill" id="pill4" onclick="goStation(4)">4. ورشة تنبيه 7 أكتوبر</button>
+      <button class="nav-pill" id="pill5" onclick="goStation(5)">5. التقويم وتذكرة الخروج</button>
+    </nav>
+
+    <!-- =================================================================== -->
+    <!-- STATION 1: Warm-up, Retrieval & The Shared Screenshot (Slides 2-3)   -->
+    <!-- =================================================================== -->
+    <section class="station active" id="station1">
+      <div class="station-header">
+        <div class="station-title">
+          <span class="station-badge">المحطة 1</span>
+          <h2>التهيئة والمراجعة: لقطة الشاشة المشتركة</h2>
+        </div>
+        <span class="tag orange">+15 XP</span>
+      </div>
+
+      <h3 style="color:var(--primary); font-size:1.05rem; margin-bottom:10px;">أولاً: استرجاع سريع من الدرس السابق (انقر على كل بطاقة لكشف الإجابة)</h3>
+      <div class="objectives-grid" style="margin-top:0; margin-bottom:20px;">
+        <div class="obj-card" style="cursor:pointer;" onclick="toggleHint(this)">
+          <div class="obj-num">1</div>
+          <div>
+            <strong>ماذا يجب أن تفعل عند تلقي رسالة مريبة (<span class="en">Suspicious message</span>)؟</strong>
+            <div class="hint-text" style="display:none; margin-top:6px; color:#6EE7B7; font-size:0.88rem;">توقف (Pause)، افحص العناصر الأربعة (Inspect)، تحقّق عبر قناة مستقلة (Verify)، ثم أبلغ (Report).</div>
+          </div>
+        </div>
+        <div class="obj-card" style="cursor:pointer;" onclick="toggleHint(this)">
+          <div class="obj-num">2</div>
+          <div>
+            <strong>ما هي الملاحظة (<span class="en">Observation</span>) مقابل التخمين (<span class="en">Guess</span>)؟</strong>
+            <div class="hint-text" style="display:none; margin-top:6px; color:#6EE7B7; font-size:0.88rem;">الملاحظة هي واقعة مرئية أو مسجلة في التنبيه (مثل وقت الدخول)؛ أما التخمين فهو افتراض غير مؤكد لمن فعل ذلك.</div>
+          </div>
+        </div>
+        <div class="obj-card" style="cursor:pointer;" onclick="toggleHint(this)">
+          <div class="obj-num">3</div>
+          <div>
+            <strong>لماذا يجب أن تبقى الأدلة داخل القناة المعتمدة (<span class="en">Approved channel</span>)؟</strong>
+            <div class="hint-text" style="display:none; margin-top:6px; color:#6EE7B7; font-size:0.88rem;">لحفظ سلامة الدليل الأصلي وحماية خصوصية البيانات الشخصية من الانتشار غير المصرح به.</div>
+          </div>
+        </div>
+      </div>
+
+      <h3 style="color:var(--accent); font-size:1.05rem;">ثانياً: حالة التهيئة — لقطة الشاشة المشتركة (The Shared Screenshot)</h3>
+      <div class="alert-box">
+        <div style="font-size:0.82rem; color:var(--accent); font-weight:700; margin-bottom:6px;">🖥️ تنبيه صفّي افتراضي (Synthetic Classroom Alert):</div>
+        <p style="font-size:1.05rem; font-weight:700; color:#FFF;">ظهر تنبيه بتسجيل دخول من جهاز جديد (<span class="mono">New-device sign-in appeared</span>). التقط أحد الطلاب صورة للشاشة، <span style="color:#FDBA74;">وتتضمن لقطة الشاشة رقم هاتف شخصي!</span></p>
+        <p class="en" style="color:var(--text-muted); font-size:0.88rem; margin-top:4px;">Useful evidence can expose private information. Who should receive the report? Which details are needed, and which should be removed?</p>
+      </div>
+
+      <div class="form-grid-2">
+        <div>
+          <label style="font-weight:700;">1. من الجهة التي يجب أن تستلم البلاغ؟ (<span class="en">Who should receive the report?</span>)</label>
+          <select id="hookRecipient">
+            <option value="">-- اختر الجهة المستلمة --</option>
+          </select>
+        </div>
+        <div>
+          <label style="font-weight:700;">2. ما التفاصيل الضرورية، وما الذي يجب حذفه؟ (<span class="en">Keep vs. Remove</span>)</label>
+          <select id="hookRedaction">
+            <option value="">-- اختر الإجراء الصحيح --</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="margin-top:12px;">
+        <label style="font-weight:700;">✍️ 3. برّر قرارك في جملة واحدة (لماذا نحذف رقم الهاتف قبل إرسال البلاغ؟):</label>
+        <textarea id="hookJustify" rows="2" placeholder="اكتب تبريرك: مثلاً لتطبيق مبدأ تقليل البيانات الشخصية (Data Minimization) وحماية الخصوصية دون إتلاف الدليل الأصلي..."></textarea>
+      </div>
+
+      <div style="margin-top:14px;">
+        <button class="btn" onclick="verifyHook17()">اعتماد إجابتي وكشف التحليل</button>
+      </div>
+      <div class="feedback-box" id="hookFeedback"></div>
+
+      <div class="station-footer-nav">
+        <span></span>
+        <button class="btn btn-accent" onclick="goStation(2)">التالي: مسار الإبلاغ ومحاكي البلاغ ←</button>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- STATION 2: Reporting Path, 3 Pillars & Live Minimization Simulator   -->
+    <!-- =================================================================== -->
+    <section class="station" id="station2">
+      <div class="station-header">
+        <div class="station-title">
+          <span class="station-badge">المحطة 2</span>
+          <h2>مسار الإبلاغ القياسي ومحاكي تقليل البيانات وبناء البلاغ</h2>
+        </div>
+        <span class="tag orange">+25 XP</span>
+      </div>
+
+      <h3 style="color:var(--primary); font-size:1.05rem;">أولاً: مراحل مسار الإبلاغ الخمس (<span class="en">CHANNEL → OBSERVE → PRESERVE → MINIMIZE → REQUEST</span>):</h3>
+      <div class="flow-bar">
+        <div class="flow-step">
+          <strong>1. القناة المعتمدة (<span class="en">CHANNEL</span>)</strong>
+          <span>استخدم مسار الإبلاغ الرسمي المحدد ولا تنشر في مجموعات عامة.</span>
+        </div>
+        <div class="flow-step">
+          <strong>2. الملاحظة (<span class="en">OBSERVE</span>)</strong>
+          <span>صف الوقائع بدقة: ماذا حدث؟ متى وأين؟ وما الأصل المتأثر؟</span>
+        </div>
+        <div class="flow-step">
+          <strong>3. حفظ الدليل (<span class="en">PRESERVE</span>)</strong>
+          <span>احتفظ بالتنبيه أو السجل الأصلي سليمًا دون تعديل أو عبث.</span>
+        </div>
+        <div class="flow-step">
+          <strong>4. تقليل البيانات (<span class="en">MINIMIZE</span>)</strong>
+          <span>احذف البيانات الشخصية الزائدة والتخمينات من نص البلاغ.</span>
+        </div>
+        <div class="flow-step">
+          <strong>5. طلب الدعم (<span class="en">REQUEST</span>)</strong>
+          <span>حدد المساعدة أو القرار المعتمد الذي تحتاجه بوضوح.</span>
+        </div>
+      </div>
+
+      <h3 style="color:var(--accent); font-size:1.05rem; margin-bottom:12px;">ثانياً: ركائز جودة البلاغ الثلاث (انقر على كل بطاقة لقلبها):</h3>
+      <div class="flip-grid">
+        <div class="flip-card" onclick="flipCard(this)">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <div style="font-size:1.8rem; margin-bottom:8px;">👁️</div>
+              <h3>1. لاحظ (<span class="en">OBSERVE</span>)</h3>
+              <p style="color:var(--text-muted); font-size:0.85rem;">ماذا رأيت؟ ومتى وأين؟</p>
+            </div>
+            <div class="flip-back">
+              <strong style="color:var(--primary); margin-bottom:6px;">الوقائع فقط (<span class="en">Facts Only</span>)</strong>
+              <p><strong>ملاحظة صحيحة:</strong> "تنبيه دخول من جهاز جديد الساعة 19:05".<br><strong>تفسير يحتاج دليلاً:</strong> "أحدهم سرق الحساب" (لا تكتبه كحقيقة).</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flip-card" onclick="flipCard(this)">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <div style="font-size:1.8rem; margin-bottom:8px;">✂️</div>
+              <h3>2. قلّل (<span class="en">MINIMIZE</span>)</h3>
+              <p style="color:var(--text-muted); font-size:0.85rem;">تقليل البيانات الشخصية</p>
+            </div>
+            <div class="flip-back">
+              <strong style="color:var(--accent); margin-bottom:6px;">الضروري فقط (<span class="en">Data Minimization</span>)</strong>
+              <p>احذف التفاصيل الشخصية غير ذات الصلة (مثل أرقام الهواتف الخاصة) والظنون، مع الاحتفاظ بالدليل الأصلي في القناة المعتمدة.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flip-card" onclick="flipCard(this)">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <div style="font-size:1.8rem; margin-bottom:8px;">🙋</div>
+              <h3>3. اطلب (<span class="en">REQUEST</span>)</h3>
+              <p style="color:var(--text-muted); font-size:0.85rem;">ما الدعم أو القرار المطلوب؟</p>
+            </div>
+            <div class="flip-back">
+              <strong style="color:var(--success); margin-bottom:6px;">طلب دعم واضح (<span class="en">Support Request</span>)</strong>
+              <p>حدد الإجراء المطلوب من الجهة المختصة (مثل: مراجعة الجلسة وتأمين الحساب) ولا تتجاوز دورك بالتحقيق الذاتي.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Privacy-Safe Report Builder & Data Minimization Simulator -->
+      <div class="simulator-box">
+        <h3 style="color:var(--primary); margin-bottom:6px;">🧪 المحاكي الحي: مختبر بناء البلاغ الآمن وتقليل البيانات</h3>
+        <p style="font-size:0.92rem; color:var(--text-muted);">فعّل أو ألغِ العناصر أدناه لمشاهدة كيف يتغير <strong>مؤشر جودة البلاغ</strong> و<strong>مخاطر الخصوصية</strong> ونص البلاغ النهائي تلقائيًا:</p>
+
+        <div class="sim-toggles">
+          <label class="toggle-item">
+            <span>🕒 تضمين الوقت والأصل الافتراضي (<span class="mono">19:05 · Portal</span>)</span>
+            <input type="checkbox" id="chkTimeAsset" checked onchange="updateReportSim()" />
+          </label>
+          <label class="toggle-item">
+            <span>🛡️ تضمين الإجراء الآمن المتخذ (<span class="en">Safe Action</span>)</span>
+            <input type="checkbox" id="chkSafeAction" checked onchange="updateReportSim()" />
+          </label>
+          <label class="toggle-item">
+            <span>🙋 تضمين طلب الدعم المحدد (<span class="en">Support Request</span>)</span>
+            <input type="checkbox" id="chkSupportReq" checked onchange="updateReportSim()" />
+          </label>
+          <label class="toggle-item" style="border-color:rgba(239,68,68,0.4);">
+            <span>📱 تضمين رقم الهاتف الشخصي الكامل من الشاشة</span>
+            <input type="checkbox" id="chkPhonePii" onchange="updateReportSim()" />
+          </label>
+          <label class="toggle-item" style="border-color:rgba(239,68,68,0.4);">
+            <span>💭 إضافة تخمين ("أظن زميلي فلان اخترق الحساب")</span>
+            <input type="checkbox" id="chkGuess" onchange="updateReportSim()" />
+          </label>
+        </div>
+
+        <div class="sim-meters">
+          <div class="meter-card">
+            <div style="font-size:0.84rem; color:var(--text-muted);">📊 جودة وفائدة البلاغ:</div>
+            <div id="simQualityScore" style="font-size:1.25rem; font-weight:700; color:var(--success);">100% — ممتاز ومفيد</div>
+          </div>
+          <div class="meter-card">
+            <div style="font-size:0.84rem; color:var(--text-muted);">🔒 مستوى مخاطر الخصوصية:</div>
+            <div id="simPrivacyRisk" style="font-size:1.25rem; font-weight:700; color:var(--success);">منخفض (بيانات مُقلّلة)</div>
+          </div>
+          <div class="meter-card">
+            <div style="font-size:0.84rem; color:var(--text-muted);">📡 القناة المعتمدة للإرسال:</div>
+            <div style="font-size:1.05rem; font-weight:700; color:var(--primary);">قناة الدعم الفني / المعلم المعتمد</div>
+          </div>
+        </div>
+
+        <div class="report-preview" id="simReportPreview"></div>
+      </div>
+
+      <div class="station-footer-nav">
+        <button class="btn btn-outline" onclick="goStation(1)">→ السابق: التهيئة</button>
+        <button class="btn btn-accent" onclick="goStation(3)">التالي: الملاحظة والتفسير والمزالق ←</button>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- STATION 3: Observation vs Interpretation & Common Traps Matching      -->
+    <!-- =================================================================== -->
+    <section class="station" id="station3">
+      <div class="station-header">
+        <div class="station-title">
+          <span class="station-badge">المحطة 3</span>
+          <h2>التمييز بين الملاحظة والتفسير ومطابقة المزالق الشائعة</h2>
+        </div>
+        <span class="tag orange">+20 XP</span>
+      </div>
+
+      <h3 style="color:var(--primary); font-size:1.05rem; margin-bottom:8px;">أولاً: صنّف كل عبارة إلى: ملاحظة (<span class="en">Observation</span>) أم تفسير (<span class="en">Interpretation</span>) (ترتيب مبعثر عشوائياً)</h3>
+      <div id="obsInterpContainer"></div>
+
+      <hr style="border:0; border-top:1px solid var(--border); margin:22px 0;">
+
+      <h3 style="color:var(--accent); font-size:1.05rem; margin-bottom:8px;">ثانياً: طابق كل مأزق شائع في الإبلاغ بالقاعدة الصحيحة</h3>
+      <div id="trapsContainer"></div>
+
+      <div style="margin-top:16px;">
+        <button class="btn" onclick="verifyStation3()">تصحيح إجابات المحطة 3</button>
+      </div>
+      <div class="feedback-box" id="station3Feedback"></div>
+
+      <div class="station-footer-nav">
+        <button class="btn btn-outline" onclick="goStation(2)">→ السابق: مسار الإبلاغ والمحاكي</button>
+        <button class="btn btn-accent" onclick="goStation(4)">التالي: ورشة تنبيه 7 أكتوبر ←</button>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- STATION 4: Guided Synthetic Case — Activity Alert 7 October (Slide 7) -->
+    <!-- =================================================================== -->
+    <section class="station" id="station4">
+      <div class="station-header">
+        <div class="station-title">
+          <span class="station-badge">المحطة 4</span>
+          <h2>الورشة التطبيقية: تنبيه نشاط الجهاز الجديد (7 أكتوبر)</h2>
+        </div>
+        <span class="tag orange">+25 XP</span>
+      </div>
+
+      <div class="alert-box">
+        <div style="font-size:0.82rem; color:var(--accent); font-weight:700; margin-bottom:6px;">📋 المصدر: تنبيه نشاط افتراضي (Synthetic Activity Alert — 7 October):</div>
+        <p style="font-weight:700; color:#FFF;">1. <span class="mono">19:05: new-device sign-in</span> (دخول من جهاز جديد) &nbsp;|&nbsp; 2. <span class="mono">19:07: file list opened</span> (فتح قائمة الملفات) &nbsp;|&nbsp; 3. <span class="mono">No file changes recorded</span> (لم يُسجل أي تعديل على الملفات) &nbsp;|&nbsp; 4. <span style="color:#FDBA74;">لقطة الشاشة تُظهر رقم هاتف شخصي</span>.</p>
+      </div>
+
+      <div class="form-grid-2">
+        <div>
+          <label style="font-weight:700;">1. ما الوقائع التي ستذكرها في البلاغ؟ (<span class="en">Facts to Report</span>):</label>
+          <select id="caseFacts">
+            <option value="">-- اختر الوقائع --</option>
+          </select>
+        </div>
+
+        <div>
+          <label style="font-weight:700;">2. ما الذي ستحذفه لحماية الخصوصية؟ (<span class="en">What to Omit</span>):</label>
+          <select id="caseOmit">
+            <option value="">-- اختر ما يُحذف --</option>
+          </select>
+        </div>
+
+        <div>
+          <label style="font-weight:700;">3. أين سترسل البلاغ؟ (<span class="en">Approved Channel</span>):</label>
+          <select id="caseWhere">
+            <option value="">-- اختر القناة --</option>
+          </select>
+        </div>
+
+        <div>
+          <label style="font-weight:700;">4. ما الإجراء الآمن والدعم المطلوب؟ (<span class="en">Safe Action &amp; Support</span>):</label>
+          <select id="caseSupport">
+            <option value="">-- اختر الإجراء والدعم --</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="margin-top:14px;">
+        <label style="font-weight:700;">✍️ 5. اكتب بلاغًا واقعيًا من ثلاثة أسطر يحافظ على الخصوصية (<span class="en">3-Line Factual Privacy-Safe Report</span>):</label>
+        <textarea id="caseThreeLines" rows="3" placeholder="السطر 1 (الواقعة والوقت): بتاريخ 7 أكتوبر الساعة 19:05 سُجّل دخول من جهاز جديد وفتح قائمة الملفات دون تعديل...&#10;السطر 2 (الإجراء وحفظ الدليل): تم حفظ التنبيه الأصلي وحجب رقم الهاتف الشخصي...&#10;السطر 3 (الدعم المطلوب): نطلب مراجعة الجلسة والتحقق من هوية الجهاز وتأمين الحساب..."></textarea>
+      </div>
+
+      <div style="margin-top:16px;">
+        <button class="btn" onclick="verifyAlertWorkshop()">اعتماد البلاغ الواقعي الآمن</button>
+      </div>
+      <div class="feedback-box" id="caseFeedback"></div>
+
+      <div class="station-footer-nav">
+        <button class="btn btn-outline" onclick="goStation(3)">→ السابق: الملاحظة والتفسير والمزالق</button>
+        <button class="btn btn-accent" onclick="goStation(5)">التالي: التقويم وتذكرة الخروج ←</button>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- STATION 5: Final Quiz, Exit Ticket & Certificate (Slides 8-10)       -->
+    <!-- =================================================================== -->
+    <section class="station" id="station5">
+      <div class="station-header">
+        <div class="station-title">
+          <span class="station-badge">المحطة 5</span>
+          <h2>التقويم الختامي وتذكرة الخروج والشهادة الرقمية</h2>
+        </div>
+        <span class="tag orange">+15 XP</span>
+      </div>
+
+      <h3 style="color:var(--primary); font-size:1.05rem; margin-bottom:10px;">أولاً: أسئلة الفحص النهائي (خيارات مبعثرة عشوائيًا عبر Fisher-Yates)</h3>
+      <div id="finalQuizContainer"></div>
+
+      <hr style="border:0; border-top:1px solid var(--border); margin:22px 0;">
+
+      <h3 style="color:var(--accent); font-size:1.05rem; margin-bottom:8px;">ثانياً: بطاقة الخروج (<span class="en">Exit Ticket</span>) — جملة تجمع: الواقعة، الإجراء الآمن، وطلب الدعم</h3>
+      <div class="form-grid-2">
+        <div>
+          <label style="font-weight:700;">1. الواقعة المرصودة (<span class="en">Fact</span>):</label>
+          <input type="text" id="exitFact" placeholder="مثال: رُصد دخول من جهاز جديد الساعة 19:05 وفتح قائمة الملفات..." />
+        </div>
+        <div>
+          <label style="font-weight:700;">2. الإجراء الآمن وحفظ الخصوصية (<span class="en">Safe Action</span>):</label>
+          <input type="text" id="exitAction" placeholder="مثال: حفظت الدليل الأصلي وحجبت رقم الهاتف الشخصي وأرسلت للقناة المعتمدة..." />
+        </div>
+        <div>
+          <label style="font-weight:700;">3. طلب الدعم أو القرار (<span class="en">Support Request</span>):</label>
+          <input type="text" id="exitRequest" placeholder="مثال: أطلب مراجعة الجلسة والتحقق من الجهاز وتأمين الحساب..." />
+        </div>
+      </div>
+
+      <div style="margin-top:20px;">
+        <button class="btn btn-accent" onclick="issueCertificate()">🎓 إصدار شهادة إنجاز المختبر (Class_17)</button>
+      </div>
+      <div class="feedback-box" id="certFeedback"></div>
+
+      <div class="certificate-box" id="certificateArea">
+        <div style="color:var(--text-muted); font-size:0.9rem;">وزارة التعليم · أكاديمية طويق · أساسيات الأمن السيبراني</div>
+        <div class="cert-title">شهادة إتمام مختبر الأمن السيبراني</div>
+        <p style="color:var(--text-muted); font-size:0.95rem;">تُمنح هذه الشهادة الرقمية للطالب:</p>
+        <div class="cert-student-name" id="certNameDisplay">اسم الطالب</div>
+        <div style="color:#CBD5E1; font-size:1rem; margin-bottom:10px;">
+          الشعبة: <strong id="certClassDisplay">--</strong> | النقاط والإنجاز: <strong style="color:var(--success);" id="certScoreDisplay">0 XP</strong>
+        </div>
+        <p style="max-width:660px; margin:0 auto 18px; font-size:0.95rem; color:#E2E8F0;">
+          لإتمامه بنجاح مختبر <strong>الوحدة الثانية — الدرس 07: الإبلاغ عن النشاط المريب (Reporting Suspicious Activity)</strong> وإتقانه صياغة البلاغات الفورية والواقعية وتقليل البيانات الشخصية وحفظ الأدلة.
+        </p>
+        <div style="display:flex; justify-content:space-around; flex-wrap:wrap; gap:16px; margin-top:22px; padding-top:16px; border-top:1px solid var(--border); font-size:0.9rem; color:var(--text-muted);">
+          <div>المعلم المشرف: <strong style="color:#FFF;">عِمَاد جَبَلي</strong></div>
+          <div>المنصة: <strong style="color:var(--primary);" class="mono">emadjabali.com</strong></div>
+          <div>التاريخ: <strong style="color:#FFF;" id="certDateDisplay"></strong></div>
+        </div>
+        <div class="no-print" style="margin-top:20px;">
+          <button class="btn" onclick="window.print()">🖨️ طباعة الشهادة / حفظ PDF</button>
+        </div>
+      </div>
+
+      <div class="station-footer-nav">
+        <button class="btn btn-outline" onclick="goStation(4)">→ السابق: ورشة تنبيه 7 أكتوبر</button>
+        <span></span>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Glossary Modal (All 11 Key Terms from Slide 8) -->
+  <div class="modal-backdrop" id="glossaryModal" onclick="if(event.target===this) toggleGlossary(false)">
+    <div class="modal-content">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; border-bottom:1px solid var(--border); padding-bottom:10px;">
+        <h3 style="color:var(--primary);">📖 قاموس مصطلحات الدرس 17 (11 مصطلحًا)</h3>
+        <button class="btn-outline" style="padding:4px 12px; border-radius:8px; cursor:pointer;" onclick="toggleGlossary(false)">إغلاق ✕</button>
+      </div>
+      <div id="glossaryList"></div>
+    </div>
+  </div>
+
+  <script>
+    // Fisher-Yates Shuffle Algorithm
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    const state = {
+      xp: 0,
+      done: {
+        hook: false,
+        sim: false,
+        station3: false,
+        workshop: false,
+        quiz: new Set(),
+        cert: false
+      }
+    };
+
+    function addXP(pts) {
+      state.xp += pts;
+      document.getElementById('xpCount').textContent = state.xp;
+      updateProgress();
+    }
+
+    function updateProgress() {
+      const total = 9; // hook + sim + st3 + workshop + 4 quiz + cert
+      let count = 0;
+      if (state.done.hook) count++;
+      if (state.done.sim) count++;
+      if (state.done.station3) count++;
+      if (state.done.workshop) count++;
+      count += state.done.quiz.size;
+      if (state.done.cert) count++;
+      const pct = Math.min(100, Math.round((count / total) * 100));
+      document.getElementById('progressBar').style.width = pct + '%';
+      document.getElementById('progressText').textContent = pct + '%';
+    }
+
+    function goStation(num) {
+      document.querySelectorAll('.station').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.nav-pill').forEach(p => p.classList.remove('active'));
+      document.getElementById('station' + num).classList.add('active');
+      document.getElementById('pill' + num).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleHint(card) {
+      const el = card.querySelector('.hint-text');
+      el.style.display = el.style.display === 'none' ? 'block' : 'none';
+    }
+
+    function flipCard(card) {
+      card.classList.toggle('flipped');
+    }
+
+    // All 11 Key Terms from Slide 8
+    const glossaryTerms = [
+      { en: "suspicious activity", ar: "نشاط مريب", def: "An event that needs authorized review. — حدث غير معتاد يتطلب مراجعة من جهة مخوّلة." },
+      { en: "escalation", ar: "تصعيد", def: "Sending a concern to the responsible team. — إحالة البلاغ أو التنبيه إلى الفريق المسؤول المختص." },
+      { en: "approved channel", ar: "قناة معتمدة", def: "The stated route for reporting. — المسار الرسمي المحدد لإرسال البلاغات الأمنية." },
+      { en: "observation", ar: "ملاحظة", def: "A fact seen in supplied evidence. — واقعة محددة تظهر في الدليل أو السجل دون تخمين." },
+      { en: "interpretation", ar: "تفسير", def: "A possible meaning of an observation. — معنى محتمل أو استنتاج تضعه للملاحظة." },
+      { en: "evidence", ar: "دليل", def: "Relevant original record or context. — السجل أو التنبيه الأصلي ذو الصلة بالحدث." },
+      { en: "preserve", ar: "حفظ الدليل", def: "Keep the original context intact. — الإبقاء على الدليل الأصلي سليمًا دون تعديل." },
+      { en: "data minimization", ar: "تقليل البيانات", def: "Include only needed personal data. — تضمين الحد الأدنى الضروري فقط من البيانات الشخصية." },
+      { en: "support request", ar: "طلب الدعم", def: "The help or decision being sought. — المساعدة أو القرار المحدد المطلوب من الفريق المختص." },
+      { en: "follow-up", ar: "متابعة", def: "An authorized request for more facts. — طلب رسمي من المختصين للحصول على وقائع إضافية." },
+      { en: "audit trail", ar: "سجل التتبع", def: "A record of actions and responses. — سجل يوثق الإجراءات المتخذة والاستجابات للمساءلة." }
+    ];
+
+    function renderGlossary() {
+      document.getElementById('glossaryList').innerHTML = glossaryTerms.map(item => `
+        <div class="glossary-item">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+            <strong style="color:var(--accent);">${item.ar}</strong>
+            <span class="mono" style="color:var(--primary); font-size:0.88rem;">${item.en}</span>
+          </div>
+          <div style="font-size:0.9rem; color:#CBD5E1;">${item.def}</div>
+        </div>
+      `).join('');
+    }
+
+    function toggleGlossary(open) {
+      document.getElementById('glossaryModal').classList.toggle('open', open);
+    }
+
+    // Station 1: Hook Selects (Randomized)
+    function populateHookSelects() {
+      const fill = (id, list) => {
+        document.getElementById(id).innerHTML = '<option value="">-- اختر --</option>' +
+          shuffleArray(list).map(o => `<option value="${o.v}">${o.t}</option>`).join('');
+      };
+
+      fill('hookRecipient', [
+        { v: 'approved_team', t: 'المعلم المعتمد أو فريق الدعم الفني عبر قناة الإبلاغ الرسمية فقط' },
+        { v: 'class_group', t: 'مجموعة الدردشة العامة للفصل أو مواقع التواصل الاجتماعي' }
+      ]);
+
+      fill('hookRedaction', [
+        { v: 'keep_fact_redact_phone', t: 'نُبقي تنبيه الدخول من جهاز جديد ووقته، ونحذف/نحجب رقم الهاتف الشخصي' },
+        { v: 'send_phone_remove_time', t: 'نرسل رقم الهاتف الشخصي للجميع ونحذف وقت حدوث التنبيه' }
+      ]);
+    }
+
+    function verifyHook17() {
+      const r = document.getElementById('hookRecipient').value;
+      const d = document.getElementById('hookRedaction').value;
+      const j = document.getElementById('hookJustify').value.trim();
+      const fb = document.getElementById('hookFeedback');
+
+      if (r === 'approved_team' && d === 'keep_fact_redact_phone' && j.length >= 5) {
+        fb.className = 'feedback-box show success';
+        fb.innerHTML = '✅ <strong>قرار سليم ومسؤول!</strong> نرسل البلاغ إلى <strong>القناة المعتمدة</strong> فقط، ونحتفظ بوقائع التنبيه المفيدة بينما نحجب <strong>رقم الهاتف الشخصي</strong> التزامًا بمبدأ تقليل البيانات (<span class="en">Data Minimization</span>).';
+        if (!state.done.hook) {
+          state.done.hook = true;
+          addXP(15);
+        }
+      } else {
+        fb.className = 'feedback-box show error';
+        fb.innerHTML = '⚠️ تأكد من اختيار القناة المعتمدة، وحجب رقم الهاتف الشخصي مع الإبقاء على وقائع التنبيه، وكتابة تبريرك.';
+      }
+    }
+
+    // Station 2: Live Privacy-Safe Report Builder & Data Minimization Simulator
+    function updateReportSim() {
+      const hasTimeAsset = document.getElementById('chkTimeAsset').checked;
+      const hasSafeAction = document.getElementById('chkSafeAction').checked;
+      const hasSupport = document.getElementById('chkSupportReq').checked;
+      const hasPhone = document.getElementById('chkPhonePii').checked;
+      const hasGuess = document.getElementById('chkGuess').checked;
+
+      if (!state.done.sim) {
+        state.done.sim = true;
+        addXP(25);
+      }
+
+      let score = 0;
+      if (hasTimeAsset) score += 35;
+      if (hasSafeAction) score += 35;
+      if (hasSupport) score += 30;
+      if (hasGuess) score -= 25;
+      score = Math.max(0, Math.min(100, score));
+
+      const qEl = document.getElementById('simQualityScore');
+      if (score >= 85 && !hasPhone && !hasGuess) {
+        qEl.style.color = 'var(--success)';
+        qEl.textContent = `${score}% — بلاغ واقعي ومفيد وجاهز للتنفيذ`;
+      } else if (score >= 50) {
+        qEl.style.color = 'var(--warning)';
+        qEl.textContent = `${score}% — يحتاج تحسينًا أو حذف الزوائد`;
+      } else {
+        qEl.style.color = 'var(--danger)';
+        qEl.textContent = `${score}% — بلاغ ناقص أو مضلّل`;
+      }
+
+      const pEl = document.getElementById('simPrivacyRisk');
+      if (hasPhone) {
+        pEl.style.color = 'var(--danger)';
+        pEl.textContent = 'مرتفع! (كشف رقم هاتف شخصي غير ضروري)';
+      } else {
+        pEl.style.color = 'var(--success)';
+        pEl.textContent = 'منخفض (تم تقليل البيانات الشخصية ✓)';
+      }
+
+      let lines = [];
+      if (hasTimeAsset) lines.push('• <strong>الوقائع:</strong> بتاريخ 7 أكتوبر الساعة 19:05 رُصد دخول من جهاز جديد على الحساب الافتراضي ثم فتح قائمة الملفات دون تعديل.');
+      if (hasSafeAction) lines.push('• <strong>الإجراء المتخذ:</strong> تم حفظ التنبيه الأصلي وعدم مشاركته خارج القناة المعتمدة.');
+      if (hasSupport) lines.push('• <strong>الدعم المطلوب:</strong> نرجو مراجعة الجلسة والتحقق من الجهاز وتأمين الحساب.');
+      if (hasPhone) lines.push('<span style="color:#FCA5A5;">• [تحذير خصوصية]: تم إرفاق رقم الهاتف الشخصي (05XXXXXXXX) دون داعٍ!</span>');
+      if (hasGuess) lines.push('<span style="color:#FDBA74;">• [تحذير خلط الوقائع بالتخمين]: "أظن أن زميلي اخترق الحساب" — تفسير غير مثبت!</span>');
+
+      if (lines.length === 0) {
+        lines.push('<span style="color:var(--text-muted);">فعّل عناصر البلاغ أعلاه لمعاينة النص النهائي...</span>');
+      }
+
+      document.getElementById('simReportPreview').innerHTML = `
+        <div style="color:var(--primary); font-weight:700; margin-bottom:6px;">📄 معاينة البلاغ المرسل للقناة المعتمدة:</div>
+        <div style="line-height:1.8;">${lines.join('<br>')}</div>
+      `;
+    }
+
+    // Station 3: Observation vs Interpretation & Common Traps Matching (Shuffled)
+    const obsInterpItems = [
+      { id: 'oi1', text: '1. "ظهر تنبيه تسجيل دخول من جهاز جديد الساعة 19:05."', ans: 'obs' },
+      { id: 'oi2', text: '2. "أحدهم سرق الحساب ويريد بيع بيانات المدرسة."', ans: 'int' },
+      { id: 'oi3', text: '3. "تم فتح قائمة الملفات الساعة 19:07 ولم يُسجل أي تعديل على الملفات."', ans: 'obs' },
+      { id: 'oi4', text: '4. "الفاعل طالب من الصف المجاور دخل من هاتفه."', ans: 'int' }
+    ];
+
+    const obsInterpPool = [
+      { id: 'obs', text: 'ملاحظة (Observation — واقعة مرصودة في الدليل)' },
+      { id: 'int', text: 'تفسير / تخمين (Interpretation — يحتاج دليلاً إضافياً)' }
+    ];
+
+    const trapsItems = [
+      { id: 'tr1', trap: 'بدء التحقيق الشخصي ومحاولة تعقب المرسل خارج دورك المكلف في الإبلاغ.', fix: 'fix_role' },
+      { id: 'tr2', trap: 'إرسال لقطة شاشة تحتوي على رقم هاتف شخصي دون حجبه أو تقليله.', fix: 'fix_min' },
+      { id: 'tr3', trap: 'نشر تفاصيل التنبيه المريب في مجموعة الطلاب أو إرساله عبر قناة غير معتمدة.', fix: 'fix_chan' },
+      { id: 'tr4', trap: 'كتابة التخمينات والاتهامات في البلاغ كأنها حقائق مؤكدة.', fix: 'fix_fact' }
+    ];
+
+    const trapsPool = [
+      { id: 'fix_role', text: 'التزم بدورك في الإبلاغ فقط، واحفظ الدليل الأصلي دون تجاوز الصلاحيات' },
+      { id: 'fix_min', text: 'طبّق تقليل البيانات (Data Minimization) واحذف التفاصيل الشخصية الزائدة' },
+      { id: 'fix_chan', text: 'استخدم قناة الإبلاغ المعتمدة حصراً لحماية الخصوصية وسجل التتبع' },
+      { id: 'fix_fact', text: 'افصل الملاحظات المرصودة بوضوح عن التفسيرات والاحتمالات' }
+    ];
+
+    function renderStation3() {
+      document.getElementById('obsInterpContainer').innerHTML = shuffleArray(obsInterpItems).map(item => {
+        const opts = shuffleArray(obsInterpPool);
+        return `
+          <div class="match-row">
+            <div><strong>${item.text}</strong></div>
+            <div>
+              <select class="oi-sel" data-expected="${item.ans}">
+                <option value="">-- اختر التصنيف --</option>
+                ${opts.map(o => `<option value="${o.id}">${o.text}</option>`).join('')}
+              </select>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('trapsContainer').innerHTML = shuffleArray(trapsItems).map(item => {
+        const opts = shuffleArray(trapsPool);
+        return `
+          <div class="match-row">
+            <div><span style="color:var(--danger); font-weight:700;">⚠️ المأزق:</span> ${item.trap}</div>
+            <div>
+              <select class="trp17-sel" data-expected="${item.fix}">
+                <option value="">-- اختر القاعدة الصحيحة --</option>
+                ${opts.map(o => `<option value="${o.id}">${o.text}</option>`).join('')}
+              </select>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function verifyStation3() {
+      let oiOk = 0;
+      document.querySelectorAll('.oi-sel').forEach(s => { if (s.value === s.dataset.expected) oiOk++; });
+      let trOk = 0;
+      document.querySelectorAll('.trp17-sel').forEach(s => { if (s.value === s.dataset.expected) trOk++; });
+
+      const fb = document.getElementById('station3Feedback');
+      if (oiOk === obsInterpItems.length && trOk === trapsItems.length) {
+        fb.className = 'feedback-box show success';
+        fb.innerHTML = `🎉 <strong>رائع!</strong> ميّزت بدقة بين الملاحظة والتفسير (${oiOk}/${obsInterpItems.length}) وأتقنت تجنب مزالق الإبلاغ (${trOk}/${trapsItems.length}).`;
+        if (!state.done.station3) {
+          state.done.station3 = true;
+          addXP(20);
+        }
+      } else {
+        fb.className = 'feedback-box show error';
+        fb.innerHTML = `🔎 <strong>النتيجة:</strong> الملاحظة/التفسير (${oiOk}/${obsInterpItems.length}) | المزالق (${trOk}/${trapsItems.length}). راجع الإجابات وحاول مجددًا.`;
+      }
+    }
+
+    // Station 4: Synthetic Case Workshop ("Activity Alert 7 October")
+    function populateWorkshopSelects() {
+      const fill = (id, list) => {
+        document.getElementById(id).innerHTML = '<option value="">-- اختر --</option>' +
+          shuffleArray(list).map(o => `<option value="${o.v}">${o.t}</option>`).join('');
+      };
+
+      fill('caseFacts', [
+        { v: 'facts_ok', t: 'بتاريخ 7 أكتوبر: دخول من جهاز جديد (19:05)، وفتح قائمة الملفات (19:07)، وعدم تسجيل أي تعديل على الملفات' },
+        { v: 'guess_only', t: 'أن مخترقًا محترفًا سرق كل الملفات وعدّلها بالكامل' }
+      ]);
+
+      fill('caseOmit', [
+        { v: 'omit_phone', t: 'حذف/حجب رقم الهاتف الشخصي الظاهر في لقطة الشاشة وأي تخمينات غير مؤكدة' },
+        { v: 'omit_time', t: 'حذف وقت حدوث التنبيه ونوع النشاط وإرسال رقم الهاتف فقط' }
+      ]);
+
+      fill('caseWhere', [
+        { v: 'approved_route', t: 'قناة الإبلاغ المعتمدة (المعلم المعتمد أو فريق الدعم الفني المختص)' },
+        { v: 'public_chat', t: 'نشرها في مجموعة الطلاب العامة لأخذ آرائهم' }
+      ]);
+
+      fill('caseSupport', [
+        { v: 'support_ok', t: 'حفظ التنبيه الأصلي كما هو، وطلب مراجعة الجلسة والتحقق من الجهاز الجديد وتأمين الحساب' },
+        { v: 'self_hack', t: 'محاولة اختراق الجهاز الجديد بنفسك دون إبلاغ الإدارة' }
+      ]);
+    }
+
+    function verifyAlertWorkshop() {
+      const f1 = document.getElementById('caseFacts').value;
+      const f2 = document.getElementById('caseOmit').value;
+      const f3 = document.getElementById('caseWhere').value;
+      const f4 = document.getElementById('caseSupport').value;
+      const txt = document.getElementById('caseThreeLines').value.trim();
+      const fb = document.getElementById('caseFeedback');
+
+      if (f1 === 'facts_ok' && f2 === 'omit_phone' && f3 === 'approved_route' && f4 === 'support_ok' && txt.length >= 10) {
+        fb.className = 'feedback-box show success';
+        fb.innerHTML = '✅ <strong>بلاغ مثالي!</strong> التزمت بالوقائع المرصودة دون تخمين، وطبّقت تقليل البيانات بحجب رقم الهاتف، وحددت القناة المعتمدة وطلب الدعم بوضوح.';
+        if (!state.done.workshop) {
+          state.done.workshop = true;
+          addXP(25);
+        }
+      } else {
+        fb.className = 'feedback-box show error';
+        fb.innerHTML = '⚠️ تأكد من اختيار الإجابات الصحيحة في القوائم الأربع وكتابة البلاغ الواقعي من ثلاثة أسطر.';
+      }
+    }
+
+    // Station 5: Randomized Final Quiz
+    const finalQuizData = [
+      {
+        id: 'fq1',
+        q: '1. ما الصفات الأربع التي تجعل البلاغ الأمني فعّالاً؟',
+        options: [
+          { text: 'أن يكون فوريًا (Timely)، وواقعيًا (Factual)، ومختصرًا بأقل بيانات شخصية (Minimal)، ومفيدًا (Useful)', correct: true },
+          { text: 'أن يكون متأخرًا، ومليئًا بالتخمينات، ومرفقًا بكل الأرقام الشخصية، ومنشورًا للعامة', correct: false },
+          { text: 'أن يقتصر على كلمة "يوجد اختراق" دون ذكر الوقت أو الأصل المتأثر', correct: false }
+        ],
+        exp: 'البلاغ الجيد: Timely, Factual, Minimal and Useful.'
+      },
+      {
+        id: 'fq2',
+        q: '2. التقطت صورة لتنبيه أمني وتبيّن أنها تحتوي على رقم هاتف شخصي غير ضروري. ما التصرف الصحيح؟',
+        options: [
+          { text: 'الاحتفاظ بالدليل الأصلي في القناة المعتمدة مع حجب رقم الهاتف الشخصي من البلاغ (Data Minimization)', correct: true },
+          { text: 'نشر الصورة كما هي في مجموعة الفصل ليستفيد الجميع من رقم الهاتف', correct: false },
+          { text: 'حذف التنبيه الأصلي بالكامل وعدم إبلاغ أي جهة مختصة', correct: false }
+        ],
+        exp: 'تقليل البيانات (Data Minimization) يحمي الخصوصية مع الحفاظ على فائدة الدليل.'
+      },
+      {
+        id: 'fq3',
+        q: '3. أي مما يلي يُعدّ "ملاحظة" (Observation) وليس "تفسيرًا" (Interpretation)؟',
+        options: [
+          { text: 'سُجّل دخول من جهاز جديد الساعة 19:05 وفتح قائمة الملفات دون أي تعديل عليها', correct: true },
+          { text: 'قام أحد الطلاب بسرقة كلمة مرور الموظف لتعديل الملفات', correct: false },
+          { text: 'هذا الهجوم صادر من مجموعة منظمة خارج الدولة', correct: false }
+        ],
+        exp: 'الملاحظة تذكر ما سجله التنبيه فعليًا (الوقت والإجراء) دون افتراض الفاعل أو نيته.'
+      },
+      {
+        id: 'fq4',
+        q: '4. ما الحدود المهنية التي يجب الالتزام بها عند الإبلاغ عن نشاط مريب؟',
+        options: [
+          { text: 'عدم التحقيق خارج دورك المكلف، وحفظ الدليل الأصلي، وتحديد الدعم أو القرار المطلوب من الفريق المختص', correct: true },
+          { text: 'محاولة الدخول إلى الأجهزة الأخرى للبحث عن الفاعل بنفسك', correct: false },
+          { text: 'تعديل سجلات النظام لإخفاء آثار التنبيه قبل إرسال البلاغ', correct: false }
+        ],
+        exp: 'القاعدة: Do not investigate beyond your assigned reporting role.'
+      }
+    ];
+
+    function renderFinalQuiz() {
+      const container = document.getElementById('finalQuizContainer');
+      container.innerHTML = finalQuizData.map(item => {
+        const shuffled = shuffleArray(item.options);
+        return `
+          <div class="quiz-card" id="${item.id}">
+            <div style="font-weight:700;">${item.q}</div>
+            <div class="quiz-options">
+              ${shuffled.map(opt => `
+                <button class="quiz-opt" onclick="pickFinalQuiz('${item.id}', ${opt.correct}, this)">${opt.text}</button>
+              `).join('')}
+            </div>
+            <div class="feedback-box" id="${item.id}_fb"></div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function pickFinalQuiz(qId, isCorrect, btnEl) {
+      const card = document.getElementById(qId);
+      card.querySelectorAll('.quiz-opt').forEach(b => b.classList.remove('correct', 'wrong'));
+      const qObj = finalQuizData.find(x => x.id === qId);
+      const fb = document.getElementById(qId + '_fb');
+      if (isCorrect) {
+        btnEl.classList.add('correct');
+        fb.className = 'feedback-box show success';
+        fb.innerHTML = `✅ <strong>صحيح!</strong> ${qObj.exp}`;
+        if (!state.done.quiz.has(qId)) {
+          state.done.quiz.add(qId);
+          addXP(4);
+        }
+      } else {
+        btnEl.classList.add('wrong');
+        fb.className = 'feedback-box show error';
+        fb.innerHTML = '❌ إجابة غير دقيقة؛ راجع قواعد الإبلاغ الآمن وتقليل البيانات وحاول مجددًا.';
+      }
+    }
+
+    function updateCertPreview() {
+      document.getElementById('certNameDisplay').textContent = document.getElementById('studentName').value.trim() || 'اسم الطالب';
+      document.getElementById('certClassDisplay').textContent = document.getElementById('studentClass').value.trim() || '--';
+    }
+
+    function issueCertificate() {
+      const name = document.getElementById('studentName').value.trim();
+      const cls = document.getElementById('studentClass').value.trim();
+      const fact = document.getElementById('exitFact').value.trim();
+      const act = document.getElementById('exitAction').value.trim();
+      const req = document.getElementById('exitRequest').value.trim();
+      const fb = document.getElementById('certFeedback');
+
+      if (!name || !cls) {
+        fb.className = 'feedback-box show error';
+        fb.innerHTML = '⚠️ يرجى إدخال <strong>اسم الطالب الثلاثي</strong> و<strong>الشعبة</strong> في الشريط العلوي.';
+        return;
+      }
+      if (!fact || !act || !req) {
+        fb.className = 'feedback-box show error';
+        fb.innerHTML = '⚠️ يرجى إكمال عناصر <strong>بطاقة الخروج</strong> الثلاثة: الواقعة، الإجراء الآمن، وطلب الدعم.';
+        return;
+      }
+
+      fb.className = 'feedback-box';
+      if (!state.done.cert) {
+        state.done.cert = true;
+        addXP(15);
+      }
+      updateCertPreview();
+      document.getElementById('certScoreDisplay').textContent = state.xp + ' XP (' + document.getElementById('progressText').textContent + ')';
+      document.getElementById('certDateDisplay').textContent = new Date().toLocaleDateString('ar-SA');
+      document.getElementById('certificateArea').classList.add('show');
+      document.getElementById('certificateArea').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Initialize
+    renderGlossary();
+    populateHookSelects();
+    updateReportSim();
+    renderStation3();
+    populateWorkshopSelects();
+    renderFinalQuiz();
+  </script>
+</body>
+</html>

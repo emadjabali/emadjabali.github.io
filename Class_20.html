@@ -1,0 +1,1225 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مختبر 20: موجز التهديد والتوعية | Threat and Awareness Brief</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-main: #0F172A;
+      --bg-card: #1E293B;
+      --bg-card-hover: #263349;
+      --accent-cyan: #0EA5E9;
+      --accent-cyan-glow: rgba(14, 165, 233, 0.25);
+      --accent-orange: #F97316;
+      --accent-orange-glow: rgba(249, 115, 22, 0.25);
+      --accent-green: #10B981;
+      --accent-red: #EF4444;
+      --accent-amber: #F59E0B;
+      --accent-purple: #A855F7;
+      --text-primary: #F8FAFC;
+      --text-secondary: #94A3B8;
+      --border-subtle: rgba(148, 163, 184, 0.18);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'IBM Plex Sans Arabic', 'Inter', sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      line-height: 1.7;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .ltr {
+      font-family: 'Inter', sans-serif;
+      direction: ltr;
+      display: inline-block;
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+      direction: ltr;
+    }
+
+    /* Sticky Student HUD */
+    .hud-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 0.75rem 1.25rem;
+    }
+
+    .hud-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .brand-badge {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .brand-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent-cyan), var(--accent-orange));
+      box-shadow: 0 0 12px var(--accent-cyan);
+    }
+
+    .brand-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--text-primary);
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--accent-cyan);
+    }
+
+    .student-inputs {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .hud-input {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      padding: 0.35rem 0.7rem;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .hud-input:focus {
+      border-color: var(--accent-cyan);
+    }
+
+    .hud-stats {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+    }
+
+    .xp-pill {
+      background: rgba(249, 115, 22, 0.15);
+      border: 1px solid rgba(249, 115, 22, 0.4);
+      color: #FDBA74;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+
+    .progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    .progress-track {
+      width: 110px;
+      height: 8px;
+      background: #090D16;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent-cyan), var(--accent-orange));
+      transition: width 0.4s ease;
+    }
+
+    .btn-glossary {
+      background: rgba(14, 165, 233, 0.15);
+      border: 1px solid rgba(14, 165, 233, 0.4);
+      color: #7DD3FC;
+      padding: 0.35rem 0.8rem;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-glossary:hover {
+      background: var(--accent-cyan);
+      color: #0F172A;
+    }
+
+    /* Container & Hero */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 1.75rem 1.25rem 4rem;
+    }
+
+    .hero-banner {
+      background: linear-gradient(135deg, #1E293B 0%, #0F172A 100%);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 2rem;
+      margin-bottom: 1.75rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-banner::before {
+      content: "";
+      position: absolute;
+      top: -60px;
+      left: -60px;
+      width: 220px;
+      height: 220px;
+      background: radial-gradient(circle, var(--accent-cyan-glow) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(14, 165, 233, 0.14);
+      color: var(--accent-cyan);
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 0.85rem;
+    }
+
+    .hero-title {
+      font-size: 1.85rem;
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+      color: #FFFFFF;
+    }
+
+    .hero-en {
+      font-family: 'Inter', sans-serif;
+      font-size: 1.05rem;
+      color: var(--accent-orange);
+      font-weight: 600;
+      margin-bottom: 1rem;
+      direction: ltr;
+      text-align: right;
+    }
+
+    .hero-desc {
+      color: var(--text-secondary);
+      max-width: 840px;
+      font-size: 0.98rem;
+    }
+
+    /* Navigation Tabs */
+    .nav-tabs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 0.65rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .tab-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      padding: 0.85rem 1rem;
+      border-radius: 14px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: right;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: all 0.2s;
+    }
+
+    .tab-btn:hover {
+      background: var(--bg-card-hover);
+      color: var(--text-primary);
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.2), rgba(249, 115, 22, 0.15));
+      border-color: var(--accent-cyan);
+      color: #FFFFFF;
+      box-shadow: 0 4px 20px rgba(14, 165, 233, 0.15);
+    }
+
+    .tab-num {
+      background: rgba(15, 23, 42, 0.7);
+      color: var(--accent-cyan);
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .station-panel {
+      display: none;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .station-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Cards & Grids */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 1.5rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .card-title {
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+
+    .badge {
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .badge-cyan { background: rgba(14, 165, 233, 0.16); color: #38BDF8; }
+    .badge-orange { background: rgba(249, 115, 22, 0.16); color: #FB923C; }
+    .badge-green { background: rgba(16, 185, 129, 0.16); color: #34D399; }
+    .badge-red { background: rgba(239, 68, 68, 0.16); color: #F87171; }
+    .badge-purple { background: rgba(168, 85, 247, 0.16); color: #C084FC; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.1rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0.9rem; }
+
+    /* Interactive Concept Cards */
+    .concept-box {
+      background: #0F172A;
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 1.2rem;
+      cursor: pointer;
+      transition: all 0.25s;
+    }
+
+    .concept-box:hover {
+      border-color: var(--accent-cyan);
+      transform: translateY(-2px);
+    }
+
+    .concept-box.revealed {
+      border-color: var(--accent-orange);
+      background: rgba(249, 115, 22, 0.06);
+    }
+
+    .concept-detail {
+      display: none;
+      margin-top: 0.8rem;
+      padding-top: 0.8rem;
+      border-top: 1px dashed var(--border-subtle);
+      font-size: 0.9rem;
+      color: #CBD5E1;
+    }
+
+    .concept-box.revealed .concept-detail {
+      display: block;
+    }
+
+    /* Buttons & Form Inputs */
+    .btn {
+      background: var(--accent-cyan);
+      color: #0F172A;
+      border: none;
+      padding: 0.65rem 1.25rem;
+      border-radius: 10px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .btn:hover {
+      filter: brightness(1.1);
+      transform: translateY(-1px);
+    }
+
+    .btn-orange {
+      background: var(--accent-orange);
+      color: #FFFFFF;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent-cyan);
+      color: var(--accent-cyan);
+    }
+
+    textarea.lab-textarea, input.lab-text {
+      width: 100%;
+      background: #0F172A;
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      padding: 0.65rem 0.85rem;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      margin-top: 0.35rem;
+      outline: none;
+    }
+
+    textarea.lab-textarea:focus, input.lab-text:focus {
+      border-color: var(--accent-cyan);
+    }
+
+    .feedback-box {
+      margin-top: 1rem;
+      padding: 1rem 1.25rem;
+      border-radius: 12px;
+      font-size: 0.94rem;
+      display: none;
+    }
+
+    .feedback-box.show { display: block; }
+    .feedback-ok { background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.45); color: #A7F3D0; }
+    .feedback-warn { background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(245, 158, 11, 0.45); color: #FDE68A; }
+    .feedback-err { background: rgba(239, 68, 68, 0.14); border: 1px solid rgba(239, 68, 68, 0.45); color: #FECACA; }
+
+    /* Quiz Options */
+    .quiz-q {
+      background: #0F172A;
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 1.25rem;
+      margin-bottom: 1rem;
+    }
+
+    .quiz-opt {
+      display: block;
+      width: 100%;
+      text-align: right;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      padding: 0.7rem 1rem;
+      border-radius: 10px;
+      margin-top: 0.5rem;
+      font-family: inherit;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .quiz-opt:hover { border-color: var(--accent-cyan); }
+    .quiz-opt.chosen { border-color: var(--accent-cyan); background: rgba(14, 165, 233, 0.18); font-weight: 600; }
+    .quiz-opt.correct { border-color: var(--accent-green); background: rgba(16, 185, 129, 0.2); color: #A7F3D0; }
+    .quiz-opt.wrong { border-color: var(--accent-red); background: rgba(239, 68, 68, 0.2); color: #FECACA; }
+
+    /* Live Brief Preview */
+    .brief-preview {
+      background: #0F172A;
+      border: 1px solid var(--accent-cyan);
+      border-radius: 14px;
+      padding: 1.35rem;
+      margin-top: 1.15rem;
+    }
+
+    .brief-row {
+      padding: 0.5rem 0;
+      border-bottom: 1px dashed var(--border-subtle);
+      font-size: 0.93rem;
+    }
+
+    .brief-row:last-child { border-bottom: none; }
+
+    /* Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.82);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      background: var(--bg-card);
+      border: 1px solid var(--accent-cyan);
+      border-radius: 18px;
+      max-width: 760px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 1.5rem;
+    }
+
+    table.terms-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1rem;
+      font-size: 0.9rem;
+    }
+
+    table.terms-table th, table.terms-table td {
+      padding: 0.65rem 0.75rem;
+      border-bottom: 1px solid var(--border-subtle);
+      text-align: right;
+    }
+
+    table.terms-table th {
+      color: var(--accent-cyan);
+      background: #0F172A;
+    }
+
+    /* Certificate */
+    .cert-sheet {
+      background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+      border: 2px solid var(--accent-orange);
+      border-radius: 18px;
+      padding: 2rem;
+      text-align: center;
+      position: relative;
+      margin-top: 1.25rem;
+    }
+
+    .cert-title {
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--accent-orange);
+      margin-bottom: 0.5rem;
+    }
+
+    .cert-name {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #FFFFFF;
+      margin: 0.85rem 0;
+      border-bottom: 1px dashed var(--accent-cyan);
+      display: inline-block;
+      padding: 0 1.5rem 0.3rem;
+    }
+
+    @media print {
+      body * { visibility: hidden; }
+      #certArea, #certArea * { visibility: visible; }
+      #certArea {
+        position: fixed;
+        inset: 0;
+        background: #0F172A !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Student HUD -->
+  <header class="hud-bar">
+    <div class="hud-inner">
+      <div class="brand-badge">
+        <span class="brand-dot"></span>
+        <div>
+          <div class="brand-title">مختبر 20: موجز التهديد والتوعية</div>
+          <div class="brand-sub"><span class="ltr">Unit 2 • Class 10 of 10 | Threat and Awareness Brief</span></div>
+        </div>
+      </div>
+
+      <div class="student-inputs">
+        <input type="text" id="studentName" class="hud-input" placeholder="اسم الطالب الثلاثي..." oninput="syncStudentInfo()" />
+        <input type="text" id="studentClass" class="hud-input" style="width:110px;" placeholder="الشعبة (1-1)" oninput="syncStudentInfo()" />
+      </div>
+
+      <div class="hud-stats">
+        <span class="xp-pill" id="xpBadge">0 XP</span>
+        <div class="progress-wrap">
+          <span id="pctLabel">0%</span>
+          <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+        </div>
+        <button class="btn-glossary" onclick="toggleGlossary(true)">📖 قاموس المصطلحات (11)</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero-banner">
+      <div class="hero-tag">أكاديمية طويق × وزارة التعليم | ختام الوحدة الثانية (التهديدات والعوامل البشرية)</div>
+      <h1 class="hero-title">موجز التهديد ورسالة التوعية الآمنة</h1>
+      <div class="hero-en">Threat and Awareness Brief: Turn bounded evidence into one respectful safe action</div>
+      <p class="hero-desc">
+        الرسالة الأمنية الناجحة هي التي يستطيع الجمهور تطبيقها بوضوح واحترام! في ختام الوحدة الثانية ستتعلّم تحويل الأدلة المحدودة وعدم اليقين إلى <strong>موجز تهديد مختصر</strong> (<span class="ltr">Threat Brief</span>) و<strong>رسالة توعية سهلة الوصول</strong> (<span class="ltr">Accessible Awareness Message</span>) دون تخويف أو لوم، مع قناة تحقق أو إبلاغ موثوقة.
+      </p>
+    </section>
+
+    <!-- Navigation Tabs -->
+    <nav class="nav-tabs" role="tablist">
+      <button class="tab-btn active" onclick="switchTab(0, this)">
+        <span>التهيئة ونقد المسودة</span>
+        <span class="tab-num">01</span>
+      </button>
+      <button class="tab-btn" onclick="switchTab(1, this)">
+        <span>أجزاء الموجز وجودته</span>
+        <span class="tab-num">02</span>
+      </button>
+      <button class="tab-btn" onclick="switchTab(2, this)">
+        <span>مقارنة الرسائل والمزالق</span>
+        <span class="tab-num">03</span>
+      </button>
+      <button class="tab-btn" onclick="switchTab(3, this)">
+        <span>تحدي الوحدة: بناء الموجز</span>
+        <span class="tab-num">04</span>
+      </button>
+      <button class="tab-btn" onclick="switchTab(4, this)">
+        <span>التقويم وتذكرة الخروج</span>
+        <span class="tab-num">05</span>
+      </button>
+    </nav>
+
+    <!-- STATION 1: WARM-UP & HOOK -->
+    <section id="station-0" class="station-panel active">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">1. مراجعة سريعة قبل الانطلاق (Before We Start)</h2>
+          <span class="badge badge-cyan">استرجاع الوحدة الثانية</span>
+        </div>
+        <div class="grid-3">
+          <div class="concept-box" onclick="revealBox(this, 'w2_q1', 10)">
+            <div class="badge badge-orange" style="margin-bottom:0.4rem;">1. التهديد الأكثر صلة</div>
+            <strong>أي تهديد في هذه الوحدة كان الأكثر صلة بالجمهور المستهدف؟</strong>
+            <div class="concept-detail">
+              التهديد المرتبط مباشرة بسياق الجمهور وأصوله (مثل رسائل التصيد العاجلة، أو الحسابات المشتركة، أو الثغرات النشطة المكشوفة).
+            </div>
+          </div>
+          <div class="concept-box" onclick="revealBox(this, 'w2_q2', 10)">
+            <div class="badge badge-orange" style="margin-bottom:0.4rem;">2. الدليل الداعم</div>
+            <strong>ما الدليل الذي يدعم هذا الاختيار وما حدوده؟</strong>
+            <div class="concept-detail">
+              السجل أو التنبيه أو النشرة المتاحة: نذكر ما يثبته فعلاً، ونفصل ما يظل غير مؤكد أو افتراضياً.
+            </div>
+          </div>
+          <div class="concept-box" onclick="revealBox(this, 'w2_q3', 10)">
+            <div class="badge badge-orange" style="margin-bottom:0.4rem;">3. الإجراء الآمن</div>
+            <strong>ما الإجراء الآمن القابل للتطبيق لدى الجمهور؟</strong>
+            <div class="concept-detail">
+              خطوة عملية واحدة واضحة وممكنة، مثل: التحقق عبر قناة مستقلة معروفة أو الإبلاغ عبر المسار المعتمد.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">2. مشكلة الانطلاق: لمن وُجّهت هذه النصيحة؟</h2>
+          <span class="badge badge-red">Synthetic Awareness Draft</span>
+        </div>
+        <div style="background:#0F172A; border-right:4px solid var(--accent-red); padding:1.1rem; border-radius:10px; margin-bottom:1rem;">
+          <p style="font-weight:700; color:#FCA5A5; margin-bottom:0.4rem;">مسودة توعية افتراضية ضعيفة:</p>
+          <p style="color:#E2E8F0; font-style:italic;">
+            «الهجمات السيبرانية في كل مكان. لا ترتكب أخطاءً أبداً.» — ولا يوجد أي مسار للتحقق أو الإبلاغ!
+          </p>
+        </div>
+
+        <label style="font-weight:600; display:block; margin-bottom:0.5rem;">اختر التعديل الأفضل الذي يصحّح هذه المسودة دون لوم أو تخويف:</label>
+        <div id="hookOptions"></div>
+        <div id="hookFeedback" class="feedback-box"></div>
+      </div>
+    </section>
+
+    <!-- STATION 2: CONCEPTS (4 PARTS & QUALITY) -->
+    <section id="station-1" class="station-panel">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">أجزاء الموجز الأربعة (Four Brief Parts)</h2>
+          <span class="badge badge-cyan">انقر على كل جزء</span>
+        </div>
+        <div class="grid-4">
+          <div class="concept-box" onclick="revealBox(this, 'bp_aud', 10)">
+            <span class="badge badge-cyan">1. الجمهور | AUDIENCE</span>
+            <h3 style="margin-top:0.45rem; font-size:1.02rem;">من يحتاج هذا الموجز؟</h3>
+            <div class="concept-detail">تحديد الفئة بدقة (مثل طلاب الصف الحادي عشر، أو فريق الاستقبال) واختيار لغة وشكل يسهل عليهم الوصول إليه.</div>
+          </div>
+          <div class="concept-box" onclick="revealBox(this, 'bp_ev', 10)">
+            <span class="badge badge-orange">2. الدليل | EVIDENCE</span>
+            <h3 style="margin-top:0.45rem; font-size:1.02rem;">ما الذي تم رصده؟</h3>
+            <div class="concept-detail">الاعتماد على مصدر متاح موثوق، وفصل الوقائع المرصودة عن الافتراضات وما يبقى غير مؤكد (<span class="ltr">Uncertainty</span>).</div>
+          </div>
+          <div class="concept-box" onclick="revealBox(this, 'bp_pr', 10)">
+            <span class="badge badge-purple">3. الأولوية | PRIORITY</span>
+            <h3 style="margin-top:0.45rem; font-size:1.02rem;">ما الذي يهم أكثر؟</h3>
+            <div class="concept-detail">إبراز التهديد الأشد صلة بالجمهور وأصوله بناءً على الأدلة والسياق المحلي والعوامل البشرية.</div>
+          </div>
+          <div class="concept-box" onclick="revealBox(this, 'bp_act', 10)">
+            <span class="badge badge-green">4. الإجراء | ACTION</span>
+            <h3 style="margin-top:0.45rem; font-size:1.02rem;">ماذا يجب أن يفعلوا؟</h3>
+            <div class="concept-detail">جعل سلوك آمن واحد سهل التطبيق مع طريق تحقق أو إبلاغ موثوق، دون تخويف أو لوم أو اختبار أشخاص حقيقيين دون تصريح.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">معايير جودة الموجز والرسالة (Brief Quality)</h2>
+          <span class="badge badge-green">الدليل • الإجراء • الأخلاقيات</span>
+        </div>
+        <div class="grid-3">
+          <div class="concept-box" onclick="revealBox(this, 'bq_ev', 10)">
+            <strong style="color:#38BDF8;">الدليل وعدم اليقين (<span class="ltr">Evidence & Uncertainty</span>)</strong>
+            <div class="concept-detail">افصل بوضوح بين ما يظهره المصدر المتاح وبين الافتراضات؛ وصارح الجمهور بما لا تستطيع الأدلة حسمه.</div>
+          </div>
+          <div class="concept-box" onclick="revealBox(this, 'bq_act', 10)">
+            <strong style="color:#FB923C;">إجراء ممكن وسهل الوصول (<span class="ltr">Feasible & Accessible Action</span>)</strong>
+            <div class="concept-detail">تجنّب التوجيهات المستحيلة مثل «لا تنقر على أي شيء أبداً»، وقدّم خطوة واضحة مثل: «افتح البوابة المدرسية مباشرة للتحقق».</div>
+          </div>
+          <div class="concept-box" onclick="revealBox(this, 'bq_eth', 10)">
+            <strong style="color:#34D399;">الخصوصية والاحترام (<span class="ltr">Privacy & No Blame</span>)</strong>
+            <div class="concept-detail">احمِ البيانات الشخصية، وتجنّب التخويف أو اللوم أو الخداع، ولا تختبر أي شخص حقيقي دون تفويض رسمي.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STATION 3: MESSAGE COMPARISON & TRAPS -->
+    <section id="station-2" class="station-panel">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">مقارنة صياغات التوعية (مبعثرة عشوائياً)</h2>
+          <span class="badge badge-cyan">Fisher-Yates Shuffle</span>
+        </div>
+        <p style="color:var(--text-secondary); margin-bottom:1rem;">اختر الصياغة الأكثر فائدة واحتراماً وسهولة في التطبيق:</p>
+        <div id="msgCompareContainer"></div>
+        <div id="msgCompareFeedback" class="feedback-box"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">أخطاء شائعة يجب تجنبها في موجز التوعية</h2>
+          <span class="badge badge-red">انتبه قبل النشر</span>
+        </div>
+        <div class="grid-3">
+          <div style="background:#0F172A; border:1px solid rgba(239,68,68,0.35); border-radius:12px; padding:1rem;">
+            <div class="badge badge-red" style="margin-bottom:0.4rem;">خطأ 1</div>
+            <h4>التخويف أو اللوم</h4>
+            <p style="font-size:0.88rem; color:var(--text-secondary); margin-top:0.35rem;">
+              إلقاء اللوم على المستخدمين أو نشر الذعر يضعف الثقة ويدفع الناس لإخفاء البلاغات بدلاً من التحقق المبكر.
+            </p>
+          </div>
+          <div style="background:#0F172A; border:1px solid rgba(239,68,68,0.35); border-radius:12px; padding:1rem;">
+            <div class="badge badge-red" style="margin-bottom:0.4rem;">خطأ 2</div>
+            <h4>إجراء غير عملي أو غامض</h4>
+            <p style="font-size:0.88rem; color:var(--text-secondary); margin-top:0.35rem;">
+              القول «كن حذراً دائماً» بلا مسار تحقق أو إبلاغ واضح يترك المستخدم محتاراً تحت الضغط.
+            </p>
+          </div>
+          <div style="background:#0F172A; border:1px solid rgba(239,68,68,0.35); border-radius:12px; padding:1rem;">
+            <div class="badge badge-red" style="margin-bottom:0.4rem;">خطأ 3</div>
+            <h4>تضخيم الأدلة أو تجاهل حدودها</h4>
+            <p style="font-size:0.88rem; color:var(--text-secondary); margin-top:0.35rem;">
+              تقديم الاستنتاجات أو المؤشرات المحدودة كحقائق مطلقة دون ذكر ما يبقى غير مؤكد أو كشف بيانات شخصية زائدة.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STATION 4: UNIT CHALLENGE BRIEF BUILDER -->
+    <section id="station-3" class="station-panel">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">تحدي الوحدة الثانية: بناء موجز التهديد ورسالة التوعية</h2>
+          <span class="badge badge-orange">Deliverable • صفحة / شريحة موجزة</span>
+        </div>
+        <p style="color:var(--text-secondary); margin-bottom:1rem;">
+          استند إلى أدلة افتراضية محدودة من الوحدة الثانية فقط دون اختبار أي شخص حقيقي: حدّد الجمهور، والتهديد الأهم، والمصدر وحدوده، وعدم اليقين، وإجراءً آمناً محترماً.
+        </p>
+
+        <div class="grid-2">
+          <div>
+            <label style="font-weight:600;">1. الجمهور المستهدف (<span class="ltr">Defined Audience</span>)</label>
+            <input type="text" id="bAudience" class="lab-text" placeholder="مثال: طلاب الصف الحادي عشر مستخدمو البوابة المدرسية..." oninput="renderBriefPreview()" />
+          </div>
+          <div>
+            <label style="font-weight:600;">2. التهديد الأولوي (<span class="ltr">Priority Threat</span>)</label>
+            <input type="text" id="bThreat" class="lab-text" placeholder="مثال: رسائل تصيد عاجلة تطلب رمز الدخول أو رابطاً خارجياً..." oninput="renderBriefPreview()" />
+          </div>
+          <div>
+            <label style="font-weight:600;">3. المصدر المتاح وأقوى دليل (<span class="ltr">Supplied Source & Evidence</span>)</label>
+            <input type="text" id="bEvidence" class="lab-text" placeholder="مثال: بنك الرسائل الافتراضية (بند 07) وسجل البوابة..." oninput="renderBriefPreview()" />
+          </div>
+          <div>
+            <label style="font-weight:600;">4. ما الذي يبقى غير مؤكد؟ (<span class="ltr">Uncertainty / Source Limit</span>)</label>
+            <input type="text" id="bUncertainty" class="lab-text" placeholder="مثال: المصدر لا يثبت هوية المرسل الحقيقي أو دافعه..." oninput="renderBriefPreview()" />
+          </div>
+        </div>
+
+        <div style="margin-top:1rem;">
+          <label style="font-weight:600;">5. رسالة التوعية المحترمة + الإجراء الآمن وطريق التحقق/الإبلاغ:</label>
+          <textarea id="bMessage" class="lab-textarea" rows="3" placeholder="مثال: عند وصول رسالة عاجلة تطلب بيانات دخولك، توقف ولا تفتح الرابط؛ افتح البوابة المدرسية مباشرة أو تواصل مع مكتب المدرسة للتحقق، وأبلغ عبر القناة المعتمدة دون لوم." oninput="renderBriefPreview()"></textarea>
+        </div>
+
+        <div style="margin-top:0.85rem;">
+          <button class="btn btn-orange" onclick="validateBriefChallenge()">اعتماد الموجز ورسالة التوعية (+30 XP)</button>
+        </div>
+        <div id="briefFeedback" class="feedback-box"></div>
+
+        <!-- Live Brief Sheet -->
+        <div class="brief-preview" id="briefPreview">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.65rem;">
+            <strong style="color:var(--accent-cyan);">معاينة الموجز الفوري (<span class="ltr">Threat & Awareness Brief</span>)</strong>
+            <span class="badge badge-orange">أدلة افتراضية محدودة</span>
+          </div>
+          <div class="brief-row"><strong>الجمهور:</strong> <span id="prevAud" style="color:#CBD5E1;">—</span></div>
+          <div class="brief-row"><strong>التهديد الأولوي:</strong> <span id="prevThr" style="color:#CBD5E1;">—</span></div>
+          <div class="brief-row"><strong>الدليل والمصدر:</strong> <span id="prevEv" style="color:#CBD5E1;">—</span></div>
+          <div class="brief-row"><strong>عدم اليقين وحدود المصدر:</strong> <span id="prevUnc" style="color:#CBD5E1;">—</span></div>
+          <div class="brief-row"><strong>رسالة التوعية والإجراء الآمن:</strong> <span id="prevMsg" style="color:#FDE68A;">—</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STATION 5: FINAL QUIZ, EXIT TICKET & CERTIFICATE -->
+    <section id="station-4" class="station-panel">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">التقويم الختامي (أسئلة مبعثرة عشوائياً)</h2>
+          <span class="badge badge-cyan">Fisher-Yates Randomized</span>
+        </div>
+        <div id="quizContainer"></div>
+        <button class="btn" onclick="submitQuiz()">تصحيح التقويم الختامي</button>
+        <div id="quizFeedback" class="feedback-box"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">تذكرة الخروج وإصدار شهادة الإنجاز (<span class="ltr">Exit Ticket</span>)</h2>
+          <span class="badge badge-green">ختام الوحدة الثانية</span>
+        </div>
+        <p style="color:var(--text-secondary); margin-bottom:0.75rem;">
+          لإصدار الشهادة الرقمية، اكتب في تذكرة الخروج: <strong>الجمهور + التهديد + الدليل + إجراءً آمناً واحداً</strong>:
+        </p>
+        <div class="grid-2">
+          <div>
+            <label style="font-size:0.88rem; font-weight:600;">1. الجمهور والتهديد (<span class="ltr">Audience & Threat</span>)</label>
+            <input type="text" id="exitAudThr" class="lab-text" placeholder="مثال: طلاب الصف الحادي عشر — رسائل التصيد العاجلة..." />
+          </div>
+          <div>
+            <label style="font-size:0.88rem; font-weight:600;">2. الدليل والإجراء الآمن (<span class="ltr">Evidence & One Safe Action</span>)</label>
+            <input type="text" id="exitEvAct" class="lab-text" placeholder="مثال: السجل/الرسالة الافتراضية — التحقق عبر قناة موثوقة معروفة..." />
+          </div>
+        </div>
+
+        <div style="margin-top:1rem; display:flex; gap:0.75rem; flex-wrap:wrap;">
+          <button class="btn btn-orange" onclick="generateCertificate()">إصدار الشهادة الرقمية</button>
+          <button class="btn btn-outline" onclick="window.print()">🖨️ طباعة / حفظ الشهادة PDF</button>
+        </div>
+        <div id="exitFeedback" class="feedback-box"></div>
+
+        <div id="certArea" style="display:none;">
+          <div class="cert-sheet">
+            <div style="color:var(--accent-cyan); font-weight:700; font-size:0.95rem;">أكاديمية طويق × وزارة التعليم | أساسيات الأمن السيبراني</div>
+            <div class="cert-title">شهادة إتمام مختبر رقمي تفاعلي</div>
+            <p style="color:var(--text-secondary);">يشهد المعلم بأن الطالب المتدرب:</p>
+            <div class="cert-name" id="certStudentName">اسم الطالب</div>
+            <p style="color:#E2E8F0; margin:0.5rem 0;">الشعبة: <strong id="certStudentClass">—</strong></p>
+            <p style="color:#CBD5E1; max-width:670px; margin:0.75rem auto;">
+              قد أتمّ بنجاح متطلبات مختبر الدرس العاشر (ختام الوحدة الثانية):
+              <br><strong style="color:var(--accent-cyan);">موجز التهديد والتوعية (<span class="ltr">Threat and Awareness Brief</span>)</strong>
+              <br>محققاً رصيداً قدره <strong style="color:var(--accent-orange);" id="certXP">0 XP</strong>.
+            </p>
+            <div style="margin-top:1.25rem; display:flex; justify-content:space-around; flex-wrap:wrap; gap:1rem; border-top:1px solid var(--border-subtle); padding-top:1rem; font-size:0.9rem;">
+              <div>إشراف المعلم: <strong>عِمَاد جَبَلي</strong></div>
+              <div>المنصة التعليمية: <span class="mono" style="color:var(--accent-cyan);">emadjabali.com</span></div>
+              <div>التاريخ: <span id="certDate"></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Glossary Modal -->
+  <div class="modal-backdrop" id="glossaryModal" onclick="if(event.target===this) toggleGlossary(false)">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border-subtle); padding-bottom:0.75rem;">
+        <h3 style="color:var(--accent-cyan);">قاموس المصطلحات الأساسية (<span class="ltr">Key Terms</span>)</h3>
+        <button class="btn-outline" style="padding:0.3rem 0.75rem; border-radius:8px; cursor:pointer;" onclick="toggleGlossary(false)">إغلاق ✕</button>
+      </div>
+      <table class="terms-table">
+        <thead>
+          <tr>
+            <th>المصطلح الإنجليزي</th>
+            <th>التعريف المبسط (<span class="ltr">English</span>)</th>
+            <th>المصطلح بالعربية</th>
+          </tr>
+        </thead>
+        <tbody id="glossaryBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    // Fisher-Yates Shuffle
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    // State
+    let xp = 0;
+    const completedFlags = new Set();
+    const TOTAL_MILESTONES = 12;
+
+    function awardXP(key, points) {
+      if (!completedFlags.has(key)) {
+        completedFlags.add(key);
+        xp += points;
+        updateHUD();
+      }
+    }
+
+    function updateHUD() {
+      document.getElementById('xpBadge').textContent = xp + ' XP';
+      const pct = Math.min(100, Math.round((completedFlags.size / TOTAL_MILESTONES) * 100));
+      document.getElementById('pctLabel').textContent = pct + '%';
+      document.getElementById('progressFill').style.width = pct + '%';
+    }
+
+    function syncStudentInfo() {
+      const n = document.getElementById('studentName').value.trim();
+      const c = document.getElementById('studentClass').value.trim();
+      if (n) document.getElementById('certStudentName').textContent = n;
+      if (c) document.getElementById('certStudentClass').textContent = c;
+    }
+
+    function switchTab(index, btn) {
+      document.querySelectorAll('.station-panel').forEach((p, i) => p.classList.toggle('active', i === index));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    function revealBox(el, key, pts) {
+      el.classList.toggle('revealed');
+      awardXP(key, pts);
+    }
+
+    function toggleGlossary(show) {
+      document.getElementById('glossaryModal').classList.toggle('open', show);
+    }
+
+    // 11 Key Terms from Class 10 PDF
+    const keyTerms = [
+      { en: "threat brief", def: "A short evidence-based risk explanation.", ar: "موجز تهديد" },
+      { en: "audience", def: "The people the message serves.", ar: "الجمهور" },
+      { en: "evidence", def: "What the source actually supports.", ar: "دليل" },
+      { en: "uncertainty", def: "What the evidence cannot settle.", ar: "عدم يقين" },
+      { en: "priority", def: "The issue most relevant to the audience.", ar: "أولوية" },
+      { en: "human factor", def: "How people and processes affect decisions.", ar: "عامل بشري" },
+      { en: "awareness message", def: "Guidance for a safer decision.", ar: "رسالة توعية" },
+      { en: "safe action", def: "A feasible protective step.", ar: "إجراء آمن" },
+      { en: "accessibility", def: "Making information usable for the audience.", ar: "إمكانية الوصول" },
+      { en: "privacy", def: "Limiting personal data use and sharing.", ar: "خصوصية" },
+      { en: "revision", def: "A justified improvement after feedback.", ar: "مراجعة" }
+    ];
+
+    document.getElementById('glossaryBody').innerHTML = keyTerms.map(t => `
+      <tr>
+        <td class="mono" style="color:#38BDF8; font-weight:600;">${t.en}</td>
+        <td class="ltr" style="color:#CBD5E1;">${t.def}</td>
+        <td style="font-weight:700;">${t.ar}</td>
+      </tr>
+    `).join('');
+
+    // Hook Options (Shuffled)
+    const hookChoices = shuffleArray([
+      {
+        text: "تحديد جمهور واضح، وربط الرسالة بدليل وحدوده، وتقديم إجراء عملي واحد مثل: «تحقق عبر البوابة المدرسية مباشرة أو أبلغ عبر المسار المعتمد» دون لوم.",
+        ok: true
+      },
+      {
+        text: "كتابة «احذروا من كل شيء ولا تثقوا بأحد لأنكم ستخطئون» لإخافة المستخدمين.",
+        ok: false
+      },
+      {
+        text: "إرسال رابط مجهول للطلاب لاختبار من ينقر عليه دون استئذان.",
+        ok: false
+      }
+    ]);
+
+    const hookContainer = document.getElementById('hookOptions');
+    hookChoices.forEach(item => {
+      const btn = document.createElement('button');
+      btn.className = 'quiz-opt';
+      btn.textContent = item.text;
+      btn.onclick = () => {
+        hookContainer.querySelectorAll('.quiz-opt').forEach(b => b.classList.remove('correct', 'wrong'));
+        const fb = document.getElementById('hookFeedback');
+        if (item.ok) {
+          btn.classList.add('correct');
+          fb.className = 'feedback-box show feedback-ok';
+          fb.innerHTML = '<strong>أحسنت!</strong> الرسالة الفعالة تحدد الجمهور وتقدم إجراءً ممكناً وطريق تحقق أو إبلاغ واضحاً دون تخويف أو لوم.';
+          awardXP('hook10_done', 20);
+        } else {
+          btn.classList.add('wrong');
+          fb.className = 'feedback-box show feedback-err';
+          fb.innerHTML = '<strong>فكّر في الأخلاقيات وسهولة التطبيق:</strong> هل هذا الإجراء ممكن ومحترم ويحمي الخصوصية؟';
+        }
+      };
+      hookContainer.appendChild(btn);
+    });
+
+    // Message Comparison (Shuffled)
+    const msgOptions = shuffleArray([
+      {
+        text: "«عند استلام طلب عاجل لبيانات حسابك، توقف ولا ترد على الرسالة؛ افتح البوابة الرسمية مباشرة أو اسأل الجهة المعتمدة للتحقق.»",
+        ok: true
+      },
+      {
+        text: "«لا تنقر على أي رابط في حياتك مطلقاً، ومن يخطئ يتحمل المسؤولية كاملة.»",
+        ok: false
+      },
+      {
+        text: "«أعد توجيه الرسالة المريبة لجميع زملائك في المجموعة العامة مع نشر رقم هاتفك للتحقق.»",
+        ok: false
+      }
+    ]);
+
+    const msgCompContainer = document.getElementById('msgCompareContainer');
+    msgOptions.forEach(opt => {
+      const btn = document.createElement('button');
+      btn.className = 'quiz-opt';
+      btn.textContent = opt.text;
+      btn.onclick = () => {
+        msgCompContainer.querySelectorAll('.quiz-opt').forEach(b => b.classList.remove('correct', 'wrong'));
+        const fb = document.getElementById('msgCompareFeedback');
+        if (opt.ok) {
+          btn.classList.add('correct');
+          fb.className = 'feedback-box show feedback-ok';
+          fb.innerHTML = '<strong>خيار صائب!</strong> يقدّم خطوة واضحة وممكنة وقناة تحقق مستقلة دون لوم أو كشف بيانات شخصية.';
+          awardXP('msg_compare_done', 20);
+        } else {
+          btn.classList.add('wrong');
+          fb.className = 'feedback-box show feedback-err';
+          fb.innerHTML = '<strong>انتبه لمعايير الجودة:</strong> تجنّب التوجيهات المستحيلة أو اللوم أو مشاركة البيانات الشخصية وإعادة التوجيه العشوائية.';
+        }
+      };
+      msgCompContainer.appendChild(btn);
+    });
+
+    // Live Brief Preview
+    function renderBriefPreview() {
+      document.getElementById('prevAud').textContent = document.getElementById('bAudience').value.trim() || '—';
+      document.getElementById('prevThr').textContent = document.getElementById('bThreat').value.trim() || '—';
+      document.getElementById('prevEv').textContent = document.getElementById('bEvidence').value.trim() || '—';
+      document.getElementById('prevUnc').textContent = document.getElementById('bUncertainty').value.trim() || '—';
+      document.getElementById('prevMsg').textContent = document.getElementById('bMessage').value.trim() || '—';
+    }
+
+    function validateBriefChallenge() {
+      const aud = document.getElementById('bAudience').value.trim();
+      const thr = document.getElementById('bThreat').value.trim();
+      const ev = document.getElementById('bEvidence').value.trim();
+      const unc = document.getElementById('bUncertainty').value.trim();
+      const msg = document.getElementById('bMessage').value.trim();
+      const fb = document.getElementById('briefFeedback');
+
+      if (aud && thr && ev && unc && msg.length >= 15) {
+        fb.className = 'feedback-box show feedback-ok';
+        fb.innerHTML = '<strong>تم اعتماد موجز التهديد ورسالة التوعية!</strong> استوفى الموجز الجمهور والتهديد والدليل وحدود عدم اليقين والإجراء الآمن.';
+        awardXP('brief_challenge_done', 30);
+      } else {
+        fb.className = 'feedback-box show feedback-warn';
+        fb.innerHTML = 'يرجى تعبئة جميع الحقول الخمسة وكتابة رسالة توعية وإجراء آمن واضح (15 حرفاً على الأقل).';
+      }
+    }
+
+    // Final Quiz (Fisher-Yates Shuffled)
+    const quizData = shuffleArray([
+      {
+        q: "ما العناصر الأربعة الأساسية التي يتكون منها موجز التهديد (Threat Brief)؟",
+        options: shuffleArray([
+          { text: "الجمهور (Audience)، الدليل (Evidence)، الأولوية (Priority)، والإجراء (Action)", ok: true },
+          { text: "اسم العائلة البرمجية، كلمة المرور، اسم الخادم، واللون المفضل", ok: false },
+          { text: "عدد المتابعين، الشعار الترويجي، اللوم المباشر، والرابط الخارجي", ok: false }
+        ])
+      },
+      {
+        q: "لماذا يُعد ذكر «عدم اليقين» (Uncertainty) أساسياً في الموجز المبني على الأدلة؟",
+        options: shuffleArray([
+          { text: "للفصل الصادق بين ما يثبته المصدر المتاح وبين ما لا تستطيع الأدلة حسمه أو تأكيده", ok: true },
+          { text: "لإخفاء ضعف المصادر وتضخيم المخاطر لإخافة الجمهور", ok: false },
+          { text: "لتبرير اختبار أشخاص حقيقيين دون إذن", ok: false }
+        ])
+      },
+      {
+        q: "أي العبارات التالية تعبّر عن «إجراء آمن وسهل الوصول» (Feasible & Accessible Action)؟",
+        options: shuffleArray([
+          { text: "«افتح البوابة المدرسية مباشرة من المتصفح أو تحقق عبر قناة معروفة مسبقاً»", ok: true },
+          { text: "«لا ترتكب أي خطأ تقني أبداً ولا تستخدم أي خدمة»", ok: false },
+          { text: "«ردّ على الرسالة المشبوهة واسأل المرسل إن كان حقيقياً»", ok: false }
+        ])
+      },
+      {
+        q: "ما المبدأ الأخلاقي الذي يجب الالتزام به عند إعداد رسالة التوعية؟",
+        options: shuffleArray([
+          { text: "حماية الخصوصية، وتجنّب اللوم أو التخويف، وعدم اختبار الأشخاص الحقيقيين دون تصريح", ok: true },
+          { text: "نشر البيانات الشخصية لتنبيه الآخرين بسرعة", ok: false },
+          { text: "توجيه الاتهام المباشر لأشخاص محددين بناءً على تخمين", ok: false }
+        ])
+      }
+    ]);
+
+    const userQuizAnswers = {};
+    const quizContainer = document.getElementById('quizContainer');
+    quizData.forEach((item, qIdx) => {
+      const div = document.createElement('div');
+      div.className = 'quiz-q';
+      div.innerHTML = `<div style="font-weight:700; margin-bottom:0.5rem;">س${qIdx + 1}: ${item.q}</div>`;
+      item.options.forEach(opt => {
+        const btn = document.createElement('button');
+        btn.className = 'quiz-opt';
+        btn.textContent = opt.text;
+        btn.onclick = () => {
+          div.querySelectorAll('.quiz-opt').forEach(b => b.classList.remove('chosen'));
+          btn.classList.add('chosen');
+          userQuizAnswers[qIdx] = { btn, ok: opt.ok };
+        };
+        div.appendChild(btn);
+      });
+      quizContainer.appendChild(div);
+    });
+
+    function submitQuiz() {
+      if (Object.keys(userQuizAnswers).length < quizData.length) {
+        const fb = document.getElementById('quizFeedback');
+        fb.className = 'feedback-box show feedback-warn';
+        fb.textContent = 'يرجى الإجابة عن جميع الأسئلة الأربعة أولاً.';
+        return;
+      }
+      let correctCount = 0;
+      quizData.forEach((item, qIdx) => {
+        const ans = userQuizAnswers[qIdx];
+        if (ans.ok) {
+          correctCount++;
+          ans.btn.classList.add('correct');
+        } else {
+          ans.btn.classList.add('wrong');
+        }
+      });
+      const fb = document.getElementById('quizFeedback');
+      if (correctCount === quizData.length) {
+        fb.className = 'feedback-box show feedback-ok';
+        fb.innerHTML = `<strong>درجة كاملة (${correctCount}/${quizData.length})!</strong> أتقنت إعداد موجز التهديد ورسالة التوعية الآمنة.`;
+        awardXP('quiz10_passed', 35);
+      } else {
+        fb.className = 'feedback-box show feedback-warn';
+        fb.innerHTML = `حصلت على <strong>${correctCount} من ${quizData.length}</strong>. راجع الإجابات المظللة بالأحمر وأعد المحاولة.`;
+        if (correctCount >= 3) awardXP('quiz10_passed', 20);
+      }
+    }
+
+    function generateCertificate() {
+      const name = document.getElementById('studentName').value.trim();
+      const cls = document.getElementById('studentClass').value.trim();
+      const at = document.getElementById('exitAudThr').value.trim();
+      const ea = document.getElementById('exitEvAct').value.trim();
+      const fb = document.getElementById('exitFeedback');
+
+      if (!name) {
+        fb.className = 'feedback-box show feedback-err';
+        fb.textContent = 'يرجى كتابة اسم الطالب في الشريط العلوي أولاً لإصدار الشهادة.';
+        return;
+      }
+      if (!at || !ea) {
+        fb.className = 'feedback-box show feedback-warn';
+        fb.textContent = 'يرجى إكمال حقلي تذكرة الخروج (الجمهور والتهديد، والدليل والإجراء الآمن) قبل إصدار الشهادة.';
+        return;
+      }
+
+      awardXP('exit10_done', 25);
+      document.getElementById('certStudentName').textContent = name;
+      document.getElementById('certStudentClass').textContent = cls || 'غير محدد';
+      document.getElementById('certXP').textContent = xp + ' XP';
+      document.getElementById('certDate').textContent = new Date().toLocaleDateString('ar-SA');
+      document.getElementById('certArea').style.display = 'block';
+
+      fb.className = 'feedback-box show feedback-ok';
+      fb.textContent = 'تم توثيق تذكرة الخروج وإصدار الشهادة الرقمية بنجاح! يمكنك طباعتها أو حفظها بصيغة PDF.';
+    }
+  </script>
+</body>
+</html>

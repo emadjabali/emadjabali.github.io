@@ -1,0 +1,1503 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مختبر الأمن السيبراني | اكتشاف التصيد والتحقق منه - Class_16</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-main: #0F172A;
+      --bg-card: #1E293B;
+      --bg-card-hover: #263349;
+      --bg-input: #0B1120;
+      --primary: #0EA5E9;
+      --primary-dark: #0284C7;
+      --accent: #F97316;
+      --accent-dark: #EA580C;
+      --success: #10B981;
+      --danger: #EF4444;
+      --warning: #F59E0B;
+      --text-main: #F8FAFC;
+      --text-muted: #94A3B8;
+      --border: #334155;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'IBM Plex Sans Arabic', sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      line-height: 1.7;
+      padding-top: 94px;
+      padding-bottom: 60px;
+      background-image: radial-gradient(rgba(14, 165, 233, 0.1) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    .en {
+      font-family: 'Inter', sans-serif;
+      direction: ltr;
+      display: inline-block;
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+      direction: ltr;
+      display: inline-block;
+    }
+
+    /* Sticky Student HUD */
+    .hud-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      background: rgba(15, 23, 42, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 20px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.45);
+    }
+
+    .hud-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .hud-student {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .hud-input {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .hud-input:focus { border-color: var(--primary); }
+
+    .hud-stats {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 170px;
+    }
+
+    .progress-track {
+      flex: 1;
+      height: 10px;
+      background: var(--bg-input);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      transition: width 0.4s ease;
+    }
+
+    .xp-badge {
+      background: rgba(249, 115, 22, 0.15);
+      border: 1px solid var(--accent);
+      color: #FDBA74;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+
+    .btn-glossary {
+      background: rgba(14, 165, 233, 0.15);
+      border: 1px solid var(--primary);
+      color: #7DD3FC;
+      padding: 6px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.88rem;
+      transition: all 0.2s;
+    }
+
+    .btn-glossary:hover {
+      background: var(--primary);
+      color: #0F172A;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Station Nav Pills */
+    .station-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+      background: var(--bg-card);
+      padding: 10px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+
+    .nav-pill {
+      flex: 1;
+      min-width: 160px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 9px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.86rem;
+      transition: all 0.2s;
+      text-align: center;
+    }
+
+    .nav-pill:hover { border-color: var(--primary); color: var(--text-main); }
+    .nav-pill.active {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #0F172A;
+      border-color: var(--primary);
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #1E293B 0%, #0F172A 100%);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 30px;
+      margin-bottom: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .tag {
+      font-size: 0.8rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-weight: 600;
+      background: rgba(14, 165, 233, 0.14);
+      color: #38BDF8;
+      border: 1px solid rgba(14, 165, 233, 0.3);
+    }
+
+    .tag.orange {
+      background: rgba(249, 115, 22, 0.14);
+      color: #FB923C;
+      border-color: rgba(249, 115, 22, 0.3);
+    }
+
+    .hero h1 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: #FFFFFF;
+    }
+
+    .hero .subtitle-en {
+      font-family: 'Inter', sans-serif;
+      color: var(--primary);
+      font-size: 1.02rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+      direction: ltr;
+      text-align: right;
+    }
+
+    .big-question-banner {
+      background: rgba(11, 17, 32, 0.9);
+      border-right: 4px solid var(--accent);
+      padding: 14px 18px;
+      border-radius: 10px;
+      margin-top: 12px;
+    }
+
+    .objectives-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .obj-card {
+      background: rgba(11, 17, 32, 0.75);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .obj-num {
+      background: var(--primary);
+      color: #0F172A;
+      font-weight: 700;
+      min-width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+    }
+
+    /* Station Sections */
+    .station {
+      display: none;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 26px;
+      margin-bottom: 24px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+    }
+
+    .station.active { display: block; }
+
+    .station-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 14px;
+      margin-bottom: 20px;
+    }
+
+    .station-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .station-badge {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #0F172A;
+      font-weight: 700;
+      padding: 5px 14px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+    }
+
+    .station-title h2 { font-size: 1.3rem; color: #FFF; }
+
+    /* Buttons & Inputs */
+    .btn {
+      background: var(--primary);
+      color: #0F172A;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn:hover { background: #38BDF8; transform: translateY(-1px); }
+    .btn-accent { background: var(--accent); color: #FFF; }
+    .btn-accent:hover { background: #FB923C; }
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-main);
+    }
+    .btn-outline:hover { border-color: var(--primary); background: rgba(14, 165, 233, 0.1); }
+
+    textarea, select, input[type="text"] {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.94rem;
+      margin-top: 6px;
+      outline: none;
+    }
+
+    textarea:focus, select:focus, input[type="text"]:focus { border-color: var(--primary); }
+
+    .sms-box {
+      background: var(--bg-input);
+      border: 1px solid var(--accent);
+      border-right: 5px solid var(--accent);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin: 14px 0;
+    }
+
+    .feedback-box {
+      margin-top: 14px;
+      padding: 14px 18px;
+      border-radius: 10px;
+      font-size: 0.94rem;
+      display: none;
+    }
+
+    .feedback-box.show { display: block; }
+    .feedback-box.success { background: rgba(16, 185, 129, 0.12); border: 1px solid var(--success); color: #6EE7B7; }
+    .feedback-box.error { background: rgba(239, 68, 68, 0.12); border: 1px solid var(--danger); color: #FCA5A5; }
+    .feedback-box.info { background: rgba(14, 165, 233, 0.12); border: 1px solid var(--primary); color: #BAE6FD; }
+
+    /* Flip Cards */
+    .flip-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .flip-card {
+      perspective: 1000px;
+      height: 230px;
+      cursor: pointer;
+    }
+
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.6s;
+      transform-style: preserve-3d;
+    }
+
+    .flip-card.flipped .flip-inner { transform: rotateY(180deg); }
+
+    .flip-front, .flip-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      border-radius: 14px;
+      padding: 18px;
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    .flip-front { background: linear-gradient(145deg, #1E293B, #0B1120); }
+    .flip-back {
+      background: #0B1120;
+      border-color: var(--primary);
+      transform: rotateY(180deg);
+      font-size: 0.88rem;
+    }
+
+    /* 5-Step Flow Bar */
+    .flow-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 10px;
+      margin: 18px 0;
+    }
+
+    .flow-step {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      text-align: center;
+    }
+
+    .flow-step strong { display: block; color: var(--primary); font-size: 0.95rem; margin-bottom: 4px; }
+    .flow-step span { font-size: 0.83rem; color: var(--text-muted); }
+
+    /* Simulator */
+    .simulator-box {
+      background: var(--bg-input);
+      border: 1px solid var(--primary);
+      border-radius: 16px;
+      padding: 20px;
+      margin-top: 20px;
+    }
+
+    .sim-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+      gap: 14px;
+      margin: 14px 0;
+    }
+
+    .sim-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .sim-output {
+      margin-top: 14px;
+      padding: 16px;
+      border-radius: 12px;
+      background: rgba(30, 41, 59, 0.75);
+      border: 1px solid var(--border);
+    }
+
+    /* Match Rows */
+    .match-row {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 10px;
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 12px;
+      align-items: center;
+    }
+
+    @media (max-width: 720px) {
+      .match-row { grid-template-columns: 1fr; }
+    }
+
+    /* Form Grid */
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    /* Quiz */
+    .quiz-card {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .quiz-options { display: grid; gap: 9px; margin-top: 10px; }
+    .quiz-opt {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 11px 15px;
+      border-radius: 10px;
+      cursor: pointer;
+      text-align: right;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.93rem;
+      transition: all 0.2s;
+    }
+    .quiz-opt:hover { border-color: var(--primary); background: var(--bg-card-hover); }
+    .quiz-opt.correct { border-color: var(--success); background: rgba(16, 185, 129, 0.16); color: #6EE7B7; font-weight: 600; }
+    .quiz-opt.wrong { border-color: var(--danger); background: rgba(239, 68, 68, 0.16); color: #FCA5A5; }
+
+    /* Certificate */
+    .certificate-box {
+      display: none;
+      margin-top: 24px;
+      background: linear-gradient(135deg, #0B1120 0%, #1E293B 100%);
+      border: 3px double var(--accent);
+      border-radius: 18px;
+      padding: 34px 26px;
+      text-align: center;
+    }
+    .certificate-box.show { display: block; }
+    .cert-title { font-size: 1.75rem; color: var(--accent); font-weight: 700; margin-bottom: 6px; }
+    .cert-student-name {
+      font-size: 1.65rem;
+      color: var(--primary);
+      font-weight: 700;
+      margin: 12px 0;
+      border-bottom: 1px dashed var(--border);
+      display: inline-block;
+      padding: 4px 26px;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.85);
+      z-index: 2000;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-content {
+      background: var(--bg-card);
+      border: 1px solid var(--primary);
+      border-radius: 18px;
+      max-width: 780px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 24px;
+    }
+    .glossary-item {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-bottom: 10px;
+    }
+
+    .station-footer-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    @media print {
+      body * { visibility: hidden; }
+      #certificateArea, #certificateArea * { visibility: visible; }
+      #certificateArea {
+        position: fixed;
+        inset: 0;
+        background: #0F172A !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Student HUD -->
+  <header class="hud-bar">
+    <div class="hud-container">
+      <div class="hud-student">
+        <span style="font-weight:700; color:var(--primary);">🎣 مختبر Class_16</span>
+        <input type="text" id="studentName" class="hud-input" placeholder="اسم الطالب الثلاثي..." oninput="updateCertPreview()" />
+        <input type="text" id="studentClass" class="hud-input" style="width:125px;" placeholder="الشعبة (مثلاً 1-1)" oninput="updateCertPreview()" />
+      </div>
+      <div class="hud-stats">
+        <div class="progress-wrap">
+          <span style="font-size:0.82rem; color:var(--text-muted);">الإنجاز:</span>
+          <div class="progress-track"><div class="progress-fill" id="progressBar"></div></div>
+          <span id="progressText" style="font-size:0.85rem; font-weight:700;">0%</span>
+        </div>
+        <div class="xp-badge">⚡ <span id="xpCount">0</span> XP</div>
+        <button class="btn-glossary" onclick="toggleGlossary(true)">📖 قاموس المصطلحات (11)</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- Hero & Learning Outcomes -->
+    <section class="hero">
+      <div class="hero-badges">
+        <span class="tag">أكاديمية طويق | Tuwaiq Academy</span>
+        <span class="tag">الوحدة الثانية: التهديدات والعوامل البشرية | Unit 2</span>
+        <span class="tag orange">الدرس 06 من 10 · Class_16 (45 Min)</span>
+      </div>
+      <h1>اكتشاف التصيد والتحقق منه</h1>
+      <div class="subtitle-en">Phishing Recognition and Verification — Judge the whole message and verify through a trusted channel</div>
+      <p style="color:var(--text-muted);">علامة واحدة أو شعار مألوف لا يكفيان للحكم على مصداقية رسالة. في هذا المختبر نطبق خطوات الاستجابة الآمنة بالترتيب: <strong>توقف، افحص، تحقّق، أبلغ، واستعد الأمان</strong>.</p>
+
+      <div class="big-question-banner">
+        <div style="color:var(--accent); font-weight:700;">💡 القاعدة المحورية لليوم:</div>
+        <div>قيّم الرسالة كاملةً (المرسل، الوجهة، الطلب، والسياق) وتحقق عبر قناة موثوقة مستقلة لم ترد في الرسالة!</div>
+        <div class="en" style="color:var(--text-muted); font-size:0.9rem; margin-top:4px;">Judge the whole message and verify through a trusted channel.</div>
+      </div>
+
+      <div class="objectives-grid">
+        <div class="obj-card">
+          <div class="obj-num">1</div>
+          <div>
+            <strong>تقييم عناصر الرسالة الافتراضية</strong>
+            <div style="font-size:0.85rem; color:var(--text-muted);">Evaluate sender, link, request and context in a synthetic message.</div>
+          </div>
+        </div>
+        <div class="obj-card">
+          <div class="obj-num">2</div>
+          <div>
+            <strong>تطبيق خطوات الاستجابة بالترتيب</strong>
+            <div style="font-size:0.85rem; color:var(--text-muted);">Apply pause, inspect, verify and report in order.</div>
+          </div>
+        </div>
+        <div class="obj-card">
+          <div class="obj-num">3</div>
+          <div>
+            <strong>توثيق مسار تحقق آمن دون فتح المحتوى</strong>
+            <div style="font-size:0.85rem; color:var(--text-muted);">Record a safe verification path without opening content.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 Interactive Station Navigation Pills -->
+    <nav class="station-nav" aria-label="محطات المختبر">
+      <button class="nav-pill active" id="pill1" onclick="goStation(1)">1. التهيئة والرسالة العاجلة</button>
+      <button class="nav-pill" id="pill2" onclick="goStation(2)">2. المفاهيم ومحاكي الفحص</button>
+      <button class="nav-pill" id="pill3" onclick="goStation(3)">3. التصنيف والمزالق الشائعة</button>
+      <button class="nav-pill" id="pill4" onclick="goStation(4)">4. ورشة تحليل رسالة المدرسة</button>
+      <button class="nav-pill" id="pill5" onclick="goStation(5)">5. الفحص وتذكرة الخروج</button>
+    </nav>
+
+    <!-- =================================================================== -->
+    <!-- STATION 1: Warm-up, Retrieval & Urgent School Message (Slides 2-3)   -->
+    <!-- =================================================================== -->
+    <section class="station active" id="station1">
+      <div class="station-header">
+        <div class="station-title">
+          <span class="station-badge">المحطة 1</span>
+          <h2>التهيئة والمراجعة: رسالة الحساب المدرسي العاجلة</h2>
+        </div>
+        <span class="tag orange">+15 XP</span>
+      </div>
+
+      <h3 style="color:var(--primary); font-size:1.05rem; margin-bottom:10px;">أولاً: استرجاع سريع من الدرس السابق (انقر على كل بطاقة لكشف الإجابة)</h3>
+      <div class="objectives-grid" style="margin-top:0; margin-bottom:20px;">
+        <div class="obj-card" style="cursor:pointer;" onclick="toggleHint(this)">
+          <div class="obj-num">1</div>
+          <div>
+            <strong>كيف يؤثر الاستعجال (<span class="en">Urgency</span>) في القرار الأمني؟</strong>
+            <div class="hint-text" style="display:none; margin-top:6px; color:#6EE7B7; font-size:0.88rem;">يسلب وقت التفكير ويدفع الشخص للتسرع والضغط على الروابط أو مشاركة البيانات دون تحقق.</div>
+          </div>
+        </div>
+        <div class="obj-card" style="cursor:pointer;" onclick="toggleHint(this)">
+          <div class="obj-num">2</div>
+          <div>
+            <strong>لماذا قد يكون الشعار المألوف (<span class="en">Familiar Logo</span>) مضللاً؟</strong>
+            <div class="hint-text" style="display:none; margin-top:6px; color:#6EE7B7; font-size:0.88rem;">لأن نسخ الشعارات سهل جدًا؛ فالشعار المتقن لا يثبت أن الرسالة أصلية أو صادرة من الجهة الحقيقية.</div>
+          </div>
+        </div>
+        <div class="obj-card" style="cursor:pointer;" onclick="toggleHint(this)">
+          <div class="obj-num">3</div>
+          <div>
+            <strong>أين تجد مسار تواصل موثوقًا (<span class="en">Trusted Contact Route</span>)؟</strong>
+            <div class="hint-text" style="display:none; margin-top:6px; color:#6EE7B7; font-size:0.88rem;">في بوابة المدرسة الرسمية المحفوظة لديك مسبقًا، أو دليل أرقام الإدارة المعروف، أو بسؤال المعلم مباشرة.</div>
+          </div>
+        </div>
+      </div>
+
+      <h3 style="color:var(--accent); font-size:1.05rem;">ثانياً: حالة التهيئة — رسالة نصية عاجلة (Synthetic SMS School Account)</h3>
+      <div class="sms-box">
+        <div style="font-size:0.82rem; color:var(--accent); font-weight:700; margin-bottom:6px;">📱 رسالة نصية افتراضية (Synthetic SMS — لا تفتح أي رابط):</div>
+        <p style="font-size:1.06rem; font-weight:700; color:#FFF;">"تنتهي صلاحية حسابك اليوم. تحقّق الآن باستخدام هذا الرابط." <span style="color:#94A3B8; font-weight:400;">(المرسل غير مسجّل في جهات اتصال المدرسة)</span></p>
+        <p class="en" style="color:var(--text-muted); font-size:0.9rem; margin-top:4px;">"Your account expires today. Verify now using this link." — Sender is not in school contacts.</p>
+      </div>
+
+      <div style="margin-top:12px;">
+        <label style="font-weight:700;">1. ما قرارك الفوري تجاه هذه الرسالة؟ (Would you open the link?)</label>
+        <div class="quiz-options" id="hookDecisionOptions"></div>
+      </div>
+
+      <div style="margin-top:14px;">
+        <label style="font-weight:700;">✍️ 2. ما الذي يجب فحصه قبل اتخاذ القرار؟ (What must you check before deciding?)</label>
+        <textarea id="hookCheckInput" rows="2" placeholder="اكتب توقعك: مثلاً فحص هوية المرسل، ووجهة الرابط دون النقر عليه، ونوع الطلب، والسياق عبر بوابة المدرسة الرسمية..."></textarea>
+      </div>
+
+      <div style="margin-top:14px;">
+        <button class="btn" onclick="verifyHookStation()">تحقق من إجابتي وكشف القاعدة</button>
+      </div>
+      <div class="feedback-box" id="hookFeedback"></div>
+
+      <div class="station-footer-nav">
+        <span></span>
+        <button class="btn btn-accent" onclick="goStation(2)">التالي: المفاهيم ومحاكي الفحص ←</button>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- STATION 2: 4 Inspection Dimensions, 5-Step Flow & Live Simulator     -->
+    <!-- =================================================================== -->
+    <section class="station" id="station2">
+      <div class="station-header">
+        <div class="station-title">
+          <span class="station-badge">المحطة 2</span>
+          <h2>أبعاد الفحص الأربعة ومحاكي اكتشاف التصيد والتحقق الحي</h2>
+        </div>
+        <span class="tag orange">+25 XP</span>
+      </div>
+
+      <p style="margin-bottom:14px;">انقر على البطاقات الأربع لقلبها واستكشاف الأسئلة التي نطرحها عند فحص أي رسالة (<span class="en">One clue alone does not settle the decision</span>):</p>
+
+      <div class="flip-grid">
+        <div class="flip-card" onclick="flipCard(this)">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <div style="font-size:1.8rem; margin-bottom:8px;">👤</div>
+              <h3>1. المرسل (<span class="en">Sender</span>)</h3>
+              <p style="color:var(--text-muted); font-size:0.85rem;">من أرسلها فعلياً؟</p>
+            </div>
+            <div class="flip-back">
+              <strong style="color:var(--primary); margin-bottom:6px;">فحص المرسل (<span class="en">Sender</span>)</strong>
+              <p>هل عنوان البريد أو الرقم معروف وموثق في جهات اتصال المدرسة؟ انتبه للأسماء المستعارة أو الأرقام المجهولة، وتذكّر أن الشعار المتقن لا يثبت الأصالة.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flip-card" onclick="flipCard(this)">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <div style="font-size:1.8rem; margin-bottom:8px;">🔗</div>
+              <h3>2. الوجهة (<span class="en">Destination</span>)</h3>
+              <p style="color:var(--text-muted); font-size:0.85rem;">إلى أين يقود الرابط أو رمز QR؟</p>
+            </div>
+            <div class="flip-back">
+              <strong style="color:var(--accent); margin-bottom:6px;">فحص الوجهة (<span class="en">Destination</span>)</strong>
+              <p>تحقق من اسم النطاق الحقيقي دون فتحه. النطاقات المزيفة أو غير الرسمية (مثل <span class="mono">school-verify.example</span>) تكشف محاولة التضليل.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flip-card" onclick="flipCard(this)">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <div style="font-size:1.8rem; margin-bottom:8px;">📥</div>
+              <h3>3. الطلب (<span class="en">Request</span>)</h3>
+              <p style="color:var(--text-muted); font-size:0.85rem;">ما المطلوب منك أو ما نوع المرفق؟</p>
+            </div>
+            <div class="flip-back">
+              <strong style="color:var(--warning); margin-bottom:6px;">فحص الطلب والمرفق (<span class="en">Request &amp; Attachment</span>)</strong>
+              <p>هل تطلب الرسالة كلمة مرور، رمز تحقق، بيانات مالية، أو فتح مرفق تنفيذي؟ الصياغة العاجلة تهدف لمنعك من التفكير.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flip-card" onclick="flipCard(this)">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <div style="font-size:1.8rem; margin-bottom:8px;">🧭</div>
+              <h3>4. السياق (<span class="en">Context</span>)</h3>
+              <p style="color:var(--text-muted); font-size:0.85rem;">هل الطلب متوقع في هذا الوقت؟</p>
+            </div>
+            <div class="flip-back">
+              <strong style="color:var(--success); margin-bottom:6px;">فحص السياق المستقل (<span class="en">Independent Context</span>)</strong>
+              <p>هل أعلنت المدرسة مسبقاً عبر بوابتها الرسمية عن تحديث الحسابات؟ غياب أي إعلان رسمي في البوابة يضعف مصداقية الرسالة.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5-Step Safe Response Flow (Slides 5 & 6) -->
+      <h3 style="color:var(--primary); font-size:1.05rem; margin-top:10px;">تسلسل الاستجابة الآمنة (<span class="en">Pause → Inspect → Verify → Report → Recover</span>):</h3>
+      <div class="flow-bar">
+        <div class="flow-step">
+          <strong>1. توقف (<span class="en">Pause</span>)</strong>
+          <span>لا تنقر، لا ترد، لا تحمّل مرفقًا، ولا تشارك بيانات أثناء الشك.</span>
+        </div>
+        <div class="flow-step">
+          <strong>2. افحص (<span class="en">Inspect</span>)</strong>
+          <span>راجع المرسل والوجهة والطلب والسياق دون فتح الرابط.</span>
+        </div>
+        <div class="flow-step">
+          <strong>3. تحقّق (<span class="en">Verify</span>)</strong>
+          <span>تواصل عبر قناة معروفة ومستقلة (بوابة المدرسة أو رقم محفوظ).</span>
+        </div>
+        <div class="flow-step">
+          <strong>4. أبلغ (<span class="en">Report</span>)</strong>
+          <span>استخدم قناة الإبلاغ المعتمدة مع الأدلة الضرورية ولا تعِد توجيهها للزملاء.</span>
+        </div>
+        <div class="flow-step">
+          <strong>5. استعد الأمان (<span class="en">Recover</span>)</strong>
+          <span>إذا نقرت بالخطأ، أبلغ بسرعة فورًا لحماية الحساب وتغيير كلمة المرور.</span>
+        </div>
+      </div>
+
+      <!-- Live Phishing Inspection & Verification Simulator -->
+      <div class="simulator-box">
+        <h3 style="color:var(--primary); margin-bottom:6px;">🧪 المحاكي الحي: مختبر فحص الرسائل وقرارات الاستجابة</h3>
+        <p style="font-size:0.92rem; color:var(--text-muted);">اضبط مؤشرات الرسالة الأربعة واختر تصرفك لمشاهدة التقييم الفوري للمخاطر:</p>
+
+        <div class="sim-grid">
+          <div class="sim-card">
+            <label style="font-weight:700; color:#38BDF8;">1. المرسل (<span class="en">Sender</span>):</label>
+            <select id="simSender" onchange="runPhishingSim()">
+              <option value="unknown">رقم/معرف غير مسجل ("SchoolHelp-24")</option>
+              <option value="official">بريد رسمي موثق ومعروف مسبقاً</option>
+            </select>
+          </div>
+
+          <div class="sim-card">
+            <label style="font-weight:700; color:#38BDF8;">2. الوجهة (<span class="en">Destination</span>):</label>
+            <select id="simDest" onchange="runPhishingSim()">
+              <option value="suspicious">نطاق خارجي غير معتمد (school-verify.example)</option>
+              <option value="none">لا يوجد رابط (يطلب مراجعة بوابة المدرسة الرسمية)</option>
+            </select>
+          </div>
+
+          <div class="sim-card">
+            <label style="font-weight:700; color:#38BDF8;">3. الطلب والسياق (<span class="en">Request &amp; Context</span>):</label>
+            <select id="simContext" onchange="runPhishingSim()">
+              <option value="urgent_unannounced">تحقق عاجل خلال 30 دقيقة ولا يوجد إعلان في البوابة</option>
+              <option value="expected_notice">إشعار متوافق مع تعميم منشور في بوابة المدرسة</option>
+            </select>
+          </div>
+
+          <div class="sim-card">
+            <label style="font-weight:700; color:#FB923C;">4. إجراء الاستجابة (<span class="en">Your Action</span>):</label>
+            <select id="simAction" onchange="runPhishingSim()">
+              <option value="pause_verify">توقف + فحص + تحقق عبر بوابة المدرسة الرسمية</option>
+              <option value="click_link">النقر على الرابط وإدخال بيانات الدخول</option>
+              <option value="reply_sender">الرد على المرسل لسؤاله هل الرسالة حقيقية</option>
+              <option value="forward_peers">إعادة توجيه الرسالة لمجموعة الزملاء</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="sim-output" id="simOutput"></div>
+      </div>
+
+      <div class="station-footer-nav">
+        <button class="btn btn-outline" onclick="goStation(1)">→ السابق: التهيئة</button>
+        <button class="btn btn-accent" onclick="goStation(3)">التالي: التصنيف والمزالق ←</button>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- STATION 3: Randomized Classifier & Common Traps vs Safe Rules        -->
+    <!-- =================================================================== -->
+    <section class="station" id="station3">
+      <div class="station-header">
+        <div class="station-title">
+          <span class="station-badge">المحطة 3</span>
+          <h2>التصنيف التفاعلي ومطابقة المزالق الشائعة</h2>
+        </div>
+        <span class="tag orange">+20 XP</span>
+      </div>
+
+      <h3 style="color:var(--primary); font-size:1.05rem; margin-bottom:8px;">أولاً: صنّف المؤشر أو خطوة الاستجابة بالمصطلح الصحيح (ترتيب مبعثر عشوائياً)</h3>
+      <div id="classifierContainer"></div>
+
+      <hr style="border:0; border-top:1px solid var(--border); margin:22px 0;">
+
+      <h3 style="color:var(--accent); font-size:1.05rem; margin-bottom:8px;">ثانياً: طابق كل مأزق شائع بالقاعدة الأمنية الصحيحة</h3>
+      <div id="trapsContainer"></div>
+
+      <div style="margin-top:16px;">
+        <button class="btn" onclick="verifyStation3()">تصحيح إجابات المحطة 3</button>
+      </div>
+      <div class="feedback-box" id="station3Feedback"></div>
+
+      <div class="station-footer-nav">
+        <button class="btn btn-outline" onclick="goStation(2)">→ السابق: المفاهيم والمحاكي</button>
+        <button class="btn btn-accent" onclick="goStation(4)">التالي: ورشة تحليل رسالة المدرسة ←</button>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- STATION 4: Guided Practice — Synthetic Case "SchoolHelp-24" (Slide 7) -->
+    <!-- =================================================================== -->
+    <section class="station" id="station4">
+      <div class="station-header">
+        <div class="station-title">
+          <span class="station-badge">المحطة 4</span>
+          <h2>الورشة التطبيقية: تحليل رسالة الحساب المدرسي (16 سبتمبر)</h2>
+        </div>
+        <span class="tag orange">+25 XP</span>
+      </div>
+
+      <div class="sms-box">
+        <div style="font-size:0.82rem; color:var(--accent); font-weight:700; margin-bottom:6px;">📩 حالة افتراضية (Synthetic Classroom SMS — 16 Sep, 17:30 — لا تفتح أي رابط):</div>
+        <p style="font-weight:700; color:#FFF;">1. المرسل: <span class="mono">"SchoolHelp-24"</span> &nbsp;|&nbsp; 2. النص: <span class="mono">"Verify by 18:00."</span> (تحقق قبل الساعة 18:00) &nbsp;|&nbsp; 3. الرابط: <span class="mono">school-verify.example</span> &nbsp;|&nbsp; 4. السياق: لا يوجد أي إعلان منشور في بوابة المدرسة.</p>
+      </div>
+
+      <div class="form-grid-2">
+        <div>
+          <label style="font-weight:700;">1. ما أبرز العلامات المثيرة للشك في الرسالة؟ (<span class="en">Top Clues</span>):</label>
+          <select id="caseClues">
+            <option value="">-- اختر العلامات الأهم --</option>
+          </select>
+        </div>
+
+        <div>
+          <label style="font-weight:700;">2. ما قرارك الفوري في مرحلتي التوقف والفحص؟ (<span class="en">Pause &amp; Inspect</span>):</label>
+          <select id="caseDecision">
+            <option value="">-- اختر القرار الآمن --</option>
+          </select>
+        </div>
+
+        <div>
+          <label style="font-weight:700;">3. كيف تتحقق بأمان؟ (<span class="en">Independent Verification Channel</span>):</label>
+          <select id="caseVerify">
+            <option value="">-- اختر مسار التحقق --</option>
+          </select>
+        </div>
+
+        <div>
+          <label style="font-weight:700;">4. ماذا تفعل لو تم فتح الرابط بالخطأ؟ (<span class="en">Recover Step</span>):</label>
+          <select id="caseRecover">
+            <option value="">-- اختر إجراء الاستعادة --</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="margin-top:14px;">
+        <label style="font-weight:700;">✍️ 5. اكتب بلاغًا موجزًا من سطرين لقناة المدرسة المعتمدة دون تضمين أي بيانات شخصية (<span class="en">2-Line Privacy-Safe Report</span>):</label>
+        <textarea id="caseReportText" rows="2" placeholder="مثال: وردت رسالة نصية الساعة 17:30 من SchoolHelp-24 تطلب التحقق قبل 18:00 عبر رابط خارجي، ولم يُفتح الرابط وتم التحقق من عدم وجود إعلان في البوابة..."></textarea>
+      </div>
+
+      <div style="margin-top:16px;">
+        <button class="btn" onclick="verifyCaseWorkshop()">اعتماد تحليل الحالة وبلاغ الأمان</button>
+      </div>
+      <div class="feedback-box" id="caseFeedback"></div>
+
+      <div class="station-footer-nav">
+        <button class="btn btn-outline" onclick="goStation(3)">→ السابق: التصنيف والمزالق</button>
+        <button class="btn btn-accent" onclick="goStation(5)">التالي: الفحص وتذكرة الخروج ←</button>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- STATION 5: Final Assessment, Exit Ticket & Certificate (Slides 8-10) -->
+    <!-- =================================================================== -->
+    <section class="station" id="station5">
+      <div class="station-header">
+        <div class="station-title">
+          <span class="station-badge">المحطة 5</span>
+          <h2>التقويم الختامي وتذكرة الخروج والشهادة الرقمية</h2>
+        </div>
+        <span class="tag orange">+15 XP</span>
+      </div>
+
+      <h3 style="color:var(--primary); font-size:1.05rem; margin-bottom:10px;">أولاً: أسئلة الفحص النهائي (خيارات مبعثرة عشوائياً عبر Fisher-Yates)</h3>
+      <div id="finalQuizContainer"></div>
+
+      <hr style="border:0; border-top:1px solid var(--border); margin:22px 0;">
+
+      <h3 style="color:var(--accent); font-size:1.05rem; margin-bottom:8px;">ثانياً: بطاقة الخروج (<span class="en">Exit Ticket</span>) — علامة، طريقة تحقق آمنة، وقرارك</h3>
+      <div class="form-grid-2">
+        <div>
+          <label style="font-weight:700;">1. علامة رصدتها في الرسالة (<span class="en">One Clue</span>):</label>
+          <input type="text" id="exitClue" placeholder="مثال: نطاق خارجي غير رسمي واستعجال قبل الساعة 18:00..." />
+        </div>
+        <div>
+          <label style="font-weight:700;">2. طريقة تحقق آمنة ومستقلة (<span class="en">Safe Verification Route</span>):</label>
+          <input type="text" id="exitVerify" placeholder="مثال: الدخول إلى بوابة المدرسة الرسمية المحفوظة أو سؤال الإدارة..." />
+        </div>
+        <div>
+          <label style="font-weight:700;">3. قرارك النهائي (<span class="en">Your Decision</span>):</label>
+          <input type="text" id="exitDecision" placeholder="مثال: التوقف وعدم فتح الرابط، والإبلاغ للقناة المعتمدة..." />
+        </div>
+      </div>
+
+      <div style="margin-top:20px;">
+        <button class="btn btn-accent" onclick="issueCertificate()">🎓 إصدار شهادة إنجاز المختبر (Class_16)</button>
+      </div>
+      <div class="feedback-box" id="certFeedback"></div>
+
+      <div class="certificate-box" id="certificateArea">
+        <div style="color:var(--text-muted); font-size:0.9rem;">وزارة التعليم · أكاديمية طويق · أساسيات الأمن السيبراني</div>
+        <div class="cert-title">شهادة إتمام مختبر الأمن السيبراني</div>
+        <p style="color:var(--text-muted); font-size:0.95rem;">تُمنح هذه الشهادة الرقمية للطالب:</p>
+        <div class="cert-student-name" id="certNameDisplay">اسم الطالب</div>
+        <div style="color:#CBD5E1; font-size:1rem; margin-bottom:10px;">
+          الشعبة: <strong id="certClassDisplay">--</strong> | النقاط والإنجاز: <strong style="color:var(--success);" id="certScoreDisplay">0 XP</strong>
+        </div>
+        <p style="max-width:660px; margin:0 auto 18px; font-size:0.95rem; color:#E2E8F0;">
+          لإتمامه بنجاح مختبر <strong>الوحدة الثانية — الدرس 06: اكتشاف التصيد والتحقق منه (Phishing Recognition and Verification)</strong> وتطبيقه منهجية التوقف والفحص والتحقق المستقل والإبلاغ واستعادة الأمان.
+        </p>
+        <div style="display:flex; justify-content:space-around; flex-wrap:wrap; gap:16px; margin-top:22px; padding-top:16px; border-top:1px solid var(--border); font-size:0.9rem; color:var(--text-muted);">
+          <div>المعلم المشرف: <strong style="color:#FFF;">عِمَاد جَبَلي</strong></div>
+          <div>المنصة: <strong style="color:var(--primary);" class="mono">emadjabali.com</strong></div>
+          <div>التاريخ: <strong style="color:#FFF;" id="certDateDisplay"></strong></div>
+        </div>
+        <div class="no-print" style="margin-top:20px;">
+          <button class="btn" onclick="window.print()">🖨️ طباعة الشهادة / حفظ PDF</button>
+        </div>
+      </div>
+
+      <div class="station-footer-nav">
+        <button class="btn btn-outline" onclick="goStation(4)">→ السابق: ورشة تحليل رسالة المدرسة</button>
+        <span></span>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Glossary Modal (All 11 Key Terms from Slide 8) -->
+  <div class="modal-backdrop" id="glossaryModal" onclick="if(event.target===this) toggleGlossary(false)">
+    <div class="modal-content">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; border-bottom:1px solid var(--border); padding-bottom:10px;">
+        <h3 style="color:var(--primary);">📖 قاموس مصطلحات الدرس 16 (11 مصطلحًا)</h3>
+        <button class="btn-outline" style="padding:4px 12px; border-radius:8px; cursor:pointer;" onclick="toggleGlossary(false)">إغلاق ✕</button>
+      </div>
+      <div id="glossaryList"></div>
+    </div>
+  </div>
+
+  <script>
+    // Fisher-Yates Shuffle Algorithm
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    const state = {
+      xp: 0,
+      done: {
+        hook: false,
+        sim: false,
+        station3: false,
+        workshop: false,
+        quiz: new Set(),
+        cert: false
+      }
+    };
+
+    function addXP(pts) {
+      state.xp += pts;
+      document.getElementById('xpCount').textContent = state.xp;
+      updateProgress();
+    }
+
+    function updateProgress() {
+      const total = 9; // hook + sim + st3 + workshop + 4 quiz + cert
+      let count = 0;
+      if (state.done.hook) count++;
+      if (state.done.sim) count++;
+      if (state.done.station3) count++;
+      if (state.done.workshop) count++;
+      count += state.done.quiz.size;
+      if (state.done.cert) count++;
+      const pct = Math.min(100, Math.round((count / total) * 100));
+      document.getElementById('progressBar').style.width = pct + '%';
+      document.getElementById('progressText').textContent = pct + '%';
+    }
+
+    function goStation(num) {
+      document.querySelectorAll('.station').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.nav-pill').forEach(p => p.classList.remove('active'));
+      document.getElementById('station' + num).classList.add('active');
+      document.getElementById('pill' + num).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleHint(card) {
+      const el = card.querySelector('.hint-text');
+      el.style.display = el.style.display === 'none' ? 'block' : 'none';
+    }
+
+    function flipCard(card) {
+      card.classList.toggle('flipped');
+    }
+
+    // All 11 Key Terms from Slide 8
+    const glossaryTerms = [
+      { en: "phishing", ar: "التصيد", def: "A deceptive request for information or action. — طلب خادع للحصول على معلومات أو تنفيذ إجراء." },
+      { en: "sender", ar: "المرسل", def: "The apparent source of a message. — المصدر الظاهري للرسالة." },
+      { en: "destination", ar: "الوجهة", def: "Where a link or code leads. — المكان أو الموقع الذي يقود إليه الرابط أو رمز QR." },
+      { en: "attachment", ar: "مرفق", def: "A file sent with a message. — ملف مرسل مع الرسالة قد يحمل مخاطر عند فتحه." },
+      { en: "request", ar: "الطلب", def: "The action the message asks you to take. — الإجراء الذي تطلب الرسالة منك القيام به." },
+      { en: "context", ar: "السياق", def: "The situation around the message. — الظروف المحيطة بالرسالة ومدى توقعها." },
+      { en: "pause", ar: "توقف", def: "Stop interacting while uncertain. — التوقف عن التفاعل أو النقر أثناء عدم التأكد." },
+      { en: "inspect", ar: "افحص", def: "Review sender, destination and request. — مراجعة المرسل والوجهة والطلب والسياق دون فتح المحتوى." },
+      { en: "verify", ar: "تحقق", def: "Confirm through a separate trusted route. — التأكد عبر قناة موثوقة مستقلة لم ترد في الرسالة." },
+      { en: "report", ar: "أبلغ", def: "Use the approved reporting channel. — الإبلاغ عبر القناة المعتمدة مع الأدلة الضرورية." },
+      { en: "recover", ar: "استعادة الأمان", def: "Act quickly if interaction occurred. — التصرف السريع لحماية الحساب إذا تم النقر أو التفاعل." }
+    ];
+
+    function renderGlossary() {
+      document.getElementById('glossaryList').innerHTML = glossaryTerms.map(item => `
+        <div class="glossary-item">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+            <strong style="color:var(--accent);">${item.ar}</strong>
+            <span class="mono" style="color:var(--primary); font-size:0.88rem;">${item.en}</span>
+          </div>
+          <div style="font-size:0.9rem; color:#CBD5E1;">${item.def}</div>
+        </div>
+      `).join('');
+    }
+
+    function toggleGlossary(open) {
+      document.getElementById('glossaryModal').classList.toggle('open', open);
+    }
+
+    // Station 1: Hook Decision (Shuffled)
+    let hookSafePicked = null;
+    const hookChoices = [
+      { text: "لا أفتح الرابط؛ أتوقف وأفحص الرسالة كاملة وأتحقق عبر بوابة المدرسة الرسمية", correct: true },
+      { text: "أفتح الرابط فورًا لأن حسابي سينتهي اليوم وأخشى فقدان درجاتي", correct: false },
+      { text: "أعيد إرسال الرسالة إلى مجموعة زملائي في الفصل ليجربوها أولاً", correct: false }
+    ];
+
+    function renderHookChoices() {
+      const container = document.getElementById('hookDecisionOptions');
+      const shuffled = shuffleArray(hookChoices);
+      container.innerHTML = shuffled.map((opt, idx) => `
+        <button class="quiz-opt" id="hkDec_${idx}" onclick="pickHookDec(${idx}, ${opt.correct})">${opt.text}</button>
+      `).join('');
+    }
+
+    function pickHookDec(idx, isCorrect) {
+      hookSafePicked = isCorrect;
+      document.querySelectorAll('#hookDecisionOptions .quiz-opt').forEach(b => b.classList.remove('correct', 'wrong'));
+      document.getElementById('hkDec_' + idx).classList.add(isCorrect ? 'correct' : 'wrong');
+    }
+
+    function verifyHookStation() {
+      const fb = document.getElementById('hookFeedback');
+      const txt = document.getElementById('hookCheckInput').value.trim();
+      if (hookSafePicked === null) {
+        fb.className = 'feedback-box show error';
+        fb.innerHTML = '⚠️ يرجى اختيار قرارك الفوري تجاه الرسالة أولاً.';
+        return;
+      }
+      if (!hookSafePicked) {
+        fb.className = 'feedback-box show error';
+        fb.innerHTML = '❌ انتبه! النقر على الرابط أو إعادة توجيه الرسالة للزملاء تصرف غير آمن. القاعدة: <strong>توقف، افحص، تحقّق عبر قناة موثوقة</strong>.';
+        return;
+      }
+      fb.className = 'feedback-box show success';
+      fb.innerHTML = `✅ <strong>قرار آمن وصحيح!</strong> يجب فحص المرسل (غير مسجل)، ووجهة الرابط، والطلب العاجل، والسياق في بوابة المدرسة الرسمية دون فتح الرابط. ${txt ? '<br>📝 ملاحظات الفحص مسجلة.' : ''}`;
+      if (!state.done.hook) {
+        state.done.hook = true;
+        addXP(15);
+      }
+    }
+
+    // Station 2: Live Phishing Inspection Simulator
+    function runPhishingSim() {
+      const sender = document.getElementById('simSender').value;
+      const dest = document.getElementById('simDest').value;
+      const ctx = document.getElementById('simContext').value;
+      const act = document.getElementById('simAction').value;
+      const out = document.getElementById('simOutput');
+
+      if (!state.done.sim) {
+        state.done.sim = true;
+        addXP(25);
+      }
+
+      const isSuspicious = (sender === 'unknown' || dest === 'suspicious' || ctx === 'urgent_unannounced');
+      let assessment = isSuspicious
+        ? `<div style="color:var(--warning); font-weight:700; margin-bottom:6px;">⚠️ تقييم الرسالة: مؤشرات تصيّد واضحة (Suspicious Phishing Indicators)</div>`
+        : `<div style="color:var(--success); font-weight:700; margin-bottom:6px;">ℹ️ تقييم الرسالة: مؤشرات متوافقة مع السياق الرسمي، ومع ذلك يظل التحقق المباشر عبر البوابة هو الأفضل.</div>`;
+
+      let actionResult = '';
+      if (act === 'pause_verify') {
+        actionResult = `<div style="color:#6EE7B7;">✅ <strong>استجابة مثالية:</strong> توقفت عن النقر، فحصت الأبعاد الأربعة، وتوجهت مباشرة إلى بوابة المدرسة الرسمية للتحقق والإبلاغ.</div>`;
+      } else if (act === 'click_link') {
+        actionResult = `<div style="color:#FCA5A5;">🚨 <strong>خطر اختراق الحساب:</strong> النقر على الرابط وإدخال البيانات يعرض حسابك للسرقة. إذا حدث ذلك، انتقل فوراً لمرحلة <strong>استعادة الأمان (Recover)</strong> وأبلغ المختص لتغيير كلمة المرور!</div>`;
+      } else if (act === 'reply_sender') {
+        actionResult = `<div style="color:#FCA5A5;">❌ <strong>تحقق غير مستقل:</strong> الرد على المرسل نفسه لا يثبت هويته؛ استخدم قناة منفصلة تعرفها مسبقًا.</div>`;
+      } else {
+        actionResult = `<div style="color:#FCA5A5;">❌ <strong>نشر الخطر:</strong> لا تعِد توجيه الرسالة المريبة إلى زملائك فقد ينقر عليها أحدهم؛ أبلغ القناة المعتمدة فقط.</div>`;
+      }
+
+      out.innerHTML = assessment + actionResult;
+    }
+
+    // Station 3: Randomized Classifier & Traps Matching
+    const classifierItems = [
+      { id: 'cl1', clue: 'التوقف وعدم النقر أو تحميل المرفق عند الشعور بالشك في الرسالة.', ans: 'pause' },
+      { id: 'cl2', clue: 'فحص العنوان الحقيقي الذي يقود إليه الرابط أو رمز QR دون فتحه.', ans: 'destination' },
+      { id: 'cl3', clue: 'التأكد من صحة الطلب عبر بوابة المدرسة الرسمية أو رقم محفوظ مسبقاً.', ans: 'verify' },
+      { id: 'cl4', clue: 'التصرف السريع لتغيير كلمة المرور وحماية الحساب إذا تم النقر بالخطأ.', ans: 'recover' },
+      { id: 'cl5', clue: 'التحقق مما إذا كانت الإدارة قد نشرت إعلانًا مسبقًا يفسر هذه الرسالة.', ans: 'context' }
+    ];
+
+    const classifierPool = [
+      { id: 'pause', text: 'توقف (Pause)' },
+      { id: 'destination', text: 'الوجهة (Destination)' },
+      { id: 'verify', text: 'تحقق مستقل (Verify)' },
+      { id: 'recover', text: 'استعادة الأمان (Recover)' },
+      { id: 'context', text: 'السياق (Context)' }
+    ];
+
+    const trapsItems = [
+      { id: 'tr1', trap: 'الاعتماد على وجود شعار المدرسة المتقن في الرسالة كدليل على أنها رسمية.', fix: 'fix_logo' },
+      { id: 'tr2', trap: 'الرد على رسالة التصيد أو الاتصال بالرقم المكتوب داخلها للتأكد.', fix: 'fix_reply' },
+      { id: 'tr3', trap: 'إعادة توجيه الرسالة النصية المريبة إلى زملاء الفصل لتحذيرهم.', fix: 'fix_fwd' },
+      { id: 'tr4', trap: 'التأخر في الإبلاغ أو إخفاء الأمر بعد النقر على الرابط خوفاً من اللوم.', fix: 'fix_delay' }
+    ];
+
+    const trapsPool = [
+      { id: 'fix_logo', text: 'الشعار المتقن لا يثبت الأصالة؛ قيّم المرسل والوجهة والطلب والسياق معًا' },
+      { id: 'fix_reply', text: 'تحقق عبر قناة مستقلة لم ترد في الرسالة (بوابة المدرسة أو رقم محفوظ)' },
+      { id: 'fix_fwd', text: 'لا تعِد توجيه الرسائل المريبة للزملاء؛ أرسلها لقناة الإبلاغ المعتمدة فقط' },
+      { id: 'fix_delay', text: 'أبلغ بسرعة فورًا عند التفاعل (Recover) لتأمين الحساب وتقليل الضرر' }
+    ];
+
+    function renderStation3() {
+      const cContainer = document.getElementById('classifierContainer');
+      cContainer.innerHTML = shuffleArray(classifierItems).map(item => {
+        const opts = shuffleArray(classifierPool);
+        return `
+          <div class="match-row">
+            <div><strong>• ${item.clue}</strong></div>
+            <div>
+              <select class="cls-sel" data-expected="${item.ans}">
+                <option value="">-- اختر المصطلح المناسب --</option>
+                ${opts.map(o => `<option value="${o.id}">${o.text}</option>`).join('')}
+              </select>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const tContainer = document.getElementById('trapsContainer');
+      tContainer.innerHTML = shuffleArray(trapsItems).map(item => {
+        const opts = shuffleArray(trapsPool);
+        return `
+          <div class="match-row">
+            <div><span style="color:var(--danger); font-weight:700;">⚠️ المأزق:</span> ${item.trap}</div>
+            <div>
+              <select class="trp-sel" data-expected="${item.fix}">
+                <option value="">-- اختر القاعدة الآمنة --</option>
+                ${opts.map(o => `<option value="${o.id}">${o.text}</option>`).join('')}
+              </select>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function verifyStation3() {
+      let cOk = 0;
+      document.querySelectorAll('.cls-sel').forEach(s => { if (s.value === s.dataset.expected) cOk++; });
+      let tOk = 0;
+      document.querySelectorAll('.trp-sel').forEach(s => { if (s.value === s.dataset.expected) tOk++; });
+
+      const fb = document.getElementById('station3Feedback');
+      if (cOk === classifierItems.length && tOk === trapsItems.length) {
+        fb.className = 'feedback-box show success';
+        fb.innerHTML = `🎉 <strong>أحسنت!</strong> أتقنت تصنيف المفاهيم (${cOk}/${classifierItems.length}) ومطابقة القواعد الآمنة (${tOk}/${trapsItems.length}).`;
+        if (!state.done.station3) {
+          state.done.station3 = true;
+          addXP(20);
+        }
+      } else {
+        fb.className = 'feedback-box show error';
+        fb.innerHTML = `🔎 <strong>نتيجتك:</strong> التصنيف (${cOk}/${classifierItems.length}) | المزالق (${tOk}/${trapsItems.length}). راجع الإجابات وحاول مجددًا.`;
+      }
+    }
+
+    // Station 4: Synthetic Case Workshop ("SchoolHelp-24")
+    function populateWorkshopSelects() {
+      const fill = (id, list) => {
+        document.getElementById(id).innerHTML = '<option value="">-- اختر --</option>' +
+          shuffleArray(list).map(o => `<option value="${o.v}">${o.t}</option>`).join('');
+      };
+
+      fill('caseClues', [
+        { v: 'all_clues', t: 'مرسل مجهول (SchoolHelp-24) + مهلة 30 دقيقة + نطاق خارجي (school-verify.example) + غياب إعلان في البوابة' },
+        { v: 'time_only', t: 'وقت إرسال الرسالة الساعة 17:30 فقط دون أي علامات أخرى' }
+      ]);
+
+      fill('caseDecision', [
+        { v: 'pause_inspect', t: 'التوقف الفوري وعدم فتح الرابط أو الرد، وفحص عناصر الرسالة الأربعة' },
+        { v: 'open_fast', t: 'فتح الرابط بسرعة قبل الساعة 18:00 لتجنب إغلاق الحساب' }
+      ]);
+
+      fill('caseVerify', [
+        { v: 'official_portal', t: 'الدخول إلى بوابة المدرسة الرسمية المحفوظة مسبقًا أو التواصل مع إدارة المدرسة' },
+        { v: 'sms_reply', t: 'إرسال رسالة نصية إلى SchoolHelp-24 للاستفسار' }
+      ]);
+
+      fill('caseRecover', [
+        { v: 'quick_report', t: 'الإبلاغ السريع الفوري لقسم الدعم/المعلم وتغيير كلمة المرور وتفعيل المصادقة لحماية الحساب' },
+        { v: 'ignore_click', t: 'حذف الرسالة وعدم إخبار أي شخص بما حدث' }
+      ]);
+    }
+
+    function verifyCaseWorkshop() {
+      const c1 = document.getElementById('caseClues').value;
+      const c2 = document.getElementById('caseDecision').value;
+      const c3 = document.getElementById('caseVerify').value;
+      const c4 = document.getElementById('caseRecover').value;
+      const rep = document.getElementById('caseReportText').value.trim();
+      const fb = document.getElementById('caseFeedback');
+
+      if (c1 === 'all_clues' && c2 === 'pause_inspect' && c3 === 'official_portal' && c4 === 'quick_report' && rep.length >= 8) {
+        fb.className = 'feedback-box show success';
+        fb.innerHTML = '✅ <strong>تحليل متكامل واحترافي!</strong> قمت بتقييم المرسل والرابط والطلب والسياق معًا، وحددت مسار تحقق مستقل دون فتح المحتوى، وصغت بلاغًا آمنًا للخصوصية.';
+        if (!state.done.workshop) {
+          state.done.workshop = true;
+          addXP(25);
+        }
+      } else {
+        fb.className = 'feedback-box show error';
+        fb.innerHTML = '⚠️ تأكد من اختيار الإجابات الصحيحة في القوائم الأربع وكتابة بلاغ موجز من سطرين دون بيانات شخصية.';
+      }
+    }
+
+    // Station 5: Randomized Final Quiz
+    const finalQuizData = [
+      {
+        id: 'fq1',
+        q: '1. أي مجموعة تمثل الأبعاد الأربعة الواجب فحصها معًا للحكم على أي رسالة؟',
+        options: [
+          { text: 'المرسل (Sender)، الوجهة (Destination)، الطلب (Request)، والسياق (Context)', correct: true },
+          { text: 'حجم الخط، لون الخلفية، نوع الهاتف، وسرعة الإنترنت', correct: false },
+          { text: 'وجود شعار مألوف فقط دون النظر إلى الرابط أو السياق', correct: false }
+        ],
+        exp: 'علامة واحدة لا تكفي؛ يجب تقييم المرسل والوجهة والطلب والسياق معًا.'
+      },
+      {
+        id: 'fq2',
+        q: '2. ما الترتيب الصحيح لخطوات الاستجابة الآمنة عند تلقي رسالة مشبوهة؟',
+        options: [
+          { text: 'توقف (Pause) ← افحص (Inspect) ← تحقّق (Verify) ← أبلغ (Report)', correct: true },
+          { text: 'افتح الرابط ← أرسل الرسالة للزملاء ← احذفها ← أبلغ', correct: false },
+          { text: 'رد على المرسل ← أدخل رمز الدخول ← انتظر ليوم غد', correct: false }
+        ],
+        exp: 'التسلسل القياسي: Pause → Inspect → Verify → Report (و Recover عند حدوث تفاعل).'
+      },
+      {
+        id: 'fq3',
+        q: '3. كيف توثّق طريقة تحقق آمنة دون فتح محتوى الرسالة المشبوهة؟',
+        options: [
+          { text: 'الانتقال مباشرة إلى بوابة المدرسة الرسمية المحفوظة مسبقًا أو الاتصال برقم الإدارة المعروف', correct: true },
+          { text: 'معاينة الرابط داخل متصفح الهاتف للتأكد من شكل الصفحة', correct: false },
+          { text: 'تحميل المرفق وفتحه دون اتصال بالإنترنت', correct: false }
+        ],
+        exp: 'التحقق المستقل يستخدم مسار تواصل موثوقًا من خارج الرسالة دون لمس محتواها.'
+      },
+      {
+        id: 'fq4',
+        q: '4. ماذا يجب أن تفعل فورًا إذا نقرت على رابط تصيّد بالخطأ؟',
+        options: [
+          { text: 'الإبلاغ بسرعة عبر القناة المعتمدة (Recover) لتأمين الحساب وتغيير كلمة المرور فورًا', correct: true },
+          { text: 'إخفاء الأمر وعدم إخبار المعلم أو الدعم الفني لتجنب الإحراج', correct: false },
+          { text: 'إرسال الرابط لزميلك ليتأكد إن كان يعمل لديه أيضًا', correct: false }
+        ],
+        exp: 'الإبلاغ السريع في مرحلة استعادة الأمان (Recover) يحمي الحساب قبل استغلاله.'
+      }
+    ];
+
+    function renderFinalQuiz() {
+      const container = document.getElementById('finalQuizContainer');
+      container.innerHTML = finalQuizData.map(item => {
+        const shuffled = shuffleArray(item.options);
+        return `
+          <div class="quiz-card" id="${item.id}">
+            <div style="font-weight:700;">${item.q}</div>
+            <div class="quiz-options">
+              ${shuffled.map(opt => `
+                <button class="quiz-opt" onclick="pickFinalQuiz('${item.id}', ${opt.correct}, this)">${opt.text}</button>
+              `).join('')}
+            </div>
+            <div class="feedback-box" id="${item.id}_fb"></div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function pickFinalQuiz(qId, isCorrect, btnEl) {
+      const card = document.getElementById(qId);
+      card.querySelectorAll('.quiz-opt').forEach(b => b.classList.remove('correct', 'wrong'));
+      const qObj = finalQuizData.find(x => x.id === qId);
+      const fb = document.getElementById(qId + '_fb');
+      if (isCorrect) {
+        btnEl.classList.add('correct');
+        fb.className = 'feedback-box show success';
+        fb.innerHTML = `✅ <strong>صحيح!</strong> ${qObj.exp}`;
+        if (!state.done.quiz.has(qId)) {
+          state.done.quiz.add(qId);
+          addXP(4);
+        }
+      } else {
+        btnEl.classList.add('wrong');
+        fb.className = 'feedback-box show error';
+        fb.innerHTML = '❌ إجابة غير دقيقة؛ راجع خطوات الاستجابة الآمنة وحاول مجددًا.';
+      }
+    }
+
+    function updateCertPreview() {
+      document.getElementById('certNameDisplay').textContent = document.getElementById('studentName').value.trim() || 'اسم الطالب';
+      document.getElementById('certClassDisplay').textContent = document.getElementById('studentClass').value.trim() || '--';
+    }
+
+    function issueCertificate() {
+      const name = document.getElementById('studentName').value.trim();
+      const cls = document.getElementById('studentClass').value.trim();
+      const clue = document.getElementById('exitClue').value.trim();
+      const ver = document.getElementById('exitVerify').value.trim();
+      const dec = document.getElementById('exitDecision').value.trim();
+      const fb = document.getElementById('certFeedback');
+
+      if (!name || !cls) {
+        fb.className = 'feedback-box show error';
+        fb.innerHTML = '⚠️ يرجى إدخال <strong>اسم الطالب الثلاثي</strong> و<strong>الشعبة</strong> في الشريط العلوي.';
+        return;
+      }
+      if (!clue || !ver || !dec) {
+        fb.className = 'feedback-box show error';
+        fb.innerHTML = '⚠️ يرجى إكمال حقول <strong>بطاقة الخروج</strong> الثلاثة: العلامة، وطريقة التحقق الآمنة، وقرارك.';
+        return;
+      }
+
+      fb.className = 'feedback-box';
+      if (!state.done.cert) {
+        state.done.cert = true;
+        addXP(15);
+      }
+      updateCertPreview();
+      document.getElementById('certScoreDisplay').textContent = state.xp + ' XP (' + document.getElementById('progressText').textContent + ')';
+      document.getElementById('certDateDisplay').textContent = new Date().toLocaleDateString('ar-SA');
+      document.getElementById('certificateArea').classList.add('show');
+      document.getElementById('certificateArea').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Initialize
+    renderGlossary();
+    renderHookChoices();
+    runPhishingSim();
+    renderStation3();
+    populateWorkshopSelects();
+    renderFinalQuiz();
+  </script>
+</body>
+</html>

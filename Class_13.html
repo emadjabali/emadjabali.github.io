@@ -1,0 +1,1463 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مختبر الأمن السيبراني | النشرات الأمنية والشدة وتحديد الأولويات - Class 13</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: IBM Plex Sans Arabic, Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"IBM Plex Sans Arabic"', '"Inter"', 'sans-serif'],
+                        en: ['"Inter"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    colors: {
+                        navy: '#0F172A',
+                        slateCard: '#1E293B',
+                        innerDark: '#0B1120',
+                        cyberCyan: '#0EA5E9',
+                        cyberOrange: '#F97316',
+                        cyberGreen: '#10B981',
+                        cyberRed: '#EF4444',
+                        cyberWarn: '#F59E0B',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0F172A;
+            color: #F8FAFC;
+            font-family: 'IBM Plex Sans Arabic', 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+        .ltr-inline {
+            direction: ltr;
+            display: inline-block;
+            font-family: 'Inter', sans-serif;
+        }
+        .mono-ltr {
+            direction: ltr;
+            display: inline-block;
+            font-family: 'JetBrains Mono', monospace;
+        }
+        .cyber-grid-bg {
+            background-image: radial-gradient(rgba(14, 165, 233, 0.12) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+        /* Flip Cards */
+        .perspective {
+            perspective: 1000px;
+        }
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 1rem;
+        }
+        .flip-card-back {
+            transform: rotateY(180deg);
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0F172A;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #0EA5E9;
+        }
+        /* Print Styles for Certificate */
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #certificate-modal, #certificate-modal * {
+                visibility: visible;
+            }
+            #certificate-modal {
+                position: fixed;
+                left: 0;
+                top: 0;
+                width: 100%;
+                height: 100%;
+                background: #0F172A !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .no-print {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="cyber-grid-bg min-h-screen flex flex-col">
+
+    <!-- ===================================================================== -->
+    <!-- STICKY STUDENT HUD & NAVIGATION -->
+    <!-- ===================================================================== -->
+    <header class="sticky top-0 z-40 bg-[#0F172A]/95 backdrop-blur-md border-b border-slate-800 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 py-3">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <!-- Title & Branding -->
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-sky-500 to-blue-700 flex items-center justify-center shadow-lg shadow-sky-500/20 shrink-0">
+                        <i class="fa-solid fa-bell-concierge text-white text-xl"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span class="text-xs font-bold px-2 py-0.5 rounded bg-sky-500/20 text-sky-400 border border-sky-500/30">Unit 2 · Class 3 of 10 (Lesson 13)</span>
+                            <span class="text-xs text-slate-400">أكاديمية طويق | وزارة التعليم · ثانوية الموهوبين التقنية</span>
+                        </div>
+                        <h1 class="text-base sm:text-lg font-bold text-white leading-tight mt-0.5">
+                            النشرات الأمنية والشدة وتحديد الأولويات
+                            <span class="text-xs sm:text-sm font-normal text-sky-400 block sm:inline sm:mr-2 mono-ltr">Advisories, Severity & Prioritization — The score is one fact</span>
+                        </h1>
+                    </div>
+                </div>
+
+                <!-- Glossary & XP Counter -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <button onclick="toggleGlossary(true)" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs sm:text-sm font-medium flex items-center gap-2 transition">
+                        <i class="fa-solid fa-book-bookmark text-orange-400"></i>
+                        <span>📖 قاموس المصطلحات (11)</span>
+                    </button>
+
+                    <div class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-800/90 border border-orange-500/30">
+                        <i class="fa-solid fa-bolt text-orange-400"></i>
+                        <span class="text-xs text-slate-400">النقاط:</span>
+                        <span id="xp-display" class="font-bold text-orange-400 mono-ltr text-sm">0</span>
+                        <span class="text-xs text-slate-500">XP</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Student Inputs & Progress Bar -->
+            <div class="mt-3 pt-3 border-t border-slate-800/80 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
+                <div class="flex flex-wrap items-center gap-2">
+                    <div class="flex items-center bg-[#0B1120] border border-slate-700 rounded-xl px-3 py-1.5 focus-within:border-sky-500 transition flex-1 sm:flex-initial">
+                        <i class="fa-solid fa-user-shield text-sky-400 ml-2 text-sm"></i>
+                        <input type="text" id="student-name" placeholder="اسم الطالب الثلاثي..." oninput="saveStudentInfo()" class="bg-transparent text-sm text-white placeholder-slate-500 focus:outline-none w-44 sm:w-52">
+                    </div>
+                    <div class="flex items-center bg-[#0B1120] border border-slate-700 rounded-xl px-3 py-1.5 focus-within:border-sky-500 transition">
+                        <i class="fa-solid fa-users-rectangle text-orange-400 ml-2 text-sm"></i>
+                        <select id="student-section" onchange="saveStudentInfo()" class="bg-[#0B1120] text-sm text-white focus:outline-none cursor-pointer">
+                            <option value="1-1">شعبة 1-1</option>
+                            <option value="1-2">شعبة 1-2</option>
+                            <option value="1-3">شعبة 1-3</option>
+                            <option value="موهوبين-1">موهوبين - 1</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Overall Progress Bar -->
+                <div class="flex-1 max-w-md flex items-center gap-3">
+                    <span class="text-xs text-slate-400 whitespace-nowrap">إنجاز المختبر:</span>
+                    <div class="w-full h-3 bg-slate-800 rounded-full overflow-hidden border border-slate-700 p-0.5">
+                        <div id="progress-bar" class="h-full bg-gradient-to-l from-sky-400 to-orange-500 rounded-full transition-all duration-500" style="width: 5%;"></div>
+                    </div>
+                    <span id="progress-text" class="text-xs font-bold text-sky-400 mono-ltr w-10 text-left">5%</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Station Navigation Tabs -->
+        <nav class="bg-slate-900/90 border-t border-slate-800 overflow-x-auto">
+            <div class="max-w-7xl mx-auto px-4 flex items-center gap-1 sm:gap-2 py-2 min-w-max">
+                <button onclick="switchStation(1)" id="tab-1" class="nav-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 bg-sky-500 text-slate-950 shadow-md transition">
+                    <span class="w-5 h-5 rounded-full bg-slate-950/20 flex items-center justify-center text-xs font-bold">1</span>
+                    <span>التهيئة وسيناريو الاثنين</span>
+                </button>
+                <button onclick="switchStation(2)" id="tab-2" class="nav-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
+                    <span class="w-5 h-5 rounded-full bg-slate-700 flex items-center justify-center text-xs font-bold">2</span>
+                    <span>المفاهيم ومحاكي الأولوية الحية</span>
+                </button>
+                <button onclick="switchStation(3)" id="tab-3" class="nav-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
+                    <span class="w-5 h-5 rounded-full bg-slate-700 flex items-center justify-center text-xs font-bold">3</span>
+                    <span>تحليل النشرات والمزالق الشائعة</span>
+                </button>
+                <button onclick="switchStation(4)" id="tab-4" class="nav-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
+                    <span class="w-5 h-5 rounded-full bg-slate-700 flex items-center justify-center text-xs font-bold">4</span>
+                    <span>ورشة صيدلية المستشفى (5 د)</span>
+                </button>
+                <button onclick="switchStation(5)" id="tab-5" class="nav-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
+                    <span class="w-5 h-5 rounded-full bg-slate-700 flex items-center justify-center text-xs font-bold">5</span>
+                    <span>التقويم وتذكرة الخروج والشهادة</span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-6 sm:py-8">
+
+        <!-- Toast Feedback -->
+        <div id="toast-box" class="fixed bottom-5 left-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+            <div class="bg-slate-800 border-r-4 border-sky-400 text-white px-4 py-3 rounded-xl shadow-2xl flex items-center gap-3 max-w-sm">
+                <i id="toast-icon" class="fa-solid fa-circle-check text-sky-400 text-xl"></i>
+                <p id="toast-msg" class="text-sm font-medium"></p>
+            </div>
+        </div>
+
+        <!-- ===================================================================== -->
+        <!-- STATION 1: BEFORE WE START, HOOK & LEARNING OBJECTIVES (Slides 1 - 4) -->
+        <!-- ===================================================================== -->
+        <section id="station-1" class="station-section space-y-6">
+            <!-- Hero & Learning Objectives (Slides 1 & 4) -->
+            <div class="bg-gradient-to-l from-slate-800 via-slate-800 to-sky-950/60 border border-slate-700 rounded-2xl p-6 sm:p-8 shadow-xl">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-500/15 text-orange-400 border border-orange-500/30 text-xs font-bold">
+                        <i class="fa-solid fa-ranking-star"></i> شعار الدرس | LESSON CORE IDEA (Slide 1)
+                    </span>
+                    <span class="text-xs text-slate-400">الصف الحادي عشر · 45 دقيقة</span>
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-bold text-white leading-snug">
+                    الدرجة الرقمية (Severity Score) مجرد حقيقة واحدة — والأولوية تعتمد على بيئتنا المحلية!
+                </h2>
+                <p class="text-sky-400 text-sm sm:text-base mt-1 mono-ltr">
+                    Advisories, Severity and Prioritization — The score is one fact
+                </p>
+
+                <!-- 3 Learning Objectives (Slide 4) -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6 pt-6 border-t border-slate-700/70">
+                    <div class="bg-[#0B1120]/90 p-4 rounded-xl border border-slate-700/80 flex items-start gap-3">
+                        <span class="w-8 h-8 rounded-lg bg-sky-500/20 text-sky-400 font-bold flex items-center justify-center shrink-0">1</span>
+                        <div>
+                            <p class="font-bold text-white text-sm">استخرج المنتج والإصدار والحالة والأثر والمعالجة من النشرة الأمنية</p>
+                            <p class="text-slate-400 text-xs mt-1 ltr-inline">Take product, version, condition, impact and fix from an advisory.</p>
+                        </div>
+                    </div>
+                    <div class="bg-[#0B1120]/90 p-4 rounded-xl border border-slate-700/80 flex items-start gap-3">
+                        <span class="w-8 h-8 rounded-lg bg-orange-500/20 text-orange-400 font-bold flex items-center justify-center shrink-0">2</span>
+                        <div>
+                            <p class="font-bold text-white text-sm">اشرح لماذا تختلف الشدة الفنية (Severity) عن الخطر الفعلي على الجهة (Risk to us)</p>
+                            <p class="text-slate-400 text-xs mt-1 ltr-inline">Explain why severity is not the same as risk to us.</p>
+                        </div>
+                    </div>
+                    <div class="bg-[#0B1120]/90 p-4 rounded-xl border border-slate-700/80 flex items-start gap-3">
+                        <span class="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-400 font-bold flex items-center justify-center shrink-0">3</span>
+                        <div>
+                            <p class="font-bold text-white text-sm">رتّب البنود حسب التعرض والأثر والأدلة والسياق المحلي</p>
+                            <p class="text-slate-400 text-xs mt-1 ltr-inline">Rank findings using exposure, impact and local context.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Before We Start: 3 Quick Questions from Class 12 (Slide 2) -->
+            <div class="bg-slateCard border border-slate-700 rounded-2xl p-6 shadow-lg space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h3 class="text-lg font-bold text-white flex items-center gap-2">
+                        <i class="fa-solid fa-rotate-left text-sky-400"></i>
+                        قبل أن نبدأ: استرجاع ما نعرفه من الدرس السابق (Class 12 Review — Slide 2)
+                    </h3>
+                    <span class="text-xs text-slate-400">انقر على كل بطاقة لكشف الإجابة</span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div onclick="revealReview(this, 1)" class="cursor-pointer bg-[#0B1120] hover:bg-slate-800/90 border border-slate-700 rounded-xl p-4 transition group">
+                        <div class="flex justify-between items-center text-sky-400 text-xs font-bold mb-2">
+                            <span>سؤال 1</span>
+                            <i class="fa-solid fa-eye group-hover:scale-110 transition"></i>
+                        </div>
+                        <p class="font-semibold text-white text-sm">اذكر اثنين من الأنواع الأربعة لنقاط الضعف.</p>
+                        <p class="text-xs text-slate-400 mt-1 ltr-inline">Name two of the four weakness types.</p>
+                        <div class="review-ans hidden mt-3 pt-3 border-t border-slate-700 text-xs text-emerald-400 leading-relaxed">
+                            ضعف في التصميم (Design weakness)، خلل في التنفيذ (Implementation flaw)، إعداد غير آمن (Misconfiguration)، وضابط أمني مفقود (Missing control).
+                        </div>
+                    </div>
+
+                    <div onclick="revealReview(this, 2)" class="cursor-pointer bg-[#0B1120] hover:bg-slate-800/90 border border-slate-700 rounded-xl p-4 transition group">
+                        <div class="flex justify-between items-center text-sky-400 text-xs font-bold mb-2">
+                            <span>سؤال 2</span>
+                            <i class="fa-solid fa-eye group-hover:scale-110 transition"></i>
+                        </div>
+                        <p class="font-semibold text-white text-sm">ما الفرق بين العرض الظاهر (Symptom) والسبب الجذري (Root Cause)؟</p>
+                        <p class="text-xs text-slate-400 mt-1 ltr-inline">What is the difference between a symptom and a root cause?</p>
+                        <div class="review-ans hidden mt-3 pt-3 border-t border-slate-700 text-xs text-emerald-400 leading-relaxed">
+                            <strong>العرض الظاهر:</strong> المشكلة التي تراها تحدث على السطح. <strong>السبب الجذري:</strong> الخلل الأساسي في التصميم أو الإعداد الذي سمح بحدوثها.
+                        </div>
+                    </div>
+
+                    <div onclick="revealReview(this, 3)" class="cursor-pointer bg-[#0B1120] hover:bg-slate-800/90 border border-slate-700 rounded-xl p-4 transition group">
+                        <div class="flex justify-between items-center text-sky-400 text-xs font-bold mb-2">
+                            <span>سؤال 3</span>
+                            <i class="fa-solid fa-eye group-hover:scale-110 transition"></i>
+                        </div>
+                        <p class="font-semibold text-white text-sm">ما الذي يجعل الإجراء التصحيحي "مُغلقاً" فعلاً (Closed)؟</p>
+                        <p class="text-xs text-slate-400 mt-1 ltr-inline">What makes a correction "closed"?</p>
+                        <div class="review-ans hidden mt-3 pt-3 border-t border-slate-700 text-xs text-emerald-400 leading-relaxed">
+                            تنفيذ اختبار تحقق عملي (Closure Test) يقدم دليلاً ملموساً على زوال الثغرة دون آثار جانبية غير مقصودة.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- HOOK: Monday Morning Two Findings (Slide 3) -->
+            <div class="bg-slateCard border-2 border-orange-500/40 rounded-2xl p-6 shadow-xl space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-2">
+                        <span class="px-2.5 py-1 rounded-lg bg-orange-500 text-slate-950 font-bold text-xs">افتتاحية الدرس | HOOK: WHICH ONE FIRST? (Slide 3)</span>
+                        <h3 class="text-lg font-bold text-white">صباح الاثنين: بندان أمنيان ووقت لإصلاح واحد فقط اليوم!</h3>
+                    </div>
+                    <span id="hook-badge" class="text-xs font-bold px-3 py-1 rounded-full bg-orange-500/20 text-orange-300 border border-orange-500/30">
+                        <i class="fa-solid fa-scale-unbalanced ml-1"></i> اختر وبرّر إجابتك
+                    </span>
+                </div>
+
+                <!-- Two Findings Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div onclick="selectHookFinding('A', this)" class="hk13-card cursor-pointer bg-[#0B1120] hover:bg-slate-800/90 border-2 border-slate-700 rounded-xl p-5 transition space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="px-2.5 py-0.5 rounded bg-rose-500/20 text-rose-400 font-bold text-xs mono-ltr">FINDING A · SEVERITY 9.1</span>
+                            <span class="text-xs text-slate-400 mono-ltr">Not installed here</span>
+                        </div>
+                        <h4 class="font-bold text-white text-base">البند A: شدة فنية 9.1 — غير مثبت لدينا!</h4>
+                        <p class="text-xs text-slate-300">ثغرة حرجة بدرجة 9.1، لكن البرنامج المتأثر غير مثبت على أي جهاز أو خادم في مدرستنا.</p>
+                    </div>
+
+                    <div onclick="selectHookFinding('B', this)" class="hk13-card cursor-pointer bg-[#0B1120] hover:bg-slate-800/90 border-2 border-slate-700 rounded-xl p-5 transition space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="px-2.5 py-0.5 rounded bg-amber-500/20 text-amber-400 font-bold text-xs mono-ltr">FINDING B · SEVERITY 5.4</span>
+                            <span class="text-xs text-emerald-400 mono-ltr">Used by everyone</span>
+                        </div>
+                        <h4 class="font-bold text-white text-base">البند B: شدة فنية 5.4 — يستخدمه الجميع يومياً!</h4>
+                        <p class="text-xs text-slate-300">ثغرة بدرجة 5.4، لكنها في نظام مثبت ومكشوف يستخدمه جميع الطلاب والمعلمين يومياً.</p>
+                    </div>
+                </div>
+
+                <!-- Justification Input -->
+                <div class="space-y-3">
+                    <label for="hook-reason" class="block font-bold text-sky-400 text-sm">
+                        أيّ البندين ستُصلحه أولاً، ولماذا؟ وهل يفوز الرقم الأكبر دائماً؟
+                        <span class="block text-xs text-slate-400 font-normal ltr-inline">Which finding would you fix first - and why? Does the bigger number always win?</span>
+                    </label>
+                    <textarea id="hook-reason" rows="2" placeholder="اكتب تبريرك: مثلاً أصلح البند B أولاً لأن البند A غير مثبت لدينا أصلاً فلا يشكل خطراً حالياً، أما البند B فمثبت ومعرّض للجميع يومياً..." class="w-full bg-[#0B1120] border border-slate-600 rounded-xl p-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-400"></textarea>
+
+                    <button onclick="submitHook13()" class="px-5 py-2.5 rounded-xl bg-orange-500 hover:bg-orange-400 text-slate-950 font-bold text-sm flex items-center gap-2 transition shadow-lg shadow-orange-500/20">
+                        <i class="fa-solid fa-unlock-keyhole"></i>
+                        <span>اعتماد قراري وكشف القاعدة (+15 XP)</span>
+                    </button>
+                </div>
+
+                <div id="hook-model-box" class="hidden p-4 rounded-xl bg-emerald-950/60 border border-emerald-500/40 text-emerald-100 text-xs sm:text-sm space-y-1.5">
+                    <strong class="text-emerald-400 block"><i class="fa-solid fa-circle-check ml-1"></i> القاعدة الذهبية (Does the Bigger Number Always Win?):</strong>
+                    <p><strong>لا، الرقم الأكبر لا يفوز دائماً!</strong> البند <strong>B (5.4)</strong> هو الأولوية الأولى لأن المنتج مثبت لدينا ومعرّض للجميع يومياً، بينما البند <strong>A (9.1)</strong> غير مثبت لدينا إطلاقاً فأولويته منخفضة (Low). <strong>الشدة الفنية تصف نقطة الضعف ذاتها، أما الخطر الفعلي فيعتمد على بيئتك المحلية!</strong></p>
+                </div>
+
+                <div class="pt-4 border-t border-slate-700/70 flex justify-end">
+                    <button onclick="switchStation(2)" class="px-6 py-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-sm flex items-center gap-2 shadow-lg shadow-sky-500/20 transition">
+                        <span>الانتقال إلى المفاهيم الأربعة ومحاكي الأولوية الحية</span>
+                        <i class="fa-solid fa-arrow-left"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- STATION 2: FOUR CONCEPTS FLIP CARDS & LIVE LOCAL PRIORITY SIMULATOR (Slides 5 - 8) -->
+        <!-- ===================================================================== -->
+        <section id="station-2" class="station-section hidden space-y-6">
+            <!-- 4 Interactive Flip Cards (Slides 5 - 8) -->
+            <div class="bg-slateCard border border-slate-700 rounded-2xl p-6 shadow-xl space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <span class="text-xs font-bold text-sky-400">المفاهيم الأساسية الأربعة | FOUR CORE CONCEPTS (Slides 5–8)</span>
+                        <h2 class="text-xl font-bold text-white">حقائق النشرة، الشدة مقابل الخطر، السياق المحلي، وخطة التنفيذ</h2>
+                    </div>
+                    <span class="text-xs bg-slate-800 text-slate-300 px-3 py-1.5 rounded-lg border border-slate-700">
+                        <i class="fa-solid fa-hand-pointer text-orange-400 ml-1"></i> انقر على كل بطاقة لقلبها واستكشاف القواعد
+                    </span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <!-- Concept 1: What an Advisory Says (Slide 5) -->
+                    <div onclick="flipCard(this, 'c1')" class="flip-card h-80 cursor-pointer perspective">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front bg-[#0B1120] border-2 border-sky-500/40 p-5 flex flex-col justify-between">
+                                <div>
+                                    <span class="px-2 py-0.5 rounded bg-sky-500/20 text-sky-400 text-xs font-bold mono-ltr">CONCEPT 1 · SLIDE 5</span>
+                                    <h3 class="text-base font-bold text-white mt-3">ما تقوله النشرة الأمنية</h3>
+                                    <p class="text-sky-400 text-xs mono-ltr mt-0.5">What an Advisory Says</p>
+                                    <p class="text-slate-300 text-xs mt-3 leading-relaxed">
+                                        قاعدة أساسية: <strong class="text-amber-400">انقل الحقائق كما هي، ولا تقرر شيئاً بعد!</strong>
+                                    </p>
+                                </div>
+                                <div class="text-xs text-slate-400 flex items-center justify-between pt-2 border-t border-slate-800">
+                                    <span>اقلب البطاقة للحقائق الخمس</span>
+                                    <i class="fa-solid fa-rotate text-sky-400"></i>
+                                </div>
+                            </div>
+                            <div class="flip-card-back bg-sky-950/90 border-2 border-sky-500 p-4 flex flex-col justify-center text-xs space-y-1">
+                                <strong class="text-sky-300 block">حقائق النشرة (Advisory Facts):</strong>
+                                <div>1. المنتج المتأثر (Affected product)</div>
+                                <div>2. الإصدار المتأثر (Version)</div>
+                                <div>3. الحالة / الشرط (Condition)</div>
+                                <div>4. الأثر المحتمل (Possible impact)</div>
+                                <div>5. المعالجة الموصى بها (Remediation)</div>
+                                <div class="text-amber-300 pt-1"><strong>سجّل أيضاً:</strong> الشدة المنشورة، المصدر، والتاريخ.</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Concept 2: Severity Is Not Risk (Slide 6) -->
+                    <div onclick="flipCard(this, 'c2')" class="flip-card h-80 cursor-pointer perspective">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front bg-[#0B1120] border-2 border-orange-500/40 p-5 flex flex-col justify-between">
+                                <div>
+                                    <span class="px-2 py-0.5 rounded bg-orange-500/20 text-orange-400 text-xs font-bold mono-ltr">CONCEPT 2 · SLIDE 6</span>
+                                    <h3 class="text-base font-bold text-white mt-3">الشدة الفنية ليست خطراً</h3>
+                                    <p class="text-orange-400 text-xs mono-ltr mt-0.5">Severity Is Not Risk</p>
+                                    <p class="text-slate-300 text-xs mt-3 leading-relaxed">
+                                        الدرجة نفسها قد تعني خطراً مختلفاً تماماً حسب بيئتك (<span class="ltr-inline">Same score, different danger</span>).
+                                    </p>
+                                </div>
+                                <div class="text-xs text-slate-400 flex items-center justify-between pt-2 border-t border-slate-800">
+                                    <span>اقلب البطاقة للمعادلة</span>
+                                    <i class="fa-solid fa-rotate text-orange-400"></i>
+                                </div>
+                            </div>
+                            <div class="flip-card-back bg-orange-950/90 border-2 border-orange-500 p-4 flex flex-col justify-center text-xs space-y-1.5">
+                                <div><strong class="text-sky-300">الشدة (Severity):</strong> درجة منشورة تصف نقطة الضعف نفسها.</div>
+                                <div><strong class="text-amber-300">التعرض (Exposure):</strong> من يستطيع الوصول فعلياً للخدمة المتأثرة؟</div>
+                                <div><strong class="text-rose-300">الأثر (Impact):</strong> ما التكلفة والضرر على مستخدمينا وبياناتنا؟</div>
+                                <div class="bg-[#0B1120]/80 p-1.5 rounded text-emerald-300">
+                                    الشدة تصف الضعف، أما الخطر فيعتمد على بيئتك!
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Concept 3: Local Context (Slide 7) -->
+                    <div onclick="flipCard(this, 'c3')" class="flip-card h-80 cursor-pointer perspective">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front bg-[#0B1120] border-2 border-purple-500/40 p-5 flex flex-col justify-between">
+                                <div>
+                                    <span class="px-2 py-0.5 rounded bg-purple-500/20 text-purple-400 text-xs font-bold mono-ltr">CONCEPT 3 · SLIDE 7</span>
+                                    <h3 class="text-base font-bold text-white mt-3">السياق المحلي (3 أسئلة)</h3>
+                                    <p class="text-purple-400 text-xs mono-ltr mt-0.5">Local Context · Priority</p>
+                                    <p class="text-slate-300 text-xs mt-3 leading-relaxed">
+                                        الأولوية تنتج عن جمع حقائق النشرة مع وضعك المحلي (<span class="ltr-inline">Facts + Your own situation</span>).
+                                    </p>
+                                </div>
+                                <div class="text-xs text-slate-400 flex items-center justify-between pt-2 border-t border-slate-800">
+                                    <span>اقلب البطاقة للأسئلة الثلاثة</span>
+                                    <i class="fa-solid fa-rotate text-purple-400"></i>
+                                </div>
+                            </div>
+                            <div class="flip-card-back bg-purple-950/90 border-2 border-purple-500 p-4 flex flex-col justify-center text-xs space-y-1.5">
+                                <div><strong class="text-sky-300">1. هل هو موجود لدينا (Is it here?)</strong>: تحقق من تثبيت المنتج والإصدار فعلاً.</div>
+                                <div><strong class="text-amber-300">2. هل يمكن الوصول إليه (Can it be reached?)</strong>: عام للجميع، للموظفين، أم معزول؟</div>
+                                <div><strong class="text-emerald-300">3. ما الضوابط الحالية (What protects it now?)</strong>: قد يقلل ضابط قائم الخطر كثيراً.</div>
+                                <div class="text-white font-bold pt-1">الأولوية: HIGH · MEDIUM · LOW (مع ذكر السبب دائماً).</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Concept 4: Action, Owner, Deadline, Verify (Slide 8) -->
+                    <div onclick="flipCard(this, 'c4')" class="flip-card h-80 cursor-pointer perspective">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front bg-[#0B1120] border-2 border-emerald-500/40 p-5 flex flex-col justify-between">
+                                <div>
+                                    <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 text-xs font-bold mono-ltr">CONCEPT 4 · SLIDE 8</span>
+                                    <h3 class="text-base font-bold text-white mt-3">الإجراء، المسؤول، الموعد، والتحقق</h3>
+                                    <p class="text-emerald-400 text-xs mono-ltr mt-0.5">Action · Owner · Deadline · Verify</p>
+                                    <p class="text-slate-300 text-xs mt-3 leading-relaxed">
+                                        قاعدة حاسمة: <strong class="text-rose-400">توفر التحديث (Patch) لا يعني أنه مُطبّق فعلاً!</strong>
+                                    </p>
+                                </div>
+                                <div class="text-xs text-slate-400 flex items-center justify-between pt-2 border-t border-slate-800">
+                                    <span>اقلب البطاقة لشروط الإغلاق</span>
+                                    <i class="fa-solid fa-rotate text-emerald-400"></i>
+                                </div>
+                            </div>
+                            <div class="flip-card-back bg-emerald-950/90 border-2 border-emerald-500 p-4 flex flex-col justify-center text-xs space-y-1.5">
+                                <div><strong class="text-sky-300">الإجراءات:</strong> ترقيع (Patch)، تخفيف (Mitigate)، عزل (Isolate)، مراقبة (Monitor)، قبول (Accept).</div>
+                                <div><strong class="text-amber-300">الإلزامية:</strong> كل إجراء يحتاج <strong>مسؤولاً (Owner) وموعداً نهائياً (Deadline)</strong> بلا استثناء + حماية مؤقتة (<span class="mono-ltr">Interim protection</span>).</div>
+                                <div class="bg-[#0B1120]/80 p-1.5 rounded text-emerald-200">
+                                    <strong>قبل الإغلاق:</strong> هل طُبق الإصلاح؟ من تحقق منه ومتى؟ وما الدليل؟
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- LIVE INTERACTIVE LOCAL CONTEXT & PRIORITY SIMULATOR (Slides 6 & 7) -->
+            <div class="bg-slateCard border-2 border-sky-500/40 rounded-2xl p-6 shadow-xl space-y-5">
+                <div>
+                    <span class="text-xs font-bold text-sky-400">مختبر المحاكاة التفاعلي | LIVE LOCAL CONTEXT & PRIORITY SIMULATOR (Slides 6–8)</span>
+                    <h2 class="text-xl font-bold text-white">محاكي حساب الأولوية المحلية (Local Priority) وتوليد بطاقة المعالجة</h2>
+                    <p class="text-xs sm:text-sm text-slate-400 mt-1">أدخل الدرجة الفنية المنشورة، وحدد السياق المحلي في مدرستك أو مؤسستك (هل المنتج/الإصدار مثبت؟ ما مستوى التعرض؟ وهل يوجد ضابط حماية حالي؟) لترى كيف تتغير الأولوية من 9.1 إلى LOW أو من 5.4 إلى HIGH!</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <!-- Controls -->
+                    <div class="lg:col-span-5 bg-[#0B1120] p-5 rounded-xl border border-slate-700 space-y-3.5 text-xs">
+                        <div>
+                            <label class="font-bold text-sky-400 block mb-1">1. الشدة الفنية المنشورة في النشرة (Published Severity):</label>
+                            <select id="sim-sev" onchange="runPrioritySim()" class="w-full bg-slate-900 border border-slate-600 rounded-xl px-3 py-2 text-white">
+                                <option value="9.1">9.1 (Critical / حرجة جداً)</option>
+                                <option value="7.2">7.2 (High / مرتفعة)</option>
+                                <option value="5.4" selected>5.4 (Medium / متوسطة)</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="font-bold text-orange-400 block mb-1">2. السؤال المحلي 1: هل المنتج والإصدار المتأثر مثبتان لدينا (Is it here?)؟</label>
+                            <select id="sim-installed" onchange="runPrioritySim()" class="w-full bg-slate-900 border border-slate-600 rounded-xl px-3 py-2 text-white">
+                                <option value="yes" selected>نعم، نفس المنتج والإصدار مثبت لدينا ويعمل حالياً</option>
+                                <option value="diff_ver">المنتج موجود لكننا نستخدم إصداراً أحدث غير متأثر (e.g. v3.0 instead of v2.1)</option>
+                                <option value="no">لا، المنتج غير مثبت لدينا إطلاقاً</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="font-bold text-purple-400 block mb-1">3. السؤال المحلي 2: مستوى التعرض والوصول (Can it be reached / Exposure)؟</label>
+                            <select id="sim-exposure" onchange="runPrioritySim()" class="w-full bg-slate-900 border border-slate-600 rounded-xl px-3 py-2 text-white">
+                                <option value="public" selected>مكشوف على صفحة عامة ويستخدمه الجميع يومياً (Public / Everyone)</option>
+                                <option value="staff">مقيّد بشبكة الموظفين الداخلية فقط (Staff Network Only)</option>
+                                <option value="isolated">معزول تماماً ولا يمكن الوصول إليه عبر الشبكة (Isolated / Nobody)</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="font-bold text-emerald-400 block mb-1">4. السؤال المحلي 3: ما الضوابط الحالية (What protects it now?)؟</label>
+                            <select id="sim-control" onchange="runPrioritySim()" class="w-full bg-slate-900 border border-slate-600 rounded-xl px-3 py-2 text-white">
+                                <option value="none" selected>لا يوجد ضابط حماية إضافي أمام الخدمة (No extra control)</option>
+                                <option value="strong">يوجد جدار حماية وMFA وعزل يقلل إمكانية الاستغلال (Existing control reduces risk)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Dynamic Priority Output -->
+                    <div class="lg:col-span-7 bg-[#0B1120] p-5 rounded-xl border border-slate-700 flex flex-col justify-between space-y-4">
+                        <div class="space-y-3">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <h3 class="font-bold text-white text-sm">نتيجة تقييم الأولوية المحلية (Local Organizational Priority):</h3>
+                                <span id="sim-prio-badge" class="text-xs font-bold px-4 py-1.5 rounded-full bg-rose-500/20 text-rose-400 border border-rose-500/40 mono-ltr">
+                                    PRIORITY: HIGH (أولوية قصوى)
+                                </span>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+                                <div class="bg-slate-900 p-3 rounded-xl border border-slate-800">
+                                    <span class="text-slate-400 block">الشدة مقابل الخطر:</span>
+                                    <strong id="out-sev-vs-risk" class="text-sky-400 block mt-1 mono-ltr">Severity 5.4 → Risk HIGH</strong>
+                                </div>
+                                <div class="bg-slate-900 p-3 rounded-xl border border-slate-800">
+                                    <span class="text-slate-400 block">الإجراء الموصى به (Action):</span>
+                                    <strong id="out-action" class="text-orange-400 block mt-1">Patch / Mitigate فوراً</strong>
+                                </div>
+                                <div class="bg-slate-900 p-3 rounded-xl border border-slate-800">
+                                    <span class="text-slate-400 block">الحماية المؤقتة (Interim):</span>
+                                    <strong id="out-interim" class="text-emerald-400 block mt-1">تقييد الجلسات والمراقبة</strong>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="sim-prio-report" class="p-4 rounded-xl bg-rose-950/40 border border-rose-500/40 text-xs sm:text-sm text-rose-100 leading-relaxed">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-4 flex justify-between">
+                    <button onclick="switchStation(1)" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm font-semibold transition">
+                        <i class="fa-solid fa-arrow-right ml-1"></i> السابق
+                    </button>
+                    <button onclick="switchStation(3)" class="px-6 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-sm flex items-center gap-2 transition">
+                        <span>الانتقال إلى تحليل النشرات والمزالق الشائعة</span>
+                        <i class="fa-solid fa-arrow-left"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- STATION 3: ADVISORY A vs ADVISORY B & COMMON TRAPS (Slides 9 & 10) -->
+        <!-- ===================================================================== -->
+        <section id="station-3" class="station-section hidden space-y-6">
+            <!-- Worked Scenario (Advisory A) vs Guided Scenario (Advisory B) (Slides 9 & 10) -->
+            <div class="bg-slateCard border border-slate-700 rounded-2xl p-6 shadow-xl space-y-5">
+                <div>
+                    <span class="text-xs font-bold text-sky-400">مقارنة النشرات التدريبية | ADVISORY A vs. ADVISORY B (Slides 9 & 10)</span>
+                    <h2 class="text-xl font-bold text-white">استخرج الحقائق وقارن السياق المحلي: أيهما نُصلح أولاً، ولماذا؟</h2>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                    <!-- Advisory A: LibraryApp 2.1 (Slide 9) -->
+                    <div class="bg-[#0B1120] border-2 border-sky-500/40 rounded-xl p-5 space-y-3">
+                        <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+                            <span class="text-xs font-bold text-sky-400 mono-ltr">TRAINING ADVISORY A (TA-001 · 2 MAY)</span>
+                            <span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-400 font-bold text-xs mono-ltr">Severity: 9.1</span>
+                        </div>
+                        <div class="text-xs sm:text-sm space-y-1 text-slate-200">
+                            <div>• <strong>المنتج والإصدار المتأثر:</strong> <span class="mono-ltr text-sky-300">LibraryApp 2.1</span></div>
+                            <div>• <strong>الحالة (Condition):</strong> <span class="mono-ltr text-amber-300">guest login enabled</span></div>
+                            <div class="bg-emerald-950/50 border border-emerald-500/40 p-2.5 rounded-lg text-emerald-200 mt-2">
+                                <strong>السياق المحلي لمدرستنا:</strong> مدرستنا تشغّل الإصدار <span class="mono-ltr font-bold">LibraryApp 3.0</span> (الإصدار المتأثر 2.1 غير مثبت لدينا!).
+                            </div>
+                        </div>
+
+                        <div class="space-y-2 text-xs pt-1">
+                            <label class="font-bold text-sky-400 block">1. ما الأولوية المحلية للنشرة A ولماذا؟ وما الإجراء المناسب؟</label>
+                            <select id="advA-ans" class="w-full bg-slate-900 border border-slate-600 rounded-lg p-2 text-white">
+                                <option value="">اختر...</option>
+                                <option value="ok">أولوية منخفضة (Low) — لأن الإصدار 2.1 غير مثبت لدينا (نستخدم 3.0)؛ الإجراء: التحقق وتوثيق عدم التأثر</option>
+                                <option value="bad">أولوية قصوى (High) — لأن الرقم 9.1 أكبر من 5.4 دائماً</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Advisory B: PayPortal 4.2 (Slide 10) -->
+                    <div class="bg-[#0B1120] border-2 border-orange-500/40 rounded-xl p-5 space-y-3">
+                        <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+                            <span class="text-xs font-bold text-orange-400 mono-ltr">TRAINING ADVISORY B (TA-001 · 2 MAY)</span>
+                            <span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-bold text-xs mono-ltr">Severity: 5.4</span>
+                        </div>
+                        <div class="text-xs sm:text-sm space-y-1 text-slate-200">
+                            <div>• <strong>المنتج والإصدار المتأثر:</strong> <span class="mono-ltr text-orange-300">PayPortal 4.2</span></div>
+                            <div>• <strong>الحالة (Condition):</strong> الجلسة لا تنتهي بعد تسجيل الخروج (<span class="mono-ltr">Session does not end after logout</span>).</div>
+                            <div class="bg-rose-950/50 border border-rose-500/40 p-2.5 rounded-lg text-rose-200 mt-2">
+                                <strong>السياق المحلي للبنك:</strong> يشغّل البنك <span class="mono-ltr font-bold">PayPortal 4.2</span> على صفحة الدخول العامة ويستخدمه العملاء يومياً دون أي ضابط حماية إضافي!
+                            </div>
+                        </div>
+
+                        <div class="space-y-2 text-xs pt-1">
+                            <label class="font-bold text-orange-400 block">2. ما الأولوية المحلية للنشرة B ولماذا؟ وأيهما نبدأ به (A أم B)؟</label>
+                            <select id="advB-ans" class="w-full bg-slate-900 border border-slate-600 rounded-lg p-2 text-white">
+                                <option value="">اختر...</option>
+                                <option value="ok">أولوية قصوى (High) ونبدأ بـ B أولاً — لأن الإصدار المتأثر 4.2 مثبت ومعرّض للعملاء يومياً مما يهدد سرية وأموال العملاء</option>
+                                <option value="bad">أولوية منخفضة (Low) — لأن الدرجة 5.4 صغيرة ولا تستحق الاهتمام</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex justify-end">
+                    <button onclick="validateAdvisoriesAB()" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs sm:text-sm transition">
+                        <i class="fa-solid fa-check ml-1"></i> التحقق من مقارنة النشرة A و B (+20 XP)
+                    </button>
+                </div>
+            </div>
+
+            <!-- Common Traps Matcher (Dynamically Shuffled) -->
+            <div class="bg-slateCard border border-slate-700 rounded-2xl p-6 shadow-xl space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <span class="text-xs font-bold text-rose-400">مزالق شائعة في تحديد الأولويات | COMMON PRIORITIZATION TRAPS</span>
+                        <h2 class="text-xl font-bold text-white">طابق كل مأزق شائع بالقاعدة المنهجية الصحيحة</h2>
+                    </div>
+                    <span class="text-xs bg-slate-800 text-amber-300 px-2.5 py-1 rounded-lg border border-slate-700">
+                        <i class="fa-solid fa-shuffle ml-1"></i> ترتيب مبعثر عشوائياً
+                    </span>
+                </div>
+
+                <div class="space-y-3" id="traps13-container">
+                    <!-- Rendered dynamically in shuffled order by JS -->
+                </div>
+
+                <div class="mt-6 flex justify-between">
+                    <button onclick="switchStation(2)" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm font-semibold transition">
+                        <i class="fa-solid fa-arrow-right ml-1"></i> السابق
+                    </button>
+                    <button onclick="switchStation(4)" class="px-6 py-2.5 rounded-xl bg-orange-500 hover:bg-orange-400 text-slate-950 font-bold text-sm flex items-center gap-2 transition">
+                        <span>دخول ورشة صيدلية المستشفى (5 دقائق)</span>
+                        <i class="fa-solid fa-arrow-left"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- STATION 4: HANDS-ON ACTIVITY (5 MIN) — HOSPITAL PHARMACY FINDINGS (Slide 11) -->
+        <!-- ===================================================================== -->
+        <section id="station-4" class="station-section hidden space-y-6">
+            <div class="bg-gradient-to-l from-slate-800 to-orange-950/30 border border-orange-500/40 rounded-2xl p-6 shadow-xl space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <span class="px-2.5 py-1 rounded bg-orange-500/20 text-orange-400 border border-orange-500/30 text-xs font-bold">
+                            نشاط عملي تطبيقي (5 دقائق) | HANDS-ON ACTIVITY: HOSPITAL PHARMACY FINDINGS (Slide 11)
+                        </span>
+                        <h2 class="text-2xl font-bold text-white mt-2">ترتيب أولويات بنود صيدلية المستشفى وخطة المعالجة</h2>
+                    </div>
+                    <span class="text-xs px-2.5 py-1 rounded bg-slate-900 text-slate-300 border border-slate-700 mono-ltr">Source A: TA-002 · Source B: Hospital Asset List (9 May)</span>
+                </div>
+
+                <!-- Supplied Evidence Table (Slide 11) -->
+                <div class="overflow-x-auto bg-[#0B1120] rounded-xl border border-slate-700">
+                    <table class="w-full text-right border-collapse text-xs sm:text-sm">
+                        <thead>
+                            <tr class="bg-slate-900 text-sky-400 border-b border-slate-700">
+                                <th class="p-3">البند (Finding)</th>
+                                <th class="p-3">الشدة (Severity)</th>
+                                <th class="p-3">مثبت لدينا؟ (Installed?)</th>
+                                <th class="p-3">التعرض (Exposure)</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-800 text-slate-200 mono-ltr">
+                            <tr>
+                                <td class="p-3 font-bold text-white">F1. MedStock 2.0</td>
+                                <td class="p-3 text-rose-400 font-bold">9.0</td>
+                                <td class="p-3 text-emerald-400 font-bold">No (غير مثبت)</td>
+                                <td class="p-3 text-slate-500">--</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-bold text-white">F2. BookIt 1.4</td>
+                                <td class="p-3 text-amber-300 font-bold">5.5</td>
+                                <td class="p-3 text-rose-400 font-bold">Yes (مثبت)</td>
+                                <td class="p-3 text-rose-300">Public web page (صفحة ويب عامة)</td>
+                            </tr>
+                            <tr>
+                                <td class="p-3 font-bold text-white">F3. LabView 7.1</td>
+                                <td class="p-3 text-orange-400 font-bold">7.2</td>
+                                <td class="p-3 text-rose-400 font-bold">Yes (مثبت)</td>
+                                <td class="p-3 text-amber-300">Staff network (شبكة الموظفين الداخلية)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Interactive Ranking & Action Assignment -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm">
+                    <!-- F1 MedStock 2.0 -->
+                    <div class="bg-slate-900 p-4 rounded-xl border border-slate-700 space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <strong class="text-white mono-ltr">F1. MedStock 2.0 (9.0)</strong>
+                            <span class="text-[11px] text-emerald-400">Installed: No</span>
+                        </div>
+                        <div>
+                            <label class="text-xs font-bold text-sky-400 block mb-1">1. الترتيب (Rank 1, 2, or 3):</label>
+                            <select id="f1-rank" class="w-full bg-[#0B1120] border border-slate-600 rounded-lg p-2 text-xs text-white">
+                                <option value="">اختر الترتيب...</option>
+                                <option value="1">الأولوية 1 (الأولى)</option>
+                                <option value="2">الأولوية 2 (الثانية)</option>
+                                <option value="3">الأولوية 3 (الأخيرة — غير مثبت)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="text-xs font-bold text-orange-400 block mb-1">2. الإجراء والمسؤول والموعد:</label>
+                            <select id="f1-action" class="w-full bg-[#0B1120] border border-slate-600 rounded-lg p-2 text-xs text-white">
+                                <option value="">اختر الإجراء...</option>
+                                <option value="ok">توثيق عدم التثبيت وحظر تثبيته مستقبلاً (المسؤول: مدير الأصول، خلال أسبوع)</option>
+                                <option value="bad">إيقاف موقع المستشفى العام فوراً</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- F2 BookIt 1.4 -->
+                    <div class="bg-slate-900 p-4 rounded-xl border border-slate-700 space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <strong class="text-white mono-ltr">F2. BookIt 1.4 (5.5)</strong>
+                            <span class="text-[11px] text-rose-400">Public web page</span>
+                        </div>
+                        <div>
+                            <label class="text-xs font-bold text-sky-400 block mb-1">1. الترتيب (Rank 1, 2, or 3):</label>
+                            <select id="f2-rank" class="w-full bg-[#0B1120] border border-slate-600 rounded-lg p-2 text-xs text-white">
+                                <option value="">اختر الترتيب...</option>
+                                <option value="1">الأولوية 1 (الأولى — مثبت ومعرّض للعامة!)</option>
+                                <option value="2">الأولوية 2 (الثانية)</option>
+                                <option value="3">الأولوية 3 (الأخيرة)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="text-xs font-bold text-orange-400 block mb-1">2. الإجراء + الحماية المؤقتة + المسؤول والموعد:</label>
+                            <select id="f2-action" class="w-full bg-[#0B1120] border border-slate-600 rounded-lg p-2 text-xs text-white">
+                                <option value="">اختر الإجراء...</option>
+                                <option value="ok">ترقيع فوري (Patch) + حماية مؤقتة بتقييد الوصول/المراقبة (المسؤول: مهندس الويب، خلال 24 ساعة)</option>
+                                <option value="bad">تجاهل البند لأن درجته 5.5 فقط</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- F3 LabView 7.1 -->
+                    <div class="bg-slate-900 p-4 rounded-xl border border-slate-700 space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <strong class="text-white mono-ltr">F3. LabView 7.1 (7.2)</strong>
+                            <span class="text-[11px] text-amber-300">Staff network</span>
+                        </div>
+                        <div>
+                            <label class="text-xs font-bold text-sky-400 block mb-1">1. الترتيب (Rank 1, 2, or 3):</label>
+                            <select id="f3-rank" class="w-full bg-[#0B1120] border border-slate-600 rounded-lg p-2 text-xs text-white">
+                                <option value="">اختر الترتيب...</option>
+                                <option value="1">الأولوية 1 (الأولى)</option>
+                                <option value="2">الأولوية 2 (الثانية — مثبت على شبكة داخلية)</option>
+                                <option value="3">الأولوية 3 (الأخيرة)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="text-xs font-bold text-orange-400 block mb-1">2. الإجراء + الحماية المؤقتة + المسؤول والموعد:</label>
+                            <select id="f3-action" class="w-full bg-[#0B1120] border border-slate-600 rounded-lg p-2 text-xs text-white">
+                                <option value="">اختر الإجراء...</option>
+                                <option value="ok">ترقيع (Patch) + عزل/تقييد على شبكة الصيدلية مؤقتاً (المسؤول: مسؤول الشبكة، خلال 48 ساعة)</option>
+                                <option value="bad">نشره على صفحة الإنترنت العامة</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reflection Question 6 (Slide 11) -->
+                <div class="bg-slate-900 p-4 rounded-xl border border-slate-700 space-y-1.5 text-xs sm:text-sm">
+                    <label for="hosp-why-sev" class="font-bold text-emerald-400 block">
+                        6. لماذا لا تكفي درجة الشدة الفنية (Severity) وحدها لترتيب هذه البنود الثلاثة؟ (Why is severity not enough?):
+                    </label>
+                    <input type="text" id="hosp-why-sev" value="لأن البند F1 درجته 9.0 لكنه غير مثبت لدينا أصلاً، بينما البند F2 درجته 5.5 لكنه مثبت ومعرّض للجمهور على صفحة ويب عامة." class="w-full bg-[#0B1120] border border-slate-600 rounded-lg p-2.5 text-white">
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+                    <button onclick="switchStation(3)" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm font-semibold">
+                        <i class="fa-solid fa-arrow-right ml-1"></i> السابق
+                    </button>
+                    <button onclick="validatePharmacyLab()" class="px-6 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-sm flex items-center gap-2 shadow-lg shadow-sky-500/20">
+                        <span>اعتماد ترتيب الأولويات والانتقال للفحص النهائي (+25 XP)</span>
+                        <i class="fa-solid fa-arrow-left"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- STATION 5: FINAL CHECK, EXIT TICKET & CERTIFICATE (Slides 12 & 14) -->
+        <!-- ===================================================================== -->
+        <section id="station-5" class="station-section hidden space-y-6">
+            <!-- Final Check: 5 Questions (Slide 12 — Dynamically Shuffled) -->
+            <div class="bg-slateCard border border-slate-700 rounded-2xl p-6 shadow-xl space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <span class="text-xs font-bold text-sky-400">الفحص النهائي | FINAL CHECK: SHOW WHAT YOU CAN DO (Slide 12)</span>
+                        <h2 class="text-xl font-bold text-white">أجب عن الأسئلة الخمسة (ترتيب الخيارات مبعثر عشوائياً)</h2>
+                    </div>
+                    <span id="quiz-score-pill" class="text-xs font-bold px-3 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700">
+                        النتيجة: 0 / 5
+                    </span>
+                </div>
+
+                <div class="space-y-4" id="final-quiz13-container">
+                    <!-- Rendered dynamically with Fisher-Yates shuffled options -->
+                </div>
+            </div>
+
+            <!-- Summary & Exit Ticket (Slide 14) -->
+            <div class="bg-gradient-to-l from-slate-800 to-orange-950/30 border-2 border-orange-500/40 rounded-2xl p-6 shadow-xl space-y-5">
+                <div>
+                    <span class="px-2.5 py-1 rounded bg-orange-500 text-slate-950 font-bold text-xs">الخلاصة وبطاقة الخروج | SUMMARY & EXIT TICKET (Slide 14)</span>
+                    <h2 class="text-xl font-bold text-white mt-2">سمّ العامل المحلي الأكثر تأثيراً في أولويتك الأولى، واشرح السبب:</h2>
+                    <p class="text-xs text-slate-400 ltr-inline">Exit ticket: name the local factor that most changes your top priority, and why.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm bg-[#0B1120]/90 border border-slate-700 rounded-xl p-4">
+                    <div>
+                        <label class="font-bold text-sky-400 block mb-1">1. العامل المحلي الأكثر تأثيراً (Most Influential Local Factor):</label>
+                        <select id="exit-factor" class="w-full bg-slate-900 border border-slate-600 rounded-lg p-2.5 text-white">
+                            <option value="">-- اختر العامل المحلي --</option>
+                            <option value="installed_exposure">التثبيت الفعلي ومستوى التعرض العام للجمهور (Installed & Public Exposure)</option>
+                            <option value="existing_control">وجود ضوابط حماية قائمة تقلل الخطر (Existing Protective Controls)</option>
+                            <option value="user_impact">الأثر المباشر على بيانات المستخدمين وحساسيتها (Impact on Users & Data)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="font-bold text-amber-400 block mb-1">2. شرح السبب (Why it changes your top priority):</label>
+                        <input type="text" id="exit-why" placeholder="مثال: لأن الثغرة غير المثبتة لا تشكل خطراً حالياً، أما المثبتة والمعرضة للعامة فتسمح بالاستغلال الفوري..." class="w-full bg-slate-900 border border-slate-600 rounded-lg p-2.5 text-white">
+                    </div>
+                </div>
+
+                <div class="flex justify-end">
+                    <button onclick="issueLabCertificate()" class="px-6 py-3 rounded-xl bg-gradient-to-l from-orange-500 to-amber-600 hover:from-orange-400 hover:to-amber-500 text-slate-950 font-bold text-sm flex items-center gap-2 shadow-lg shadow-orange-500/25 transition">
+                        <i class="fa-solid fa-award text-lg"></i>
+                        <span>إصدار شهادة إتمام المختبر (Generate Completion Certificate)</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 border-t border-slate-800 py-5 px-4 text-center text-xs text-slate-400">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+            <p>
+                منهج أساسيات الأمن السيبراني (Unit 2 · Class 3 of 10 · Lesson 13 · Grade 11) · <strong class="text-slate-200">أكاديمية طويق | وزارة التعليم · ثانوية الموهوبين التقنية</strong>
+            </p>
+            <p>
+                إشراف المعلم: <strong class="text-sky-400">عِمَاد جَبَلي</strong> · <a href="https://emadjabali.com" target="_blank" class="text-orange-400 hover:underline mono-ltr">emadjabali.com</a>
+            </p>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- LESSON GLOSSARY MODAL (All 11 Key Terms from Slide 13 + Search) -->
+    <!-- ===================================================================== -->
+    <div id="glossary-modal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-4xl w-full max-h-[85vh] flex flex-col shadow-2xl">
+            <div class="p-5 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-book-bookmark text-orange-400 text-lg"></i>
+                    <h3 class="text-lg font-bold text-white">قاموس مصطلحات الدرس 13 (11 مصطلحاً) | Key Terms (Slide 13)</h3>
+                </div>
+                <div class="flex items-center gap-2">
+                    <input type="text" id="glossary-search" oninput="filterGlossary()" placeholder="ابحث عن مصطلح..." class="bg-[#0B1120] border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-white focus:outline-none focus:border-sky-400">
+                    <button onclick="toggleGlossary(false)" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="p-5 overflow-y-auto">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-right border-collapse text-xs sm:text-sm">
+                        <thead>
+                            <tr class="bg-slate-800 text-sky-400 border-b border-slate-700">
+                                <th class="p-3">المصطلح بالعربية</th>
+                                <th class="p-3 text-left ltr-inline">English Term</th>
+                                <th class="p-3 text-left ltr-inline">Simple English Definition</th>
+                            </tr>
+                        </thead>
+                        <tbody id="glossary-tbody" class="divide-y divide-slate-800 text-slate-200">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- COMPLETION CERTIFICATE MODAL -->
+    <!-- ===================================================================== -->
+    <div id="certificate-modal" class="fixed inset-0 z-50 hidden bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="bg-gradient-to-br from-slate-900 via-[#0F172A] to-sky-950 border-2 border-orange-500/70 rounded-3xl max-w-2xl w-full p-6 sm:p-10 text-center shadow-2xl relative overflow-hidden">
+            <div class="w-20 h-20 mx-auto rounded-2xl bg-gradient-to-br from-sky-400 to-blue-600 flex items-center justify-center shadow-xl shadow-sky-500/30 mb-4">
+                <i class="fa-solid fa-bell-concierge text-slate-950 text-4xl"></i>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-sky-500/20 text-sky-300 border border-sky-500/30 text-xs font-bold">
+                شهادة إنجاز مختبر الأمن السيبراني | CYBERSECURITY LAB CERTIFICATE
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-white mt-3">محلل النشرات الأمنية ومُحدّد الأولويات الدفاعية</h2>
+            <p class="text-slate-300 text-sm mt-2">تُمنح هذه الشهادة الرقمية للطالب المبدع:</p>
+
+            <div class="my-5 py-4 px-6 rounded-2xl bg-[#0B1120]/90 border border-slate-700">
+                <p id="cert-name" class="text-xl sm:text-2xl font-bold text-orange-400">طالب الأمن السيبراني</p>
+                <div class="flex flex-wrap items-center justify-center gap-3 mt-2 text-xs sm:text-sm text-slate-300">
+                    <span>الشعبة: <strong id="cert-section" class="text-sky-400">1-1</strong></span>
+                    <span>•</span>
+                    <span>الدرس: <strong class="text-white mono-ltr">Unit 2 - Class 3 (Lesson 13)</strong></span>
+                    <span>•</span>
+                    <span>درجة الفحص: <strong id="cert-quiz" class="text-emerald-400 mono-ltr">5 / 5</strong></span>
+                    <span>•</span>
+                    <span>النقاط: <strong id="cert-xp" class="text-amber-400 mono-ltr">135 XP</strong></span>
+                    <span>•</span>
+                    <span>التاريخ: <strong id="cert-date" class="text-slate-200 mono-ltr"></strong></span>
+                </div>
+            </div>
+
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-lg mx-auto">
+                لإتمامه بنجاح جميع محطات المختبر التفاعلي للوحدة الثانية — <strong>الدرس 13: النشرات الأمنية والشدة وتحديد الأولويات (Advisories, Severity and Prioritization)</strong> وتقييم المخاطر وفق السياق المحلي.
+            </p>
+
+            <div class="mt-6 pt-5 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400">
+                <span>ثانوية الموهوبين التقنية | أكاديمية طويق</span>
+                <span>إشراف المعلم: <strong class="text-sky-400">عِمَاد جَبَلي</strong> | <span class="mono-ltr">emadjabali.com</span></span>
+            </div>
+
+            <div class="mt-6 flex items-center justify-center gap-3 no-print">
+                <button onclick="window.print()" class="px-5 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-sm flex items-center gap-2 transition">
+                    <i class="fa-solid fa-print"></i>
+                    <span>طباعة / حفظ الشهادة PDF</span>
+                </button>
+                <button onclick="closeCertificate()" class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-sm transition">
+                    إغلاق
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- JAVASCRIPT INTERACTIVE ENGINE WITH FISHER-YATES RANDOMIZATION -->
+    <!-- ===================================================================== -->
+    <script>
+        // Fisher-Yates Shuffle Utility (Anti-Pattern Guarantee)
+        function fisherYatesShuffle(array) {
+            const arr = [...array];
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        const state = {
+            xp: 0,
+            progress: 5,
+            awarded: new Set(),
+            hookFinding: null,
+            quizSolved: new Set(),
+            quizScore: 0
+        };
+
+        // All 11 Key Terms from Slide 13
+        const glossaryTerms = [
+            { ar: 'نشرة أمنية', en: 'security advisory', def: 'A published notice about a product weakness.' },
+            { ar: 'المنتج المتأثر', en: 'affected product', def: 'The product the advisory is about.' },
+            { ar: 'الإصدار', en: 'version', def: 'Which release is affected.' },
+            { ar: 'الحالة / الشرط', en: 'condition', def: 'What makes the product unsafe.' },
+            { ar: 'الشدة الفنية', en: 'severity', def: 'A published score for the weakness itself.' },
+            { ar: 'الخطر على الجهة', en: 'organizational risk', def: 'The danger to us, here, right now.' },
+            { ar: 'التعرض', en: 'exposure', def: 'Who can actually reach the service.' },
+            { ar: 'الأثر', en: 'impact', def: 'What it would cost our users and data.' },
+            { ar: 'المعالجة', en: 'remediation', def: 'The fix the publisher recommends.' },
+            { ar: 'الأولوية', en: 'priority', def: 'Which finding we act on first.' },
+            { ar: 'حماية مؤقتة', en: 'interim protection', def: 'A temporary control while we wait.' }
+        ];
+
+        // Station 3: Common Prioritization Traps (Shuffled)
+        const commonTraps13 = [
+            {
+                id: 'tr_big_num',
+                trapAr: 'الاعتماد على الرقم الأكبر في الشدة الفنية فقط دون فحص التثبيت والتعرض المحلي',
+                fixValue: 'local_context',
+                options: [
+                    { val: 'local_context', text: 'فحص السياق المحلي: هل المنتج والإصدار مثبتان لدينا؟ ومن يستطيع الوصول إليه؟ وما الضوابط الحالية؟' },
+                    { val: 'verify_patch', text: 'تعيين مسؤول وموعد نهائي والتحقق بأدلة ملموسة من تطبيق التحديث؛ فوجود التحديث لا يعني تطبيقه.' },
+                    { val: 'copy_exact', text: 'استخراج حقائق النشرة الخمس بدقة (المنتج، الإصدار، الحالة، الأثر، المعالجة) قبل إصدار أي حكم.' }
+                ]
+            },
+            {
+                id: 'tr_patch_exists',
+                trapAr: 'افتراض أن وجود تحديث أمني (Patch) من الشركة المصنعة يعني أن الخطر قد انتهى',
+                fixValue: 'verify_patch',
+                options: [
+                    { val: 'local_context', text: 'فحص السياق المحلي: هل المنتج والإصدار مثبتان لدينا؟ ومن يستطيع الوصول إليه؟ وما الضوابط الحالية؟' },
+                    { val: 'verify_patch', text: 'تعيين مسؤول وموعد نهائي والتحقق بأدلة ملموسة من تطبيق التحديث؛ فوجود التحديث لا يعني تطبيقه.' },
+                    { val: 'copy_exact', text: 'استخراج حقائق النشرة الخمس بدقة (المنتج، الإصدار، الحالة، الأثر، المعالجة) قبل إصدار أي حكم.' }
+                ]
+            },
+            {
+                id: 'tr_skip_ver',
+                trapAr: 'إهمال رقم الإصدار (Version) عند قراءة النشرة الأمنية والبدء بالتهويل',
+                fixValue: 'copy_exact',
+                options: [
+                    { val: 'local_context', text: 'فحص السياق المحلي: هل المنتج والإصدار مثبتان لدينا؟ ومن يستطيع الوصول إليه؟ وما الضوابط الحالية؟' },
+                    { val: 'verify_patch', text: 'تعيين مسؤول وموعد نهائي والتحقق بأدلة ملموسة من تطبيق التحديث؛ فوجود التحديث لا يعني تطبيقه.' },
+                    { val: 'copy_exact', text: 'استخراج حقائق النشرة الخمس بدقة (المنتج، الإصدار، الحالة، الأثر، المعالجة) قبل إصدار أي حكم.' }
+                ]
+            }
+        ];
+
+        // Station 5: Final Check Questions (Slide 12 — Shuffled)
+        const finalQuiz13 = [
+            {
+                id: 'fq1_facts',
+                qAr: '1. ما الحقائق الخمس الأساسية التي يجب استخراجها بدقة من النشرة الأمنية؟',
+                qEn: 'Name five facts you must take from an advisory.',
+                options: [
+                    { text: 'المنتج المتأثر (Affected product)، الإصدار (Version)، الحالة (Condition)، الأثر المحتمل (Possible impact)، والمعالجة (Remediation).', correct: true },
+                    { text: 'لون شعار الشركة، سعر البرنامج، اسم المبرمج، عدد صفحات الموقع، وحجم الخط.', correct: false },
+                    { text: 'تخمين هوية المهاجم، دافعه الشخصي، عنوان منزله، نوع هاتفه، وسرعة الإنترنت لديه.', correct: false },
+                    { text: 'تاريخ إنشاء المدرسة، عدد الفصول، جدول الحصص، اسم الحارس، ورقم القاعة.', correct: false }
+                ]
+            },
+            {
+                id: 'fq2_sev_risk',
+                qAr: '2. لماذا تختلف "الشدة الفنية" (Severity) عن "الخطر الفعلي على الجهة" (Organizational Risk)؟',
+                qEn: 'Explain why severity is not the same as risk to us.',
+                options: [
+                    { text: 'لأن الشدة درجة عامة تصف نقطة الضعف ذاتها، بينما الخطر يعتمد على بيئتنا المحلية (هل المنتج مثبت؟ ما مستوى التعرض؟ وما الضوابط القائمة؟).', correct: true },
+                    { text: 'لأن الشدة تُقاس بالريال السعودي، بينما الخطر يُقاس بالدقائق.', correct: false },
+                    { text: 'لأن الشدة تخص الأجهزة القديمة فقط، بينما الخطر يخص الأجهزة الجديدة فقط.', correct: false },
+                    { text: 'لا يوجد أي فرق بين الشدة الفنية والخطر على الجهة.', correct: false }
+                ]
+            },
+            {
+                id: 'fq3_90_not_here',
+                qAr: '3. وردت نشرة لبند بشدة 9.0، لكن تبين بعد الفحص أن المنتج غير مثبت لدينا. ما أولويته المحلية ولماذا؟',
+                qEn: 'A 9.0 finding is not installed here. What priority, and why?',
+                options: [
+                    { text: 'أولوية منخفضة (Low priority)؛ لأن المنتج غير مثبت في بيئتنا فلا يوجد تعرض أو إمكانية استغلال حالياً.', correct: true },
+                    { text: 'أولوية قصوى (High priority)؛ لأن الرقم 9.0 يجبرنا على إيقاف جميع أنظمة المدرسة فوراً.', correct: false },
+                    { text: 'أولوية متوسطة (Medium)؛ ويجب تثبيت البرنامج المتأثر ثم تحديثه.', correct: false },
+                    { text: 'نحذف جميع سجلات الأصول في المستشفى أو المدرسة.', correct: false }
+                ]
+            },
+            {
+                id: 'fq4_rank',
+                qAr: '4. لديك بندان مثبتان: الأول شدته 5.5 على صفحة ويب عامة للجمهور، والثاني شدته 7.2 على شبكة الموظفين الداخلية المحمية. أيهما يأتي أولاً؟',
+                qEn: 'Rank two findings and justify the order you chose.',
+                options: [
+                    { text: 'البند ذو الشدة 5.5 على الصفحة العامة يأتي أولاً؛ لأن تعرضه للجميع على الإنترنت يجعله متاحاً للاستغلال الفوري.', correct: true },
+                    { text: 'البند ذو الشدة 7.2 يأتي أولاً دائماً دون النظر إلى مستوى التعرض أو الضوابط القائمة.', correct: false },
+                    { text: 'كلاهما يُؤجل لمدة ستة أشهر لأنهما أقل من درجة 9.0.', correct: false },
+                    { text: 'نختار الترتيب بالقرعة بين البندين.', correct: false }
+                ]
+            },
+            {
+                id: 'fq5_close',
+                qAr: '5. ما الذي يجب أن يتضمنه كل إجراء معالجة قبل أن نُغلقه (Before You Close It)؟',
+                qEn: 'What must every action have before you close it?',
+                options: [
+                    { text: 'مسؤول محدد (Owner) وموعد نهائي (Deadline)، ثم التحقق الفعلي من تطبيق الإصلاح وتسجيل من تحقق ومتى والدليل المثبت لذلك.', correct: true },
+                    { text: 'الاكتفاء بصدور التحديث من الشركة المصنعة دون فحص تثبيته لدينا.', correct: false },
+                    { text: 'وعد شفهي من أحد الطلاب بأن المشكلة لن تتكرر.', correct: false },
+                    { text: 'تغيير عنوان النشرة الأمنية إلى "مكتمل".', correct: false }
+                ]
+            }
+        ];
+
+        window.onload = function() {
+            loadStudentInfo();
+            renderGlossary(glossaryTerms);
+            runPrioritySim();
+            renderShuffledTraps13();
+            renderShuffledFinalQuiz13();
+        };
+
+        function showToast(msg, type = 'success') {
+            const box = document.getElementById('toast-box');
+            const icon = document.getElementById('toast-icon');
+            document.getElementById('toast-msg').textContent = msg;
+            icon.className = type === 'error'
+                ? 'fa-solid fa-circle-xmark text-rose-400 text-xl'
+                : 'fa-solid fa-circle-check text-emerald-400 text-xl';
+            box.classList.remove('translate-y-24', 'opacity-0');
+            setTimeout(() => box.classList.add('translate-y-24', 'opacity-0'), 3200);
+        }
+
+        function awardXP(key, xpVal, progVal) {
+            if (!state.awarded.has(key)) {
+                state.awarded.add(key);
+                state.xp += xpVal;
+                state.progress = Math.min(100, state.progress + progVal);
+                document.getElementById('xp-display').textContent = state.xp;
+                document.getElementById('progress-bar').style.width = state.progress + '%';
+                document.getElementById('progress-text').textContent = state.progress + '%';
+            }
+        }
+
+        function saveStudentInfo() {
+            try {
+                localStorage.setItem('cyber13_name', document.getElementById('student-name').value);
+                localStorage.setItem('cyber13_sec', document.getElementById('student-section').value);
+            } catch (e) {}
+        }
+
+        function loadStudentInfo() {
+            try {
+                const n = localStorage.getItem('cyber13_name');
+                const s = localStorage.getItem('cyber13_sec');
+                if (n) document.getElementById('student-name').value = n;
+                if (s) document.getElementById('student-section').value = s;
+            } catch (e) {}
+        }
+
+        function switchStation(num) {
+            document.querySelectorAll('.station-section').forEach(el => el.classList.add('hidden'));
+            document.getElementById('station-' + num).classList.remove('hidden');
+
+            document.querySelectorAll('.nav-tab').forEach(btn => {
+                btn.classList.remove('bg-sky-500', 'text-slate-950', 'shadow-md');
+                btn.classList.add('bg-slate-800', 'text-slate-300');
+            });
+            const active = document.getElementById('tab-' + num);
+            active.classList.remove('bg-slate-800', 'text-slate-300');
+            active.classList.add('bg-sky-500', 'text-slate-950', 'shadow-md');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Glossary Modal
+        function toggleGlossary(show) {
+            const modal = document.getElementById('glossary-modal');
+            if (show) modal.classList.remove('hidden');
+            else modal.classList.add('hidden');
+        }
+
+        function renderGlossary(list) {
+            const tbody = document.getElementById('glossary-tbody');
+            tbody.innerHTML = list.map(t => `
+                <tr class="hover:bg-slate-800/50">
+                    <td class="p-3 font-bold text-orange-400">${t.ar}</td>
+                    <td class="p-3 text-left mono-ltr font-semibold text-sky-400">${t.en}</td>
+                    <td class="p-3 text-left ltr-inline text-slate-300">${t.def}</td>
+                </tr>
+            `).join('');
+        }
+
+        function filterGlossary() {
+            const q = document.getElementById('glossary-search').value.toLowerCase();
+            const filtered = glossaryTerms.filter(t =>
+                t.ar.includes(q) || t.en.toLowerCase().includes(q) || t.def.toLowerCase().includes(q)
+            );
+            renderGlossary(filtered);
+        }
+
+        // Station 1: Review & Hook
+        function revealReview(cardEl, idx) {
+            const ans = cardEl.querySelector('.review-ans');
+            if (ans.classList.contains('hidden')) {
+                ans.classList.remove('hidden');
+                awardXP('rev13_' + idx, 3, 2);
+            }
+        }
+
+        function selectHookFinding(choice, cardEl) {
+            state.hookFinding = choice;
+            document.querySelectorAll('.hk13-card').forEach(c => {
+                c.classList.remove('border-emerald-500', 'bg-emerald-950/30', 'border-rose-500', 'bg-rose-950/30');
+                c.classList.add('border-slate-700');
+            });
+            if (choice === 'B') {
+                cardEl.classList.remove('border-slate-700');
+                cardEl.classList.add('border-emerald-500', 'bg-emerald-950/30');
+            } else {
+                cardEl.classList.remove('border-slate-700');
+                cardEl.classList.add('border-rose-500', 'bg-rose-950/30');
+            }
+        }
+
+        function submitHook13() {
+            const reason = document.getElementById('hook-reason').value.trim();
+            if (!state.hookFinding) {
+                showToast('اختر البند A أو البند B أولاً.', 'error');
+                return;
+            }
+            if (state.hookFinding === 'B' && reason.length >= 4) {
+                document.getElementById('hook-model-box').classList.remove('hidden');
+                const badge = document.getElementById('hook-badge');
+                badge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30';
+                badge.innerHTML = '<i class="fa-solid fa-check ml-1"></i> مكتمل (+15 XP)';
+                awardXP('hook13_done', 15, 8);
+                showToast('أحسنت! البند B هو الأولوية الأولى لأنه مثبت ومعرض للجميع.');
+            } else if (state.hookFinding !== 'B') {
+                showToast('انتبه! البند A غير مثبت لدينا أصلاً؛ الرقم الأكبر لا يفوز دائماً!', 'error');
+            } else {
+                showToast('اكتب تبريرك في مربع النص أولاً.', 'error');
+            }
+        }
+
+        // Station 2: Flip Cards & Local Context Priority Simulator
+        function flipCard(el, id) {
+            el.classList.toggle('flipped');
+            awardXP('flip13_' + id, 3, 1);
+        }
+
+        function runPrioritySim() {
+            const sev = document.getElementById('sim-sev').value;
+            const inst = document.getElementById('sim-installed').value;
+            const exp = document.getElementById('sim-exposure').value;
+            const ctrl = document.getElementById('sim-control').value;
+
+            const badge = document.getElementById('sim-prio-badge');
+            const outSvR = document.getElementById('out-sev-vs-risk');
+            const outAct = document.getElementById('out-action');
+            const outInt = document.getElementById('out-interim');
+            const rep = document.getElementById('sim-prio-report');
+
+            let priority = 'MEDIUM';
+            let reason = '';
+            let action = 'Mitigate / Monitor';
+            let interim = 'مراقبة السجلات';
+
+            if (inst === 'no' || inst === 'diff_ver' || exp === 'isolated') {
+                priority = 'LOW';
+                action = 'Document & Verify (توثيق عدم التأثر)';
+                interim = 'لا يلزم تدخل طارئ';
+                reason = inst === 'no'
+                    ? 'المنتج المتأثر غير مثبت في بيئتنا إطلاقاً؛ فرغم درجة الشدة المنشورة، الخطر المحلي الحالي منخفض جداً.'
+                    : (inst === 'diff_ver'
+                        ? 'الإصدار المثبت لدينا أحدث وغير مشمول بالنشرة؛ نتحقق من رقم الإصدار ونوثّق عدم التأثر.'
+                        : 'الخدمة معزولة تماماً ولا يمكن الوصول إليها عبر الشبكة، مما يخفض التعرض إلى الصفر.');
+            } else if (exp === 'public' && ctrl === 'none') {
+                priority = 'HIGH';
+                action = 'Patch Immediately (ترقيع عاجل)';
+                interim = 'تقييد الجلسات / إضافة WAF فوراً';
+                reason = 'المنتج والإصدار المتأثر مثبتان ويعملان على صفحة عامة متاحة للجميع دون ضوابط حماية إضافية؛ لذلك ترتفع الأولوية المحلية إلى HIGH فوراً!';
+            } else {
+                priority = 'MEDIUM';
+                action = 'Scheduled Patch (ترقيع مجدول)';
+                interim = 'تعزيز المراقبة وتقييد الصلاحيات';
+                reason = 'المنتج مثبت لدينا، لكن تعرضه محدود بشبكة الموظفين أو محمي بضوابط قائمة تقلل احتمالية الاستغلال الفوري، فتكون الأولوية متوسطة (MEDIUM).';
+            }
+
+            outSvR.textContent = `Severity ${sev} → Priority ${priority}`;
+            outAct.textContent = action;
+            outInt.textContent = interim;
+
+            if (priority === 'HIGH') {
+                badge.className = 'text-xs font-bold px-4 py-1.5 rounded-full bg-rose-500/20 text-rose-400 border border-rose-500/40 mono-ltr';
+                badge.textContent = 'PRIORITY: HIGH (أولوية قصوى)';
+                rep.className = 'p-4 rounded-xl bg-rose-950/40 border border-rose-500/40 text-xs sm:text-sm text-rose-100 leading-relaxed';
+            } else if (priority === 'MEDIUM') {
+                badge.className = 'text-xs font-bold px-4 py-1.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40 mono-ltr';
+                badge.textContent = 'PRIORITY: MEDIUM (أولوية متوسطة)';
+                rep.className = 'p-4 rounded-xl bg-amber-950/40 border border-amber-500/40 text-xs sm:text-sm text-amber-100 leading-relaxed';
+            } else {
+                badge.className = 'text-xs font-bold px-4 py-1.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 mono-ltr';
+                badge.textContent = 'PRIORITY: LOW (أولوية منخفضة)';
+                rep.className = 'p-4 rounded-xl bg-emerald-950/40 border border-emerald-500/40 text-xs sm:text-sm text-emerald-100 leading-relaxed';
+            }
+
+            rep.innerHTML = `<strong>التبرير المبني على السياق المحلي:</strong> ${reason}`;
+            awardXP('sim13_used', 15, 8);
+        }
+
+        // Station 3: Advisory A vs B & Shuffled Traps
+        function validateAdvisoriesAB() {
+            if (document.getElementById('advA-ans').value === 'ok' && document.getElementById('advB-ans').value === 'ok') {
+                awardXP('advAB13_done', 20, 10);
+                showToast('ممتاز! ميّزت بدقة بين النشرة A (غير مثبتة) والنشرة B (مثبتة ومعرضة للعملاء).');
+            } else {
+                showToast('راجع السياق المحلي لكل من النشرة A و B.', 'error');
+            }
+        }
+
+        function renderShuffledTraps13() {
+            const container = document.getElementById('traps13-container');
+            const shuffled = fisherYatesShuffle(commonTraps13);
+
+            container.innerHTML = shuffled.map(t => {
+                const opts = fisherYatesShuffle(t.options);
+                return `
+                    <div class="bg-slate-900 border border-slate-700 rounded-xl p-4 space-y-2">
+                        <span class="font-bold text-white text-xs sm:text-sm block"><i class="fa-solid fa-triangle-exclamation text-rose-400 ml-1"></i> ${t.trapAr}</span>
+                        <select onchange="checkTrap13('${t.id}', '${t.fixValue}', this.value, this)" class="w-full bg-[#0B1120] border border-slate-600 rounded-xl px-3 py-2.5 text-xs sm:text-sm text-sky-300">
+                            <option value="">-- اختر القاعدة المنهجية الصحيحة --</option>
+                            ${opts.map(o => `<option value="${o.val}">${o.text}</option>`).join('')}
+                        </select>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function checkTrap13(id, expected, chosen, sel) {
+            if (!chosen) return;
+            if (chosen === expected) {
+                sel.classList.remove('border-rose-500');
+                sel.classList.add('border-emerald-500', 'text-emerald-400');
+                awardXP(`tr13_${id}`, 5, 3);
+                showToast('مطابقة صحيحة!');
+            } else {
+                sel.classList.remove('border-emerald-500');
+                sel.classList.add('border-rose-500');
+                showToast('هذا الحل يخص مأزقاً آخر، أعد المحاولة.', 'error');
+            }
+        }
+
+        // Station 4: Hospital Pharmacy Findings Hands-On Lab
+        function validatePharmacyLab() {
+            const r1 = document.getElementById('f1-rank').value === '3' && document.getElementById('f1-action').value === 'ok';
+            const r2 = document.getElementById('f2-rank').value === '1' && document.getElementById('f2-action').value === 'ok';
+            const r3 = document.getElementById('f3-rank').value === '2' && document.getElementById('f3-action').value === 'ok';
+            const why = document.getElementById('hosp-why-sev').value.trim().length >= 8;
+
+            if (r1 && r2 && r3 && why) {
+                awardXP('pharm13_done', 25, 14);
+                showToast('ترتيب مثالي! الأولوية 1 لـ F2 (5.5 عام)، ثم F3 (7.2 داخلي)، ثم F1 (9.0 غير مثبت).');
+                switchStation(5);
+            } else {
+                showToast('راجع ترتيب البنود (1 ← F2، 2 ← F3، 3 ← F1) وإجراءات المعالجة.', 'error');
+            }
+        }
+
+        // Station 5: Dynamically Shuffled Final Quiz
+        function renderShuffledFinalQuiz13() {
+            const container = document.getElementById('final-quiz13-container');
+            const shuffledQuestions = fisherYatesShuffle(finalQuiz13);
+
+            container.innerHTML = shuffledQuestions.map((q, idx) => {
+                const shuffledOpts = fisherYatesShuffle(q.options);
+                return `
+                    <div class="bg-slate-900 border border-slate-700 rounded-xl p-4 space-y-2.5">
+                        <div>
+                            <p class="font-bold text-white text-sm">${idx + 1}. ${q.qAr}</p>
+                            <p class="text-xs text-slate-400 ltr-inline">${q.qEn}</p>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                            ${shuffledOpts.map(opt => `
+                                <button onclick="handleQuiz13('${q.id}', ${opt.correct}, this)"
+                                    class="fqz13-${q.id} text-right p-3 rounded-lg bg-[#0B1120] hover:bg-slate-800 border border-slate-700 transition leading-relaxed">
+                                    ${opt.text}
+                                </button>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function handleQuiz13(qId, isCorrect, btnEl) {
+            document.querySelectorAll(`.fqz13-${qId}`).forEach(b => {
+                b.classList.remove('border-emerald-500', 'bg-emerald-950/50', 'border-rose-500', 'bg-rose-950/50');
+            });
+
+            if (isCorrect) {
+                btnEl.classList.add('border-emerald-500', 'bg-emerald-950/50');
+                if (!state.quizSolved.has(qId)) {
+                    state.quizSolved.add(qId);
+                    state.quizScore++;
+                    document.getElementById('quiz-score-pill').textContent = `النتيجة: ${state.quizScore} / 5`;
+                    awardXP(`fqz13_${qId}`, 5, 4);
+                }
+                showToast('إجابة صحيحة!');
+            } else {
+                btnEl.classList.add('border-rose-500', 'bg-rose-950/50');
+                showToast('إجابة غير دقيقة، حاول مرة أخرى.', 'error');
+            }
+        }
+
+        // Certificate Issuance
+        function issueLabCertificate() {
+            const fac = document.getElementById('exit-factor').value;
+            const why = document.getElementById('exit-why').value.trim();
+
+            if (!fac || why.length < 5) {
+                showToast('اختر العامل المحلي الأكثر تأثيراً واشرح السبب في بطاقة الخروج أولاً!', 'error');
+                return;
+            }
+
+            awardXP('exit_ticket_13_done', 15, 100);
+
+            const sName = document.getElementById('student-name').value.trim() || 'بطل الأمن السيبراني (أكاديمية طويق)';
+            const sSec = document.getElementById('student-section').value;
+            const today = new Date().toLocaleDateString('en-GB');
+
+            document.getElementById('cert-name').textContent = sName;
+            document.getElementById('cert-section').textContent = sSec;
+            document.getElementById('cert-quiz').textContent = `${state.quizScore} / 5`;
+            document.getElementById('cert-xp').textContent = state.xp + ' XP';
+            document.getElementById('cert-date').textContent = today;
+
+            document.getElementById('certificate-modal').classList.remove('hidden');
+        }
+
+        function closeCertificate() {
+            document.getElementById('certificate-modal').classList.add('hidden');
+        }
+    </script>
+</body>
+</html>

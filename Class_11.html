@@ -1,0 +1,1523 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مختبر الأمن السيبراني | مشهد التهديدات والاستخبارات الدفاعية - Class 11</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: IBM Plex Sans Arabic, Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"IBM Plex Sans Arabic"', '"Inter"', 'sans-serif'],
+                        en: ['"Inter"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    colors: {
+                        navy: '#0F172A',
+                        slateCard: '#1E293B',
+                        innerDark: '#0B1120',
+                        cyberCyan: '#0EA5E9',
+                        cyberOrange: '#F97316',
+                        cyberGreen: '#10B981',
+                        cyberRed: '#EF4444',
+                        cyberWarn: '#F59E0B',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0F172A;
+            color: #F8FAFC;
+            font-family: 'IBM Plex Sans Arabic', 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+        .ltr-inline {
+            direction: ltr;
+            display: inline-block;
+            font-family: 'Inter', sans-serif;
+        }
+        .mono-ltr {
+            direction: ltr;
+            display: inline-block;
+            font-family: 'JetBrains Mono', monospace;
+        }
+        .cyber-grid-bg {
+            background-image: radial-gradient(rgba(14, 165, 233, 0.12) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+        /* Flip Cards */
+        .perspective {
+            perspective: 1000px;
+        }
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 1rem;
+        }
+        .flip-card-back {
+            transform: rotateY(180deg);
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0F172A;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #0EA5E9;
+        }
+        /* Print Styles for Certificate */
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #certificate-modal, #certificate-modal * {
+                visibility: visible;
+            }
+            #certificate-modal {
+                position: fixed;
+                left: 0;
+                top: 0;
+                width: 100%;
+                height: 100%;
+                background: #0F172A !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .no-print {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="cyber-grid-bg min-h-screen flex flex-col">
+
+    <!-- ===================================================================== -->
+    <!-- STICKY STUDENT HUD & NAVIGATION -->
+    <!-- ===================================================================== -->
+    <header class="sticky top-0 z-40 bg-[#0F172A]/95 backdrop-blur-md border-b border-slate-800 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 py-3">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <!-- Title & Branding -->
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-sky-500 to-blue-700 flex items-center justify-center shadow-lg shadow-sky-500/20 shrink-0">
+                        <i class="fa-solid fa-user-secret text-white text-xl"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span class="text-xs font-bold px-2 py-0.5 rounded bg-sky-500/20 text-sky-400 border border-sky-500/30">Unit 2 · Class 1 of 10 (Lesson 11)</span>
+                            <span class="text-xs text-slate-400">أكاديمية طويق | وزارة التعليم · ثانوية الموهوبين التقنية</span>
+                        </div>
+                        <h1 class="text-base sm:text-lg font-bold text-white leading-tight mt-0.5">
+                            مشهد التهديدات والاستخبارات الدفاعية
+                            <span class="text-xs sm:text-sm font-normal text-sky-400 block sm:inline sm:mr-2 mono-ltr">Threat Landscape & Defensive Intelligence</span>
+                        </h1>
+                    </div>
+                </div>
+
+                <!-- Glossary & XP Counter -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <button onclick="toggleGlossary(true)" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs sm:text-sm font-medium flex items-center gap-2 transition">
+                        <i class="fa-solid fa-book-bookmark text-orange-400"></i>
+                        <span>قاموس المصطلحات (11)</span>
+                    </button>
+
+                    <div class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-800/90 border border-orange-500/30">
+                        <i class="fa-solid fa-bolt text-orange-400"></i>
+                        <span class="text-xs text-slate-400">النقاط:</span>
+                        <span id="xp-display" class="font-bold text-orange-400 mono-ltr text-sm">0</span>
+                        <span class="text-xs text-slate-500">XP</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Student Inputs & Progress Bar -->
+            <div class="mt-3 pt-3 border-t border-slate-800/80 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
+                <div class="flex flex-wrap items-center gap-2">
+                    <div class="flex items-center bg-[#0B1120] border border-slate-700 rounded-xl px-3 py-1.5 focus-within:border-sky-500 transition flex-1 sm:flex-initial">
+                        <i class="fa-solid fa-user-shield text-sky-400 ml-2 text-sm"></i>
+                        <input type="text" id="student-name" placeholder="اسم الطالب الثلاثي..." oninput="saveStudentInfo()" class="bg-transparent text-sm text-white placeholder-slate-500 focus:outline-none w-44 sm:w-52">
+                    </div>
+                    <div class="flex items-center bg-[#0B1120] border border-slate-700 rounded-xl px-3 py-1.5 focus-within:border-sky-500 transition">
+                        <i class="fa-solid fa-users-rectangle text-orange-400 ml-2 text-sm"></i>
+                        <select id="student-section" onchange="saveStudentInfo()" class="bg-[#0B1120] text-sm text-white focus:outline-none cursor-pointer">
+                            <option value="1-1">شعبة 1-1</option>
+                            <option value="1-2">شعبة 1-2</option>
+                            <option value="1-3">شعبة 1-3</option>
+                            <option value="موهوبين-1">موهوبين - 1</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Overall Progress Bar -->
+                <div class="flex-1 max-w-md flex items-center gap-3">
+                    <span class="text-xs text-slate-400 whitespace-nowrap">إنجاز المختبر:</span>
+                    <div class="w-full h-3 bg-slate-800 rounded-full overflow-hidden border border-slate-700 p-0.5">
+                        <div id="progress-bar" class="h-full bg-gradient-to-l from-sky-400 to-orange-500 rounded-full transition-all duration-500" style="width: 5%;"></div>
+                    </div>
+                    <span id="progress-text" class="text-xs font-bold text-sky-400 mono-ltr w-10 text-left">5%</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Station Navigation Tabs -->
+        <nav class="bg-slate-900/90 border-t border-slate-800 overflow-x-auto">
+            <div class="max-w-7xl mx-auto px-4 flex items-center gap-1 sm:gap-2 py-2 min-w-max">
+                <button onclick="switchStation(1)" id="tab-1" class="nav-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 bg-sky-500 text-slate-950 shadow-md transition">
+                    <span class="w-5 h-5 rounded-full bg-slate-950/20 flex items-center justify-center text-xs font-bold">1</span>
+                    <span>التهيئة وسجل البداية</span>
+                </button>
+                <button onclick="switchStation(2)" id="tab-2" class="nav-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
+                    <span class="w-5 h-5 rounded-full bg-slate-700 flex items-center justify-center text-xs font-bold">2</span>
+                    <span>المفاهيم ومحاكي الاستخبارات</span>
+                </button>
+                <button onclick="switchStation(3)" id="tab-3" class="nav-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
+                    <span class="w-5 h-5 rounded-full bg-slate-700 flex items-center justify-center text-xs font-bold">3</span>
+                    <span>فرز الأدلة والسيناريوهات الواقعية</span>
+                </button>
+                <button onclick="switchStation(4)" id="tab-4" class="nav-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
+                    <span class="w-5 h-5 rounded-full bg-slate-700 flex items-center justify-center text-xs font-bold">4</span>
+                    <span>نشاط المستشفى التطبيقي</span>
+                </button>
+                <button onclick="switchStation(5)" id="tab-5" class="nav-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
+                    <span class="w-5 h-5 rounded-full bg-slate-700 flex items-center justify-center text-xs font-bold">5</span>
+                    <span>الفحص النهائي وتذكرة الخروج</span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-6 sm:py-8">
+
+        <!-- Toast Feedback -->
+        <div id="toast-box" class="fixed bottom-5 left-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+            <div class="bg-slate-800 border-r-4 border-sky-400 text-white px-4 py-3 rounded-xl shadow-2xl flex items-center gap-3 max-w-sm">
+                <i id="toast-icon" class="fa-solid fa-circle-check text-sky-400 text-xl"></i>
+                <p id="toast-msg" class="text-sm font-medium"></p>
+            </div>
+        </div>
+
+        <!-- ===================================================================== -->
+        <!-- STATION 1: BEFORE WE START, HOOK & OBJECTIVES (Slides 1 - 4) -->
+        <!-- ===================================================================== -->
+        <section id="station-1" class="station-section space-y-6">
+            <!-- Core Theme & Learning Objectives (Slides 1 & 4) -->
+            <div class="bg-gradient-to-l from-slate-800 via-slate-800 to-sky-950/60 border border-slate-700 rounded-2xl p-6 sm:p-8 shadow-xl">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-500/15 text-orange-400 border border-orange-500/30 text-xs font-bold">
+                        <i class="fa-solid fa-radar"></i> انطلاقة الوحدة الثانية: التهديدات والعوامل البشرية | UNIT 2: THREATS & HUMAN FACTORS
+                    </span>
+                    <span class="text-xs text-slate-400">الصف الحادي عشر · 45 دقيقة</span>
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-bold text-white leading-snug">
+                    من قد يُسبب الضرر، وما الذي يُظهره الدليل فعلياً؟
+                </h2>
+                <p class="text-sky-400 text-sm sm:text-base mt-1 mono-ltr">
+                    Who could cause harm and what the evidence really shows
+                </p>
+
+                <!-- 3 Learning Objectives (Slide 4) -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6 pt-6 border-t border-slate-700/70">
+                    <div class="bg-[#0B1120]/90 p-4 rounded-xl border border-slate-700/80 flex items-start gap-3">
+                        <span class="w-8 h-8 rounded-lg bg-sky-500/20 text-sky-400 font-bold flex items-center justify-center shrink-0">1</span>
+                        <div>
+                            <p class="font-bold text-white text-sm">صنّف جهة تهديد محتملة حسب الدافع والقدرة وإمكانية الوصول والهدف</p>
+                            <p class="text-slate-400 text-xs mt-1 ltr-inline">Classify a possible threat actor by motive, capability, access and likely target.</p>
+                        </div>
+                    </div>
+                    <div class="bg-[#0B1120]/90 p-4 rounded-xl border border-slate-700/80 flex items-start gap-3">
+                        <span class="w-8 h-8 rounded-lg bg-orange-500/20 text-orange-400 font-bold flex items-center justify-center shrink-0">2</span>
+                        <div>
+                            <p class="font-bold text-white text-sm">افصل بين ما يظهره الدليل وما تستنتجه وما يبقى غير معروف</p>
+                            <p class="text-slate-400 text-xs mt-1 ltr-inline">Separate what the evidence shows from what you infer and what stays unknown.</p>
+                        </div>
+                    </div>
+                    <div class="bg-[#0B1120]/90 p-4 rounded-xl border border-slate-700/80 flex items-start gap-3">
+                        <span class="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-400 font-bold flex items-center justify-center shrink-0">3</span>
+                        <div>
+                            <p class="font-bold text-white text-sm">اذكر مصدراً موثوقاً كاملاً، واشرح ما يثبته وما لا يثبته</p>
+                            <p class="text-slate-400 text-xs mt-1 ltr-inline">Cite a credible supplied source and explain what it can and cannot prove.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Before We Start: 3 Quick Questions from Unit 1 (Slide 2) -->
+            <div class="bg-slateCard border border-slate-700 rounded-2xl p-6 shadow-lg space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h3 class="text-lg font-bold text-white flex items-center gap-2">
+                        <i class="fa-solid fa-rotate-left text-sky-400"></i>
+                        قبل أن نبدأ: استرجاع ما نعرفه مسبقاً من الوحدة الأولى (Unit 1 Review — Slide 2)
+                    </h3>
+                    <span class="text-xs text-slate-400">انقر على كل بطاقة لكشف الإجابة</span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div onclick="revealReview(this, 1)" class="cursor-pointer bg-[#0B1120] hover:bg-slate-800/90 border border-slate-700 rounded-xl p-4 transition group">
+                        <div class="flex justify-between items-center text-sky-400 text-xs font-bold mb-2">
+                            <span>سؤال 1</span>
+                            <i class="fa-solid fa-eye group-hover:scale-110 transition"></i>
+                        </div>
+                        <p class="font-semibold text-white text-sm">ما الفرق بين التهديد (Threat) والثغرة (Vulnerability)؟</p>
+                        <p class="text-xs text-slate-400 mt-1 ltr-inline">What is the difference between a threat and a vulnerability?</p>
+                        <div class="review-ans hidden mt-3 pt-3 border-t border-slate-700 text-xs text-emerald-400 leading-relaxed">
+                            <strong>التهديد:</strong> الفاعل أو الحدث الذي قد يسبب الضرر. <strong>الثغرة:</strong> نقطة الضعف القائمة في النظام التي تسهّل وقوع الضرر.
+                        </div>
+                    </div>
+
+                    <div onclick="revealReview(this, 2)" class="cursor-pointer bg-[#0B1120] hover:bg-slate-800/90 border border-slate-700 rounded-xl p-4 transition group">
+                        <div class="flex justify-between items-center text-sky-400 text-xs font-bold mb-2">
+                            <span>سؤال 2</span>
+                            <i class="fa-solid fa-eye group-hover:scale-110 transition"></i>
+                        </div>
+                        <p class="font-semibold text-white text-sm">اذكر أهداف الأمن الثلاثة في ثلاثية CIA.</p>
+                        <p class="text-xs text-slate-400 mt-1 ltr-inline">Name the three security goals in the CIA triad.</p>
+                        <div class="review-ans hidden mt-3 pt-3 border-t border-slate-700 text-xs text-emerald-400 leading-relaxed">
+                            1. السرية (Confidentiality). 2. السلامة / النزاهة (Integrity). 3. التوافر (Availability).
+                        </div>
+                    </div>
+
+                    <div onclick="revealReview(this, 3)" class="cursor-pointer bg-[#0B1120] hover:bg-slate-800/90 border border-slate-700 rounded-xl p-4 transition group">
+                        <div class="flex justify-between items-center text-sky-400 text-xs font-bold mb-2">
+                            <span>سؤال 3</span>
+                            <i class="fa-solid fa-eye group-hover:scale-110 transition"></i>
+                        </div>
+                        <p class="font-semibold text-white text-sm">لماذا يحتاج تقييم الخطر (Risk Rating) إلى كلٍّ من الاحتمالية والتأثير؟</p>
+                        <p class="text-xs text-slate-400 mt-1 ltr-inline">Why does a risk rating need both likelihood and impact?</p>
+                        <div class="review-ans hidden mt-3 pt-3 border-t border-slate-700 text-xs text-emerald-400 leading-relaxed">
+                            لتحديد مستوى الخطر الكلي بدقة؛ فقد يكون الضرر كبيراً لكن حدوثه نادر جداً، أو يكون متكرراً بتأثير بسيط، ودمجهما يحدد الأولوية.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- HOOK: Who Did This? — School Portal Security Log (Slide 3) -->
+            <div class="bg-slateCard border-2 border-orange-500/40 rounded-2xl p-6 shadow-xl space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-2">
+                        <span class="px-2.5 py-1 rounded-lg bg-orange-500 text-slate-950 font-bold text-xs">الحالة الافتتاحية | HOOK: WHO DID THIS? (Slide 3)</span>
+                        <h3 class="text-lg font-bold text-white">سجل أمان بوابة المدرسة: من فعل هذا، وما مدى ثقتك؟</h3>
+                    </div>
+                    <span id="hook-badge" class="text-xs font-bold px-3 py-1 rounded-full bg-orange-500/20 text-orange-300 border border-orange-500/30">
+                        <i class="fa-solid fa-magnifying-glass ml-1"></i> اقرأ السجل وأجب
+                    </span>
+                </div>
+
+                <!-- School Portal Security Log Box -->
+                <div class="bg-[#0B1120] border border-sky-500/50 rounded-xl p-5 font-mono">
+                    <div class="flex items-center justify-between border-b border-slate-800 pb-2 mb-3">
+                        <span class="text-xs font-bold text-sky-400 mono-ltr">SCHOOL PORTAL SECURITY LOG (14 MAY)</span>
+                        <span class="text-[11px] px-2 py-0.5 rounded bg-sky-500/20 text-sky-300">حالة افتراضية · Synthetic Case</span>
+                    </div>
+                    <div class="space-y-2 text-xs sm:text-sm mono-ltr">
+                        <div class="flex items-center gap-3 bg-slate-900 p-2.5 rounded-lg border border-amber-500/30">
+                            <span class="text-amber-400 font-bold">02:14</span>
+                            <span class="text-slate-200">47 failed logins (12 accounts)</span>
+                            <span class="text-slate-400 text-xs mr-auto">[47 محاولة دخول فاشلة لـ 12 حساباً]</span>
+                        </div>
+                        <div class="flex items-center gap-3 bg-slate-900 p-2.5 rounded-lg border border-rose-500/30">
+                            <span class="text-rose-400 font-bold">02:16</span>
+                            <span class="text-slate-200">1 login succeeded</span>
+                            <span class="text-slate-400 text-xs mr-auto">[نجاح تسجيل دخول واحد]</span>
+                        </div>
+                        <div class="flex items-center gap-3 bg-slate-900 p-2.5 rounded-lg border border-rose-500/40">
+                            <span class="text-rose-400 font-bold">02:17</span>
+                            <span class="text-slate-200">Grade 11 folder opened</span>
+                            <span class="text-slate-400 text-xs mr-auto">[فتح مجلد الصف الحادي عشر]</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Student Prediction Input -->
+                <div class="space-y-3">
+                    <label for="hook-prediction" class="block font-bold text-sky-400 text-sm">
+                        ناقش مع زميلك: ما الذي يُثبته هذا السجل يقيناً، وما الذي تُخمّنه أو تستنتجه فقط؟
+                        <span class="block text-xs text-slate-400 font-normal ltr-inline mt-0.5">Who did this — and how sure can you be? What does the log prove, and what are you guessing?</span>
+                    </label>
+                    <textarea id="hook-prediction" rows="3" placeholder="اكتب تحليلك: مثلاً السجل يثبت وقوع 47 محاولة فاشلة ثم دخول ناجح وفتح مجلد الصف 11 فجراً، لكنه لا يثبت هوية الشخص الحقيقي ولا دافعه ولا حتى إن كان الشخص نفسه هو من نفذ كل الخطوات..." class="w-full bg-[#0B1120] border border-slate-600 rounded-xl p-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-400"></textarea>
+
+                    <button onclick="revealHookModel()" class="px-5 py-2.5 rounded-xl bg-orange-500 hover:bg-orange-400 text-slate-950 font-bold text-sm flex items-center gap-2 transition shadow-lg shadow-orange-500/20">
+                        <i class="fa-solid fa-unlock-keyhole"></i>
+                        <span>اعتماد إجابتي وكشف التحليل النموذجي (+15 XP)</span>
+                    </button>
+                </div>
+
+                <div id="hook-model-box" class="hidden p-4 rounded-xl bg-emerald-950/60 border border-emerald-500/40 text-emerald-100 text-xs sm:text-sm space-y-1.5">
+                    <strong class="text-emerald-400 block"><i class="fa-solid fa-shield-halved ml-1"></i> التحليل النموذجي (Observed vs. Inferred vs. Unknown):</strong>
+                    <p>• <strong>ما يثبته السجل (Observed):</strong> تسجيل 47 محاولة دخول فاشلة على 12 حساباً الساعة 02:14، ونجاح دخول الساعة 02:16، وفتح مجلد الصف 11 الساعة 02:17.</p>
+                    <p>• <strong>ما نستنتجه (Inferred):</strong> ربما قام الشخص نفسه بتجربة كلمات مرور متعددة (Credential Stuffing / Password Spraying) ثم نجح في الدخول وفتح المجلد.</p>
+                    <p>• <strong>ما يبقى غير معروف (Unknown):</strong> <strong>من استخدم الحساب فعلياً (هويته الحقيقية) ولماذا (دافعه)</strong> — السجل التقني وحده لا يثبت الهوية البشرية!</p>
+                </div>
+
+                <div class="pt-4 border-t border-slate-700/70 flex justify-end">
+                    <button onclick="switchStation(2)" class="px-6 py-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-sm flex items-center gap-2 shadow-lg shadow-sky-500/20 transition">
+                        <span>الانتقال إلى المفاهيم الأربعة ومحاكي الاستخبارات الدفاعية</span>
+                        <i class="fa-solid fa-arrow-left"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- STATION 2: FOUR CORE CONCEPTS & DEFENSIVE INTELLIGENCE SIMULATOR (Slides 5 - 8) -->
+        <!-- ===================================================================== -->
+        <section id="station-2" class="station-section hidden space-y-6">
+            <!-- 4 Interactive Flip Cards (Slides 5 - 8) -->
+            <div class="bg-slateCard border border-slate-700 rounded-2xl p-6 shadow-xl space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <span class="text-xs font-bold text-sky-400">المفاهيم الأساسية الأربعة | FOUR CORE CONCEPTS (Slides 5–8)</span>
+                        <h2 class="text-xl font-bold text-white">جهات التهديد، القدرة والوصول، الأدلة والثقة، وتوثيق المصادر</h2>
+                    </div>
+                    <span class="text-xs bg-slate-800 text-slate-300 px-3 py-1.5 rounded-lg border border-slate-700">
+                        <i class="fa-solid fa-hand-pointer text-orange-400 ml-1"></i> انقر على كل بطاقة لقلبها واستكشاف القواعد
+                    </span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <!-- Concept 1: Actor Category & Motive (Slide 5) -->
+                    <div onclick="flipCard(this, 'c1')" class="flip-card h-80 cursor-pointer perspective">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front bg-[#0B1120] border-2 border-sky-500/40 p-5 flex flex-col justify-between">
+                                <div>
+                                    <span class="px-2 py-0.5 rounded bg-sky-500/20 text-sky-400 text-xs font-bold mono-ltr">CONCEPT 1 · SLIDE 5</span>
+                                    <h3 class="text-base font-bold text-white mt-3">تصنيف جهة التهديد والدافع</h3>
+                                    <p class="text-sky-400 text-xs mono-ltr mt-0.5">Actor Category & Motive</p>
+                                    <p class="text-slate-300 text-xs mt-3 leading-relaxed">
+                                        قاعدة حاسمة: <strong class="text-amber-400">التصنيف لا يحدد هوية شخص ولا يُعدّ اتهاماً!</strong>
+                                    </p>
+                                </div>
+                                <div class="text-xs text-slate-400 flex items-center justify-between pt-2 border-t border-slate-800">
+                                    <span>اقلب البطاقة للفئات والدوافع</span>
+                                    <i class="fa-solid fa-rotate text-sky-400"></i>
+                                </div>
+                            </div>
+                            <div class="flip-card-back bg-sky-950/90 border-2 border-sky-500 p-4 flex flex-col justify-center text-xs space-y-2">
+                                <div class="bg-[#0B1120]/80 p-2 rounded">
+                                    <strong class="text-sky-300 block">تصنيفات الجهات (Actor Categories):</strong>
+                                    <span>1. داخلي (Insider) · 2. خارجي (Outsider) · 3. مجموعة منظمة (Organized group) · 4. مستخدم تسبب بالضرر دون قصد (Accidental user).</span>
+                                </div>
+                                <div class="bg-[#0B1120]/80 p-2 rounded">
+                                    <strong class="text-orange-300 block">الدوافع (Motives):</strong>
+                                    <span>مالي (Financial)، استراتيجي (Strategic)، فكري (Ideological)، شخصي (Personal)، أو غير مقصود (Accidental).</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Concept 2: Capability, Access & Target (Slide 6) -->
+                    <div onclick="flipCard(this, 'c2')" class="flip-card h-80 cursor-pointer perspective">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front bg-[#0B1120] border-2 border-orange-500/40 p-5 flex flex-col justify-between">
+                                <div>
+                                    <span class="px-2 py-0.5 rounded bg-orange-500/20 text-orange-400 text-xs font-bold mono-ltr">CONCEPT 2 · SLIDE 6</span>
+                                    <h3 class="text-base font-bold text-white mt-3">القدرة، الوصول، والهدف</h3>
+                                    <p class="text-orange-400 text-xs mono-ltr mt-0.5">Capability, Access & Target</p>
+                                    <p class="text-slate-300 text-xs mt-3 leading-relaxed">
+                                        تذكّر دائماً: <strong class="text-rose-400">كلمة المرور الصالحة تمنح إمكانية دخول تقنية (Access)، لكنها لا تعني وجود إذن (Authorization)!</strong>
+                                    </p>
+                                </div>
+                                <div class="text-xs text-slate-400 flex items-center justify-between pt-2 border-t border-slate-800">
+                                    <span>اقلب البطاقة للفروق</span>
+                                    <i class="fa-solid fa-rotate text-orange-400"></i>
+                                </div>
+                            </div>
+                            <div class="flip-card-back bg-orange-950/90 border-2 border-orange-500 p-4 flex flex-col justify-center text-xs space-y-1.5">
+                                <div><strong class="text-sky-300">القدرة (Capability):</strong> المهارات والأدوات والوقت والموارد والمثابرة.</div>
+                                <div><strong class="text-amber-300">إمكانية الوصول (Access):</strong> الحسابات والأجهزة والأنظمة التي يستطيع الفاعل الوصول إليها.</div>
+                                <div><strong class="text-emerald-300">الهدف (Target):</strong> الأصل أو الشخص أو الخدمة التي قد تتأثر.</div>
+                                <div class="bg-[#0B1120]/80 p-1.5 rounded text-[11px] text-slate-200">
+                                    <em>مثال:</em> خارجي ماهر بلا حساب = قدرة عالية + وصول منخفض. مستخدم بحساب موظف = لديه وصول + قدرته مجهولة.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Concept 3: Evidence, Inference & Confidence (Slide 7) -->
+                    <div onclick="flipCard(this, 'c3')" class="flip-card h-80 cursor-pointer perspective">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front bg-[#0B1120] border-2 border-purple-500/40 p-5 flex flex-col justify-between">
+                                <div>
+                                    <span class="px-2 py-0.5 rounded bg-purple-500/20 text-purple-400 text-xs font-bold mono-ltr">CONCEPT 3 · SLIDE 7</span>
+                                    <h3 class="text-base font-bold text-white mt-3">الدليل، الاستنتاج، والثقة</h3>
+                                    <p class="text-purple-400 text-xs mono-ltr mt-0.5">Observed · Inferred · Confidence</p>
+                                    <p class="text-slate-300 text-xs mt-3 leading-relaxed">
+                                        افصل بوضوح بين ما رأيته في السجل وما استنتجته، واذكر دائماً <strong>سبب مستوى الثقة</strong>.
+                                    </p>
+                                </div>
+                                <div class="text-xs text-slate-400 flex items-center justify-between pt-2 border-t border-slate-800">
+                                    <span>اقلب البطاقة لمستويات الثقة</span>
+                                    <i class="fa-solid fa-rotate text-purple-400"></i>
+                                </div>
+                            </div>
+                            <div class="flip-card-back bg-purple-950/90 border-2 border-purple-500 p-4 flex flex-col justify-center text-xs space-y-1.5">
+                                <div><strong class="text-emerald-300">المرصود (OBSERVED):</strong> ما يسجله المصدر فعلاً (47 محاولة فاشلة + نجاح واحد).</div>
+                                <div><strong class="text-amber-300">الاستنتاج (INFERRED):</strong> تفسيرك للدليل (ربما نفذها الشخص نفسه).</div>
+                                <div><strong class="text-rose-300">غير معروف (UNKNOWN):</strong> من استخدم الحساب ولماذا.</div>
+                                <div class="bg-[#0B1120]/80 p-1.5 rounded text-purple-200 border border-purple-400/30">
+                                    <strong>مستوى الثقة (Confidence):</strong> High (أدلة قوية) · Medium (تبقى فجوات) · Low (افتراضات محدودة).
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Concept 4: Credible Source & Source Limit (Slide 8) -->
+                    <div onclick="flipCard(this, 'c4')" class="flip-card h-80 cursor-pointer perspective">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front bg-[#0B1120] border-2 border-emerald-500/40 p-5 flex flex-col justify-between">
+                                <div>
+                                    <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 text-xs font-bold mono-ltr">CONCEPT 4 · SLIDE 8</span>
+                                    <h3 class="text-base font-bold text-white mt-3">توثيق المصدر وحدوده</h3>
+                                    <p class="text-emerald-400 text-xs mono-ltr mt-0.5">Credible Source & Source Limit</p>
+                                    <p class="text-slate-300 text-xs mt-3 leading-relaxed">
+                                        كتابة <strong>"السجل" (The log)</strong> ليست توثيقاً! اذكر المصدر كاملاً ليتمكن أي طالب آخر من إيجاده.
+                                    </p>
+                                </div>
+                                <div class="text-xs text-slate-400 flex items-center justify-between pt-2 border-t border-slate-800">
+                                    <span>اقلب البطاقة لصيغة التوثيق</span>
+                                    <i class="fa-solid fa-rotate text-emerald-400"></i>
+                                </div>
+                            </div>
+                            <div class="flip-card-back bg-emerald-950/90 border-2 border-emerald-500 p-4 flex flex-col justify-center text-xs space-y-1.5">
+                                <div class="bg-[#0B1120]/80 p-2 rounded mono-ltr text-[11px] text-sky-300">
+                                    Source: School Portal Security Log, 14 May, 02:14–02:17.
+                                </div>
+                                <div><strong class="text-emerald-300">ما يثبته (It Shows):</strong> الحسابات والأوقات والإجراءات المسجلة.</div>
+                                <div><strong class="text-rose-300">حدود المصدر (Cannot Prove):</strong> هوية الشخص البشري أو دافعه.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- LIVE INTERACTIVE SIMULATOR: DEFENSIVE INTELLIGENCE & ACTOR ANALYZER -->
+            <div class="bg-slateCard border-2 border-sky-500/40 rounded-2xl p-6 shadow-xl space-y-5">
+                <div>
+                    <span class="text-xs font-bold text-sky-400">مختبر المحاكاة التفاعلي | LIVE DEFENSIVE INTELLIGENCE & ACTOR ANALYZER</span>
+                    <h2 class="text-xl font-bold text-white">محاكي تحليل جهات التهديد، القدرة والوصول، ومستوى الثقة في الأدلة</h2>
+                    <p class="text-xs sm:text-sm text-slate-400 mt-1">اختر خصائص الحالة الأمنية (تصنيف الجهة، الدافع المحتمل، القدرة، إمكانية الوصول، وتوفر الأدلة) ليقوم المحرك بتوليد ملف الاستخبارات الدفاعية وتحذيرات حدود الأدلة.</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <!-- Controls -->
+                    <div class="lg:col-span-5 bg-[#0B1120] p-5 rounded-xl border border-slate-700 space-y-3 text-xs">
+                        <div>
+                            <label class="font-bold text-sky-400 block mb-1">1. تصنيف جهة التهديد المحتملة (Actor Category):</label>
+                            <select id="sim-actor" onchange="runIntelSim()" class="w-full bg-slate-900 border border-slate-600 rounded-xl px-3 py-2 text-white">
+                                <option value="outsider">خارجي (Outsider — لا يملك حساباً داخلياً مسبقاً)</option>
+                                <option value="insider">داخلي (Insider — يملك حساباً وصلاحيات داخل المدرسة)</option>
+                                <option value="organized">مجموعة منظمة (Organized Group — أدوات متقدمة وموارد عالية)</option>
+                                <option value="accidental">مستخدم تسبب بالضرر دون قصد (Accidental User — خطأ بشري)</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="font-bold text-orange-400 block mb-1">2. الدافع المحتمل (Motive):</label>
+                            <select id="sim-motive" onchange="runIntelSim()" class="w-full bg-slate-900 border border-slate-600 rounded-xl px-3 py-2 text-white">
+                                <option value="personal">شخصي (Personal — تغيير درجات أو فضول)</option>
+                                <option value="financial">مالي (Financial — ابتزاز أو بيع بيانات)</option>
+                                <option value="strategic">استراتيجي (Strategic — جمع معلومات طويل المدى)</option>
+                                <option value="ideological">فكري (Ideological — إرسال رسالة أو تعطيل الخدمة)</option>
+                                <option value="accidental">غير مقصود (Accidental — ضغط رابط أو مشاركة ملف بالخطأ)</option>
+                            </select>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-2.5">
+                            <div>
+                                <label class="font-bold text-purple-400 block mb-1">3. القدرة (Capability):</label>
+                                <select id="sim-cap" onchange="runIntelSim()" class="w-full bg-slate-900 border border-slate-600 rounded-lg p-2 text-white">
+                                    <option value="high">عالية (أدوات آلية ومهارة)</option>
+                                    <option value="low">محدودة (محاولات بسيطة)</option>
+                                    <option value="unknown">غير معروفة (Unknown)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="font-bold text-emerald-400 block mb-1">4. الوصول (Access):</label>
+                                <select id="sim-acc" onchange="runIntelSim()" class="w-full bg-slate-900 border border-slate-600 rounded-lg p-2 text-white">
+                                    <option value="tech_only">دخول تقني بكلمة مرور مسربة</option>
+                                    <option value="no_acc">لا يملك حساباً داخلياً</option>
+                                    <option value="valid_staff">حساب موظف عامل</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="font-bold text-amber-400 block mb-1">5. قوة الأدلة المتاحة (Evidence Strength):</label>
+                            <select id="sim-evid" onchange="runIntelSim()" class="w-full bg-slate-900 border border-slate-600 rounded-xl px-3 py-2 text-white">
+                                <option value="log_only">سجل دخول واحد فقط دون كاميرات أو ربط أجهزة (Gaps remain)</option>
+                                <option value="corroborated">سجل دخول + شهادة الموظف + بصمة جهاز جديد (Strong evidence)</option>
+                                <option value="guess_only">تخمين بدون سجلات موثقة (Assumptions only)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Intelligence Profile Output -->
+                    <div class="lg:col-span-7 bg-[#0B1120] p-5 rounded-xl border border-slate-700 flex flex-col justify-between space-y-4">
+                        <div class="space-y-3">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <h3 class="font-bold text-white text-sm">ملف الاستخبارات الدفاعية التحليلي (Defensive Intelligence Profile):</h3>
+                                <span id="sim-conf-badge" class="text-xs font-bold px-3.5 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40 mono-ltr">
+                                    CONFIDENCE: MEDIUM
+                                </span>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+                                <div class="bg-slate-900 p-3 rounded-xl border border-slate-800">
+                                    <span class="text-slate-400 block">التصنيف مقابل الهوية:</span>
+                                    <strong class="text-sky-400 block mt-1">فئة تهديد (Category ≠ Identity)</strong>
+                                </div>
+                                <div class="bg-slate-900 p-3 rounded-xl border border-slate-800">
+                                    <span class="text-slate-400 block">الوصول مقابل الإذن:</span>
+                                    <strong id="sim-auth-status" class="text-rose-400 block mt-1">دخول تقني ≠ تفويض (Unauthorized)</strong>
+                                </div>
+                                <div class="bg-slate-900 p-3 rounded-xl border border-slate-800">
+                                    <span class="text-slate-400 block">حدود المصدر (Source Limit):</span>
+                                    <strong class="text-amber-400 block mt-1">لا يثبت الشخص الحقيقي أو دافعه</strong>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="sim-intel-report" class="p-4 rounded-xl bg-slate-900 border-r-4 border-sky-400 text-xs sm:text-sm text-slate-200 leading-relaxed space-y-1.5">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-4 flex justify-between">
+                    <button onclick="switchStation(1)" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm font-semibold transition">
+                        <i class="fa-solid fa-arrow-right ml-1"></i> السابق
+                    </button>
+                    <button onclick="switchStation(3)" class="px-6 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-sm flex items-center gap-2 transition">
+                        <span>الانتقال إلى فرز الأدلة والسيناريوهات الواقعية</span>
+                        <i class="fa-solid fa-arrow-left"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- STATION 3: EVIDENCE SORTER & REAL-LIFE SCENARIOS 1 & 2 (Slides 7, 9, 10) -->
+        <!-- ===================================================================== -->
+        <section id="station-3" class="station-section hidden space-y-6">
+            <!-- Activity 1: Interactive Evidence Sorter (Observed vs Inferred vs Unknown — Shuffled) -->
+            <div class="bg-slateCard border border-slate-700 rounded-2xl p-6 shadow-xl space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <span class="text-xs font-bold text-sky-400">فرز الأدلة الذكي | EVIDENCE SORTER: OBSERVED · INFERRED · UNKNOWN (Slide 7)</span>
+                        <h2 class="text-xl font-bold text-white">صنّف كل عبارة: معلومة مرصودة (Observed)، استنتاج (Inferred)، أم غير معروف (Unknown)؟</h2>
+                    </div>
+                    <span class="text-xs bg-slate-800 text-amber-300 px-2.5 py-1 rounded-lg border border-slate-700">
+                        <i class="fa-solid fa-shuffle ml-1"></i> ترتيب مبعثر عشوائياً
+                    </span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3" id="evidence-sorter-grid">
+                    <!-- Rendered dynamically in shuffled order by JS -->
+                </div>
+            </div>
+
+            <!-- Real-Life Scenario 1: School Portal Login 14 May 01:40–02:05 (Slide 9) -->
+            <div class="bg-slateCard border border-slate-700 rounded-2xl p-6 shadow-xl space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <span class="text-xs font-bold text-sky-400">سيناريو واقعي 1 | REAL-LIFE SCENARIO 1: SCHOOL PORTAL LOGIN (Slide 9)</span>
+                        <h2 class="text-xl font-bold text-white">تحليل سجل أمان بوابة المدرسة (14 مايو، 01:40–02:05)</h2>
+                    </div>
+                    <span class="text-xs px-2.5 py-1 rounded bg-slate-800 text-slate-300 border border-slate-700 mono-ltr">Source: School Portal Security Log, 14 May, 01:40–02:05</span>
+                </div>
+
+                <div class="bg-[#0B1120] border border-sky-500/40 rounded-xl p-4 mono-ltr text-xs sm:text-sm space-y-1">
+                    <div class="text-sky-400 font-bold mb-1">SECURITY LOG · 14 MAY · 01:40–02:05:</div>
+                    <div class="text-slate-200">1. 25 failed logins (25 محاولة دخول فاشلة)</div>
+                    <div class="text-amber-300">2. 1 successful login (نجاح تسجيل دخول واحد)</div>
+                    <div class="text-rose-400">3. Student files opened (تم فتح ملفات الطلاب)</div>
+                    <div class="text-purple-300">4. All after midnight (جميع الأحداث وقعت بعد منتصف الليل)</div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+                    <div class="bg-slate-900 p-3.5 rounded-xl border border-slate-700">
+                        <label class="font-bold text-white block mb-1.5">1. تصنيف سلسلة التهديد الخماسية (5-Part Chain):</label>
+                        <select id="sc1-chain" class="w-full bg-[#0B1120] border border-slate-600 rounded-lg p-2 text-sky-300">
+                            <option value="">اختر...</option>
+                            <option value="ok">الجهة: خارجي/مجهول | الدافع: شخصي/مالي | القدرة: أدوات تخمين | الوصول: حساب مخترق | الهدف: ملفات الطلاب</option>
+                            <option value="bad">الجهة: طابعة الفصل | الهدف: جدول المقصف</option>
+                        </select>
+                    </div>
+
+                    <div class="bg-slate-900 p-3.5 rounded-xl border border-slate-700">
+                        <label class="font-bold text-white block mb-1.5">2. مستوى الثقة والسبب (Confidence Level + Why):</label>
+                        <select id="sc1-conf" class="w-full bg-[#0B1120] border border-slate-600 rounded-lg p-2 text-amber-300">
+                            <option value="">اختر...</option>
+                            <option value="ok">متوسط (Medium) — السجل يثبت تسلسل المحاولات الفاشلة والنجاح، لكن هوية الشخص ودافعه غير معروفين</option>
+                            <option value="bad">عالي 100% — السجل يظهر اسم وصورة الفاعل</option>
+                        </select>
+                    </div>
+
+                    <div class="bg-slate-900 p-3.5 rounded-xl border border-slate-700">
+                        <label class="font-bold text-white block mb-1.5">3. تفسير بديل محتمل (One Alternative Explanation):</label>
+                        <select id="sc1-alt" class="w-full bg-[#0B1120] border border-slate-600 rounded-lg p-2 text-emerald-300">
+                            <option value="">اختر...</option>
+                            <option value="ok">معلم أو موظف دعم يعمل متأخراً ونسي كلمة مروره أو جرب حسابات قديمة ثم دخل لملفاته</option>
+                            <option value="bad">انقطاع التيار الكهربائي عن المدرسة</option>
+                        </select>
+                    </div>
+
+                    <div class="bg-slate-900 p-3.5 rounded-xl border border-slate-700">
+                        <label class="font-bold text-white block mb-1.5">4. حدّ واحد للمصدر (Source Limit):</label>
+                        <select id="sc1-limit" class="w-full bg-[#0B1120] border border-slate-600 rounded-lg p-2 text-rose-300">
+                            <option value="">اختر...</option>
+                            <option value="ok">يسجل الحسابات والأوقات والإجراءات، لكنه لا يثبت هوية الشخص الحقيقي أو دافعه</option>
+                            <option value="bad">لا يسجل أوقات تسجيل الدخول</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="flex justify-end">
+                    <button onclick="validateScenario1()" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs sm:text-sm transition">
+                        <i class="fa-solid fa-check ml-1"></i> التحقق من تحليل السيناريو 1 (+15 XP)
+                    </button>
+                </div>
+            </div>
+
+            <!-- Real-Life Scenario 2: Noor's Gaming Account (Slide 10) -->
+            <div class="bg-slateCard border border-slate-700 rounded-2xl p-6 shadow-xl space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <span class="text-xs font-bold text-orange-400">سيناريو واقعي 2 | REAL-LIFE SCENARIO 2: THE GAMING ACCOUNT (Slide 10)</span>
+                        <h2 class="text-xl font-bold text-white">حساب الألعاب الخاص بنور: مصدران لا يثبتان الشيء نفسه!</h2>
+                    </div>
+                    <span class="text-xs px-2.5 py-1 rounded bg-slate-800 text-slate-300 border border-slate-700 mono-ltr">Source A: Activity Page · Source B: Noor's Statement</span>
+                </div>
+
+                <div class="bg-[#0B1120] border border-orange-500/40 rounded-xl p-4 text-xs sm:text-sm space-y-1">
+                    <strong class="text-orange-400 block">ماذا حدث؟ (WHAT HAPPENED):</strong>
+                    <p class="text-slate-200">أرسل حساب نور رسائل غريبة إلى أصدقائها، وتُظهر صفحة نشاط الحساب (Source A) أنه فُتح من جهاز آخر ولم يتم شراء أي شيء. وتقول نور في إفادتها (Source B) إنها لم ترسل تلك الرسائل.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
+                    <div class="bg-slate-900 p-3.5 rounded-xl border border-slate-700">
+                        <label class="font-bold text-white block mb-1.5">1. ما الاستنتاج (Inference) وما غير المعروف (Unknown)؟</label>
+                        <select id="sc2-inf" class="w-full bg-[#0B1120] border border-slate-600 rounded-lg p-2 text-sky-300">
+                            <option value="">اختر...</option>
+                            <option value="ok">الاستنتاج: ربما دخل طرف غير مصرح له لحساب نور من جهاز آخر؛ غير المعروف: من الشخص الفعلي وكيف حصل على كلمة المرور</option>
+                            <option value="bad">المعروف يقيناً: اسم المخترق وعنوان منزله</option>
+                        </select>
+                    </div>
+
+                    <div class="bg-slate-900 p-3.5 rounded-xl border border-slate-700">
+                        <label class="font-bold text-white block mb-1.5">2. تفسير بديل محتمل (One Alternative Explanation):</label>
+                        <select id="sc2-alt" class="w-full bg-[#0B1120] border border-slate-600 rounded-lg p-2 text-emerald-300">
+                            <option value="">اختر...</option>
+                            <option value="ok">نور سجلت الدخول سابقاً من جهاز صديقة أو جهاز عائلي مشترك ونسيت تسجيل الخروج فأرسل أحدهم الرسائل</option>
+                            <option value="bad">انطفاء شاشة الهاتف تلقائياً</option>
+                        </select>
+                    </div>
+
+                    <div class="bg-slate-900 p-3.5 rounded-xl border border-slate-700">
+                        <label class="font-bold text-white block mb-1.5">3. حدّ واحد لكل من المصدر أ والمصدر ب (Limit for A & B):</label>
+                        <select id="sc2-lim" class="w-full bg-[#0B1120] border border-slate-600 rounded-lg p-2 text-rose-300">
+                            <option value="">اختر...</option>
+                            <option value="ok">المصدر أ يثبت نوع الجهاز دون هوية المستخدم؛ والمصدر ب إفادة بشرية قد تكون غير دقيقة أو تنسى دخولاً سابقاً</option>
+                            <option value="bad">المصدران يثبتان كل شيء بلا أي حدود</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+                    <button onclick="switchStation(2)" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm font-semibold">
+                        <i class="fa-solid fa-arrow-right ml-1"></i> السابق
+                    </button>
+                    <div class="flex gap-2">
+                        <button onclick="validateScenario2()" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs sm:text-sm transition">
+                            <i class="fa-solid fa-check ml-1"></i> اعتماد السيناريو 2 (+15 XP)
+                        </button>
+                        <button onclick="switchStation(4)" class="px-6 py-2.5 rounded-xl bg-orange-500 hover:bg-orange-400 text-slate-950 font-bold text-sm flex items-center gap-2 transition">
+                            <span>الانتقال إلى نشاط المستشفى</span>
+                            <i class="fa-solid fa-arrow-left"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- STATION 4: HANDS-ON PAIR ACTIVITY — HOSPITAL APPOINTMENT SYSTEM (Slide 11) -->
+        <!-- ===================================================================== -->
+        <section id="station-4" class="station-section hidden space-y-6">
+            <div class="bg-gradient-to-l from-slate-800 to-orange-950/30 border border-orange-500/40 rounded-2xl p-6 shadow-xl space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <span class="px-2.5 py-1 rounded bg-orange-500/20 text-orange-400 border border-orange-500/30 text-xs font-bold">
+                            نشاط عملي تطبيقي (5 دقائق) | HANDS-ON ACTIVITY: HOSPITAL APPOINTMENT SYSTEM (Slide 11)
+                        </span>
+                        <h2 class="text-2xl font-bold text-white mt-2">تحقيق الاستخبارات الدفاعية في نظام مواعيد المستشفى</h2>
+                    </div>
+                </div>
+
+                <!-- Supplied Evidence Box -->
+                <div class="bg-[#0B1120] border border-rose-500/40 rounded-xl p-4 mono-ltr text-xs sm:text-sm space-y-1.5">
+                    <div class="text-amber-400 font-bold mb-1">SUPPLIED EVIDENCE (7 OCT):</div>
+                    <div class="text-slate-200">1. 19:05 &nbsp; Signed in from a new device (دخل حساب موظفة الاستقبال من جهاز جديد)</div>
+                    <div class="text-rose-400">2. 19:07 &nbsp; 38 appointments downloaded (تم تنزيل قائمة بـ 38 موعداً للمرضى)</div>
+                    <div class="text-slate-200">3. 19:09 &nbsp; Signed out. No records changed (تم تسجيل الخروج دون تعديل أي سجل)</div>
+                    <div class="text-sky-300 font-bold">4. Source B: Receptionist says she left at 18:00 (تقول الموظفة إنها غادرت الساعة 18:00)</div>
+                    <div class="text-[11px] text-slate-400 pt-1 border-t border-slate-800">
+                        Source A: Activity Log, 7 Oct, 19:05–19:09 &nbsp;|&nbsp; Source B: Receptionist statement, 7 Oct
+                    </div>
+                </div>
+
+                <!-- Step 1: Split Source A, Source B, Inference, Unknown (Randomized Order) -->
+                <div class="space-y-2">
+                    <h3 class="text-base font-bold text-sky-400">1. افصل بين الأدلة (Source A, Source B, Inference, Unknown):</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3" id="hosp-split-grid">
+                        <!-- Rendered in shuffled order by JS -->
+                    </div>
+                </div>
+
+                <!-- Step 2: Complete the 5-Part Threat Chain -->
+                <div class="space-y-2 pt-2">
+                    <h3 class="text-base font-bold text-orange-400">2. أكمل السلسلة الخماسية لجهة التهديد (Complete the 5-Part Chain):</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 text-xs">
+                        <div class="bg-slate-900 p-3 rounded-xl border border-slate-700">
+                            <label class="font-bold text-sky-400 block mb-1">1. Actor Category:</label>
+                            <select id="hosp-actor" class="w-full bg-[#0B1120] border border-slate-600 rounded-lg p-2 text-white">
+                                <option value="">اختر...</option>
+                                <option value="unknown_ext_int">خارجي أو داخلي غير معروف (Unknown — بانتظار التحقيق)</option>
+                                <option value="printer">طابعة الاستقبال</option>
+                            </select>
+                        </div>
+                        <div class="bg-slate-900 p-3 rounded-xl border border-slate-700">
+                            <label class="font-bold text-amber-400 block mb-1">2. Motive (الدافع):</label>
+                            <select id="hosp-motive" class="w-full bg-[#0B1120] border border-slate-600 rounded-lg p-2 text-white">
+                                <option value="">اختر...</option>
+                                <option value="unknown_fin">مجهول (قد يكون مالياً/بيع بيانات أو شخصياً)</option>
+                                <option value="none">لا يوجد أي دافع</option>
+                            </select>
+                        </div>
+                        <div class="bg-slate-900 p-3 rounded-xl border border-slate-700">
+                            <label class="font-bold text-purple-400 block mb-1">3. Capability (القدرة):</label>
+                            <select id="hosp-cap" class="w-full bg-[#0B1120] border border-slate-600 rounded-lg p-2 text-white">
+                                <option value="">اختر...</option>
+                                <option value="cred">امتلاك بيانات الدخول الصالحة والقدرة على تصدير القوائم</option>
+                                <option value="zero">منعدمة تماماً</option>
+                            </select>
+                        </div>
+                        <div class="bg-slate-900 p-3 rounded-xl border border-slate-700">
+                            <label class="font-bold text-emerald-400 block mb-1">4. Access (الوصول):</label>
+                            <select id="hosp-acc" class="w-full bg-[#0B1120] border border-slate-600 rounded-lg p-2 text-white">
+                                <option value="">اختر...</option>
+                                <option value="rec_acc">وصول تقني عبر حساب موظفة الاستقبال من جهاز جديد</option>
+                                <option value="no_acc">لم يتمكن من الدخول</option>
+                            </select>
+                        </div>
+                        <div class="bg-slate-900 p-3 rounded-xl border border-slate-700">
+                            <label class="font-bold text-rose-400 block mb-1">5. Target (الهدف):</label>
+                            <select id="hosp-target" class="w-full bg-[#0B1120] border border-slate-600 rounded-lg p-2 text-white">
+                                <option value="">اختر...</option>
+                                <option value="appts">بيانات مواعيد 38 مريضاً (خصوصية المرضى)</option>
+                                <option value="wifi">كابلات شبكة المستشفى</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 3: Confidence, Alternative Explanation & Source Citation -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs pt-2">
+                    <div class="bg-slate-900 p-3.5 rounded-xl border border-slate-700">
+                        <label class="font-bold text-emerald-400 block mb-1">3. مستوى الثقة والسبب (Confidence + Reason):</label>
+                        <select id="hosp-conf" class="w-full bg-[#0B1120] border border-slate-600 rounded-lg p-2 text-white">
+                            <option value="">اختر...</option>
+                            <option value="ok">متوسط (Medium) — تطابق سجل النشاط مع مغادرة الموظفة الساعة 18:00 يدعم الاستنتاج، لكن الفاعل الحقيقي مجهول</option>
+                            <option value="bad">منخفض جداً — لا يوجد أي سجل دخول</option>
+                        </select>
+                    </div>
+
+                    <div class="bg-slate-900 p-3.5 rounded-xl border border-slate-700">
+                        <label class="font-bold text-amber-400 block mb-1">4. تفسير بديل محتمل (Alternative Explanation):</label>
+                        <select id="hosp-alt" class="w-full bg-[#0B1120] border border-slate-600 rounded-lg p-2 text-white">
+                            <option value="">اختر...</option>
+                            <option value="ok">زميل مناوب في الاستقبال استخدم حساب الموظفة لتنزيل مواعيد الغد لعدم توفر حسابه الخاص</option>
+                            <option value="bad">تحديث تلقائي لنظام التشغيل</option>
+                        </select>
+                    </div>
+
+                    <div class="bg-slate-900 p-3.5 rounded-xl border border-slate-700">
+                        <label class="font-bold text-sky-400 block mb-1">5. التوثيق الكامل + حد المصدر (Citation + Limit):</label>
+                        <select id="hosp-cite" class="w-full bg-[#0B1120] border border-slate-600 rounded-lg p-2 text-white">
+                            <option value="">اختر...</option>
+                            <option value="ok">Source A: Activity Log, 7 Oct, 19:05–19:09 — يثبت الدخول والتنزيل من جهاز جديد، ولا يثبت هوية الشخص</option>
+                            <option value="bad">"السجل" — يثبت كل شيء بدقة 100%</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+                    <button onclick="switchStation(3)" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm font-semibold">
+                        <i class="fa-solid fa-arrow-right ml-1"></i> السابق
+                    </button>
+                    <button onclick="validateHospitalLab()" class="px-6 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-sm flex items-center gap-2 shadow-lg shadow-sky-500/20">
+                        <span>اعتماد تحليل نظام المستشفى والانتقال للفحص النهائي (+25 XP)</span>
+                        <i class="fa-solid fa-arrow-left"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- STATION 5: FINAL CHECK, EXIT TICKET & CERTIFICATE (Slides 12 & 14) -->
+        <!-- ===================================================================== -->
+        <section id="station-5" class="station-section hidden space-y-6">
+            <!-- Final Check: 5 Questions (Slide 12 — Dynamically Shuffled) -->
+            <div class="bg-slateCard border border-slate-700 rounded-2xl p-6 shadow-xl space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <span class="text-xs font-bold text-sky-400">الفحص النهائي | FINAL CHECK: SHOW WHAT YOU CAN DO (Slide 12)</span>
+                        <h2 class="text-xl font-bold text-white">أجب عن الأسئلة الخمسة (ترتيب الخيارات مبعثر عشوائياً)</h2>
+                    </div>
+                    <span id="quiz-score-pill" class="text-xs font-bold px-3 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700">
+                        النتيجة: 0 / 5
+                    </span>
+                </div>
+
+                <div class="space-y-4" id="final-quiz11-container">
+                    <!-- Rendered dynamically with Fisher-Yates shuffled options -->
+                </div>
+            </div>
+
+            <!-- Summary & Exit Ticket (Slide 14) -->
+            <div class="bg-gradient-to-l from-slate-800 to-orange-950/30 border-2 border-orange-500/40 rounded-2xl p-6 shadow-xl space-y-5">
+                <div>
+                    <span class="px-2.5 py-1 rounded bg-orange-500 text-slate-950 font-bold text-xs">الخلاصة وبطاقة الخروج | SUMMARY & EXIT TICKET (Slide 14)</span>
+                    <h2 class="text-xl font-bold text-white mt-2">أكمل بطاقة الخروج لإصدار شهادة إتمام المختبر:</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 text-xs sm:text-sm bg-[#0B1120]/90 border border-slate-700 rounded-xl p-4">
+                    <div>
+                        <label class="font-bold text-emerald-400 block mb-1">1. معلومة مرصودة (Observed Fact):</label>
+                        <input type="text" id="ex-obs" placeholder="مثال: تسجيل دخول الساعة 02:16 وفتح مجلد الصف 11" class="w-full bg-slate-900 border border-slate-600 rounded-lg p-2.5 text-white">
+                    </div>
+                    <div>
+                        <label class="font-bold text-amber-400 block mb-1">2. استنتاج (Inference):</label>
+                        <input type="text" id="ex-inf" placeholder="مثال: ربما نجح مخمّن كلمات المرور في اختراق الحساب" class="w-full bg-slate-900 border border-slate-600 rounded-lg p-2.5 text-white">
+                    </div>
+                    <div>
+                        <label class="font-bold text-rose-400 block mb-1">3. أمر غير معروف (Unknown):</label>
+                        <input type="text" id="ex-unk" placeholder="مثال: هوية الشخص الحقيقي ودافعه" class="w-full bg-slate-900 border border-slate-600 rounded-lg p-2.5 text-white">
+                    </div>
+                    <div class="lg:col-span-2">
+                        <label class="font-bold text-sky-400 block mb-1">4. مستوى الثقة مع سببه (Confidence + Reason):</label>
+                        <input type="text" id="ex-conf" placeholder="مثال: ثقة متوسطة لأن تسلسل الأحداث واضح في السجل، لكن تبقى فجوة في هوية الفاعل" class="w-full bg-slate-900 border border-slate-600 rounded-lg p-2.5 text-white">
+                    </div>
+                    <div>
+                        <label class="font-bold text-purple-400 block mb-1">5. حد للمصدر (Source Limit):</label>
+                        <input type="text" id="ex-lim" placeholder="مثال: السجل يوثق الحساب والوقت ولا يثبت الهوية البشرية" class="w-full bg-slate-900 border border-slate-600 rounded-lg p-2.5 text-white">
+                    </div>
+                </div>
+
+                <div class="flex justify-end">
+                    <button onclick="issueLabCertificate()" class="px-6 py-3 rounded-xl bg-gradient-to-l from-orange-500 to-amber-600 hover:from-orange-400 hover:to-amber-500 text-slate-950 font-bold text-sm flex items-center gap-2 shadow-lg shadow-orange-500/25 transition">
+                        <i class="fa-solid fa-award text-lg"></i>
+                        <span>إصدار شهادة إتمام المختبر (Generate Completion Certificate)</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 border-t border-slate-800 py-5 px-4 text-center text-xs text-slate-400">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+            <p>
+                منهج أساسيات الأمن السيبراني (Unit 2 · Class 1 of 10 · Lesson 11 · Grade 11) · <strong class="text-slate-200">أكاديمية طويق | وزارة التعليم · ثانوية الموهوبين التقنية</strong>
+            </p>
+            <p>
+                إشراف المعلم: <strong class="text-sky-400">عِمَاد جَبَلي</strong> · <a href="https://emadjabali.com" target="_blank" class="text-orange-400 hover:underline mono-ltr">emadjabali.com</a>
+            </p>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- LESSON GLOSSARY MODAL (All 11 Key Terms from Slide 13 + Search) -->
+    <!-- ===================================================================== -->
+    <div id="glossary-modal" class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-4xl w-full max-h-[85vh] flex flex-col shadow-2xl">
+            <div class="p-5 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-book-bookmark text-orange-400 text-lg"></i>
+                    <h3 class="text-lg font-bold text-white">قاموس مصطلحات الدرس 11 (11 مصطلحاً) | Key Terms (Slide 13)</h3>
+                </div>
+                <div class="flex items-center gap-2">
+                    <input type="text" id="glossary-search" oninput="filterGlossary()" placeholder="ابحث عن مصطلح..." class="bg-[#0B1120] border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-white focus:outline-none focus:border-sky-400">
+                    <button onclick="toggleGlossary(false)" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="p-5 overflow-y-auto">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-right border-collapse text-xs sm:text-sm">
+                        <thead>
+                            <tr class="bg-slate-800 text-sky-400 border-b border-slate-700">
+                                <th class="p-3">المصطلح بالعربية</th>
+                                <th class="p-3 text-left ltr-inline">English Term</th>
+                                <th class="p-3 text-left ltr-inline">Simple English Definition</th>
+                            </tr>
+                        </thead>
+                        <tbody id="glossary-tbody" class="divide-y divide-slate-800 text-slate-200">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- COMPLETION CERTIFICATE MODAL -->
+    <!-- ===================================================================== -->
+    <div id="certificate-modal" class="fixed inset-0 z-50 hidden bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="bg-gradient-to-br from-slate-900 via-[#0F172A] to-sky-950 border-2 border-orange-500/70 rounded-3xl max-w-2xl w-full p-6 sm:p-10 text-center shadow-2xl relative overflow-hidden">
+            <div class="w-20 h-20 mx-auto rounded-2xl bg-gradient-to-br from-sky-400 to-blue-600 flex items-center justify-center shadow-xl shadow-sky-500/30 mb-4">
+                <i class="fa-solid fa-user-secret text-slate-950 text-4xl"></i>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-sky-500/20 text-sky-300 border border-sky-500/30 text-xs font-bold">
+                شهادة إنجاز مختبر الأمن السيبراني | CYBERSECURITY LAB CERTIFICATE
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-white mt-3">محلل مشهد التهديدات والاستخبارات الدفاعية</h2>
+            <p class="text-slate-300 text-sm mt-2">تُمنح هذه الشهادة الرقمية للطالب المبدع:</p>
+
+            <div class="my-5 py-4 px-6 rounded-2xl bg-[#0B1120]/90 border border-slate-700">
+                <p id="cert-name" class="text-xl sm:text-2xl font-bold text-orange-400">طالب الأمن السيبراني</p>
+                <div class="flex flex-wrap items-center justify-center gap-3 mt-2 text-xs sm:text-sm text-slate-300">
+                    <span>الشعبة: <strong id="cert-section" class="text-sky-400">1-1</strong></span>
+                    <span>•</span>
+                    <span>الدرس: <strong class="text-white mono-ltr">Unit 2 - Class 1 (Lesson 11)</strong></span>
+                    <span>•</span>
+                    <span>درجة الفحص: <strong id="cert-quiz" class="text-emerald-400 mono-ltr">5 / 5</strong></span>
+                    <span>•</span>
+                    <span>النقاط: <strong id="cert-xp" class="text-amber-400 mono-ltr">135 XP</strong></span>
+                    <span>•</span>
+                    <span>التاريخ: <strong id="cert-date" class="text-slate-200 mono-ltr"></strong></span>
+                </div>
+            </div>
+
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-lg mx-auto">
+                لإتمامه بنجاح جميع محطات المختبر التفاعلي للوحدة الثانية — <strong>الدرس 11: مشهد التهديدات والاستخبارات الدفاعية (Threat Landscape and Defensive Intelligence)</strong> وفصل الأدلة عن الاستنتاجات وتوثيق المصادر.
+            </p>
+
+            <div class="mt-6 pt-5 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400">
+                <span>ثانوية الموهوبين التقنية | أكاديمية طويق</span>
+                <span>إشراف المعلم: <strong class="text-sky-400">عِمَاد جَبَلي</strong> | <span class="mono-ltr">emadjabali.com</span></span>
+            </div>
+
+            <div class="mt-6 flex items-center justify-center gap-3 no-print">
+                <button onclick="window.print()" class="px-5 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-sm flex items-center gap-2 transition">
+                    <i class="fa-solid fa-print"></i>
+                    <span>طباعة / حفظ الشهادة PDF</span>
+                </button>
+                <button onclick="closeCertificate()" class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-sm transition">
+                    إغلاق
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- JAVASCRIPT INTERACTIVE ENGINE WITH FISHER-YATES RANDOMIZATION -->
+    <!-- ===================================================================== -->
+    <script>
+        // Fisher-Yates Shuffle Utility (Anti-Pattern Guarantee)
+        function fisherYatesShuffle(array) {
+            const arr = [...array];
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        const state = {
+            xp: 0,
+            progress: 5,
+            awarded: new Set(),
+            quizSolved: new Set(),
+            quizScore: 0
+        };
+
+        // All 11 Key Terms from Slide 13
+        const glossaryTerms = [
+            { ar: 'جهة التهديد', en: 'threat actor', def: 'Anyone who could cause harm.' },
+            { ar: 'تصنيف جهة التهديد', en: 'actor category', def: 'The type of actor, not a person.' },
+            { ar: 'الدافع', en: 'motive', def: 'The reason behind the action.' },
+            { ar: 'القدرة', en: 'capability', def: 'Skills, tools, time and resources.' },
+            { ar: 'إمكانية الوصول', en: 'access', def: 'What the actor can reach or enter.' },
+            { ar: 'الهدف', en: 'target', def: 'The asset that may be affected.' },
+            { ar: 'الدليل', en: 'evidence', def: 'What the source actually records.' },
+            { ar: 'الاستنتاج', en: 'inference', def: 'Your explanation of the evidence.' },
+            { ar: 'حدود المصدر', en: 'source limit', def: 'What the source cannot prove.' },
+            { ar: 'مستوى الثقة', en: 'confidence', def: 'How strongly evidence supports a claim.' },
+            { ar: 'تفسير بديل', en: 'alternative explanation', def: 'Another possible reason for the same evidence.' }
+        ];
+
+        // Station 3: Evidence Sorter Statements (Slide 7 — Shuffled)
+        const evidenceSorterItems = [
+            { id: 'es_1', text: 'يسجل السجل 47 محاولة دخول فاشلة، ودخولاً ناجحاً، وفتح مجلد الصف الحادي عشر.', ans: 'Observed' },
+            { id: 'es_2', text: 'ربما قام الشخص نفسه بتجربة كلمات المرور الفاشلة ثم نجح في الدخول وفتح المجلد.', ans: 'Inferred' },
+            { id: 'es_3', text: 'هوية الشخص الحقيقي الذي جلس خلف الجهاز، والدافع وراء تصرفه.', ans: 'Unknown' },
+            { id: 'es_4', text: 'توقيت الأحداث المسجل في ملف السجل هو الساعة 02:14 إلى 02:17 فجراً.', ans: 'Observed' },
+            { id: 'es_5', text: 'احتمال أن يكون الفاعل طالباً يسعى للاطلاع على أسئلة أو درجات الصف الحادي عشر.', ans: 'Inferred' },
+            { id: 'es_6', text: 'ما إذا كان الشخص قد نسخ الملفات على ذاكرة خارجية أم اكتفى بفتح المجلد فقط.', ans: 'Unknown' }
+        ];
+
+        // Station 4: Hospital Appointment System Split Items (Slide 11 — Shuffled)
+        const hospitalSplitItems = [
+            { id: 'hs_1', text: '19:05 دخول من جهاز جديد، 19:07 تنزيل 38 موعداً، 19:09 تسجيل خروج دون تعديل.', ans: 'SourceA' },
+            { id: 'hs_2', text: 'إفادة موظفة الاستقبال بأنها غادرت مقر عملها الساعة 18:00.', ans: 'SourceB' },
+            { id: 'hs_3', text: 'ربما استخدم شخص غير مصرح له بيانات دخول الموظفة بعد مغادرتها لتنزيل مواعيد المرضى.', ans: 'Inference' },
+            { id: 'hs_4', text: 'هوية الشخص الفعلي الذي استخدم الجهاز الجديد، وكيف حصل على كلمة المرور.', ans: 'Unknown' }
+        ];
+
+        // Station 5: Final Check Questions (Slide 12 — Shuffled)
+        const finalQuiz11 = [
+            {
+                id: 'fq1_cat',
+                qAr: '1. لماذا لا يثبت تصنيف جهة التهديد (Actor Category) هوية الشخص الحقيقية؟',
+                qEn: 'Why does an actor category not prove identity?',
+                options: [
+                    { text: 'لأن التصنيف يصف نوع الفاعل ودوره المحتمل (داخلي، خارجي، مجموعة، خطأ بشري) ولا يحدد شخصاً بعينه ولا يُعدّ اتهاماً.', correct: true },
+                    { text: 'لأن أنظمة التشغيل تحذف تصنيف جهة التهديد بعد 10 دقائق.', correct: false },
+                    { text: 'لأن جميع التهديدات في العالم تأتي من مجموعات منظمة فقط.', correct: false },
+                    { text: 'لأن تصنيف جهة التهديد يظهر رقم الهوية الوطنية للمهاجم.', correct: false }
+                ]
+            },
+            {
+                id: 'fq2_cap_acc',
+                qAr: '2. ما الفرق بين القدرة (Capability)، وإمكانية الوصول (Access)، والإذن (Authorization)؟',
+                qEn: 'What is the difference between capability, access and authorization?',
+                options: [
+                    { text: 'القدرة هي المهارات والأدوات؛ الوصول هو ما يمكن دخوله تقنياً؛ أما الإذن فهو التصريح الرسمي الممنوح من المالك.', correct: true },
+                    { text: 'امتلاك كلمة مرور صالحة يعني وجود إذن رسمي وقانوني بالدخول دائماً.', correct: false },
+                    { text: 'القدرة وإمكانية الوصول والإذن هي ثلاثة أسماء لنفس الشيء تماماً.', correct: false },
+                    { text: 'الإذن يعني امتلاك أدوات اختراق متقدمة ووقت كافٍ.', correct: false }
+                ]
+            },
+            {
+                id: 'fq3_hook',
+                qAr: '3. من سجل البداية (02:14 47 failed logins; 02:16 1 login succeeded)، ما المثال الصحيح لـ (مرصود / استنتاج / غير معروف)؟',
+                qEn: 'From the hook log: one observation, one inference, one unknown.',
+                options: [
+                    { text: 'مرصود: 47 محاولة فاشلة ثم نجاح واحد؛ استنتاج: ربما نفذها الشخص نفسه؛ غير معروف: من استخدم الحساب ولماذا.', correct: true },
+                    { text: 'مرصود: اسم الطالب ودافعه؛ استنتاج: عدد المحاولات الفاشلة؛ غير معروف: وقت الدخول.', correct: false },
+                    { text: 'مرصود: هوية المهاجم؛ استنتاج: عدم وجود سجل؛ غير معروف: فتح مجلد الصف 11.', correct: false },
+                    { text: 'السجل يثبت أن المهاجم من خارج الدولة بنسبة 100%.', correct: false }
+                ]
+            },
+            {
+                id: 'fq4_cite',
+                qAr: '4. أي مما يلي يمثل توثيقاً كاملاً للمصدر وحدوده (Complete Source Citation + Limit)؟',
+                qEn: 'Cite the source completely and state one limit.',
+                options: [
+                    { text: 'Source: School Portal Security Log, 14 May, 02:14–02:17 — يثبت الحسابات والأوقات والإجراءات، ولا يثبت هوية الشخص أو دافعه.', correct: true },
+                    { text: 'المصدر: "السجل" — يثبت اسم المخترق ونيته الحقيقية.', correct: false },
+                    { text: 'المصدر: الإنترنت — يثبت أن كلمة المرور ضعيفة فقط.', correct: false },
+                    { text: 'لا حاجة لذكر التاريخ أو الوقت عند توثيق المصدر في التقارير الأمنية.', correct: false }
+                ]
+            },
+            {
+                id: 'fq5_conf',
+                qAr: '5. متى نمنح ادعاءً أمنياً "مستوى ثقة متوسط" (Medium Confidence) مع تبرير سليم؟',
+                qEn: 'Give one claim a confidence level and explain why.',
+                options: [
+                    { text: 'عندما تتوفر أدلة مسجلة تدعم الاستنتاج (مثل تسلسل المحاولات الفاشلة ثم النجاح)، لكن تبقى فجوات مثل غياب هوية الشخص الحقيقي.', correct: true },
+                    { text: 'عندما لا يوجد أي دليل مسجل على الإطلاق ونعتمد على التخمين المحض.', correct: false },
+                    { text: 'عندما يكون لدينا تسجيل فيديو واضح وصريح للفاعل مع السجلات التقنية الكاملة.', correct: false },
+                    { text: 'مستوى الثقة لا يحتاج أبداً إلى ذكر السبب.', correct: false }
+                ]
+            }
+        ];
+
+        window.onload = function() {
+            loadStudentInfo();
+            renderGlossary(glossaryTerms);
+            runIntelSim();
+            renderShuffledEvidenceSorter();
+            renderShuffledHospitalSplit();
+            renderShuffledFinalQuiz11();
+        };
+
+        function showToast(msg, type = 'success') {
+            const box = document.getElementById('toast-box');
+            const icon = document.getElementById('toast-icon');
+            document.getElementById('toast-msg').textContent = msg;
+            icon.className = type === 'error'
+                ? 'fa-solid fa-circle-xmark text-rose-400 text-xl'
+                : 'fa-solid fa-circle-check text-emerald-400 text-xl';
+            box.classList.remove('translate-y-24', 'opacity-0');
+            setTimeout(() => box.classList.add('translate-y-24', 'opacity-0'), 3200);
+        }
+
+        function awardXP(key, xpVal, progVal) {
+            if (!state.awarded.has(key)) {
+                state.awarded.add(key);
+                state.xp += xpVal;
+                state.progress = Math.min(100, state.progress + progVal);
+                document.getElementById('xp-display').textContent = state.xp;
+                document.getElementById('progress-bar').style.width = state.progress + '%';
+                document.getElementById('progress-text').textContent = state.progress + '%';
+            }
+        }
+
+        function saveStudentInfo() {
+            try {
+                localStorage.setItem('cyber11_name', document.getElementById('student-name').value);
+                localStorage.setItem('cyber11_sec', document.getElementById('student-section').value);
+            } catch (e) {}
+        }
+
+        function loadStudentInfo() {
+            try {
+                const n = localStorage.getItem('cyber11_name');
+                const s = localStorage.getItem('cyber11_sec');
+                if (n) document.getElementById('student-name').value = n;
+                if (s) document.getElementById('student-section').value = s;
+            } catch (e) {}
+        }
+
+        function switchStation(num) {
+            document.querySelectorAll('.station-section').forEach(el => el.classList.add('hidden'));
+            document.getElementById('station-' + num).classList.remove('hidden');
+
+            document.querySelectorAll('.nav-tab').forEach(btn => {
+                btn.classList.remove('bg-sky-500', 'text-slate-950', 'shadow-md');
+                btn.classList.add('bg-slate-800', 'text-slate-300');
+            });
+            const active = document.getElementById('tab-' + num);
+            active.classList.remove('bg-slate-800', 'text-slate-300');
+            active.classList.add('bg-sky-500', 'text-slate-950', 'shadow-md');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Glossary Modal
+        function toggleGlossary(show) {
+            const modal = document.getElementById('glossary-modal');
+            if (show) modal.classList.remove('hidden');
+            else modal.classList.add('hidden');
+        }
+
+        function renderGlossary(list) {
+            const tbody = document.getElementById('glossary-tbody');
+            tbody.innerHTML = list.map(t => `
+                <tr class="hover:bg-slate-800/50">
+                    <td class="p-3 font-bold text-orange-400">${t.ar}</td>
+                    <td class="p-3 text-left mono-ltr font-semibold text-sky-400">${t.en}</td>
+                    <td class="p-3 text-left ltr-inline text-slate-300">${t.def}</td>
+                </tr>
+            `).join('');
+        }
+
+        function filterGlossary() {
+            const q = document.getElementById('glossary-search').value.toLowerCase();
+            const filtered = glossaryTerms.filter(t =>
+                t.ar.includes(q) || t.en.toLowerCase().includes(q) || t.def.toLowerCase().includes(q)
+            );
+            renderGlossary(filtered);
+        }
+
+        // Station 1: Review & Hook
+        function revealReview(cardEl, idx) {
+            const ans = cardEl.querySelector('.review-ans');
+            if (ans.classList.contains('hidden')) {
+                ans.classList.remove('hidden');
+                awardXP('rev11_' + idx, 3, 2);
+            }
+        }
+
+        function revealHookModel() {
+            const pred = document.getElementById('hook-prediction').value.trim();
+            if (pred.length < 4) {
+                showToast('اكتب تحليلك في مربع النص أولاً لكشف التحليل النموذجي.', 'error');
+                return;
+            }
+            document.getElementById('hook-model-box').classList.remove('hidden');
+            const badge = document.getElementById('hook-badge');
+            badge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30';
+            badge.innerHTML = '<i class="fa-solid fa-check ml-1"></i> تم التحليل (+15 XP)';
+            awardXP('hook11_done', 15, 8);
+            showToast('أحسنت! تم كشف التحليل النموذجي لسجل البوابة.');
+        }
+
+        // Station 2: Flip Cards & Defensive Intelligence Simulator
+        function flipCard(el, id) {
+            el.classList.toggle('flipped');
+            awardXP('flip11_' + id, 3, 1);
+        }
+
+        function runIntelSim() {
+            const actor = document.getElementById('sim-actor').value;
+            const motive = document.getElementById('sim-motive').value;
+            const cap = document.getElementById('sim-cap').value;
+            const acc = document.getElementById('sim-acc').value;
+            const evid = document.getElementById('sim-evid').value;
+
+            const badge = document.getElementById('sim-conf-badge');
+            const authStatus = document.getElementById('sim-auth-status');
+            const rep = document.getElementById('sim-intel-report');
+
+            const actorNames = {
+                outsider: 'جهة خارجية (Outsider)',
+                insider: 'جهة داخلية (Insider)',
+                organized: 'مجموعة منظمة (Organized Group)',
+                accidental: 'مستخدم تسبب بالضرر دون قصد (Accidental User)'
+            };
+
+            if (acc === 'no_acc') {
+                authStatus.textContent = 'لا يملك وصولاً داخلياً (Blocked)';
+                authStatus.className = 'text-emerald-400 block mt-1';
+            } else {
+                authStatus.textContent = 'دخول تقني ≠ تفويض (No Authorization)';
+                authStatus.className = 'text-rose-400 block mt-1';
+            }
+
+            if (evid === 'corroborated') {
+                badge.className = 'text-xs font-bold px-3.5 py-1 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 mono-ltr';
+                badge.textContent = 'CONFIDENCE: HIGH';
+            } else if (evid === 'log_only') {
+                badge.className = 'text-xs font-bold px-3.5 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40 mono-ltr';
+                badge.textContent = 'CONFIDENCE: MEDIUM';
+            } else {
+                badge.className = 'text-xs font-bold px-3.5 py-1 rounded-full bg-rose-500/20 text-rose-400 border border-rose-500/40 mono-ltr';
+                badge.textContent = 'CONFIDENCE: LOW';
+            }
+
+            rep.innerHTML = `
+                <div><strong>التقييم الاستخباراتي:</strong> الفئة المحتملة هي <span class="text-sky-400 font-bold">${actorNames[actor]}</span> بدافع محتمل (${motive})، وقدرة (${cap})، وحالة وصول (${acc}).</div>
+                <div class="text-amber-300 text-xs pt-1 border-t border-slate-800">
+                    <strong><i class="fa-solid fa-triangle-exclamation ml-1"></i> تذكير منهجي:</strong> تصنيف جهة التهديد ليس هوية شخص ولا اتهاماً، ووجود كلمة مرور صالحة يمنح دخولاً تقنياً فقط دون إذن (Authorization). كما يجب البحث دائماً عن <strong>تفسير بديل (Alternative Explanation)</strong>.
+                </div>
+            `;
+
+            awardXP('sim11_used', 15, 8);
+        }
+
+        // Station 3: Shuffled Evidence Sorter & Scenarios 1 & 2
+        function renderShuffledEvidenceSorter() {
+            const grid = document.getElementById('evidence-sorter-grid');
+            const shuffled = fisherYatesShuffle(evidenceSorterItems);
+            const btnChoices = [
+                { val: 'Observed', label: 'مرصود (Observed)' },
+                { val: 'Inferred', label: 'استنتاج (Inferred)' },
+                { val: 'Unknown',  label: 'غير معروف (Unknown)' }
+            ];
+
+            grid.innerHTML = shuffled.map(item => {
+                const btns = fisherYatesShuffle(btnChoices);
+                return `
+                    <div class="bg-slate-900 border border-slate-700 rounded-xl p-3.5 flex flex-col justify-between gap-2.5">
+                        <p class="text-xs sm:text-sm font-semibold text-white leading-relaxed">${item.text}</p>
+                        <div class="flex flex-wrap gap-1.5">
+                            ${btns.map(b => `
+                                <button onclick="checkEvidenceSort('${item.id}', '${b.val}', '${item.ans}', this)"
+                                    class="es11-${item.id} flex-1 py-1.5 px-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-[11px] font-bold text-sky-300 transition">
+                                    ${b.label}
+                                </button>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function checkEvidenceSort(id, chosen, expected, btn) {
+            document.querySelectorAll(`.es11-${id}`).forEach(b => b.classList.remove('ring-2', 'ring-emerald-400', 'ring-rose-400'));
+            if (chosen === expected) {
+                btn.classList.add('ring-2', 'ring-emerald-400');
+                awardXP(`es11_${id}`, 3, 2);
+                showToast('فرز دقيق للدليل!');
+            } else {
+                btn.classList.add('ring-2', 'ring-rose-400');
+                showToast('تأمل: هل هي حقيقة مسجلة، أم تفسيرك، أم معلومة غائبة عن السجل؟', 'error');
+            }
+        }
+
+        function validateScenario1() {
+            const ok = document.getElementById('sc1-chain').value === 'ok' &&
+                       document.getElementById('sc1-conf').value === 'ok' &&
+                       document.getElementById('sc1-alt').value === 'ok' &&
+                       document.getElementById('sc1-limit').value === 'ok';
+            if (ok) {
+                awardXP('sc1_11_done', 15, 8);
+                showToast('ممتاز! أتممت تحليل سجل بوابة المدرسة (14 مايو).');
+            } else {
+                showToast('راجع إجاباتك في السيناريو 1.', 'error');
+            }
+        }
+
+        function validateScenario2() {
+            const ok = document.getElementById('sc2-inf').value === 'ok' &&
+                       document.getElementById('sc2-alt').value === 'ok' &&
+                       document.getElementById('sc2-lim').value === 'ok';
+            if (ok) {
+                awardXP('sc2_11_done', 15, 8);
+                showToast('رائع! حلّلت مصدري حساب نور وحدودهما بدقة.');
+            } else {
+                showToast('راجع إجاباتك في سيناريو حساب نور.', 'error');
+            }
+        }
+
+        // Station 4: Hospital Appointment System Hands-on Lab
+        function renderShuffledHospitalSplit() {
+            const grid = document.getElementById('hosp-split-grid');
+            const shuffled = fisherYatesShuffle(hospitalSplitItems);
+            const choices = fisherYatesShuffle([
+                { val: 'SourceA', label: 'Source A (سجل النشاط المرصود)' },
+                { val: 'SourceB', label: 'Source B (إفادة موظفة الاستقبال)' },
+                { val: 'Inference', label: 'Inference (استنتاج منطقي)' },
+                { val: 'Unknown', label: 'Unknown (غير معروف)' }
+            ]);
+
+            grid.innerHTML = shuffled.map(item => `
+                <div class="bg-slate-900 border border-slate-700 rounded-xl p-3.5 flex flex-col justify-between gap-2">
+                    <p class="text-xs font-semibold text-white leading-relaxed">${item.text}</p>
+                    <select id="hs-sel-${item.id}" class="w-full bg-[#0B1120] border border-slate-600 rounded-lg p-2 text-xs text-sky-300">
+                        <option value="">-- صنّف هذا البند --</option>
+                        ${choices.map(c => `<option value="${c.val}">${c.label}</option>`).join('')}
+                    </select>
+                </div>
+            `).join('');
+        }
+
+        function validateHospitalLab() {
+            let splitOk = true;
+            hospitalSplitItems.forEach(item => {
+                const sel = document.getElementById(`hs-sel-${item.id}`);
+                const ok = sel.value === item.ans;
+                sel.classList.toggle('border-rose-500', !ok);
+                sel.classList.toggle('border-emerald-500', ok);
+                if (!ok) splitOk = false;
+            });
+
+            const chainOk = document.getElementById('hosp-actor').value === 'unknown_ext_int' &&
+                            document.getElementById('hosp-motive').value === 'unknown_fin' &&
+                            document.getElementById('hosp-cap').value === 'cred' &&
+                            document.getElementById('hosp-acc').value === 'rec_acc' &&
+                            document.getElementById('hosp-target').value === 'appts';
+
+            const metaOk = document.getElementById('hosp-conf').value === 'ok' &&
+                           document.getElementById('hosp-alt').value === 'ok' &&
+                           document.getElementById('hosp-cite').value === 'ok';
+
+            if (splitOk && chainOk && metaOk) {
+                awardXP('hosp11_done', 25, 14);
+                showToast('تحقيق احترافي! أتممت تحليل حادثة نظام مواعيد المستشفى.');
+                switchStation(5);
+            } else {
+                showToast('تأكد من إكمال فرز الأدلة والسلسلة الخماسية ومستوى الثقة والتوثيق بشكل صحيح.', 'error');
+            }
+        }
+
+        // Station 5: Dynamically Shuffled Final Quiz
+        function renderShuffledFinalQuiz11() {
+            const container = document.getElementById('final-quiz11-container');
+            const shuffledQuestions = fisherYatesShuffle(finalQuiz11);
+
+            container.innerHTML = shuffledQuestions.map((q, idx) => {
+                const shuffledOpts = fisherYatesShuffle(q.options);
+                return `
+                    <div class="bg-slate-900 border border-slate-700 rounded-xl p-4 space-y-2.5">
+                        <div>
+                            <p class="font-bold text-white text-sm">${idx + 1}. ${q.qAr}</p>
+                            <p class="text-xs text-slate-400 ltr-inline">${q.qEn}</p>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                            ${shuffledOpts.map(opt => `
+                                <button onclick="handleQuiz11('${q.id}', ${opt.correct}, this)"
+                                    class="fqz11-${q.id} text-right p-3 rounded-lg bg-[#0B1120] hover:bg-slate-800 border border-slate-700 transition leading-relaxed">
+                                    ${opt.text}
+                                </button>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function handleQuiz11(qId, isCorrect, btnEl) {
+            document.querySelectorAll(`.fqz11-${qId}`).forEach(b => {
+                b.classList.remove('border-emerald-500', 'bg-emerald-950/50', 'border-rose-500', 'bg-rose-950/50');
+            });
+
+            if (isCorrect) {
+                btnEl.classList.add('border-emerald-500', 'bg-emerald-950/50');
+                if (!state.quizSolved.has(qId)) {
+                    state.quizSolved.add(qId);
+                    state.quizScore++;
+                    document.getElementById('quiz-score-pill').textContent = `النتيجة: ${state.quizScore} / 5`;
+                    awardXP(`fqz11_${qId}`, 5, 4);
+                }
+                showToast('إجابة صحيحة!');
+            } else {
+                btnEl.classList.add('border-rose-500', 'bg-rose-950/50');
+                showToast('إجابة غير دقيقة، حاول مرة أخرى.', 'error');
+            }
+        }
+
+        // Certificate Issuance
+        function issueLabCertificate() {
+            const fields = ['ex-obs', 'ex-inf', 'ex-unk', 'ex-conf', 'ex-lim'].map(id => document.getElementById(id).value.trim());
+            if (fields.some(f => f.length < 3)) {
+                showToast('أكمل جميع حقول بطاقة الخروج الخمسة (مرصود، استنتاج، غير معروف، الثقة + السبب، وحد المصدر) أولاً!', 'error');
+                return;
+            }
+
+            awardXP('exit_ticket_11_done', 15, 100);
+
+            const sName = document.getElementById('student-name').value.trim() || 'بطل الأمن السيبراني (أكاديمية طويق)';
+            const sSec = document.getElementById('student-section').value;
+            const today = new Date().toLocaleDateString('en-GB');
+
+            document.getElementById('cert-name').textContent = sName;
+            document.getElementById('cert-section').textContent = sSec;
+            document.getElementById('cert-quiz').textContent = `${state.quizScore} / 5`;
+            document.getElementById('cert-xp').textContent = state.xp + ' XP';
+            document.getElementById('cert-date').textContent = today;
+
+            document.getElementById('certificate-modal').classList.remove('hidden');
+        }
+
+        function closeCertificate() {
+            document.getElementById('certificate-modal').classList.add('hidden');
+        }
+    </script>
+</body>
+</html>

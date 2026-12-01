@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مختبر الأمن السيبراني | دورة حياة إدارة الثغرات - Class_18</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bgMain: '#0F172A',
+            bgCard: '#1E293B',
+            bgInput: '#0B1120',
+            cyberCyan: '#0EA5E9',
+            cyberOrange: '#F97316',
+            cyberEmerald: '#10B981',
+            cyberRed: '#EF4444',
+          },
+          fontFamily: {
+            arabic: ['"IBM Plex Sans Arabic"', 'sans-serif'],
+            inter: ['Inter', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'IBM Plex Sans Arabic', sans-serif;
+      background-color: #0F172A;
+      color: #F8FAFC;
+      background-image: radial-gradient(rgba(14, 165, 233, 0.12) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    .en {
+      font-family: 'Inter', sans-serif;
+      direction: ltr;
+      display: inline-block;
+    }
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+      direction: ltr;
+      display: inline-block;
+    }
+    /* 3D Flip Card Styles */
+    .flip-card {
+      perspective: 1000px;
+      height: 220px;
+      cursor: pointer;
+    }
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+      transform-style: preserve-3d;
+    }
+    .flip-card.flipped .flip-inner {
+      transform: rotateY(180deg);
+    }
+    .flip-front, .flip-back {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      border-radius: 1rem;
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+    .flip-back {
+      transform: rotateY(180deg);
+    }
+    /* Print Certificate Styles */
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #certificateArea, #certificateArea * {
+        visibility: visible;
+      }
+      #certificateArea {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        background: #0F172A !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        border: 4px double #F97316 !important;
+        padding: 2rem !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="pt-28 pb-16 min-h-screen">
+
+  <!-- Sticky Student HUD -->
+  <header class="fixed top-0 inset-x-0 z-50 bg-bgMain/95 backdrop-blur-md border-b border-slate-700/80 shadow-xl px-4 py-2.5">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand & Student Inputs -->
+      <div class="flex flex-wrap items-center gap-2.5">
+        <span class="font-bold text-cyberCyan text-base flex items-center gap-1.5">
+          <span>🛡️</span>
+          <span>مختبر Class_18</span>
+        </span>
+        <input type="text" id="studentName" oninput="updateCertPreview()" placeholder="اسم الطالب الثلاثي..."
+          class="bg-bgInput border border-slate-700 focus:border-cyberCyan text-slate-100 text-sm rounded-lg px-3 py-1.5 outline-none w-44 sm:w-52 transition" />
+        <input type="text" id="studentClass" oninput="updateCertPreview()" placeholder="الشعبة (مثلاً 1-1)"
+          class="bg-bgInput border border-slate-700 focus:border-cyberCyan text-slate-100 text-sm rounded-lg px-3 py-1.5 outline-none w-32 transition" />
+      </div>
+
+      <!-- Progress, XP & Glossary Trigger -->
+      <div class="flex flex-wrap items-center gap-3">
+        <div class="flex items-center gap-2 min-w-[165px]">
+          <span class="text-xs text-slate-400">الإنجاز:</span>
+          <div class="flex-1 h-2.5 bg-bgInput rounded-full overflow-hidden border border-slate-700">
+            <div id="progressBar" class="h-full w-0 bg-gradient-to-r from-cyberCyan to-cyberOrange transition-all duration-500"></div>
+          </div>
+          <span id="progressText" class="text-xs font-bold text-slate-200 mono">0%</span>
+        </div>
+        <div class="bg-cyberOrange/15 border border-cyberOrange text-orange-300 px-3 py-1 rounded-full text-xs font-bold">
+          ⚡ <span id="xpCount">0</span> XP
+        </div>
+        <button onclick="toggleGlossary(true)"
+          class="bg-cyberCyan/15 hover:bg-cyberCyan hover:text-bgMain border border-cyberCyan text-sky-300 px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer">
+          📖 قاموس المصطلحات (11)
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4">
+
+    <!-- Hero Banner -->
+    <section class="bg-gradient-to-br from-bgCard to-bgMain border border-slate-700 rounded-2xl p-6 sm:p-8 mb-6 shadow-2xl relative overflow-hidden">
+      <div class="flex flex-wrap gap-2 mb-3">
+        <span class="text-xs font-semibold px-3 py-1 rounded-full bg-cyberCyan/15 text-sky-300 border border-cyberCyan/30">أكاديمية طويق | Tuwaiq Academy</span>
+        <span class="text-xs font-semibold px-3 py-1 rounded-full bg-cyberCyan/15 text-sky-300 border border-cyberCyan/30">الوحدة الثانية: التهديدات والعوامل البشرية | Unit 2</span>
+        <span class="text-xs font-semibold px-3 py-1 rounded-full bg-cyberOrange/15 text-orange-300 border border-cyberOrange/30">الدرس 08 من 10 · Class_18 (RP02 · 45 Min)</span>
+      </div>
+
+      <h1 class="text-2xl sm:text-3xl font-bold text-white mb-1">دورة حياة إدارة الثغرات</h1>
+      <div class="en text-cyberCyan font-semibold text-base sm:text-lg mb-3">
+        Vulnerability Management Lifecycle — Close findings only after risk reduction is verified
+      </div>
+      <p class="text-slate-300 text-sm sm:text-base mb-4">
+        تثبيت التحديث وحده يسجّل <strong>إجراءً (Action)</strong> وليس <strong>دليلاً (Proof)</strong>. في هذا المختبر التفاعلي نتتبع الثغرة من لحظة اكتشافها وحتى إغلاقها الموثّق بالأدلة والخطر المتبقي.
+      </p>
+
+      <div class="bg-bgInput/90 border-r-4 border-cyberOrange rounded-xl p-4 mb-5">
+        <div class="text-cyberOrange font-bold text-sm mb-1">🔐 القاعدة المحورية لليوم:</div>
+        <div class="text-sm sm:text-base font-medium text-slate-100">
+          أغلق الثغرات فقط بعد التحقق من تقليل الخطر بأدلة ملموسة — وتوثيق الحماية المؤقتة والخطر المتبقي ومؤشر إعادة الفتح!
+        </div>
+        <div class="en text-xs text-slate-400 mt-1">
+          Close findings only after risk reduction is verified. "Patch installed" records an action, not proof.
+        </div>
+      </div>
+
+      <!-- Learning Objectives -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="bg-bgInput/80 border border-slate-700 rounded-xl p-4 flex items-start gap-3">
+          <div class="bg-cyberCyan text-bgMain font-bold w-7 h-7 rounded-lg flex items-center justify-center shrink-0 text-sm">1</div>
+          <div>
+            <strong class="text-white text-sm block">ترتيب مراحل دورة حياة الثغرة</strong>
+            <span class="en text-xs text-slate-400 mt-1">Sequence discovery, validation, priority, repair and verification.</span>
+          </div>
+        </div>
+        <div class="bg-bgInput/80 border border-slate-700 rounded-xl p-4 flex items-start gap-3">
+          <div class="bg-cyberCyan text-bgMain font-bold w-7 h-7 rounded-lg flex items-center justify-center shrink-0 text-sm">2</div>
+          <div>
+            <strong class="text-white text-sm block">تعيين المالك والموعد والحماية المؤقتة</strong>
+            <span class="en text-xs text-slate-400 mt-1">Assign owner, deadline and interim protection to a finding.</span>
+          </div>
+        </div>
+        <div class="bg-bgInput/80 border border-slate-700 rounded-xl p-4 flex items-start gap-3">
+          <div class="bg-cyberCyan text-bgMain font-bold w-7 h-7 rounded-lg flex items-center justify-center shrink-0 text-sm">3</div>
+          <div>
+            <strong class="text-white text-sm block">تحديد دليل الإغلاق ومؤشر إعادة الفتح</strong>
+            <span class="en text-xs text-slate-400 mt-1">Define closure evidence and a reason to reopen.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 Station Navigation Tabs -->
+    <nav class="bg-bgCard border border-slate-700 rounded-2xl p-2.5 mb-6 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2" aria-label="محطات المختبر">
+      <button onclick="goStation(1)" id="pill1" class="nav-pill bg-cyberCyan text-bgMain font-bold text-xs sm:text-sm py-2.5 px-3 rounded-xl transition cursor-pointer">
+        1. التهيئة وتثبيت التحديث
+      </button>
+      <button onclick="goStation(2)" id="pill2" class="nav-pill bg-bgInput text-slate-400 hover:text-white border border-slate-700 font-bold text-xs sm:text-sm py-2.5 px-3 rounded-xl transition cursor-pointer">
+        2. الدورة الخماسية ومحاكي الإغلاق
+      </button>
+      <button onclick="goStation(3)" id="pill3" class="nav-pill bg-bgInput text-slate-400 hover:text-white border border-slate-700 font-bold text-xs sm:text-sm py-2.5 px-3 rounded-xl transition cursor-pointer">
+        3. الترتيب والمزالق الشائعة
+      </button>
+      <button onclick="goStation(4)" id="pill4" class="nav-pill bg-bgInput text-slate-400 hover:text-white border border-slate-700 font-bold text-xs sm:text-sm py-2.5 px-3 rounded-xl transition cursor-pointer">
+        4. ورشة بوابة المكتبة
+      </button>
+      <button onclick="goStation(5)" id="pill5" class="nav-pill bg-bgInput text-slate-400 hover:text-white border border-slate-700 font-bold text-xs sm:text-sm py-2.5 px-3 rounded-xl transition cursor-pointer col-span-2 sm:col-span-1">
+        5. التقويم وتذكرة الخروج
+      </button>
+    </nav>
+
+    <!-- =================================================================== -->
+    <!-- STATION 1: Warm-up, Retrieval & Hook Case (Slides 2-3)              -->
+    <!-- =================================================================== -->
+    <section id="station1" class="station-section bg-bgCard border border-slate-700 rounded-2xl p-6 shadow-xl">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-700 pb-4 mb-5">
+        <div class="flex items-center gap-3">
+          <span class="bg-cyberCyan text-bgMain font-bold px-3.5 py-1 rounded-xl text-sm">المحطة 1</span>
+          <h2 class="text-lg sm:text-xl font-bold text-white">التهيئة والمراجعة: تم تثبيت التحديث.. فهل أُغلقت الثغرة؟</h2>
+        </div>
+        <span class="text-xs font-bold px-3 py-1 rounded-full bg-cyberOrange/15 text-orange-300 border border-cyberOrange/30">+15 XP</span>
+      </div>
+
+      <!-- Retrieval Review Cards -->
+      <h3 class="text-cyberCyan font-bold text-base mb-3">أولاً: استرجاع سريع من الدروس السابقة (انقر على كل بطاقة لكشف الإجابة)</h3>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+        <div onclick="toggleHint(this)" class="bg-bgInput border border-slate-700 hover:border-cyberCyan rounded-xl p-4 cursor-pointer transition">
+          <div class="flex items-center gap-2 mb-1">
+            <span class="bg-cyberCyan text-bgMain font-bold w-6 h-6 rounded-md flex items-center justify-center text-xs">1</span>
+            <strong class="text-sm text-white">ما هي نقطة الضعف (<span class="en">Vulnerability</span>)؟</strong>
+          </div>
+          <p class="hint-text hidden mt-2 text-xs text-emerald-300 leading-relaxed">
+            ثغرة أو خلل في التصميم أو التنفيذ أو الإعداد أو غياب ضابط حماية يمكن استغلاله لإحداث ضرر بأصل ذي قيمة.
+          </p>
+        </div>
+
+        <div onclick="toggleHint(this)" class="bg-bgInput border border-slate-700 hover:border-cyberCyan rounded-xl p-4 cursor-pointer transition">
+          <div class="flex items-center gap-2 mb-1">
+            <span class="bg-cyberCyan text-bgMain font-bold w-6 h-6 rounded-md flex items-center justify-center text-xs">2</span>
+            <strong class="text-sm text-white">لماذا يؤثر التعرض المحلي (<span class="en">Local Exposure</span>) في الأولوية؟</strong>
+          </div>
+          <p class="hint-text hidden mt-2 text-xs text-emerald-300 leading-relaxed">
+            لأن الثغرة في نظام مكشوف للعامة على الإنترنت أسهل وصولاً واستغلالاً من ثغرة في نظام معزول أو غير مثبت لدينا.
+          </p>
+        </div>
+
+        <div onclick="toggleHint(this)" class="bg-bgInput border border-slate-700 hover:border-cyberCyan rounded-xl p-4 cursor-pointer transition">
+          <div class="flex items-center gap-2 mb-1">
+            <span class="bg-cyberCyan text-bgMain font-bold w-6 h-6 rounded-md flex items-center justify-center text-xs">3</span>
+            <strong class="text-sm text-white">من يجب أن يمتلك قرار المعالجة (<span class="en">Remediation Decision</span>)؟</strong>
+          </div>
+          <p class="hint-text hidden mt-2 text-xs text-emerald-300 leading-relaxed">
+            مالك الخدمة أو الأصل المسؤول (<span class="en">Accountable Owner</span>) الذي يتابع التنفيذ والجدول الزمني ويعتمد الإغلاق أو الاستثناء.
+          </p>
+        </div>
+      </div>
+
+      <!-- Hook Scenario -->
+      <h3 class="text-cyberOrange font-bold text-base mb-2">ثانياً: حالة التهيئة الافتراضية (Synthetic Service Finding — Slide 3)</h3>
+      <div class="bg-bgInput border border-cyberOrange border-r-4 rounded-xl p-5 mb-4">
+        <div class="text-xs font-bold text-cyberOrange mb-2">📋 سجل حالة افتراضية (<span class="en">Synthetic Case</span>):</div>
+        <ul class="space-y-1.5 text-sm sm:text-base text-slate-100 list-disc pr-5">
+          <li>تُحدّد نشرة أمنية إصداراً متأثراً لنظام مدرسي (<span class="en">An advisory names an affected version</span>).</li>
+          <li>قام مالك الخدمة بتثبيت التحديث الأمني (<span class="en">The service owner installs a patch</span>).</li>
+          <li class="text-amber-300 font-semibold">لم يتم تسجيل أي نتيجة تحقق أو اختبار بعد التثبيت (<span class="en">No verification result is recorded</span>).</li>
+        </ul>
+      </div>
+
+      <div class="space-y-4">
+        <div>
+          <label class="block font-bold text-sm text-white mb-2">1. هل نستطيع وضع علامة "مُغلق" (Closed) على هذه الثغرة الآن؟</label>
+          <div id="hookMcqOptions" class="grid gap-2.5"></div>
+        </div>
+
+        <div>
+          <label class="block font-bold text-sm text-white mb-1">✍️ 2. ما الدليل الذي ما زال ناقصاً لإثبات الإغلاق (<span class="en">What evidence is still missing?</span>)؟</label>
+          <textarea id="hookMissingEv" rows="2" placeholder="اكتب توقعك هنا (مثلاً: نتيجة فحص أو اختبار تحقق يثبت أن الإصدار الجديد يعمل وأن نقطة الضعف اختفت، بالإضافة لتوثيق الخطر المتبقي)..."
+            class="w-full bg-bgInput border border-slate-700 focus:border-cyberCyan rounded-xl p-3 text-sm text-slate-100 outline-none"></textarea>
+        </div>
+
+        <button onclick="checkHook18()" class="bg-cyberCyan hover:bg-sky-400 text-bgMain font-bold px-5 py-2.5 rounded-xl text-sm transition cursor-pointer">
+          اعتماد إجابتي وكشف القاعدة
+        </button>
+
+        <div id="hookFeedback" class="hidden rounded-xl p-4 text-sm"></div>
+      </div>
+
+      <div class="flex justify-end mt-6 pt-4 border-t border-slate-700">
+        <button onclick="goStation(2)" class="bg-cyberOrange hover:bg-orange-400 text-white font-bold px-5 py-2.5 rounded-xl text-sm transition cursor-pointer">
+          التالي: الدورة الخماسية ومحاكي الإغلاق ←
+        </button>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- STATION 2: 5 Lifecycle Phases, Flip Cards & Live Simulator (Slides 5-6) -->
+    <!-- =================================================================== -->
+    <section id="station2" class="station-section hidden bg-bgCard border border-slate-700 rounded-2xl p-6 shadow-xl">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-700 pb-4 mb-5">
+        <div class="flex items-center gap-3">
+          <span class="bg-cyberCyan text-bgMain font-bold px-3.5 py-1 rounded-xl text-sm">المحطة 2</span>
+          <h2 class="text-lg sm:text-xl font-bold text-white">دورة حياة الثغرة الكاملة ومحاكي بوابة الإغلاق الموثّق</h2>
+        </div>
+        <span class="text-xs font-bold px-3 py-1 rounded-full bg-cyberOrange/15 text-orange-300 border border-cyberOrange/30">+25 XP</span>
+      </div>
+
+      <!-- 5 Lifecycle Phases Visual Flow -->
+      <h3 class="text-cyberCyan font-bold text-base mb-3">أولاً: المراحل الخمس لدورة حياة إدارة الثغرات (<span class="en">DISCOVER → VALIDATE → PRIORITIZE → REMEDIATE → VERIFY</span>)</h3>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 mb-6">
+        <div class="bg-bgInput border border-slate-700 rounded-xl p-3.5 text-center">
+          <div class="text-cyberCyan font-bold text-sm mb-1">1. اكتشاف (<span class="en">DISCOVER</span>)</div>
+          <p class="text-xs text-slate-300">استلام نتيجة فحص مصرح بها أو نشرة أمنية وتوثيق المصدر والنطاق.</p>
+        </div>
+        <div class="bg-bgInput border border-slate-700 rounded-xl p-3.5 text-center">
+          <div class="text-cyberCyan font-bold text-sm mb-1">2. تحقق (<span class="en">VALIDATE</span>)</div>
+          <p class="text-xs text-slate-300">التأكد قبل أي إجراء من انطباق الثغرة والإصدار على أصولنا الفعلية.</p>
+        </div>
+        <div class="bg-bgInput border border-slate-700 rounded-xl p-3.5 text-center">
+          <div class="text-cyberOrange font-bold text-sm mb-1">3. أولوية (<span class="en">PRIORITIZE</span>)</div>
+          <p class="text-xs text-slate-300">تحديد الأولوية المحلية بدمج الشدة والتعرض والأثر والضوابط القائمة.</p>
+        </div>
+        <div class="bg-bgInput border border-slate-700 rounded-xl p-3.5 text-center">
+          <div class="text-cyberOrange font-bold text-sm mb-1">4. معالجة (<span class="en">REMEDIATE</span>)</div>
+          <p class="text-xs text-slate-300">تعيين مالك وموعد نهائي وحماية مؤقتة، وتنفيذ الإصلاح أو التخفيف.</p>
+        </div>
+        <div class="bg-bgInput border border-slate-700 rounded-xl p-3.5 text-center">
+          <div class="text-cyberEmerald font-bold text-sm mb-1">5. تأكّد (<span class="en">VERIFY</span>)</div>
+          <p class="text-xs text-slate-300">اختبار الإصلاح وتوثيق دليل الإغلاق والخطر المتبقي (أو إعادة الفتح).</p>
+        </div>
+      </div>
+
+      <!-- 4 Flip Cards: Finding Record & Verified Closure (Slides 5 & 6) -->
+      <h3 class="text-cyberOrange font-bold text-base mb-3">ثانياً: ركائز سجل الثغرة والإغلاق الموثّق (انقر على البطاقات لقلبها)</h3>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+        <div class="flip-card" onclick="flipCard(this)">
+          <div class="flip-inner">
+            <div class="flip-front bg-gradient-to-br from-bgCard to-bgInput border border-slate-700">
+              <div class="text-3xl mb-2">📋</div>
+              <h4 class="font-bold text-white text-base">سجل الثغرة (<span class="en">Finding Record</span>)</h4>
+              <p class="text-xs text-slate-400 mt-1">العناصر الأربعة الإلزامية</p>
+            </div>
+            <div class="flip-back bg-bgInput border border-cyberCyan text-xs text-slate-200 leading-relaxed">
+              <strong class="text-cyberCyan mb-1">مكونات السجل القابل للتتبع:</strong>
+              <p>1. الأصل المتأثر (<span class="en">Affected Asset</span>)<br>2. المصدر والنطاق (<span class="en">Source &amp; Scope</span>)<br>3. المالك والموعد (<span class="en">Owner &amp; Date</span>)<br>4. دليل الإغلاق (<span class="en">Closure Evidence</span>)</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flip-card" onclick="flipCard(this)">
+          <div class="flip-inner">
+            <div class="flip-front bg-gradient-to-br from-bgCard to-bgInput border border-slate-700">
+              <div class="text-3xl mb-2">👤</div>
+              <h4 class="font-bold text-white text-base">المالك والحماية المؤقتة</h4>
+              <p class="text-xs text-slate-400 mt-1"><span class="en">Owner &amp; Interim Safeguard</span></p>
+            </div>
+            <div class="flip-back bg-bgInput border border-cyberOrange text-xs text-slate-200 leading-relaxed">
+              <strong class="text-cyberOrange mb-1">المسؤولية والوقاية المؤقتة:</strong>
+              <p>شخص واحد مسؤول (<span class="en">Accountable Owner</span>) يتابع التنفيذ والمهلة الزمنية، مع تطبيق حماية مؤقتة (<span class="en">Interim Safeguard</span>) لحماية النظام أثناء انتظار التحديث.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flip-card" onclick="flipCard(this)">
+          <div class="flip-inner">
+            <div class="flip-front bg-gradient-to-br from-bgCard to-bgInput border border-slate-700">
+              <div class="text-3xl mb-2">✅</div>
+              <h4 class="font-bold text-white text-base">الإغلاق الموثّق (<span class="en">Closure</span>)</h4>
+              <p class="text-xs text-slate-400 mt-1">نتيجة الاختبار + الخطر المتبقي</p>
+            </div>
+            <div class="flip-back bg-bgInput border border-cyberEmerald text-xs text-slate-200 leading-relaxed">
+              <strong class="text-cyberEmerald mb-1">شرط الإغلاق الصحيح:</strong>
+              <p>تثبيت التحديث يسجل إجراءً لا برهانًا. يكتمل الإغلاق فقط بوجود <strong>نتيجة اختبار صالحة</strong> تثبت زوال الضعف وتوثيق <strong>الخطر المتبقي (<span class="en">Residual Risk</span>)</strong>.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flip-card" onclick="flipCard(this)">
+          <div class="flip-inner">
+            <div class="flip-front bg-gradient-to-br from-bgCard to-bgInput border border-slate-700">
+              <div class="text-3xl mb-2">🔄</div>
+              <h4 class="font-bold text-white text-base">مؤشر إعادة الفتح (<span class="en">Reopen</span>)</h4>
+              <p class="text-xs text-slate-400 mt-1">متى نعيد فتح الحالة؟</p>
+            </div>
+            <div class="flip-back bg-bgInput border border-cyberRed text-xs text-slate-200 leading-relaxed">
+              <strong class="text-red-400 mb-1">إعادة فتح الثغرة (<span class="en">Reopen Trigger</span>):</strong>
+              <p>تُعاد الحالة للعمل والمراجعة فوراً عند ظهور <strong>دليل جديد</strong>، أو <strong>فشل اختبار التحقق</strong>، أو تراجع الإعدادات بعد تحديث لاحق.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Interactive Simulator: Vulnerability Lifecycle & Verified Closure Gate -->
+      <div class="bg-bgInput border border-cyberCyan rounded-2xl p-5">
+        <h3 class="text-cyberCyan font-bold text-base mb-1">🧪 المحاكي الحي: بوابة إدارة دورة الثغرة والإغلاق الموثّق</h3>
+        <p class="text-xs sm:text-sm text-slate-400 mb-4">اضبط معطيات الثغرة وإجراءات الفريق لمشاهدة قرار النظام الفوري: هل تُغلق الحالة أم تبقى مفتوحة أم يُعاد فتحها؟</p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mb-4 text-sm">
+          <div class="bg-bgCard border border-slate-700 rounded-xl p-3.5">
+            <label class="font-bold text-sky-300 text-xs block mb-1">1. التحقق من الانطباق (<span class="en">Validation</span>):</label>
+            <select id="simVal" onchange="runLifecycleSim()" class="w-full bg-bgInput border border-slate-700 rounded-lg p-2 text-xs text-white outline-none">
+              <option value="applicable">ينطبق: الإصدار المتأثر (v2.1) مثبت ومكشوف</option>
+              <option value="not_applicable">لا ينطبق: النظام يعمل بإصدار آمن (False Positive)</option>
+            </select>
+          </div>
+
+          <div class="bg-bgCard border border-slate-700 rounded-xl p-3.5">
+            <label class="font-bold text-sky-300 text-xs block mb-1">2. المالك والموعد (<span class="en">Owner &amp; Deadline</span>):</label>
+            <select id="simOwner" onchange="runLifecycleSim()" class="w-full bg-bgInput border border-slate-700 rounded-lg p-2 text-xs text-white outline-none">
+              <option value="assigned">مُعيّن: مالك محدد وموعد نهائي واضح</option>
+              <option value="unassigned">غير محدد: لا يوجد مالك أو تاريخ مستهدف</option>
+            </select>
+          </div>
+
+          <div class="bg-bgCard border border-slate-700 rounded-xl p-3.5">
+            <label class="font-bold text-sky-300 text-xs block mb-1">3. الحماية المؤقتة (<span class="en">Interim Safeguard</span>):</label>
+            <select id="simInterim" onchange="runLifecycleSim()" class="w-full bg-bgInput border border-slate-700 rounded-lg p-2 text-xs text-white outline-none">
+              <option value="active">مُفعّلة: تقييد الوصول والمراقبة لحين موعد التحديث</option>
+              <option value="none">لا توجد: الخدمة مكشوفة بلا حماية مؤقتة</option>
+            </select>
+          </div>
+
+          <div class="bg-bgCard border border-slate-700 rounded-xl p-3.5">
+            <label class="font-bold text-sky-300 text-xs block mb-1">4. حالة الإصلاح (<span class="en">Remediation Status</span>):</label>
+            <select id="simPatch" onchange="runLifecycleSim()" class="w-full bg-bgInput border border-slate-700 rounded-lg p-2 text-xs text-white outline-none">
+              <option value="patched">تم تثبيت التحديث الأمني (Patch Installed)</option>
+              <option value="pending">قيد الانتظار (Scheduled for Friday)</option>
+            </select>
+          </div>
+
+          <div class="bg-bgCard border border-slate-700 rounded-xl p-3.5">
+            <label class="font-bold text-sky-300 text-xs block mb-1">5. نتيجة اختبار التحقق (<span class="en">Verification Test</span>):</label>
+            <select id="simVerify" onchange="runLifecycleSim()" class="w-full bg-bgInput border border-slate-700 rounded-lg p-2 text-xs text-white outline-none">
+              <option value="passed">نجح الاختبار: تم التحقق من زوال الثغرة وتوثيق الدليل</option>
+              <option value="none">لم يُجرَ اختبار تحقق بعد (No Verification Recorded)</option>
+              <option value="failed">فشل الاختبار / ظهر دليل جديد بعودة الثغرة</option>
+            </select>
+          </div>
+
+          <div class="bg-bgCard border border-slate-700 rounded-xl p-3.5">
+            <label class="font-bold text-sky-300 text-xs block mb-1">6. توثيق الخطر المتبقي (<span class="en">Residual Risk</span>):</label>
+            <select id="simResidual" onchange="runLifecycleSim()" class="w-full bg-bgInput border border-slate-700 rounded-lg p-2 text-xs text-white outline-none">
+              <option value="recorded">موثّق ومعتمد في سجل الثغرة</option>
+              <option value="missing">غير موثّق</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="simLifecycleOutput" class="bg-bgCard/90 border border-slate-700 rounded-xl p-4"></div>
+      </div>
+
+      <div class="flex justify-between items-center mt-6 pt-4 border-t border-slate-700">
+        <button onclick="goStation(1)" class="border border-slate-600 hover:border-cyberCyan text-slate-200 font-bold px-4 py-2 rounded-xl text-sm transition cursor-pointer">
+          → السابق: التهيئة
+        </button>
+        <button onclick="goStation(3)" class="bg-cyberOrange hover:bg-orange-400 text-white font-bold px-5 py-2.5 rounded-xl text-sm transition cursor-pointer">
+          التالي: الترتيب والمزالق الشائعة ←
+        </button>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- STATION 3: Lifecycle Sequencing & Common Traps Matching (Shuffled)  -->
+    <!-- =================================================================== -->
+    <section id="station3" class="station-section hidden bg-bgCard border border-slate-700 rounded-2xl p-6 shadow-xl">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-700 pb-4 mb-5">
+        <div class="flex items-center gap-3">
+          <span class="bg-cyberCyan text-bgMain font-bold px-3.5 py-1 rounded-xl text-sm">المحطة 3</span>
+          <h2 class="text-lg sm:text-xl font-bold text-white">ترتيب مراحل الدورة ومطابقة المزالق الشائعة</h2>
+        </div>
+        <span class="text-xs font-bold px-3 py-1 rounded-full bg-cyberOrange/15 text-orange-300 border border-cyberOrange/30">+20 XP</span>
+      </div>
+
+      <!-- Part 1: Shuffled Sequence Ordering -->
+      <h3 class="text-cyberCyan font-bold text-base mb-2">أولاً: حدّد الترتيب الصحيح (من 1 إلى 5) لكل مرحلة من مراحل إدارة الثغرات (معروضة بترتيب عشوائي):</h3>
+      <div id="sequenceContainer" class="space-y-2.5 mb-6"></div>
+
+      <hr class="border-slate-700 my-6" />
+
+      <!-- Part 2: Common Traps Matching -->
+      <h3 class="text-cyberOrange font-bold text-base mb-2">ثانياً: طابق كل مأزق شائع في إدارة الثغرات بالقاعدة الصحيحة لتجنبه:</h3>
+      <div id="trapsContainer" class="space-y-2.5"></div>
+
+      <div class="mt-4">
+        <button onclick="verifyStation3()" class="bg-cyberCyan hover:bg-sky-400 text-bgMain font-bold px-5 py-2.5 rounded-xl text-sm transition cursor-pointer">
+          تصحيح إجابات المحطة 3
+        </button>
+      </div>
+      <div id="station3Feedback" class="hidden mt-4 rounded-xl p-4 text-sm"></div>
+
+      <div class="flex justify-between items-center mt-6 pt-4 border-t border-slate-700">
+        <button onclick="goStation(2)" class="border border-slate-600 hover:border-cyberCyan text-slate-200 font-bold px-4 py-2 rounded-xl text-sm transition cursor-pointer">
+          → السابق: الدورة الخماسية والمحاكي
+        </button>
+        <button onclick="goStation(4)" class="bg-cyberOrange hover:bg-orange-400 text-white font-bold px-5 py-2.5 rounded-xl text-sm transition cursor-pointer">
+          التالي: ورشة بوابة المكتبة ←
+        </button>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- STATION 4: Guided Studio — Library Portal Finding (Slide 7)         -->
+    <!-- =================================================================== -->
+    <section id="station4" class="station-section hidden bg-bgCard border border-slate-700 rounded-2xl p-6 shadow-xl">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-700 pb-4 mb-5">
+        <div class="flex items-center gap-3">
+          <span class="bg-cyberCyan text-bgMain font-bold px-3.5 py-1 rounded-xl text-sm">المحطة 4</span>
+          <h2 class="text-lg sm:text-xl font-bold text-white">الورشة التطبيقية: بناء سجل معالجة ثغرة بوابة المكتبة</h2>
+        </div>
+        <span class="text-xs font-bold px-3 py-1 rounded-full bg-cyberOrange/15 text-orange-300 border border-cyberOrange/30">+25 XP</span>
+      </div>
+
+      <!-- Synthetic Case Card -->
+      <div class="bg-bgInput border border-cyberOrange border-r-4 rounded-xl p-5 mb-5">
+        <div class="text-xs font-bold text-cyberOrange mb-2">📚 الحالة الافتراضية (<span class="en">Synthetic Case: Finding Library Portal</span>):</div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm text-slate-100">
+          <div>1. النشرة الأمنية تحدد الإصدار: <span class="mono text-sky-300">Library Portal v2.1</span></div>
+          <div>2. بوابة المكتبة لدينا تعمل بالإصدار: <span class="mono text-amber-300">Version 2.1</span></div>
+          <div>3. موعد تثبيت التحديث المخطط: <span class="text-emerald-300 font-semibold">يوم الجمعة (Friday)</span></div>
+          <div>4. وضع الخدمة حالياً: <span class="text-rose-300 font-semibold">لا تزال متاحة وقابلة للوصول (Reachable)</span></div>
+        </div>
+        <div class="text-xs text-slate-400 mt-2">المصدر: تنبيه وجرد أصول افتراضيان (<span class="en">Source: synthetic advisory and asset list</span>).</div>
+      </div>
+
+      <!-- 4 Guided Remediation Record Steps -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bg-bgInput border border-slate-700 rounded-xl p-4">
+          <label class="font-bold text-cyberCyan text-sm block mb-1">الخطوة 1: التحقق والانطباق (<span class="en">Validation</span>)</label>
+          <p class="text-xs text-slate-400 mb-2">هل تنطبق الثغرة على بوابة المكتبة لدينا؟ ولماذا؟</p>
+          <select id="libStep1" class="w-full bg-bgCard border border-slate-700 rounded-lg p-2.5 text-xs sm:text-sm text-white outline-none"></select>
+        </div>
+
+        <div class="bg-bgInput border border-slate-700 rounded-xl p-4">
+          <label class="font-bold text-cyberCyan text-sm block mb-1">الخطوة 2: الأولوية المحلية (<span class="en">Local Priority</span>)</label>
+          <p class="text-xs text-slate-400 mb-2">ما مدى إلحاح الثغرة محلياً بناءً على الإصدار والتعرض؟</p>
+          <select id="libStep2" class="w-full bg-bgCard border border-slate-700 rounded-lg p-2.5 text-xs sm:text-sm text-white outline-none"></select>
+        </div>
+
+        <div class="bg-bgInput border border-slate-700 rounded-xl p-4">
+          <label class="font-bold text-cyberOrange text-sm block mb-1">الخطوة 3: المالك والموعد والحماية المؤقتة (<span class="en">Owner &amp; Interim</span>)</label>
+          <p class="text-xs text-slate-400 mb-2">من يملك الإجراء التالي، وما الذي يحمي البوابة حتى يوم الجمعة؟</p>
+          <select id="libStep3" class="w-full bg-bgCard border border-slate-700 rounded-lg p-2.5 text-xs sm:text-sm text-white outline-none"></select>
+        </div>
+
+        <div class="bg-bgInput border border-slate-700 rounded-xl p-4">
+          <label class="font-bold text-cyberEmerald text-sm block mb-1">الخطوة 4: دليل الإغلاق ومؤشر إعادة الفتح (<span class="en">Closure &amp; Reopen</span>)</label>
+          <p class="text-xs text-slate-400 mb-2">ما الذي يُثبت الإغلاق يوم الجمعة، وماذا يوجب إعادة الفتح؟</p>
+          <select id="libStep4" class="w-full bg-bgCard border border-slate-700 rounded-lg p-2.5 text-xs sm:text-sm text-white outline-none"></select>
+        </div>
+      </div>
+
+      <div class="mt-4">
+        <label class="block font-bold text-sm text-white mb-1">✍️ اكتب ملخص سجل المعالجة الخاص بك لبوابة المكتبة في سطرين:</label>
+        <textarea id="libSummaryText" rows="2" placeholder="مثال: تنطبق الثغرة على Library Portal v2.1؛ يُعيّن مسؤول البوابة لتطبيق التحديث يوم الجمعة مع تفعيل حماية مؤقتة وتوثيق نتيجة اختبار التحقق والخطر المتبقي..."
+          class="w-full bg-bgInput border border-slate-700 focus:border-cyberCyan rounded-xl p-3 text-sm text-slate-100 outline-none"></textarea>
+      </div>
+
+      <div class="mt-4">
+        <button onclick="verifyLibraryStudio()" class="bg-cyberCyan hover:bg-sky-400 text-bgMain font-bold px-5 py-2.5 rounded-xl text-sm transition cursor-pointer">
+          اعتماد سجل معالجة بوابة المكتبة
+        </button>
+      </div>
+      <div id="libFeedback" class="hidden mt-4 rounded-xl p-4 text-sm"></div>
+
+      <div class="flex justify-between items-center mt-6 pt-4 border-t border-slate-700">
+        <button onclick="goStation(3)" class="border border-slate-600 hover:border-cyberCyan text-slate-200 font-bold px-4 py-2 rounded-xl text-sm transition cursor-pointer">
+          → السابق: الترتيب والمزالق
+        </button>
+        <button onclick="goStation(5)" class="bg-cyberOrange hover:bg-orange-400 text-white font-bold px-5 py-2.5 rounded-xl text-sm transition cursor-pointer">
+          التالي: التقويم وتذكرة الخروج ←
+        </button>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- STATION 5: Final Assessment, Exit Ticket & Certificate (Slides 8-10) -->
+    <!-- =================================================================== -->
+    <section id="station5" class="station-section hidden bg-bgCard border border-slate-700 rounded-2xl p-6 shadow-xl">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-700 pb-4 mb-5">
+        <div class="flex items-center gap-3">
+          <span class="bg-cyberCyan text-bgMain font-bold px-3.5 py-1 rounded-xl text-sm">المحطة 5</span>
+          <h2 class="text-lg sm:text-xl font-bold text-white">التقويم الختامي وتذكرة الخروج والشهادة الرقمية</h2>
+        </div>
+        <span class="text-xs font-bold px-3 py-1 rounded-full bg-cyberOrange/15 text-orange-300 border border-cyberOrange/30">+15 XP</span>
+      </div>
+
+      <!-- Fisher-Yates Shuffled Final Quiz -->
+      <h3 class="text-cyberCyan font-bold text-base mb-3">أولاً: أسئلة الفحص النهائي (خيارات مبعثرة عشوائياً عبر Fisher-Yates)</h3>
+      <div id="finalQuizContainer" class="space-y-4 mb-6"></div>
+
+      <hr class="border-slate-700 my-6" />
+
+      <!-- Exit Ticket -->
+      <h3 class="text-cyberOrange font-bold text-base mb-2">ثانياً: بطاقة الخروج (<span class="en">Exit Ticket</span>) — اذكر الدليل المطلوب لإغلاق ثغرة واحدة</h3>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+        <div>
+          <label class="block font-bold text-sm text-white mb-1">1. دليل الإغلاق المطلوب (<span class="en">Closure Evidence Needed</span>):</label>
+          <input type="text" id="exitEvidence" placeholder="مثال: نتيجة اختبار تحقق صالحة تثبت زوال الضعف وتوثيق الخطر المتبقي..."
+            class="w-full bg-bgInput border border-slate-700 focus:border-cyberCyan rounded-xl p-3 text-sm text-slate-100 outline-none" />
+        </div>
+        <div>
+          <label class="block font-bold text-sm text-white mb-1">2. مؤشر إعادة فتح واحد (<span class="en">One Reopen Trigger</span>):</label>
+          <input type="text" id="exitReopen" placeholder="مثال: فشل اختبار التحقق أو ظهور دليل جديد بعودة الإصدار الضعيف..."
+            class="w-full bg-bgInput border border-slate-700 focus:border-cyberCyan rounded-xl p-3 text-sm text-slate-100 outline-none" />
+        </div>
+      </div>
+
+      <button onclick="issueCertificate()" class="bg-cyberOrange hover:bg-orange-400 text-white font-bold px-6 py-3 rounded-xl text-sm sm:text-base transition cursor-pointer shadow-lg">
+        🎓 إصدار شهادة إنجاز المختبر (Class_18)
+      </button>
+      <div id="certFeedback" class="hidden mt-4 rounded-xl p-4 text-sm"></div>
+
+      <!-- Printable Digital Certificate -->
+      <div id="certificateArea" class="hidden mt-6 bg-gradient-to-br from-bgInput to-bgCard border-4 border-double border-cyberOrange rounded-2xl p-8 text-center shadow-2xl">
+        <div class="text-xs sm:text-sm text-slate-400 mb-1">وزارة التعليم · أكاديمية طويق · أساسيات الأمن السيبراني (RP02)</div>
+        <div class="text-2xl sm:text-3xl font-bold text-cyberOrange mb-2">شهادة إتمام مختبر الأمن السيبراني</div>
+        <p class="text-sm text-slate-300">تُمنح هذه الشهادة الرقمية للطالب المبدع:</p>
+        <div id="certNameDisplay" class="text-2xl font-bold text-cyberCyan my-3 pb-1 px-8 border-b border-dashed border-slate-600 inline-block">
+          اسم الطالب
+        </div>
+        <div class="text-sm sm:text-base text-slate-200 mb-3">
+          الشعبة: <strong id="certClassDisplay">--</strong> &nbsp;|&nbsp; النقاط والإنجاز: <strong id="certScoreDisplay" class="text-cyberEmerald">0 XP</strong>
+        </div>
+        <p class="max-w-2xl mx-auto text-sm text-slate-200 leading-relaxed mb-5">
+          لإتمامه بنجاح مختبر <strong>الوحدة الثانية — الدرس 08: دورة حياة إدارة الثغرات (Vulnerability Management Lifecycle)</strong> وإتقانه تتبع الثغرة من الاكتشاف والتحقق إلى المعالجة وتوثيق دليل الإغلاق والخطر المتبقي.
+        </p>
+        <div class="flex flex-wrap justify-around gap-4 pt-4 border-t border-slate-700 text-xs sm:text-sm text-slate-300">
+          <div>المعلم المشرف: <strong class="text-white">عِمَاد جَبَلي</strong></div>
+          <div>المنصة التعليمية: <strong class="text-cyberCyan mono">emadjabali.com</strong></div>
+          <div>التاريخ: <strong id="certDateDisplay" class="text-white"></strong></div>
+        </div>
+        <div class="no-print mt-5">
+          <button onclick="window.print()" class="bg-cyberCyan hover:bg-sky-400 text-bgMain font-bold px-5 py-2.5 rounded-xl text-sm transition cursor-pointer">
+            🖨️ طباعة الشهادة / حفظ PDF
+          </button>
+        </div>
+      </div>
+
+      <div class="flex justify-between items-center mt-6 pt-4 border-t border-slate-700">
+        <button onclick="goStation(4)" class="border border-slate-600 hover:border-cyberCyan text-slate-200 font-bold px-4 py-2 rounded-xl text-sm transition cursor-pointer">
+          → السابق: ورشة بوابة المكتبة
+        </button>
+        <span></span>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Bilingual 11-Term Glossary Modal -->
+  <div id="glossaryModal" onclick="if(event.target===this) toggleGlossary(false)"
+    class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-bgCard border border-cyberCyan rounded-2xl max-w-3xl w-full max-h-[85vh] overflow-y-auto p-6 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-slate-700 pb-3 mb-4">
+        <h3 class="text-lg font-bold text-cyberCyan">📖 قاموس مصطلحات الدرس 18 (11 مصطلحاً)</h3>
+        <button onclick="toggleGlossary(false)" class="border border-slate-600 hover:border-cyberCyan text-slate-200 px-3 py-1 rounded-lg text-xs cursor-pointer">
+          إغلاق ✕
+        </button>
+      </div>
+      <div id="glossaryList" class="space-y-2.5"></div>
+    </div>
+  </div>
+
+  <script>
+    // Fisher-Yates Shuffle Algorithm (Anti-Pattern Guarantee)
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    const state = {
+      xp: 0,
+      done: {
+        hook: false,
+        sim: false,
+        station3: false,
+        studio: false,
+        quiz: new Set(),
+        cert: false
+      }
+    };
+
+    function addXP(pts) {
+      state.xp += pts;
+      document.getElementById('xpCount').textContent = state.xp;
+      updateProgress();
+    }
+
+    function updateProgress() {
+      const total = 9; // hook + sim + st3 + studio + 4 quiz + cert
+      let count = 0;
+      if (state.done.hook) count++;
+      if (state.done.sim) count++;
+      if (state.done.station3) count++;
+      if (state.done.studio) count++;
+      count += state.done.quiz.size;
+      if (state.done.cert) count++;
+      const pct = Math.min(100, Math.round((count / total) * 100));
+      document.getElementById('progressBar').style.width = pct + '%';
+      document.getElementById('progressText').textContent = pct + '%';
+    }
+
+    function goStation(num) {
+      document.querySelectorAll('.station-section').forEach(s => s.classList.add('hidden'));
+      document.getElementById('station' + num).classList.remove('hidden');
+
+      document.querySelectorAll('.nav-pill').forEach(p => {
+        p.className = 'nav-pill bg-bgInput text-slate-400 hover:text-white border border-slate-700 font-bold text-xs sm:text-sm py-2.5 px-3 rounded-xl transition cursor-pointer';
+      });
+      const activePill = document.getElementById('pill' + num);
+      activePill.className = 'nav-pill bg-cyberCyan text-bgMain font-bold text-xs sm:text-sm py-2.5 px-3 rounded-xl transition cursor-pointer';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleHint(card) {
+      const el = card.querySelector('.hint-text');
+      el.classList.toggle('hidden');
+    }
+
+    function flipCard(card) {
+      card.classList.toggle('flipped');
+    }
+
+    // 11 Key Terms from Slide 8
+    const glossaryTerms = [
+      { en: "finding", ar: "نتيجة ثغرة", def: "A recorded potential weakness. — نقطة ضعف محتملة مسجّلة في تقرير فحص أو نشرة." },
+      { en: "discovery", ar: "اكتشاف", def: "Receiving an authorized finding. — استلام نتيجة فحص مصرح بها أو نشرة أمنية." },
+      { en: "validation", ar: "تحقق", def: "Checking whether the finding applies. — التأكد من أن الثغرة والإصدار ينطبقان فعلياً على أصولنا." },
+      { en: "priority", ar: "أولوية", def: "Order for action based on local risk. — ترتيب التنفيذ بناءً على مستوى الخطر المحلي." },
+      { en: "severity", ar: "شدة", def: "Technical seriousness of a weakness. — الخطورة الفنية المجردة لنقطة الضعف." },
+      { en: "exposure", ar: "تعرض", def: "How reachable the affected asset is. — مدى إمكانية الوصول إلى الأصل المتأثر." },
+      { en: "remediation", ar: "معالجة", def: "Action to reduce the weakness. — الإجراء المتخذ لإصلاح نقطة الضعف أو تقليلها." },
+      { en: "owner", ar: "مالك الإجراء", def: "Person accountable for the action. — الشخص المسؤول عن متابعة التنفيذ والالتزام بالموعد." },
+      { en: "interim safeguard", ar: "حماية مؤقتة", def: "Temporary protection before repair. — ضابط وقائي مؤقت لحماية النظام قبل تطبيق الإصلاح." },
+      { en: "closure evidence", ar: "دليل الإغلاق", def: "Proof the fix works. — نتيجة اختبار صالحة تثبت أن الإصلاح نجح وأن الثغرة زالت." },
+      { en: "reopen trigger", ar: "مؤشر إعادة الفتح", def: "Evidence that restarts review. — دليل جديد أو فشل في التحقق يستوجب إعادة فتح الحالة." }
+    ];
+
+    function renderGlossary() {
+      document.getElementById('glossaryList').innerHTML = glossaryTerms.map(item => `
+        <div class="bg-bgInput border border-slate-700 rounded-xl p-3.5">
+          <div class="flex justify-between items-center mb-1">
+            <strong class="text-cyberOrange text-sm">${item.ar}</strong>
+            <span class="mono text-cyberCyan text-xs font-bold">${item.en}</span>
+          </div>
+          <p class="text-xs text-slate-300">${item.def}</p>
+        </div>
+      `).join('');
+    }
+
+    function toggleGlossary(open) {
+      document.getElementById('glossaryModal').classList.toggle('hidden', !open);
+    }
+
+    // Station 1: Hook MCQ (Shuffled)
+    let hookCorrectPicked = null;
+    const hookOptions = [
+      { text: "لا — عبارة «تم تثبيت التحديث» تسجل إجراءً فقط، ولا تُغلق الثغرة إلا بعد تسجيل دليل تحقق يثبت نجاح الإصلاح", correct: true },
+      { text: "نعم — بمجرد تثبيت التحديث تُغلق الثغرة تلقائياً دون الحاجة لأي فحص أو دليل", correct: false },
+      { text: "نعم — لأن النشرات الأمنية تضمن عمل التحديث في كل الأنظمة دون اختبار", correct: false }
+    ];
+
+    function renderHookOptions() {
+      const container = document.getElementById('hookMcqOptions');
+      const shuffled = shuffleArray(hookOptions);
+      container.innerHTML = shuffled.map((opt, i) => `
+        <button id="hkBtn_${i}" onclick="selectHookOpt(${i}, ${opt.correct})"
+          class="text-right bg-bgInput hover:bg-slate-800 border border-slate-700 rounded-xl p-3.5 text-sm text-slate-100 transition cursor-pointer">
+          ${opt.text}
+        </button>
+      `).join('');
+    }
+
+    function selectHookOpt(idx, isCorrect) {
+      hookCorrectPicked = isCorrect;
+      document.querySelectorAll('#hookMcqOptions button').forEach(b => {
+        b.className = 'text-right bg-bgInput hover:bg-slate-800 border border-slate-700 rounded-xl p-3.5 text-sm text-slate-100 transition cursor-pointer';
+      });
+      const btn = document.getElementById('hkBtn_' + idx);
+      btn.className = isCorrect
+        ? 'text-right bg-emerald-500/15 border border-cyberEmerald rounded-xl p-3.5 text-sm text-emerald-300 font-bold transition cursor-pointer'
+        : 'text-right bg-red-500/15 border border-cyberRed rounded-xl p-3.5 text-sm text-red-300 font-bold transition cursor-pointer';
+    }
+
+    function checkHook18() {
+      const fb = document.getElementById('hookFeedback');
+      const txt = document.getElementById('hookMissingEv').value.trim();
+      fb.classList.remove('hidden');
+
+      if (hookCorrectPicked === null) {
+        fb.className = 'rounded-xl p-4 text-sm bg-red-500/15 border border-cyberRed text-red-300';
+        fb.innerHTML = '⚠️ يرجى اختيار إجابتك أولاً.';
+        return;
+      }
+      if (!hookCorrectPicked) {
+        fb.className = 'rounded-xl p-4 text-sm bg-red-500/15 border border-cyberRed text-red-300';
+        fb.innerHTML = '❌ انتبه: <strong>تثبيت التحديث يسجل إجراءً وليس دليلاً</strong>. لا نغلق الثغرة حتى نسجل نتيجة اختبار تحقق صالحة.';
+        return;
+      }
+      fb.className = 'rounded-xl p-4 text-sm bg-emerald-500/15 border border-cyberEmerald text-emerald-300';
+      fb.innerHTML = `✅ <strong>تحليل دقيق!</strong> الدليل الناقص هو <strong>نتيجة اختبار تحقق صالحة (<span class="en">Valid Test Result</span>)</strong> تثبت أن الإصدار الجديد يعمل وأن الثغرة زالت، مع توثيق <strong>الخطر المتبقي</strong>. ${txt ? '<br>📝 إجابتك مسجلة.' : ''}`;
+      if (!state.done.hook) {
+        state.done.hook = true;
+        addXP(15);
+      }
+    }
+
+    // Station 2: Live Lifecycle & Verified Closure Gate Simulator
+    function runLifecycleSim() {
+      const val = document.getElementById('simVal').value;
+      const owner = document.getElementById('simOwner').value;
+      const interim = document.getElementById('simInterim').value;
+      const patch = document.getElementById('simPatch').value;
+      const verify = document.getElementById('simVerify').value;
+      const residual = document.getElementById('simResidual').value;
+      const out = document.getElementById('simLifecycleOutput');
+
+      if (!state.done.sim) {
+        state.done.sim = true;
+        addXP(25);
+      }
+
+      if (val === 'not_applicable') {
+        out.innerHTML = `
+          <div class="text-sky-300 font-bold text-base mb-1">ℹ️ الحالة: غير منطبقة (<span class="en">Closed as Not Applicable</span>)</div>
+          <p class="text-xs sm:text-sm text-slate-300">أثبتت مرحلة التحقق (<span class="en">Validation</span>) أن الإصدار المثبت لدينا غير متأثر. يُوثّق دليل التحقق من رقم الإصدار وتُغلق النتيجة بأمان.</p>
+        `;
+        return;
+      }
+
+      if (verify === 'failed') {
+        out.innerHTML = `
+          <div class="text-red-400 font-bold text-base mb-1">🔄 القرار: إعادة فتح الحالة فوراً (<span class="en">REOPEN TRIGGERED</span>)</div>
+          <p class="text-xs sm:text-sm text-red-200">فشل اختبار التحقق أو ظهر دليل جديد على استمرار الثغرة! تُعاد الحالة للمالك (<span class="en">Owner</span>) مع تفعيل الحماية المؤقتة فوراً.</p>
+        `;
+        return;
+      }
+
+      if (patch === 'pending') {
+        const interimMsg = interim === 'active'
+          ? '<span class="text-emerald-300">✅ الحماية المؤقتة نشطة وتقلل الخطر حتى موعد التحديث.</span>'
+          : '<span class="text-red-300">⚠️ خطر مرتفع: لا توجد حماية مؤقتة أثناء انتظار التحديث!</span>';
+        const ownerMsg = owner === 'assigned'
+          ? '<span class="text-sky-300">المالك والموعد محددين في السجل.</span>'
+          : '<span class="text-amber-300">يجب تعيين مالك وموعد نهائي فوراً!</span>';
+        out.innerHTML = `
+          <div class="text-amber-300 font-bold text-base mb-1">⏳ الحالة: مفتوحة قيد المعالجة (<span class="en">OPEN — IN REMEDIATION</span>)</div>
+          <p class="text-xs sm:text-sm text-slate-200">${ownerMsg} | ${interimMsg}</p>
+        `;
+        return;
+      }
+
+      if (patch === 'patched' && verify === 'passed' && owner === 'assigned' && residual === 'recorded') {
+        out.innerHTML = `
+          <div class="text-emerald-400 font-bold text-base mb-1">✅ القرار: إغلاق موثّق ومعتمد (<span class="en">VERIFIED &amp; CLOSED</span>)</div>
+          <p class="text-xs sm:text-sm text-emerald-200">اكتملت جميع شروط الإغلاق: التحقق من الانطباق + مالك وموعد + تطبيق التحديث + <strong>نتيجة اختبار تحقق صالحة</strong> + توثيق <strong>الخطر المتبقي</strong>.</p>
+        `;
+      } else {
+        let missing = [];
+        if (owner !== 'assigned') missing.push('تعيين مالك وموعد نهائي');
+        if (verify !== 'passed') missing.push('إجراء وتسجيل نتيجة اختبار التحقق');
+        if (residual !== 'recorded') missing.push('توثيق الخطر المتبقي (<span class="en">Residual Risk</span>)');
+        out.innerHTML = `
+          <div class="text-amber-300 font-bold text-base mb-1">🚫 لا يمكن إغلاق الثغرة بعد (<span class="en">CANNOT CLOSE YET</span>)</div>
+          <p class="text-xs sm:text-sm text-slate-200">تثبيت التحديث وحده لا يكفي! العناصر الناقصة لإتمام الإغلاق: <strong>${missing.join(' + ')}</strong>.</p>
+        `;
+      }
+    }
+
+    // Station 3: Shuffled Sequencing & Common Traps
+    const lifecycleSteps = [
+      { id: 'st_disc', name: 'اكتشاف الثغرة (<span class="en">Discover</span>): استلام نتيجة الفحص أو النشرة وتوثيق المصدر', order: '1' },
+      { id: 'st_val', name: 'التحقق (<span class="en">Validate</span>): التأكد من أن الإصدار والأصل متأثران لدينا فعلاً', order: '2' },
+      { id: 'st_prio', name: 'تحديد الأولوية (<span class="en">Prioritize</span>): الترتيب حسب الشدة والتعرض والأثر والضوابط', order: '3' },
+      { id: 'st_rem', name: 'المعالجة (<span class="en">Remediate</span>): تعيين مالك وموعد وحماية مؤقتة وتنفيذ الإصلاح', order: '4' },
+      { id: 'st_ver', name: 'التأكد والإغلاق (<span class="en">Verify</span>): اختبار الإصلاح وتوثيق دليل الإغلاق والخطر المتبقي', order: '5' }
+    ];
+
+    const trapsData = [
+      { id: 'tr1', trap: 'إغلاق الثغرة بمجرد ظهور رسالة "تم تثبيت التحديث" دون اختبار عملي.', fix: 'fix_verify' },
+      { id: 'tr2', trap: 'البدء بالمعالجة العاجلة لنتيجة فحص قبل التحقق مما إذا كان الإصدار مثبتاً لدينا.', fix: 'fix_validate' },
+      { id: 'tr3', trap: 'ترك الثغرة دون حماية مؤقتة أو مالك محدد أثناء انتظار موعد الصيانة الأسبوعي.', fix: 'fix_interim' },
+      { id: 'tr4', trap: 'تجاهل فشل اختبار التحقق اللاحق أو الأدلة الجديدة بعد إغلاق التذكرة.', fix: 'fix_reopen' }
+    ];
+
+    const trapsFixesPool = [
+      { id: 'fix_verify', text: 'التحديث يسجل إجراءً لا برهانًا؛ سجّل نتيجة اختبار تحقق صالحة والخطر المتبقي قبل الإغلاق' },
+      { id: 'fix_validate', text: 'تحقق أولاً من انطباق النشرة والإصدار على أصولنا الفعلية قبل تحديد الأولوية' },
+      { id: 'fix_interim', text: 'عيّن مالكًا مسؤولاً وموعدًا نهائيًا وطبّق حماية مؤقتة (Interim Safeguard) فوراً' },
+      { id: 'fix_reopen', text: 'فعّل مؤشر إعادة الفتح (Reopen Trigger) وأعد الحالة للمراجعة فوراً عند فشل التحقق' }
+    ];
+
+    function renderStation3() {
+      const seqCont = document.getElementById('sequenceContainer');
+      const shuffledSteps = shuffleArray(lifecycleSteps);
+      seqCont.innerHTML = shuffledSteps.map(step => `
+        <div class="bg-bgInput border border-slate-700 rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="text-sm font-medium text-slate-100">• ${step.name}</div>
+          <select class="seq-sel bg-bgCard border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-white sm:w-44 outline-none" data-expected="${step.order}">
+            <option value="">-- الترتيب (1-5) --</option>
+            <option value="1">المرحلة 1 (الأولى)</option>
+            <option value="2">المرحلة 2 (الثانية)</option>
+            <option value="3">المرحلة 3 (الثالثة)</option>
+            <option value="4">المرحلة 4 (الرابعة)</option>
+            <option value="5">المرحلة 5 (الأخيرة)</option>
+          </select>
+        </div>
+      `).join('');
+
+      const trpCont = document.getElementById('trapsContainer');
+      trpCont.innerHTML = shuffleArray(trapsData).map(item => {
+        const opts = shuffleArray(trapsFixesPool);
+        return `
+          <div class="bg-bgInput border border-slate-700 rounded-xl p-3.5 grid grid-cols-1 md:grid-cols-2 gap-3 items-center">
+            <div class="text-sm"><span class="text-red-400 font-bold">⚠️ المأزق:</span> ${item.trap}</div>
+            <select class="trp18-sel bg-bgCard border border-slate-700 rounded-lg p-2 text-xs text-white outline-none" data-expected="${item.fix}">
+              <option value="">-- اختر القاعدة الصحيحة --</option>
+              ${opts.map(o => `<option value="${o.id}">${o.text}</option>`).join('')}
+            </select>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function verifyStation3() {
+      let sOk = 0;
+      document.querySelectorAll('.seq-sel').forEach(s => { if (s.value === s.dataset.expected) sOk++; });
+      let tOk = 0;
+      document.querySelectorAll('.trp18-sel').forEach(s => { if (s.value === s.dataset.expected) tOk++; });
+
+      const fb = document.getElementById('station3Feedback');
+      fb.classList.remove('hidden');
+      if (sOk === lifecycleSteps.length && tOk === trapsData.length) {
+        fb.className = 'mt-4 rounded-xl p-4 text-sm bg-emerald-500/15 border border-cyberEmerald text-emerald-300';
+        fb.innerHTML = `🎉 <strong>ممتاز!</strong> رتبت مراحل دورة الحياة الخمس (${sOk}/${lifecycleSteps.length}) وأتقنت تجنب المزالق (${tOk}/${trapsData.length}).`;
+        if (!state.done.station3) {
+          state.done.station3 = true;
+          addXP(20);
+        }
+      } else {
+        fb.className = 'mt-4 rounded-xl p-4 text-sm bg-red-500/15 border border-cyberRed text-red-300';
+        fb.innerHTML = `🔎 <strong>النتيجة:</strong> الترتيب (${sOk}/${lifecycleSteps.length}) | المزالق (${tOk}/${trapsData.length}). تذكّر: Discover → Validate → Prioritize → Remediate → Verify.`;
+      }
+    }
+
+    // Station 4: Library Portal Finding Studio (Shuffled Dropdowns)
+    function populateLibraryStudio() {
+      const fill = (id, list) => {
+        document.getElementById(id).innerHTML = '<option value="">-- اختر --</option>' +
+          shuffleArray(list).map(o => `<option value="${o.v}">${o.t}</option>`).join('');
+      };
+
+      fill('libStep1', [
+        { v: 'yes_v21', t: 'نعم، تنطبق الثغرة؛ لأن النشرة تحدد الإصدار 2.1 وبوابة المكتبة لدينا تعمل بالإصدار 2.1 نفسه' },
+        { v: 'no_app', t: 'لا تنطبق؛ لأن لدينا إصداراً مختلفاً غير متأثر' }
+      ]);
+
+      fill('libStep2', [
+        { v: 'high_local', t: 'أولوية عالية محلياً؛ لأن الإصدار المتأثر مثبت والبوابة متاحة وقابلة للوصول (Reachable) للمستخدمين' },
+        { v: 'low_local', t: 'أولوية منخفضة جداً لأن البوابة معزولة وغير مستخدمة' }
+      ]);
+
+      fill('libStep3', [
+        { v: 'owner_interim', t: 'المالك: مسؤول أنظمة المكتبة/IT، الموعد: الجمعة، الحماية المؤقتة: تقييد الوصول والمراقبة حتى التحديث' },
+        { v: 'no_interim', t: 'ترك البوابة مفتوحة للجميع بلا حماية مؤقتة أو مالك حتى الأسبوع القادم' }
+      ]);
+
+      fill('libStep4', [
+        { v: 'verify_reopen', t: 'دليل الإغلاق: فحص الإصدار الجديد واختبار زوال الثغرة + الخطر المتبقي | إعادة الفتح: فشل التحقق أو عودة الثغرة' },
+        { v: 'just_friday', t: 'وصول يوم الجمعة في التقويم يكفي لإغلاق الثغرة دون أي اختبار' }
+      ]);
+    }
+
+    function verifyLibraryStudio() {
+      const s1 = document.getElementById('libStep1').value;
+      const s2 = document.getElementById('libStep2').value;
+      const s3 = document.getElementById('libStep3').value;
+      const s4 = document.getElementById('libStep4').value;
+      const txt = document.getElementById('libSummaryText').value.trim();
+      const fb = document.getElementById('libFeedback');
+      fb.classList.remove('hidden');
+
+      if (s1 === 'yes_v21' && s2 === 'high_local' && s3 === 'owner_interim' && s4 === 'verify_reopen' && txt.length >= 8) {
+        fb.className = 'mt-4 rounded-xl p-4 text-sm bg-emerald-500/15 border border-cyberEmerald text-emerald-300';
+        fb.innerHTML = '✅ <strong>سجل معالجة متكامل وقابل للتتبع!</strong> تحققت من انطباق الإصدار 2.1، وحددت الأولوية المحلية، وعيّنت المالك والموعد والحماية المؤقتة، ووثّقت شروط الإغلاق وإعادة الفتح.';
+        if (!state.done.studio) {
+          state.done.studio = true;
+          addXP(25);
+        }
+      } else {
+        fb.className = 'mt-4 rounded-xl p-4 text-sm bg-red-500/15 border border-cyberRed text-red-300';
+        fb.innerHTML = '⚠️ يرجى اختيار الإجابات الصحيحة في الخطوات الأربع وكتابة ملخص سجل المعالجة لبوابة المكتبة.';
+      }
+    }
+
+    // Station 5: Randomized Final Quiz (Fisher-Yates)
+    const finalQuizData = [
+      {
+        id: 'fq1',
+        q: '1. ما الترتيب الصحيح لمراحل دورة حياة إدارة الثغرات؟',
+        options: [
+          { text: 'اكتشاف (Discover) ← تحقق (Validate) ← أولوية (Prioritize) ← معالجة (Remediate) ← تأكّد وإغلاق (Verify)', correct: true },
+          { text: 'إغلاق (Close) ← معالجة (Remediate) ← اكتشاف (Discover) ← تحقق (Validate)', correct: false },
+          { text: 'تحديد الأولوية ← تثبيت التحديث ← تجاهل التحقق ← حذف السجل', correct: false }
+        ],
+        exp: 'التسلسل القياسي: Discover → Validate → Prioritize → Remediate → Verify.'
+      },
+      {
+        id: 'fq2',
+        q: '2. ما الهدف من تطبيق "الحماية المؤقتة" (Interim Safeguard) في إدارة الثغرات؟',
+        options: [
+          { text: 'تقليل التعرض وحماية النظام مؤقتاً أثناء انتظار تطبيق الإصلاح الدائم أو التحديث المجدول', correct: true },
+          { text: 'إلغاء الحاجة إلى تثبيت التحديث الأمني نهائياً', correct: false },
+          { text: 'إخفاء الثغرة عن مالك الخدمة وفريق الدعم الفني', correct: false }
+        ],
+        exp: 'الحماية المؤقتة (Interim Safeguard) تحمي الأصل المتأثر خلال الفترة الفاصلة قبل الإصلاح.'
+      },
+      {
+        id: 'fq3',
+        q: '3. لماذا لا تكفي عبارة "تم تثبيت التحديث" لإغلاق الثغرة في السجل؟',
+        options: [
+          { text: 'لأنها تسجل إجراءً فقط وليست برهاناً؛ الإغلاق يتطلب نتيجة اختبار تحقق صالحة وتوثيق الخطر المتبقي', correct: true },
+          { text: 'لأن التحديثات الأمنية لا تعمل إلا بعد مرور شهر كامل', correct: false },
+          { text: 'لأن جميع الثغرات تُغلق تلقائياً بمجرد صدور النشرة الأمنية', correct: false }
+        ],
+        exp: '"Patch installed" records an action, not proof. Closure requires verification evidence.'
+      },
+      {
+        id: 'fq4',
+        q: '4. متى يجب تفعيل "مؤشر إعادة الفتح" (Reopen Trigger) لثغرة سبق إغلاقها؟',
+        options: [
+          { text: 'عند فشل اختبار التحقق اللاحق أو ظهور دليل جديد يثبت عودة نقطة الضعف', correct: true },
+          { text: 'عندما يثبت الاختبار أن الإصلاح نجح تماماً ولا توجد أي ثغرة', correct: false },
+          { text: 'عندما يكون الإصدار المتأثر غير مثبت لدينا من الأساس', correct: false }
+        ],
+        exp: 'أي دليل جديد أو فشل في التحقق يعيد الثغرة للمتابعة والمعالجة فوراً.'
+      }
+    ];
+
+    function renderFinalQuiz() {
+      const container = document.getElementById('finalQuizContainer');
+      container.innerHTML = finalQuizData.map(item => {
+        const shuffled = shuffleArray(item.options);
+        return `
+          <div class="bg-bgInput border border-slate-700 rounded-xl p-4" id="${item.id}">
+            <div class="font-bold text-sm sm:text-base text-white mb-2.5">${item.q}</div>
+            <div class="grid gap-2">
+              ${shuffled.map(opt => `
+                <button onclick="pickFinalQuiz('${item.id}', ${opt.correct}, this)"
+                  class="quiz-opt text-right bg-bgCard hover:bg-slate-800 border border-slate-700 rounded-lg p-3 text-xs sm:text-sm text-slate-100 transition cursor-pointer">
+                  ${opt.text}
+                </button>
+              `).join('')}
+            </div>
+            <div id="${item.id}_fb" class="hidden mt-3 rounded-lg p-3 text-xs sm:text-sm"></div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function pickFinalQuiz(qId, isCorrect, btnEl) {
+      const card = document.getElementById(qId);
+      card.querySelectorAll('.quiz-opt').forEach(b => {
+        b.className = 'quiz-opt text-right bg-bgCard hover:bg-slate-800 border border-slate-700 rounded-lg p-3 text-xs sm:text-sm text-slate-100 transition cursor-pointer';
+      });
+      const qObj = finalQuizData.find(x => x.id === qId);
+      const fb = document.getElementById(qId + '_fb');
+      fb.classList.remove('hidden');
+
+      if (isCorrect) {
+        btnEl.className = 'quiz-opt text-right bg-emerald-500/15 border border-cyberEmerald rounded-lg p-3 text-xs sm:text-sm text-emerald-300 font-bold transition cursor-pointer';
+        fb.className = 'mt-3 rounded-lg p-3 text-xs sm:text-sm bg-emerald-500/15 border border-cyberEmerald text-emerald-300';
+        fb.innerHTML = `✅ <strong>صحيح!</strong> ${qObj.exp}`;
+        if (!state.done.quiz.has(qId)) {
+          state.done.quiz.add(qId);
+          addXP(4);
+        }
+      } else {
+        btnEl.className = 'quiz-opt text-right bg-red-500/15 border border-cyberRed rounded-lg p-3 text-xs sm:text-sm text-red-300 font-bold transition cursor-pointer';
+        fb.className = 'mt-3 rounded-lg p-3 text-xs sm:text-sm bg-red-500/15 border border-cyberRed text-red-300';
+        fb.innerHTML = '❌ إجابة غير دقيقة؛ راجع مراحل دورة حياة إدارة الثغرات وحاول مجدداً.';
+      }
+    }
+
+    function updateCertPreview() {
+      document.getElementById('certNameDisplay').textContent = document.getElementById('studentName').value.trim() || 'اسم الطالب';
+      document.getElementById('certClassDisplay').textContent = document.getElementById('studentClass').value.trim() || '--';
+    }
+
+    function issueCertificate() {
+      const name = document.getElementById('studentName').value.trim();
+      const cls = document.getElementById('studentClass').value.trim();
+      const ev = document.getElementById('exitEvidence').value.trim();
+      const re = document.getElementById('exitReopen').value.trim();
+      const fb = document.getElementById('certFeedback');
+      fb.classList.remove('hidden');
+
+      if (!name || !cls) {
+        fb.className = 'mt-4 rounded-xl p-4 text-sm bg-red-500/15 border border-cyberRed text-red-300';
+        fb.innerHTML = '⚠️ يرجى إدخال <strong>اسم الطالب الثلاثي</strong> و<strong>الشعبة</strong> في الشريط العلوي.';
+        return;
+      }
+      if (!ev || !re) {
+        fb.className = 'mt-4 rounded-xl p-4 text-sm bg-red-500/15 border border-cyberRed text-red-300';
+        fb.innerHTML = '⚠️ يرجى إكمال حقلي <strong>بطاقة الخروج</strong>: دليل الإغلاق المطلوب ومؤشر إعادة الفتح.';
+        return;
+      }
+
+      fb.classList.add('hidden');
+      if (!state.done.cert) {
+        state.done.cert = true;
+        addXP(15);
+      }
+      updateCertPreview();
+      document.getElementById('certScoreDisplay').textContent = state.xp + ' XP (' + document.getElementById('progressText').textContent + ')';
+      document.getElementById('certDateDisplay').textContent = new Date().toLocaleDateString('ar-SA');
+      const certArea = document.getElementById('certificateArea');
+      certArea.classList.remove('hidden');
+      certArea.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Initialize Lab
+    renderGlossary();
+    renderHookOptions();
+    runLifecycleSim();
+    renderStation3();
+    populateLibraryStudio();
+    renderFinalQuiz();
+  </script>
+</body>
+</html>

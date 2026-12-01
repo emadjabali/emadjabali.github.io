@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مختبر الأمن السيبراني | ربط التهديدات بالضوابط - Class_19</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bgMain: '#0F172A',
+            bgCard: '#1E293B',
+            bgInput: '#0B1120',
+            cyberCyan: '#0EA5E9',
+            cyberOrange: '#F97316',
+            cyberEmerald: '#10B981',
+            cyberRed: '#EF4444',
+          },
+          fontFamily: {
+            arabic: ['"IBM Plex Sans Arabic"', 'sans-serif'],
+            inter: ['Inter', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'IBM Plex Sans Arabic', sans-serif;
+      background-color: #0F172A;
+      color: #F8FAFC;
+      background-image: radial-gradient(rgba(14, 165, 233, 0.12) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    .en {
+      font-family: 'Inter', sans-serif;
+      direction: ltr;
+      display: inline-block;
+    }
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+      direction: ltr;
+      display: inline-block;
+    }
+    /* 3D Flip Card Styles */
+    .flip-card {
+      perspective: 1000px;
+      height: 225px;
+      cursor: pointer;
+    }
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+      transform-style: preserve-3d;
+    }
+    .flip-card.flipped .flip-inner {
+      transform: rotateY(180deg);
+    }
+    .flip-front, .flip-back {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      border-radius: 1rem;
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+    .flip-back {
+      transform: rotateY(180deg);
+    }
+    /* Print Certificate Styles */
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #certificateArea, #certificateArea * {
+        visibility: visible;
+      }
+      #certificateArea {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        background: #0F172A !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        border: 4px double #F97316 !important;
+        padding: 2rem !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="pt-28 pb-16 min-h-screen">
+
+  <!-- Sticky Student HUD Bar -->
+  <header class="fixed top-0 inset-x-0 z-50 bg-bgMain/95 backdrop-blur-md border-b border-slate-700/80 shadow-xl px-4 py-2.5">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand & Student Inputs -->
+      <div class="flex flex-wrap items-center gap-2.5">
+        <span class="font-bold text-cyberCyan text-sm sm:text-base flex items-center gap-1.5">
+          <span>🛡️</span>
+          <span>مختبر 19: ربط التهديدات بالضوابط | <span class="en text-xs sm:text-sm text-sky-300">Unit 2 Class 9 of 10</span></span>
+        </span>
+        <input type="text" id="studentName" oninput="updateCertPreview()" placeholder="اسم الطالب الثلاثي..."
+          class="bg-bgInput border border-slate-700 focus:border-cyberCyan text-slate-100 text-sm rounded-lg px-3 py-1.5 outline-none w-44 sm:w-52 transition" />
+        <input type="text" id="studentClass" oninput="updateCertPreview()" placeholder="الشعبة (مثلاً 1-1)"
+          class="bg-bgInput border border-slate-700 focus:border-cyberCyan text-slate-100 text-sm rounded-lg px-3 py-1.5 outline-none w-32 transition" />
+      </div>
+
+      <!-- Progress, XP & Glossary Trigger -->
+      <div class="flex flex-wrap items-center gap-3">
+        <div class="flex items-center gap-2 min-w-[165px]">
+          <span class="text-xs text-slate-400">الإنجاز:</span>
+          <div class="flex-1 h-2.5 bg-bgInput rounded-full overflow-hidden border border-slate-700">
+            <div id="progressBar" class="h-full w-0 bg-gradient-to-r from-cyberCyan to-cyberOrange transition-all duration-500"></div>
+          </div>
+          <span id="progressText" class="text-xs font-bold text-slate-200 mono">0%</span>
+        </div>
+        <div class="bg-cyberOrange/15 border border-cyberOrange text-orange-300 px-3 py-1 rounded-full text-xs font-bold">
+          ⚡ <span id="xpCount">0</span> XP
+        </div>
+        <button onclick="toggleGlossary(true)"
+          class="bg-cyberCyan/15 hover:bg-cyberCyan hover:text-bgMain border border-cyberCyan text-sky-300 px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer">
+          📖 قاموس المصطلحات (11)
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4">
+
+    <!-- Hero Banner -->
+    <section class="bg-gradient-to-br from-bgCard to-bgMain border border-slate-700 rounded-2xl p-6 sm:p-8 mb-6 shadow-2xl relative overflow-hidden">
+      <div class="flex flex-wrap gap-2 mb-3">
+        <span class="text-xs font-semibold px-3 py-1 rounded-full bg-cyberCyan/15 text-sky-300 border border-cyberCyan/30">أكاديمية طويق | Tuwaiq Academy</span>
+        <span class="text-xs font-semibold px-3 py-1 rounded-full bg-cyberCyan/15 text-sky-300 border border-cyberCyan/30">الوحدة الثانية: التهديدات والعوامل البشرية | Unit 2</span>
+        <span class="text-xs font-semibold px-3 py-1 rounded-full bg-cyberOrange/15 text-orange-300 border border-cyberOrange/30">الدرس 09 من 10 · Class_19 (45 Min)</span>
+      </div>
+
+      <h1 class="text-2xl sm:text-3xl font-bold text-white mb-1">ربط التهديدات بالضوابط الأمنية</h1>
+      <div class="en text-cyberCyan font-semibold text-base sm:text-lg mb-3">
+        Threat-to-Control Mapping — Connect each control to the part of risk it changes
+      </div>
+      <p class="text-slate-300 text-sm sm:text-base mb-4">
+        كثرة الضوابط لا تعني دائماً تغطية أمنية أفضل! في هذا المختبر التفاعلي ستتعلم كيف تربط كل ضابط (<span class="en">People / Process / Technology</span>) بالعامل المسبب للخطر، وتوازن بين أدوار <strong>الوقاية والكشف والتصحيح</strong> (<span class="en">Prevent, Detect, Correct</span>)، وتكتشف الفجوات ونقاط الفشل المفردة.
+      </p>
+
+      <div class="bg-bgInput/90 border-r-4 border-cyberOrange rounded-xl p-4 mb-5">
+        <div class="text-cyberOrange font-bold text-sm mb-1">🎯 القاعدة المحورية لليوم:</div>
+        <div class="text-sm sm:text-base font-medium text-slate-100">
+          قائمة الضوابط العامة لا تكفي — اربط كل ضابط بعامل مسبب محدد، وتحقّق من عدم وجود اعتمادية مشتركة تُسقط ضابطين معاً!
+        </div>
+        <div class="en text-xs text-slate-400 mt-1">
+          A generic control list is not a threat-to-control map. Check whether two controls fail for the same reason.
+        </div>
+      </div>
+
+      <!-- Learning Objectives -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="bg-bgInput/80 border border-slate-700 rounded-xl p-4 flex items-start gap-3">
+          <div class="bg-cyberCyan text-bgMain font-bold w-7 h-7 rounded-lg flex items-center justify-center shrink-0 text-sm">1</div>
+          <div>
+            <strong class="text-white text-sm block">اختيار ضوابط بشرية وإجرائية وتقنية لتهديد</strong>
+            <span class="en text-xs text-slate-400 mt-1">Select people, process and technology controls for a threat.</span>
+          </div>
+        </div>
+        <div class="bg-bgInput/80 border border-slate-700 rounded-xl p-4 flex items-start gap-3">
+          <div class="bg-cyberCyan text-bgMain font-bold w-7 h-7 rounded-lg flex items-center justify-center shrink-0 text-sm">2</div>
+          <div>
+            <strong class="text-white text-sm block">ربط الوقاية والكشف والتصحيح بأسباب الخطر</strong>
+            <span class="en text-xs text-slate-400 mt-1">Link preventive, detective and corrective controls to causes.</span>
+          </div>
+        </div>
+        <div class="bg-bgInput/80 border border-slate-700 rounded-xl p-4 flex items-start gap-3">
+          <div class="bg-cyberCyan text-bgMain font-bold w-7 h-7 rounded-lg flex items-center justify-center shrink-0 text-sm">3</div>
+          <div>
+            <strong class="text-white text-sm block">اكتشاف الفجوات والاعتماديات ونقاط الفشل المفردة</strong>
+            <span class="en text-xs text-slate-400 mt-1">Find gaps, dependencies and single points of failure.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 Station Navigation Tabs -->
+    <nav class="bg-bgCard border border-slate-700 rounded-2xl p-2.5 mb-6 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2" aria-label="محطات المختبر">
+      <button onclick="goStation(1)" id="pill1" class="nav-pill bg-cyberCyan text-bgMain font-bold text-xs sm:text-sm py-2.5 px-3 rounded-xl transition cursor-pointer">
+        1. التهيئة ومشكلة الانطلاق
+      </button>
+      <button onclick="goStation(2)" id="pill2" class="nav-pill bg-bgInput text-slate-400 hover:text-white border border-slate-700 font-bold text-xs sm:text-sm py-2.5 px-3 rounded-xl transition cursor-pointer">
+        2. المفاهيم ومحاكي التغطية
+      </button>
+      <button onclick="goStation(3)" id="pill3" class="nav-pill bg-bgInput text-slate-400 hover:text-white border border-slate-700 font-bold text-xs sm:text-sm py-2.5 px-3 rounded-xl transition cursor-pointer">
+        3. تصنيف الضوابط والمزالق
+      </button>
+      <button onclick="goStation(4)" id="pill4" class="nav-pill bg-bgInput text-slate-400 hover:text-white border border-slate-700 font-bold text-xs sm:text-sm py-2.5 px-3 rounded-xl transition cursor-pointer">
+        4. الورشة: الحساب المشترك
+      </button>
+      <button onclick="goStation(5)" id="pill5" class="nav-pill bg-bgInput text-slate-400 hover:text-white border border-slate-700 font-bold text-xs sm:text-sm py-2.5 px-3 rounded-xl transition cursor-pointer col-span-2 sm:col-span-1">
+        5. التقويم وتذكرة الخروج
+      </button>
+    </nav>
+
+    <!-- =================================================================== -->
+    <!-- STATION 01: Warm-up & Hook Scenario                                 -->
+    <!-- =================================================================== -->
+    <section id="station1" class="station-section bg-bgCard border border-slate-700 rounded-2xl p-6 shadow-xl">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-700 pb-4 mb-5">
+        <div class="flex items-center gap-3">
+          <span class="bg-cyberCyan text-bgMain font-bold px-3.5 py-1 rounded-xl text-sm">المحطة 01</span>
+          <h2 class="text-lg sm:text-xl font-bold text-white">التهيئة ومشكلة الانطلاق: ثلاثة ضوابط ونقطة ضعف واحدة</h2>
+        </div>
+        <span class="text-xs font-bold px-3 py-1 rounded-full bg-cyberOrange/15 text-orange-300 border border-cyberOrange/30">+20 XP</span>
+      </div>
+
+      <!-- 3 Interactive Review Cards -->
+      <h3 class="text-cyberCyan font-bold text-base mb-3">أولاً: استرجاع سريع من الدروس السابقة (انقر على كل بطاقة لقلبها وكشف الإجابة)</h3>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+        <div class="flip-card" onclick="flipCard(this, 'rev1', 4)">
+          <div class="flip-inner">
+            <div class="flip-front bg-bgInput border border-slate-700 hover:border-cyberCyan">
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded bg-cyberOrange/20 text-orange-300 mb-2">سؤال 1</span>
+              <strong class="text-sm sm:text-base text-white">ما الذي يجعل صياغة التهديد محددة وواضحة (<span class="en">Specific Threat Statement</span>)؟</strong>
+              <span class="text-xs text-slate-400 mt-2">انقر لقلب البطاقة ↻</span>
+            </div>
+            <div class="flip-back bg-bgInput border border-cyberCyan text-xs sm:text-sm text-emerald-300 leading-relaxed">
+              تحديد <strong>الجهة أو الحدث</strong> (<span class="en">Actor/Event</span>) + <strong>نقطة الضعف</strong> (<span class="en">Weakness</span>) + <strong>الأصل المتأثر</strong> (<span class="en">Asset</span>) + <strong>النتيجة المحتملة</strong> (<span class="en">Consequence</span>).
+            </div>
+          </div>
+        </div>
+
+        <div class="flip-card" onclick="flipCard(this, 'rev2', 4)">
+          <div class="flip-inner">
+            <div class="flip-front bg-bgInput border border-slate-700 hover:border-cyberCyan">
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded bg-cyberOrange/20 text-orange-300 mb-2">سؤال 2</span>
+              <strong class="text-sm sm:text-base text-white">كيف يقلّل الضابط الأمني من الاحتمالية (<span class="en">Reduce Likelihood</span>)؟</strong>
+              <span class="text-xs text-slate-400 mt-2">انقر لقلب البطاقة ↻</span>
+            </div>
+            <div class="flip-back bg-bgInput border border-cyberCyan text-xs sm:text-sm text-emerald-300 leading-relaxed">
+              بإزالة السبب أو تقليص فرصة الاستغلال قبل نجاح الحدث (مثل إلغاء الحسابات المشتركة أو تفعيل المصادقة الثنائية).
+            </div>
+          </div>
+        </div>
+
+        <div class="flip-card" onclick="flipCard(this, 'rev3', 4)">
+          <div class="flip-inner">
+            <div class="flip-front bg-bgInput border border-slate-700 hover:border-cyberCyan">
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded bg-cyberOrange/20 text-orange-300 mb-2">سؤال 3</span>
+              <strong class="text-sm sm:text-base text-white">ماذا يجب أن يحدث بعد وقوع حدث ضار (<span class="en">After a Harmful Event</span>)؟</strong>
+              <span class="text-xs text-slate-400 mt-2">انقر لقلب البطاقة ↻</span>
+            </div>
+            <div class="flip-back bg-bgInput border border-cyberCyan text-xs sm:text-sm text-emerald-300 leading-relaxed">
+              تفعيل <strong>الضوابط التصحيحية</strong> (<span class="en">Corrective Controls</span>): احتواء الضرر، استعادة الخدمة، ومراجعة السبب لمنع تكراره.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hook Scenario -->
+      <h3 class="text-cyberOrange font-bold text-base mb-2">ثانياً: مشكلة الانطلاق (<span class="en">Hook Scenario: Three Controls, One Weakness</span>)</h3>
+      <div class="bg-bgInput border border-cyberOrange border-r-4 rounded-xl p-5 mb-4">
+        <div class="text-xs font-bold text-cyberOrange mb-2">🏫 خدمة مدرسية افتراضية (<span class="en">Synthetic School Service</span>):</div>
+        <ul class="space-y-1.5 text-sm sm:text-base text-slate-100 list-disc pr-5">
+          <li>حساب مشترك واحد (<span class="en">Shared account</span>) يصل إلى ملفات الطلاب.</li>
+          <li>يوجد تنبيهان (<span class="en">Two alerts</span>) يعتمد كلاهما على <strong>نفس السجل الواحد</strong> (<span class="en">Rely on the same log</span>).</li>
+          <li class="text-amber-300 font-semibold">لا توجد أي خطوة استعادة أو تصحيح مسندة لأي شخص (<span class="en">No recovery step is assigned</span>).</li>
+        </ul>
+      </div>
+
+      <div>
+        <label class="block font-bold text-sm text-white mb-2">أين تكمن فجوة التغطية، وأي ضابط يغيّر مسار الخطر فعلياً؟ (خيارات مبعثرة عشوائياً):</label>
+        <div id="hookOptions" class="grid gap-2.5"></div>
+        <div id="hookFeedback" class="hidden mt-4 rounded-xl p-4 text-sm"></div>
+      </div>
+
+      <div class="flex justify-end mt-6 pt-4 border-t border-slate-700">
+        <button onclick="goStation(2)" class="bg-cyberOrange hover:bg-orange-400 text-white font-bold px-5 py-2.5 rounded-xl text-sm transition cursor-pointer">
+          التالي: المفاهيم ومحاكي التغطية ←
+        </button>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- STATION 02: Concepts & Interactive Coverage / SPOF Simulator        -->
+    <!-- =================================================================== -->
+    <section id="station2" class="station-section hidden bg-bgCard border border-slate-700 rounded-2xl p-6 shadow-xl">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-700 pb-4 mb-5">
+        <div class="flex items-center gap-3">
+          <span class="bg-cyberCyan text-bgMain font-bold px-3.5 py-1 rounded-xl text-sm">المحطة 02</span>
+          <h2 class="text-lg sm:text-xl font-bold text-white">أدوار الضوابط وأنواعها ومحاكي التغطية ونقاط الفشل المفردة</h2>
+        </div>
+        <span class="text-xs font-bold px-3 py-1 rounded-full bg-cyberOrange/15 text-orange-300 border border-cyberOrange/30">+25 XP</span>
+      </div>
+
+      <!-- 3 Control Roles -->
+      <h3 class="text-cyberCyan font-bold text-base mb-3">أولاً: أدوار الضوابط الثلاثة (<span class="en">Three Control Roles: Prevent • Detect • Correct</span>)</h3>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+        <div class="flip-card" onclick="flipCard(this, 'role_prev', 4)">
+          <div class="flip-inner">
+            <div class="flip-front bg-gradient-to-br from-bgCard to-bgInput border border-slate-700">
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 mb-2">1. الوقاية | PREVENT</span>
+              <h4 class="font-bold text-white text-base">تقليل الفرصة قبل نجاح الحدث</h4>
+              <p class="text-xs text-slate-400 mt-2">انقر للتفاصيل والمثال ↻</p>
+            </div>
+            <div class="flip-back bg-bgInput border border-cyberEmerald text-xs text-slate-200 leading-relaxed">
+              <strong class="text-emerald-300 mb-1">يمنع استغلال نقطة الضعف ابتداءً:</strong>
+              <p>في حالة الحساب المشترك: إنشاء حسابات فردية باسم كل موظف (<span class="en">Named Accounts</span>) واشتراط الموافقة المسبقة لمنع سوء الاستخدام.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flip-card" onclick="flipCard(this, 'role_det', 4)">
+          <div class="flip-inner">
+            <div class="flip-front bg-gradient-to-br from-bgCard to-bgInput border border-slate-700">
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded bg-cyberCyan/20 text-sky-300 mb-2">2. الكشف | DETECT</span>
+              <h4 class="font-bold text-white text-base">كشف النشاط في الوقت المناسب</h4>
+              <p class="text-xs text-slate-400 mt-2">انقر للتفاصيل والتنبيه ↻</p>
+            </div>
+            <div class="flip-back bg-bgInput border border-cyberCyan text-xs text-slate-200 leading-relaxed">
+              <strong class="text-sky-300 mb-1">يكشف المحاولات أو الوصول غير المعتاد:</strong>
+              <p>مراجعة السجلات والتنبيهات. <strong>تحذير مهم:</strong> تحقق إن كان ضابطان يفشلان للسبب نفسه (مثل الاعتماد على سجل واحد).</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flip-card" onclick="flipCard(this, 'role_corr', 4)">
+          <div class="flip-inner">
+            <div class="flip-front bg-gradient-to-br from-bgCard to-bgInput border border-slate-700">
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded bg-cyberOrange/20 text-orange-300 mb-2">3. التصحيح | CORRECT</span>
+              <h4 class="font-bold text-white text-base">احتواء الضرر واستعادة الخدمة</h4>
+              <p class="text-xs text-slate-400 mt-2">انقر للتفاصيل والمثال ↻</p>
+            </div>
+            <div class="flip-back bg-bgInput border border-cyberOrange text-xs text-slate-200 leading-relaxed">
+              <strong class="text-orange-300 mb-1">يحتوي الأثر ويعيد النظام للعمل الآمن:</strong>
+              <p>عزل الحساب المخترق، استعادة النسخة الاحتياطية السليمة (<span class="en">Restore</span>)، ومراجعة الصلاحيات لمنع التكرار.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 Control Types -->
+      <h3 class="text-cyberOrange font-bold text-base mb-3">ثانياً: أنواع الضوابط الثلاثة (<span class="en">People • Process • Technology</span>)</h3>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+        <div class="bg-bgInput border border-slate-700 rounded-xl p-4">
+          <span class="text-xs font-bold px-2.5 py-0.5 rounded bg-purple-500/20 text-purple-300">بشري | PEOPLE</span>
+          <h4 class="font-bold text-white text-sm mt-2">قرار أو سلوك بشري وقائي</h4>
+          <p class="text-xs text-slate-300 mt-1">مثل: تدريب الموظفين على عدم مشاركة بيانات الدخول، والمراجعة البشرية الدورية للصلاحيات.</p>
+        </div>
+        <div class="bg-bgInput border border-slate-700 rounded-xl p-4">
+          <span class="text-xs font-bold px-2.5 py-0.5 rounded bg-purple-500/20 text-purple-300">إجرائي | PROCESS</span>
+          <h4 class="font-bold text-white text-sm mt-2">قاعدة أو سير عمل معتمد</h4>
+          <p class="text-xs text-slate-300 mt-1">مثل: مسار طلب واعتماد الصلاحيات رسمياً، وتحديد مستجيب مناوب لمتابعة التنبيهات.</p>
+        </div>
+        <div class="bg-bgInput border border-slate-700 rounded-xl p-4">
+          <span class="text-xs font-bold px-2.5 py-0.5 rounded bg-purple-500/20 text-purple-300">تقني | TECHNOLOGY</span>
+          <h4 class="font-bold text-white text-sm mt-2">حماية آلية في النظام</h4>
+          <p class="text-xs text-slate-300 mt-1">مثل: التحكم بالوصول (<span class="en">Access Control</span>)، المصادقة الثنائية، وسجلات التدقيق والتنبيهات.</p>
+        </div>
+      </div>
+
+      <!-- Interactive Threat-to-Control Coverage & SPOF Simulator -->
+      <div class="bg-bgInput border border-cyberCyan rounded-2xl p-5">
+        <h3 class="text-cyberCyan font-bold text-base mb-1">🧪 المحاكي الحي: مختبر تغطية التهديدات ونقاط الفشل المفردة (<span class="en">SPOF Simulator</span>)</h3>
+        <p class="text-xs sm:text-sm text-slate-400 mb-4">
+          <strong>التهديد المستهدف:</strong> موظف أو طرف غير مصرح له يستخدم <u>حساباً مشتركاً</u> لتعديل سجلات الطلاب. قم بتفعيل الضوابط الأربعة أدناه واختبر تعطل السجل المشترك (<span class="en">Log A</span>):
+        </p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-4">
+          <div onclick="toggleSimControl(this)" data-id="named"
+            class="sim-toggle bg-bgCard border-2 border-slate-700 hover:border-cyberCyan rounded-xl p-4 cursor-pointer transition">
+            <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300">Prevent • Tech/Process</span>
+            <h4 class="font-bold text-white text-sm mt-2">حسابات فردية (Named Accounts)</h4>
+            <p class="text-xs text-slate-400 mt-1">إلغاء الحساب المشترك ومنح كل موظف حساباً باسمه وصلاحياته.</p>
+          </div>
+
+          <div onclick="toggleSimControl(this)" data-id="alert1"
+            class="sim-toggle bg-bgCard border-2 border-slate-700 hover:border-cyberCyan rounded-xl p-4 cursor-pointer transition">
+            <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-cyberCyan/20 text-sky-300">Detect • Tech (Log A)</span>
+            <h4 class="font-bold text-white text-sm mt-2">تنبيه الدخول الليلي (Log A)</h4>
+            <p class="text-xs text-slate-400 mt-1">تنبيه آلي عند تسجيل الدخول خارج ساعات العمل عبر السجل A.</p>
+          </div>
+
+          <div onclick="toggleSimControl(this)" data-id="alert2"
+            class="sim-toggle bg-bgCard border-2 border-slate-700 hover:border-cyberCyan rounded-xl p-4 cursor-pointer transition">
+            <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-cyberCyan/20 text-sky-300">Detect • Tech (Log A)</span>
+            <h4 class="font-bold text-white text-sm mt-2">تنبيه تعديل الملفات (Log A)</h4>
+            <p class="text-xs text-slate-400 mt-1">تنبيه آلي عند فتح أو تعديل مجلد الطلاب عبر نفس السجل A.</p>
+          </div>
+
+          <div onclick="toggleSimControl(this)" data-id="responder"
+            class="sim-toggle bg-bgCard border-2 border-slate-700 hover:border-cyberCyan rounded-xl p-4 cursor-pointer transition">
+            <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-purple-500/20 text-purple-300">Detect/Correct • People/Process</span>
+            <h4 class="font-bold text-white text-sm mt-2">مستجيب مناوب + خطة استعادة</h4>
+            <p class="text-xs text-slate-400 mt-1">تعيين مسؤول يراجع التنبيهات ويستعيد النسخ الاحتياطية عند الضرر.</p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3 mb-4">
+          <label class="flex items-center gap-2 bg-bgCard border border-slate-700 rounded-xl px-4 py-2 text-xs sm:text-sm cursor-pointer">
+            <input type="checkbox" id="simulateLogCrash" onchange="evaluateSimulator(false)" class="w-4 h-4 accent-cyberOrange" />
+            <span>⚡ محاكاة تعطل السجل المشترك (<span class="en">Simulate Log A Failure</span>)</span>
+          </label>
+          <button onclick="evaluateSimulator(true)" class="bg-cyberCyan hover:bg-sky-400 text-bgMain font-bold px-4 py-2 rounded-xl text-xs sm:text-sm transition cursor-pointer">
+            تحليل التغطية والفجوات
+          </button>
+        </div>
+
+        <div id="simOutput" class="rounded-xl p-4 text-xs sm:text-sm bg-amber-500/15 border border-amber-500/40 text-amber-200 leading-relaxed">
+          انقر على بطاقات الضوابط أعلاه لتفعيلها، ثم جرّب تفعيل خيار «محاكاة تعطل السجل المشترك» لاكتشاف أثر الاعتمادية المشتركة.
+        </div>
+      </div>
+
+      <div class="flex justify-between items-center mt-6 pt-4 border-t border-slate-700">
+        <button onclick="goStation(1)" class="border border-slate-600 hover:border-cyberCyan text-slate-200 font-bold px-4 py-2 rounded-xl text-sm transition cursor-pointer">
+          → السابق: التهيئة
+        </button>
+        <button onclick="goStation(3)" class="bg-cyberOrange hover:bg-orange-400 text-white font-bold px-5 py-2.5 rounded-xl text-sm transition cursor-pointer">
+          التالي: تصنيف الضوابط والمزالق ←
+        </button>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- STATION 03: Shuffled Classification & Common Traps                  -->
+    <!-- =================================================================== -->
+    <section id="station3" class="station-section hidden bg-bgCard border border-slate-700 rounded-2xl p-6 shadow-xl">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-700 pb-4 mb-5">
+        <div class="flex items-center gap-3">
+          <span class="bg-cyberCyan text-bgMain font-bold px-3.5 py-1 rounded-xl text-sm">المحطة 03</span>
+          <h2 class="text-lg sm:text-xl font-bold text-white">تصنيف الضوابط والمزالق الشائعة في ربط المخاطر</h2>
+        </div>
+        <span class="text-xs font-bold px-3 py-1 rounded-full bg-cyberOrange/15 text-orange-300 border border-cyberOrange/30">+25 XP</span>
+      </div>
+
+      <h3 class="text-cyberCyan font-bold text-base mb-2">أولاً: صنّف كل ضابط أمني حسب دوره الأساسي (<span class="en">Preventive / Detective / Corrective</span> — مبعثر عشوائياً):</h3>
+      <div id="classifyContainer" class="space-y-2.5 mb-4"></div>
+
+      <button onclick="checkClassification()" class="bg-cyberCyan hover:bg-sky-400 text-bgMain font-bold px-5 py-2.5 rounded-xl text-sm transition cursor-pointer">
+        تحقق من التصنيف
+      </button>
+      <div id="classifyFeedback" class="hidden mt-4 rounded-xl p-4 text-sm"></div>
+
+      <hr class="border-slate-700 my-6" />
+
+      <h3 class="text-cyberRed font-bold text-base mb-3">ثانياً: المزالق الثلاثة الشائعة التي يجب تجنبها (<span class="en">Common Traps</span>)</h3>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="bg-bgInput border border-red-500/35 rounded-xl p-4">
+          <span class="text-xs font-bold px-2.5 py-0.5 rounded bg-red-500/20 text-red-300">مأزق 1</span>
+          <h4 class="font-bold text-white text-sm mt-2">قائمة ضوابط عامة بلا رابط</h4>
+          <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">
+            سرد قائمة ضوابط عامة («جدار حماية، تدريب، نسخ احتياطي») دون تحديد أي عامل مسبب يعالجه كل ضابط في سلسلة الخطر.
+          </p>
+        </div>
+        <div class="bg-bgInput border border-red-500/35 rounded-xl p-4">
+          <span class="text-xs font-bold px-2.5 py-0.5 rounded bg-red-500/20 text-red-300">مأزق 2</span>
+          <h4 class="font-bold text-white text-sm mt-2">تنبيهات بلا مستجيب معيّن</h4>
+          <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">
+            وجود سجل دخول وتنبيهات تقنية لا يحقق الكشف الفعلي ما لم يُعيَّن شخص مسؤول بالاسم لمراجعتها واتخاذ إجراء.
+          </p>
+        </div>
+        <div class="bg-bgInput border border-red-500/35 rounded-xl p-4">
+          <span class="text-xs font-bold px-2.5 py-0.5 rounded bg-red-500/20 text-red-300">مأزق 3</span>
+          <h4 class="font-bold text-white text-sm mt-2">تجاهل الاعتمادية المشتركة</h4>
+          <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">
+            الاعتماد على ضابطين يعتمدان على نفس السجل أو الخادم؛ فعطل نقطة واحدة يُسقط كلا الضابطين معاً (<span class="en">Single Point of Failure</span>).
+          </p>
+        </div>
+      </div>
+
+      <div class="flex justify-between items-center mt-6 pt-4 border-t border-slate-700">
+        <button onclick="goStation(2)" class="border border-slate-600 hover:border-cyberCyan text-slate-200 font-bold px-4 py-2 rounded-xl text-sm transition cursor-pointer">
+          → السابق: المفاهيم والمحاكي
+        </button>
+        <button onclick="goStation(4)" class="bg-cyberOrange hover:bg-orange-400 text-white font-bold px-5 py-2.5 rounded-xl text-sm transition cursor-pointer">
+          التالي: الورشة: الحساب المشترك ←
+        </button>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- STATION 04: Guided Synthetic Case Studio (Shared School Account)    -->
+    <!-- =================================================================== -->
+    <section id="station4" class="station-section hidden bg-bgCard border border-slate-700 rounded-2xl p-6 shadow-xl">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-700 pb-4 mb-5">
+        <div class="flex items-center gap-3">
+          <span class="bg-cyberCyan text-bgMain font-bold px-3.5 py-1 rounded-xl text-sm">المحطة 04</span>
+          <h2 class="text-lg sm:text-xl font-bold text-white">الورشة التطبيقية: حالة الحساب المشترك لملفات الطلاب</h2>
+        </div>
+        <span class="text-xs font-bold px-3 py-1 rounded-full bg-cyberOrange/15 text-orange-300 border border-cyberOrange/30">+30 XP</span>
+      </div>
+
+      <div class="bg-bgInput border border-cyberOrange border-r-4 rounded-xl p-5 mb-5">
+        <div class="text-xs font-bold text-cyberOrange mb-2">📂 وصف الخدمة الافتراضية (<span class="en">Synthetic Case: Service Student Files</span>):</div>
+        <ol class="list-decimal pr-5 space-y-1 text-sm text-slate-100">
+          <li>الموظفون يتشاركون تسجيل دخول واحداً (<span class="en">Staff share one login</span>).</li>
+          <li>الملفات تتضمن سجلات الطلاب (<span class="en">Files include student records</span>).</li>
+          <li>السجل يوثّق استخدام الحساب (<span class="en">The log records account use</span>).</li>
+          <li>لا يوجد مستجيب معيّن بالاسم لمراجعة التنبيهات (<span class="en">No named responder reviews alerts</span>).</li>
+        </ol>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bg-bgInput border border-slate-700 rounded-xl p-4">
+          <label class="font-bold text-cyberCyan text-sm block mb-1.5">1. ما حدث التهديد (<span class="en">Threat Event</span>) والأصل المتأثر؟</label>
+          <select id="caseQ1" class="w-full bg-bgCard border border-slate-700 rounded-lg p-2.5 text-xs sm:text-sm text-white outline-none"></select>
+        </div>
+
+        <div class="bg-bgInput border border-slate-700 rounded-xl p-4">
+          <label class="font-bold text-cyberCyan text-sm block mb-1.5">2. ما نقطة الضعف (<span class="en">Weakness</span>) التي تتيح التهديد؟</label>
+          <select id="caseQ2" class="w-full bg-bgCard border border-slate-700 rounded-lg p-2.5 text-xs sm:text-sm text-white outline-none"></select>
+        </div>
+
+        <div class="bg-bgInput border border-slate-700 rounded-xl p-4">
+          <label class="font-bold text-cyberEmerald text-sm block mb-1.5">3. أي ضابط وقائي (<span class="en">Preventive Control</span>) يعالج السبب؟</label>
+          <select id="caseQ3" class="w-full bg-bgCard border border-slate-700 rounded-lg p-2.5 text-xs sm:text-sm text-white outline-none"></select>
+        </div>
+
+        <div class="bg-bgInput border border-slate-700 rounded-xl p-4">
+          <label class="font-bold text-cyberOrange text-sm block mb-1.5">4. ما الفجوة المتبقية (<span class="en">Remaining Gap</span>) في الكشف والاستجابة؟</label>
+          <select id="caseQ4" class="w-full bg-bgCard border border-slate-700 rounded-lg p-2.5 text-xs sm:text-sm text-white outline-none"></select>
+        </div>
+      </div>
+
+      <div class="mt-4">
+        <label class="block font-bold text-sm text-white mb-1">✍️ 5. اكتب جملة تهديد كاملة ومحددة تربط السبب بالضابط المقترح:</label>
+        <textarea id="caseStatement" rows="2" placeholder="مثال: بسبب مشاركة الحساب، قد يتمكن شخص غير مصرح له من تعديل سجلات الطلاب، ولذا نطبق حسابات فردية للوقاية ومراجعاً مناوباً للكشف..."
+          class="w-full bg-bgInput border border-slate-700 focus:border-cyberCyan rounded-xl p-3 text-sm text-slate-100 outline-none"></textarea>
+      </div>
+
+      <div class="mt-4">
+        <button onclick="checkCaseStudio()" class="bg-cyberOrange hover:bg-orange-400 text-white font-bold px-5 py-2.5 rounded-xl text-sm transition cursor-pointer">
+          اعتماد تحليل الحالة (+30 XP)
+        </button>
+      </div>
+      <div id="caseFeedback" class="hidden mt-4 rounded-xl p-4 text-sm"></div>
+
+      <div class="flex justify-between items-center mt-6 pt-4 border-t border-slate-700">
+        <button onclick="goStation(3)" class="border border-slate-600 hover:border-cyberCyan text-slate-200 font-bold px-4 py-2 rounded-xl text-sm transition cursor-pointer">
+          → السابق: تصنيف الضوابط والمزالق
+        </button>
+        <button onclick="goStation(5)" class="bg-cyberCyan hover:bg-sky-400 text-bgMain font-bold px-5 py-2.5 rounded-xl text-sm transition cursor-pointer">
+          التالي: التقويم وتذكرة الخروج ←
+        </button>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- STATION 05: Final Assessment, Exit Ticket & Certificate             -->
+    <!-- =================================================================== -->
+    <section id="station5" class="station-section hidden bg-bgCard border border-slate-700 rounded-2xl p-6 shadow-xl">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-700 pb-4 mb-5">
+        <div class="flex items-center gap-3">
+          <span class="bg-cyberCyan text-bgMain font-bold px-3.5 py-1 rounded-xl text-sm">المحطة 05</span>
+          <h2 class="text-lg sm:text-xl font-bold text-white">التقويم الختامي وتذكرة الخروج والشهادة الرقمية</h2>
+        </div>
+        <span class="text-xs font-bold px-3 py-1 rounded-full bg-cyberOrange/15 text-orange-300 border border-cyberOrange/30">+60 XP</span>
+      </div>
+
+      <h3 class="text-cyberCyan font-bold text-base mb-3">أولاً: التقويم الختامي (4 أسئلة مبعثرة عشوائياً عبر Fisher-Yates)</h3>
+      <div id="quizContainer" class="space-y-4 mb-4"></div>
+
+      <button onclick="submitQuiz()" class="bg-cyberCyan hover:bg-sky-400 text-bgMain font-bold px-5 py-2.5 rounded-xl text-sm transition cursor-pointer">
+        تصحيح التقويم الختامي
+      </button>
+      <div id="quizFeedback" class="hidden mt-4 rounded-xl p-4 text-sm"></div>
+
+      <hr class="border-slate-700 my-6" />
+
+      <h3 class="text-cyberOrange font-bold text-base mb-2">ثانياً: تذكرة الخروج وإصدار الشهادة الرقمية (<span class="en">Exit Ticket: Threat + Control + Evidence it works</span>)</h3>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+        <div>
+          <label class="block font-bold text-sm text-white mb-1">1. التهديد المحدد (<span class="en">One Threat</span>):</label>
+          <input type="text" id="exitThreat" placeholder="مثال: دخول غير مصرح به لحساب مشترك..."
+            class="w-full bg-bgInput border border-slate-700 focus:border-cyberCyan rounded-xl p-3 text-sm text-slate-100 outline-none" />
+        </div>
+        <div>
+          <label class="block font-bold text-sm text-white mb-1">2. الضابط ودوره (<span class="en">One Control</span>):</label>
+          <input type="text" id="exitControl" placeholder="مثال: حسابات فردية + مصادقة ثنائية (وقائي)..."
+            class="w-full bg-bgInput border border-slate-700 focus:border-cyberCyan rounded-xl p-3 text-sm text-slate-100 outline-none" />
+        </div>
+        <div>
+          <label class="block font-bold text-sm text-white mb-1">3. دليل الفعالية (<span class="en">Evidence it works</span>):</label>
+          <input type="text" id="exitEvidence" placeholder="مثال: رفض محاولة الدخول المشترك وظهور اسم المستخدم في السجل..."
+            class="w-full bg-bgInput border border-slate-700 focus:border-cyberCyan rounded-xl p-3 text-sm text-slate-100 outline-none" />
+        </div>
+      </div>
+
+      <div class="flex flex-wrap gap-3">
+        <button onclick="generateCertificate()" class="bg-cyberOrange hover:bg-orange-400 text-white font-bold px-6 py-3 rounded-xl text-sm transition cursor-pointer shadow-lg">
+          🎓 إصدار شهادة إنجاز المختبر (Class_19)
+        </button>
+      </div>
+      <div id="exitFeedback" class="hidden mt-4 rounded-xl p-4 text-sm"></div>
+
+      <!-- Printable Digital Certificate -->
+      <div id="certificateArea" class="hidden mt-6 bg-gradient-to-br from-bgInput to-bgCard border-4 border-double border-cyberOrange rounded-2xl p-8 text-center shadow-2xl">
+        <div class="text-xs sm:text-sm text-slate-400 mb-1">وزارة التعليم · أكاديمية طويق · أساسيات الأمن السيبراني</div>
+        <div class="text-2xl sm:text-3xl font-bold text-cyberOrange mb-2">شهادة إتمام مختبر الأمن السيبراني</div>
+        <p class="text-sm text-slate-300">تُمنح هذه الشهادة الرقمية للطالب المبدع:</p>
+        <div id="certStudentName" class="text-2xl font-bold text-cyberCyan my-3 pb-1 px-8 border-b border-dashed border-slate-600 inline-block">
+          اسم الطالب
+        </div>
+        <div class="text-sm sm:text-base text-slate-200 mb-3">
+          الشعبة: <strong id="certStudentClass">--</strong> &nbsp;|&nbsp; النقاط والإنجاز: <strong id="certXP" class="text-cyberEmerald">0 XP</strong>
+        </div>
+        <p class="max-w-2xl mx-auto text-sm text-slate-200 leading-relaxed mb-5">
+          لإتمامه بنجاح مختبر <strong>الوحدة الثانية — الدرس 09: ربط التهديدات بالضوابط (Threat-to-Control Mapping)</strong> وإتقانه ربط ضوابط الوقاية والكشف والتصحيح بالعوامل المسببة واكتشاف نقاط الفشل المفردة.
+        </p>
+        <div class="flex flex-wrap justify-around gap-4 pt-4 border-t border-slate-700 text-xs sm:text-sm text-slate-300">
+          <div>المعلم المشرف: <strong class="text-white">عِمَاد جَبَلي</strong></div>
+          <div>المنصة التعليمية: <strong class="text-cyberCyan mono">emadjabali.com</strong></div>
+          <div>التاريخ: <strong id="certDate" class="text-white"></strong></div>
+        </div>
+        <div class="no-print mt-5">
+          <button onclick="window.print()" class="bg-cyberCyan hover:bg-sky-400 text-bgMain font-bold px-5 py-2.5 rounded-xl text-sm transition cursor-pointer">
+            🖨️ طباعة الشهادة / حفظ PDF
+          </button>
+        </div>
+      </div>
+
+      <div class="flex justify-between items-center mt-6 pt-4 border-t border-slate-700">
+        <button onclick="goStation(4)" class="border border-slate-600 hover:border-cyberCyan text-slate-200 font-bold px-4 py-2 rounded-xl text-sm transition cursor-pointer">
+          → السابق: الورشة: الحساب المشترك
+        </button>
+        <span></span>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Bilingual 11-Term Glossary Modal -->
+  <div id="glossaryModal" onclick="if(event.target===this) toggleGlossary(false)"
+    class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-bgCard border border-cyberCyan rounded-2xl max-w-3xl w-full max-h-[85vh] overflow-y-auto p-6 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-slate-700 pb-3 mb-4">
+        <h3 class="text-lg font-bold text-cyberCyan">📖 قاموس مصطلحات الدرس 19 (11 مصطلحاً)</h3>
+        <button onclick="toggleGlossary(false)" class="border border-slate-600 hover:border-cyberCyan text-slate-200 px-3 py-1 rounded-lg text-xs cursor-pointer">
+          إغلاق ✕
+        </button>
+      </div>
+      <div id="glossaryList" class="space-y-2.5"></div>
+    </div>
+  </div>
+
+  <script>
+    // Fisher-Yates Shuffle Algorithm
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    let xp = 0;
+    const completedFlags = new Set();
+    const TOTAL_MILESTONES = 11;
+
+    function awardXP(key, points) {
+      if (!completedFlags.has(key)) {
+        completedFlags.add(key);
+        xp += points;
+        updateHUD();
+      }
+    }
+
+    function updateHUD() {
+      document.getElementById('xpCount').textContent = xp;
+      const pct = Math.min(100, Math.round((completedFlags.size / TOTAL_MILESTONES) * 100));
+      document.getElementById('progressText').textContent = pct + '%';
+      document.getElementById('progressBar').style.width = pct + '%';
+    }
+
+    function updateCertPreview() {
+      const n = document.getElementById('studentName').value.trim();
+      const c = document.getElementById('studentClass').value.trim();
+      document.getElementById('certStudentName').textContent = n || 'اسم الطالب';
+      document.getElementById('certStudentClass').textContent = c || '--';
+    }
+
+    function goStation(num) {
+      document.querySelectorAll('.station-section').forEach(s => s.classList.add('hidden'));
+      document.getElementById('station' + num).classList.remove('hidden');
+
+      document.querySelectorAll('.nav-pill').forEach(p => {
+        p.className = 'nav-pill bg-bgInput text-slate-400 hover:text-white border border-slate-700 font-bold text-xs sm:text-sm py-2.5 px-3 rounded-xl transition cursor-pointer';
+      });
+      const active = document.getElementById('pill' + num);
+      active.className = 'nav-pill bg-cyberCyan text-bgMain font-bold text-xs sm:text-sm py-2.5 px-3 rounded-xl transition cursor-pointer';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function flipCard(card, key, pts) {
+      card.classList.toggle('flipped');
+      if (key) awardXP(key, pts);
+    }
+
+    function toggleGlossary(show) {
+      document.getElementById('glossaryModal').classList.toggle('hidden', !show);
+    }
+
+    // All 11 Key Terms
+    const keyTerms = [
+      { en: "threat event", def: "A plausible harmful occurrence.", ar: "حدث تهديد" },
+      { en: "causal factor", def: "A condition that helps harm occur.", ar: "عامل مسبب" },
+      { en: "asset", def: "Something of value to protect.", ar: "أصل" },
+      { en: "preventive control", def: "Reduces opportunity before harm.", ar: "ضابط وقائي" },
+      { en: "detective control", def: "Reveals relevant activity.", ar: "ضابط كاشف" },
+      { en: "corrective control", def: "Contains and repairs harm.", ar: "ضابط تصحيحي" },
+      { en: "people control", def: "A human decision or behavior safeguard.", ar: "ضابط بشري" },
+      { en: "process control", def: "A rule or workflow safeguard.", ar: "ضابط إجرائي" },
+      { en: "technology control", def: "A technical safeguard.", ar: "ضابط تقني" },
+      { en: "coverage gap", def: "A risk factor with no effective control.", ar: "فجوة تغطية" },
+      { en: "dependency", def: "A shared element controls rely on.", ar: "اعتمادية" }
+    ];
+
+    document.getElementById('glossaryList').innerHTML = keyTerms.map(t => `
+      <div class="bg-bgInput border border-slate-700 rounded-xl p-3.5">
+        <div class="flex justify-between items-center mb-1">
+          <strong class="text-cyberOrange text-sm">${t.ar}</strong>
+          <span class="mono text-cyberCyan text-xs font-bold">${t.en}</span>
+        </div>
+        <p class="text-xs text-slate-300">${t.def}</p>
+      </div>
+    `).join('');
+
+    // Station 01: Hook Options (Shuffled via Fisher-Yates)
+    const hookChoices = shuffleArray([
+      {
+        text: "توجد 3 فجوات: الحساب المشترك يلغي الوقاية والمساءلة، والتنبيهان يعتمدان على سجل واحد (نقطة فشل مفردة)، ولا يوجد أي ضابط تصحيحي للاستعادة.",
+        ok: true
+      },
+      {
+        text: "الخدمة محمية بالكامل لأن لديها تنبيهين آليين وسجل دخول نشط.",
+        ok: false
+      },
+      {
+        text: "المشكلة الوحيدة هي الحاجة لإضافة تنبيه ثالث يعتمد على نفس السجل.",
+        ok: false
+      }
+    ]);
+
+    const hookContainer = document.getElementById('hookOptions');
+    hookChoices.forEach(item => {
+      const btn = document.createElement('button');
+      btn.className = 'text-right bg-bgInput hover:bg-slate-800 border border-slate-700 rounded-xl p-3.5 text-sm text-slate-100 transition cursor-pointer';
+      btn.textContent = item.text;
+      btn.onclick = () => {
+        hookContainer.querySelectorAll('button').forEach(b => {
+          b.className = 'text-right bg-bgInput hover:bg-slate-800 border border-slate-700 rounded-xl p-3.5 text-sm text-slate-100 transition cursor-pointer';
+        });
+        const fb = document.getElementById('hookFeedback');
+        fb.classList.remove('hidden');
+        if (item.ok) {
+          btn.className = 'text-right bg-emerald-500/15 border border-cyberEmerald rounded-xl p-3.5 text-sm text-emerald-300 font-bold transition cursor-pointer';
+          fb.className = 'mt-4 rounded-xl p-4 text-sm bg-emerald-500/15 border border-cyberEmerald text-emerald-300';
+          fb.innerHTML = '✅ <strong>أحسنت!</strong> وجود ضوابط متعددة لا يعني تغطية سليمة: الحساب المشترك يلغي الوقاية، واعتماد التنبيهين على سجل واحد يخلق اعتمادية مشتركة، وغياب خطة الاستعادة يترك فجوة في التصحيح.';
+          awardXP('hook_solved', 20);
+        } else {
+          btn.className = 'text-right bg-red-500/15 border border-cyberRed rounded-xl p-3.5 text-sm text-red-300 font-bold transition cursor-pointer';
+          fb.className = 'mt-4 rounded-xl p-4 text-sm bg-red-500/15 border border-cyberRed text-red-300';
+          fb.innerHTML = '❌ <strong>فكّر مرة أخرى:</strong> ماذا يحدث إذا تعطل السجل المشترك؟ ومن سيعيد الملفات إذا تم تعديلها؟';
+        }
+      };
+      hookContainer.appendChild(btn);
+    });
+
+    // Station 02: Simulator Logic
+    const activeSimControls = new Set();
+    function toggleSimControl(el) {
+      const id = el.getAttribute('data-id');
+      if (activeSimControls.has(id)) {
+        activeSimControls.delete(id);
+        el.classList.remove('border-cyberCyan', 'bg-sky-500/10');
+        el.classList.add('border-slate-700');
+      } else {
+        activeSimControls.add(id);
+        el.classList.remove('border-slate-700');
+        el.classList.add('border-cyberCyan', 'bg-sky-500/10');
+      }
+      evaluateSimulator(false);
+    }
+
+    function evaluateSimulator(giveAward) {
+      const crash = document.getElementById('simulateLogCrash').checked;
+      const out = document.getElementById('simOutput');
+      const hasPrev = activeSimControls.has('named');
+      const hasA1 = activeSimControls.has('alert1');
+      const hasA2 = activeSimControls.has('alert2');
+      const hasResp = activeSimControls.has('responder');
+
+      let messages = [];
+      let statusStyle = 'bg-amber-500/15 border border-amber-500/40 text-amber-200';
+
+      if (!hasPrev) {
+        messages.push('⚠️ <strong>فجوة وقائية (<span class="en">Preventive Gap</span>):</strong> الحساب المشترك لا يزال نشطاً، مما يتيح استغلاله دون تحديد هوية الفاعل.');
+      } else {
+        messages.push('✅ <strong>تغطية وقائية:</strong> الحسابات الفردية أغلقت ثغرة المشاركة وحددت الصلاحيات.');
+      }
+
+      if (hasA1 && hasA2 && crash) {
+        messages.push('🚨 <strong>اعتمادية ونقطة فشل مفردة (<span class="en">Single Point of Failure</span>):</strong> تعطل السجل A أدى لتوقف كلا التنبيهين معاً في نفس اللحظة!');
+        statusStyle = 'bg-red-500/15 border border-cyberRed text-red-200';
+      } else if ((hasA1 || hasA2) && !crash) {
+        messages.push('ℹ️ <strong>الكشف التقني يعمل:</strong> ' + (hasA1 && hasA2 ? 'ملاحظة: كلا التنبيهين يعتمدان على السجل A (اعتمادية مشتركة).' : 'تنبيه نشط عبر السجل A.'));
+      } else {
+        messages.push('⚠️ <strong>فجوة كشف:</strong> لا يوجد تنبيه تقني فعال حالياً.');
+      }
+
+      if (!hasResp) {
+        messages.push('⚠️ <strong>فجوة استجابة وتصحيح (<span class="en">Corrective Gap</span>):</strong> التنبيهات بلا مستجيب معيّن ولا توجد خطة لاستعادة السجلات المتضررة.');
+      } else {
+        messages.push('✅ <strong>تغطية بشرية وإجرائية:</strong> وجود مستجيب مناوب وخطة استعادة يغلق حلقة الكشف والتصحيح.');
+      }
+
+      if (hasPrev && (hasA1 || hasA2) && hasResp && !crash) {
+        statusStyle = 'bg-emerald-500/15 border border-cyberEmerald text-emerald-200';
+        if (giveAward) awardXP('sim_mastered', 25);
+      } else if (giveAward) {
+        awardXP('sim_tested', 15);
+      }
+
+      out.className = 'rounded-xl p-4 text-xs sm:text-sm leading-relaxed ' + statusStyle;
+      out.innerHTML = messages.join('<br>');
+    }
+
+    // Station 03: Shuffled Classification
+    const classifyItems = shuffleArray([
+      { id: 'c1', text: 'إلغاء الحساب المشترك ومنح كل موظف حساباً مستقلاً بصلاحيات محددة', ans: 'prevent' },
+      { id: 'c2', text: 'مراجعة سجل الدخول والتنبيهات يومياً من قبل مسؤول أمن المعلومات المناوب', ans: 'detect' },
+      { id: 'c3', text: 'تعطيل الحساب المخترق فوراً واستعادة ملفات الطلاب من النسخة الاحتياطية السليمة', ans: 'correct' },
+      { id: 'c4', text: 'اشتراط موافقة مدير المدرسة إجرائياً قبل منح أي صلاحية وصول لسجلات الطلاب', ans: 'prevent' }
+    ]);
+
+    document.getElementById('classifyContainer').innerHTML = classifyItems.map((item, idx) => `
+      <div class="bg-bgInput border border-slate-700 rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-3">
+        <span class="text-sm text-slate-100 flex-1 min-w-[240px]"><strong>${idx + 1}.</strong> ${item.text}</span>
+        <select id="sel_${item.id}" class="bg-bgCard border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-white w-52 outline-none">
+          <option value="">-- اختر الدور الأساسي --</option>
+          <option value="prevent">وقائي (Preventive)</option>
+          <option value="detect">كاشف (Detective)</option>
+          <option value="correct">تصحيحي (Corrective)</option>
+        </select>
+      </div>
+    `).join('');
+
+    function checkClassification() {
+      let score = 0;
+      classifyItems.forEach(item => {
+        const sel = document.getElementById('sel_' + item.id);
+        if (sel.value === item.ans) {
+          score++;
+          sel.style.borderColor = '#10B981';
+        } else {
+          sel.style.borderColor = '#EF4444';
+        }
+      });
+      const fb = document.getElementById('classifyFeedback');
+      fb.classList.remove('hidden');
+      if (score === classifyItems.length) {
+        fb.className = 'mt-4 rounded-xl p-4 text-sm bg-emerald-500/15 border border-cyberEmerald text-emerald-300';
+        fb.innerHTML = `✅ <strong>ممتاز (${score}/${classifyItems.length})!</strong> نجحت في التمييز الدقيق بين الضوابط الوقائية والكاشفة والتصحيحية.`;
+        awardXP('classify_done', 25);
+      } else {
+        fb.className = 'mt-4 rounded-xl p-4 text-sm bg-amber-500/15 border border-amber-500/40 text-amber-200';
+        fb.innerHTML = `🔎 أجبت بشكل صحيح على <strong>${score} من ${classifyItems.length}</strong>. راجع الحقول المحددة باللون الأحمر.`;
+      }
+    }
+
+    // Station 04: Populate Guided Studio Selects (Shuffled)
+    function populateStudioSelects() {
+      const fill = (id, list) => {
+        document.getElementById(id).innerHTML = '<option value="">-- اختر --</option>' +
+          shuffleArray(list).map(o => `<option value="${o.v}">${o.t}</option>`).join('');
+      };
+
+      fill('caseQ1', [
+        { v: 'correct', t: 'وصول أو تعديل غير مصرح به لسجلات الطلاب دون القدرة على تحديد الفاعل الحقيقي' },
+        { v: 'w1', t: 'انقطاع التيار الكهربائي عن طابعة المدرسة' },
+        { v: 'w2', t: 'بطء سرعة الإنترنت في قاعة المعلمين' }
+      ]);
+
+      fill('caseQ2', [
+        { v: 'correct', t: 'استخدام حساب مشترك واحد بين عدة موظفين (غياب المساءلة الفردية)' },
+        { v: 'w1', t: 'وجود سجل لتوثيق استخدام الحساب' },
+        { v: 'w2', t: 'حفظ سجلات الطلاب بصيغة رقمية' }
+      ]);
+
+      fill('caseQ3', [
+        { v: 'correct', t: 'إنشاء حسابات فردية باسم كل موظف وتطبيق مبدأ أقل صلاحية مع اعتماد رسمي' },
+        { v: 'w1', t: 'مراجعة السجل مرة واحدة في نهاية العام الدراسي' },
+        { v: 'w2', t: 'شراء شاشات عرض أكبر لقسم شؤون الطلاب' }
+      ]);
+
+      fill('caseQ4', [
+        { v: 'correct', t: 'عدم تعيين مستجيب مسؤول لمراجعة التنبيهات وغياب إجراء تصحيحي لاستعادة السجلات' },
+        { v: 'w1', t: 'عدم وجود اسم للخدمة في الوصف' },
+        { v: 'w2', t: 'كثرة عدد الطلاب في الصف الحادي عشر' }
+      ]);
+    }
+
+    function checkCaseStudio() {
+      const q1 = document.getElementById('caseQ1').value;
+      const q2 = document.getElementById('caseQ2').value;
+      const q3 = document.getElementById('caseQ3').value;
+      const q4 = document.getElementById('caseQ4').value;
+      const stmt = document.getElementById('caseStatement').value.trim();
+      const fb = document.getElementById('caseFeedback');
+      fb.classList.remove('hidden');
+
+      if (q1 === 'correct' && q2 === 'correct' && q3 === 'correct' && q4 === 'correct' && stmt.length >= 15) {
+        fb.className = 'mt-4 rounded-xl p-4 text-sm bg-emerald-500/15 border border-cyberEmerald text-emerald-300';
+        fb.innerHTML = '✅ <strong>تحليل متكامل!</strong> ربطت حدث التهديد ونقطة الضعف بالضابط الوقائي المناسب وحددت فجوة الكشف والاستجابة بدقة.';
+        awardXP('case_studio_done', 30);
+      } else {
+        fb.className = 'mt-4 rounded-xl p-4 text-sm bg-red-500/15 border border-cyberRed text-red-300';
+        fb.innerHTML = '⚠️ تأكد من اختيار الإجابات الصحيحة لجميع الأسئلة الأربعة وكتابة جملة تهديد واضحة (15 حرفاً على الأقل).';
+      }
+    }
+
+    // Station 05: Final Quiz (Fisher-Yates Shuffled Questions & Options)
+    const quizData = shuffleArray([
+      {
+        q: "لماذا لا تكفي قائمة الضوابط العامة (مثل: جدار حماية + نسخ احتياطي) لبناء خريطة ربط التهديدات بالضوابط؟",
+        options: shuffleArray([
+          { text: "لأن كل ضابط يجب أن يرتبط بعامل مسبب محدد ودور واضح (وقائي/كاشف/تصحيحي) لسد ثغرة بعينها", ok: true },
+          { text: "لأن الضوابط التقنية ممنوعة في المدارس", ok: false },
+          { text: "لأن النسخ الاحتياطي يُعد ضابطاً وقائياً يمنع سرقة كلمات المرور", ok: false }
+        ])
+      },
+      {
+        q: "إذا كان لديك نظاما تنبيه يعتمدان على نفس قاعدة السجلات، ماذا نُسمّي هذه الحالة عند تعطل السجل؟",
+        options: shuffleArray([
+          { text: "اعتمادية مشتركة ونقطة فشل مفردة (Dependency / Single Point of Failure)", ok: true },
+          { text: "تغطية وقائية مزدوجة (Double Prevention)", ok: false },
+          { text: "ضابط بشري مستقل (People Control)", ok: false }
+        ])
+      },
+      {
+        q: "أي من الخيارات التالية يجمع بين أنواع الضوابط الثلاثة (بشري، إجرائي، تقني) بشكل صحيح؟",
+        options: shuffleArray([
+          { text: "تدريب الموظفين (بشري)، سياسة اعتماد الصلاحيات (إجرائي)، تفعيل المصادقة الثنائية (تقني)", ok: true },
+          { text: "جدار الحماية (بشري)، كلمة المرور (إجرائي)، الموظف المناوب (تقني)", ok: false },
+          { text: "تشفير القرص (بشري)، التحديث التلقائي (إجرائي)، قفل الشاشة (تقني)", ok: false }
+        ])
+      },
+      {
+        q: "ما الدور الأساسي للضابط التصحيحي (Corrective Control) بعد وقوع حادث أمني؟",
+        options: shuffleArray([
+          { text: "احتواء الضرر واستعادة الخدمة ومنع تكرار الحادث مستقبلاً", ok: true },
+          { text: "منع المستخدم من محاولة تسجيل الدخول قبل وقوع الحادث", ok: false },
+          { text: "تجاهل التنبيهات إذا كانت خارج أوقات الدوام الرسمي", ok: false }
+        ])
+      }
+    ]);
+
+    const userQuizAnswers = {};
+    const quizContainer = document.getElementById('quizContainer');
+    quizData.forEach((item, qIdx) => {
+      const div = document.createElement('div');
+      div.className = 'bg-bgInput border border-slate-700 rounded-xl p-4';
+      div.innerHTML = `<div class="font-bold text-sm sm:text-base text-white mb-2.5">س${qIdx + 1}: ${item.q}</div>`;
+      const optsWrap = document.createElement('div');
+      optsWrap.className = 'grid gap-2';
+      item.options.forEach(opt => {
+        const btn = document.createElement('button');
+        btn.className = 'quiz-opt text-right bg-bgCard hover:bg-slate-800 border border-slate-700 rounded-lg p-3 text-xs sm:text-sm text-slate-100 transition cursor-pointer';
+        btn.textContent = opt.text;
+        btn.onclick = () => {
+          optsWrap.querySelectorAll('.quiz-opt').forEach(b => {
+            b.className = 'quiz-opt text-right bg-bgCard hover:bg-slate-800 border border-slate-700 rounded-lg p-3 text-xs sm:text-sm text-slate-100 transition cursor-pointer';
+          });
+          btn.className = 'quiz-opt text-right bg-sky-500/20 border border-cyberCyan rounded-lg p-3 text-xs sm:text-sm text-sky-200 font-semibold transition cursor-pointer';
+          userQuizAnswers[qIdx] = { btn, ok: opt.ok };
+        };
+        optsWrap.appendChild(btn);
+      });
+      div.appendChild(optsWrap);
+      quizContainer.appendChild(div);
+    });
+
+    function submitQuiz() {
+      const fb = document.getElementById('quizFeedback');
+      fb.classList.remove('hidden');
+      if (Object.keys(userQuizAnswers).length < quizData.length) {
+        fb.className = 'mt-4 rounded-xl p-4 text-sm bg-amber-500/15 border border-amber-500/40 text-amber-200';
+        fb.textContent = '⚠️ يرجى الإجابة عن جميع الأسئلة الأربعة أولاً.';
+        return;
+      }
+      let correctCount = 0;
+      quizData.forEach((item, qIdx) => {
+        const ans = userQuizAnswers[qIdx];
+        if (ans.ok) {
+          correctCount++;
+          ans.btn.className = 'quiz-opt text-right bg-emerald-500/15 border border-cyberEmerald rounded-lg p-3 text-xs sm:text-sm text-emerald-300 font-bold transition cursor-pointer';
+        } else {
+          ans.btn.className = 'quiz-opt text-right bg-red-500/15 border border-cyberRed rounded-lg p-3 text-xs sm:text-sm text-red-300 font-bold transition cursor-pointer';
+        }
+      });
+      if (correctCount === quizData.length) {
+        fb.className = 'mt-4 rounded-xl p-4 text-sm bg-emerald-500/15 border border-cyberEmerald text-emerald-300';
+        fb.innerHTML = `✅ <strong>درجة كاملة (${correctCount}/${quizData.length})!</strong> أتقنت مهارات ربط التهديدات بالضوابط واكتشاف الفجوات.`;
+        awardXP('quiz_passed', 35);
+      } else {
+        fb.className = 'mt-4 rounded-xl p-4 text-sm bg-amber-500/15 border border-amber-500/40 text-amber-200';
+        fb.innerHTML = `🔎 حصلت على <strong>${correctCount} من ${quizData.length}</strong>. راجع الإجابات المظللة بالأحمر وأعد المحاولة.`;
+        if (correctCount >= 3) awardXP('quiz_passed', 20);
+      }
+    }
+
+    function generateCertificate() {
+      const name = document.getElementById('studentName').value.trim();
+      const cls = document.getElementById('studentClass').value.trim();
+      const t = document.getElementById('exitThreat').value.trim();
+      const c = document.getElementById('exitControl').value.trim();
+      const e = document.getElementById('exitEvidence').value.trim();
+      const fb = document.getElementById('exitFeedback');
+      fb.classList.remove('hidden');
+
+      if (!name) {
+        fb.className = 'mt-4 rounded-xl p-4 text-sm bg-red-500/15 border border-cyberRed text-red-300';
+        fb.textContent = '⚠️ يرجى كتابة اسم الطالب الثلاثي في الشريط العلوي أولاً لإصدار الشهادة.';
+        return;
+      }
+      if (!t || !c || !e) {
+        fb.className = 'mt-4 rounded-xl p-4 text-sm bg-amber-500/15 border border-amber-500/40 text-amber-200';
+        fb.textContent = '⚠️ يرجى إكمال حقول تذكرة الخروج الثلاثة (التهديد، الضابط، ودليل الفعالية) قبل إصدار الشهادة.';
+        return;
+      }
+
+      awardXP('exit_ticket_done', 25);
+      document.getElementById('certStudentName').textContent = name;
+      document.getElementById('certStudentClass').textContent = cls || 'غير محدد';
+      document.getElementById('certXP').textContent = xp + ' XP (' + document.getElementById('progressText').textContent + ')';
+      document.getElementById('certDate').textContent = new Date().toLocaleDateString('ar-SA');
+      const certArea = document.getElementById('certArea');
+      certArea.classList.remove('hidden');
+      certArea.scrollIntoView({ behavior: 'smooth' });
+
+      fb.className = 'mt-4 rounded-xl p-4 text-sm bg-emerald-500/15 border border-cyberEmerald text-emerald-300';
+      fb.textContent = '✅ تم توثيق تذكرة الخروج وإصدار الشهادة الرقمية بنجاح! يمكنك طباعتها أو حفظها بصيغة PDF.';
+    }
+
+    // Initialize
+    populateStudioSelects();
+  </script>
+</body>
+</html>
