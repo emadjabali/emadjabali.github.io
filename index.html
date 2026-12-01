@@ -227,35 +227,73 @@
     .nav-level.active {
       display: block;
     }
+
+    /* إبراز بطاقة المرحلة الثانوية */
     .stage-card {
-      background: rgba(255,255,255,0.03);
-      border: 1px solid #262b36;
-      border-radius: 16px;
-      padding: 1.6rem 1.4rem;
+      position: relative;
+      background: linear-gradient(145deg, rgba(232,131,58,0.14), rgba(24,27,34,0.95));
+      border: 1.5px solid rgba(232,131,58,0.65);
+      border-radius: 18px;
+      padding: 1.85rem 1.5rem;
       text-align: center;
       cursor: pointer;
-      transition: all 0.2s ease;
-      max-width: 460px;
+      transition: all 0.25s ease;
+      max-width: 490px;
       margin: 0 auto;
+      box-shadow: 0 12px 32px rgba(232, 131, 58, 0.18);
     }
     .stage-card:hover {
-      border-color: #e8833a;
-      background: rgba(232,131,58,0.06);
-      transform: translateY(-2px);
+      border-color: #f5944d;
+      background: linear-gradient(145deg, rgba(232,131,58,0.22), rgba(30,35,45,0.98));
+      transform: translateY(-3px);
+      box-shadow: 0 16px 38px rgba(232, 131, 58, 0.28);
+    }
+    .stage-pill {
+      display: inline-block;
+      background: rgba(232,131,58,0.18);
+      color: #fdba74;
+      border: 1px solid rgba(232,131,58,0.45);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 0.2rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 0.65rem;
     }
     .stage-icon {
-      font-size: 2.1rem;
-      margin-bottom: 0.5rem;
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 0.65rem auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.2rem;
+      background: rgba(232,131,58,0.16);
+      border: 1px solid rgba(232,131,58,0.45);
+      border-radius: 50%;
+      box-shadow: 0 0 20px rgba(232,131,58,0.25);
     }
     .stage-card h3 {
-      font-size: 1.25rem;
+      font-size: 1.35rem;
       color: #fff;
-      margin-bottom: 0.35rem;
+      font-weight: 700;
+      margin-bottom: 0.3rem;
     }
     .stage-card p {
       font-size: 0.9rem;
-      color: #9ca3af;
+      color: #cbd5e1;
+      margin-bottom: 1rem;
     }
+    .stage-cta {
+      display: inline-block;
+      background: #e8833a;
+      color: #0f1115;
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 0.5rem 1.25rem;
+      border-radius: 10px;
+      box-shadow: 0 6px 18px rgba(232,131,58,0.3);
+    }
+
     .back-nav-btn {
       background: rgba(232,131,58,0.1);
       color: #e8833a;
@@ -366,9 +404,11 @@
       <!-- المستوى 1: المرحلة الدراسية -->
       <div id="level-stage" class="nav-level active" style="display: block;">
         <div class="stage-card" onclick="openLevel('level-course')">
+          <div class="stage-pill">🚀 بوابة المقررات والمختبرات</div>
           <div class="stage-icon">🎓</div>
           <h3>المرحلة الثانوية</h3>
-          <p>اضغط للدخول إلى المقررات الدراسية</p>
+          <p>اضغط للدخول إلى المقررات الدراسية والمختبرات التفاعلية</p>
+          <span class="stage-cta">الدخول إلى المقررات الدراسية ←</span>
         </div>
       </div>
 
@@ -376,9 +416,11 @@
       <div id="level-course" class="nav-level" style="display: none;">
         <button type="button" class="back-nav-btn" onclick="openLevel('level-stage')">← العودة إلى المراحل الدراسية</button>
         <div class="stage-card" onclick="openLevel('level-units')">
+          <div class="stage-pill">🛡️ المقرر الدراسي</div>
           <div class="stage-icon">🛡️</div>
           <h3>مقرر أساسيات الأمن السيبراني</h3>
           <p>اضغط لاستعراض وحدات المقرر والمختبرات التفاعلية</p>
+          <span class="stage-cta">استعراض الوحدات والمختبرات ←</span>
         </div>
       </div>
 
