@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unit 5 (Class 1 &amp; 2): أساسيات الشبكات وتقسيم القطاعات الأمنية | emadjabali.com</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-main: #0F172A;
+      --bg-card: #1E293B;
+      --bg-card-hover: #263349;
+      --bg-elevated: #162033;
+      --accent-cyan: #0EA5E9;
+      --accent-cyan-soft: rgba(14, 165, 233, 0.14);
+      --accent-amber: #F97316;
+      --accent-amber-soft: rgba(249, 115, 22, 0.14);
+      --success: #10B981;
+      --success-soft: rgba(16, 185, 129, 0.15);
+      --danger: #EF4444;
+      --danger-soft: rgba(239, 68, 68, 0.15);
+      --text-main: #F8FAFC;
+      --text-muted: #94A3B8;
+      --border: rgba(148, 163, 184, 0.18);
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      font-family: 'IBM Plex Sans Arabic', 'Inter', sans-serif;
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+
+    .en {
+      font-family: 'Inter', sans-serif;
+      direction: ltr;
+      unicode-bidi: isolate;
+      font-weight: 600;
+      color: var(--accent-cyan);
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    .hud-bar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(15, 23, 42, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+    }
+
+    .hud-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-tag { display: flex; align-items: center; gap: 10px; }
+
+    .brand-badge {
+      background: linear-gradient(135deg, var(--accent-cyan), #0284C7);
+      color: #fff;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 6px 10px;
+      border-radius: 8px;
+    }
+
+    .brand-title { font-size: 0.95rem; font-weight: 700; }
+    .brand-sub { font-size: 0.78rem; color: var(--text-muted); }
+
+    .hud-inputs { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+    .hud-input {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 7px 11px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      width: 155px;
+    }
+
+    .hud-input:focus { outline: none; border-color: var(--accent-cyan); }
+
+    .hud-stats { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+
+    .progress-box { min-width: 135px; }
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .progress-track {
+      height: 8px;
+      background: var(--bg-card);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent-cyan), var(--accent-amber));
+      transition: width 0.35s ease;
+    }
+
+    .xp-pill {
+      background: var(--accent-amber-soft);
+      border: 1px solid rgba(249, 115, 22, 0.35);
+      color: #FDBA74;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 9px 15px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-primary { background: var(--accent-cyan); color: #051220; }
+    .btn-primary:hover { background: #38BDF8; }
+    .btn-amber { background: var(--accent-amber); color: #190A02; }
+    .btn-amber:hover { background: #FB923C; }
+    .btn-ghost {
+      background: var(--bg-card);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+    }
+    .btn-ghost:hover { background: var(--bg-card-hover); }
+
+    .container { max-width: 1140px; margin: 0 auto; padding: 24px 20px 64px; }
+
+    .stepper {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .step-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 12px 14px;
+      border-radius: 12px;
+      text-align: right;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+
+    .step-btn:hover { background: var(--bg-card-hover); color: var(--text-main); }
+    .step-btn.active {
+      background: var(--accent-cyan-soft);
+      border-color: var(--accent-cyan);
+      color: var(--text-main);
+    }
+    .step-btn.done { border-color: rgba(16, 185, 129, 0.55); }
+
+    .step-num {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--accent-amber);
+      display: block;
+    }
+
+    .step-name { font-size: 0.88rem; font-weight: 700; }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      margin-bottom: 18px;
+    }
+
+    .section-title { font-size: 1.18rem; font-weight: 700; }
+    .section-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-cyan-soft);
+      color: var(--accent-cyan);
+      font-weight: 600;
+      margin-top: 6px;
+    }
+
+    .micro-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin: 14px 0;
+    }
+
+    .micro-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      transition: background 0.2s ease;
+    }
+
+    .micro-card:hover { background: var(--bg-card-hover); }
+    .micro-card h4 { font-size: 0.96rem; margin-bottom: 5px; }
+    .micro-card p { font-size: 0.85rem; color: var(--text-muted); }
+
+    .sim-box {
+      background: var(--bg-elevated);
+      border: 1px solid rgba(14, 165, 233, 0.28);
+      border-radius: 12px;
+      padding: 16px;
+      margin-top: 14px;
+    }
+
+    .sim-controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin: 12px 0;
+    }
+
+    label.field-label {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+
+    input.field-control, select.field-control {
+      width: 100%;
+      background: var(--bg-main);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+
+    .output-box {
+      background: var(--bg-main);
+      border: 1px dashed rgba(148, 163, 184, 0.35);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-top: 10px;
+      font-size: 0.88rem;
+    }
+
+    .option-list { display: grid; gap: 10px; margin-top: 10px; }
+
+    .choice-btn {
+      width: 100%;
+      text-align: right;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 11px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.89rem;
+      transition: all 0.2s ease;
+    }
+
+    .choice-btn:hover { background: var(--bg-card-hover); border-color: var(--accent-cyan); }
+    .choice-btn.selected { border-color: var(--accent-amber); background: var(--accent-amber-soft); }
+
+    .match-row {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 12px;
+      align-items: center;
+      background: var(--bg-main);
+      padding: 11px 12px;
+      border-radius: 10px;
+      margin-bottom: 10px;
+      border: 1px solid var(--border);
+    }
+
+    @media (max-width: 680px) { .match-row { grid-template-columns: 1fr; } }
+
+    .feedback {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      display: none;
+    }
+    .feedback.show { display: block; }
+    .feedback.ok {
+      background: var(--success-soft);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      color: #A7F3D0;
+    }
+    .feedback.err {
+      background: var(--danger-soft);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: #FECACA;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      max-width: 720px;
+      width: 100%;
+      max-height: 82vh;
+      overflow-y: auto;
+      padding: 22px;
+    }
+
+    .glossary-item { border-bottom: 1px solid var(--border); padding: 10px 0; }
+    .glossary-item:last-child { border-bottom: none; }
+
+    .certificate {
+      background: linear-gradient(145deg, #162033, #0F172A);
+      border: 2px solid var(--accent-amber);
+      border-radius: 16px;
+      padding: 28px;
+      text-align: center;
+      margin-top: 16px;
+    }
+
+    .cert-badge {
+      display: inline-block;
+      background: var(--accent-amber-soft);
+      color: #FDBA74;
+      border: 1px solid rgba(249, 115, 22, 0.4);
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .cert-name {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--accent-cyan);
+      margin: 8px 0;
+    }
+
+    .cert-meta {
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 20px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .nav-footer { display: flex; justify-content: space-between; gap: 12px; margin-top: 20px; }
+
+    @media print {
+      .hud-bar, .stepper, .nav-footer, .no-print { display: none !important; }
+      body { background: #fff; color: #0F172A; }
+      .certificate { background: #fff; color: #0F172A; border-color: #0F172A; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hud-bar">
+    <div class="hud-inner">
+      <div class="brand-tag">
+        <span class="brand-badge">U5 • C41–C42</span>
+        <div>
+          <div class="brand-title">مختبر الوحدة 5 (الحصة 1): أساسيات الشبكات وتقسيم القطاعات الأمنية</div>
+          <div class="brand-sub">ثانوية الموهوبين التقنية • أكاديمية طويق × وزارة التعليم</div>
+        </div>
+      </div>
+
+      <div class="hud-inputs">
+        <input id="studentName" class="hud-input" type="text" placeholder="اسم الطالب الثلاثي" aria-label="اسم الطالب" />
+        <input id="studentClass" class="hud-input" type="text" placeholder="الشعبة (مثال: 1/1)" aria-label="الشعبة" style="width: 115px;" />
+      </div>
+
+      <div class="hud-stats">
+        <div class="progress-box">
+          <div class="progress-label">
+            <span>الإنجاز</span>
+            <span id="progressPct" class="mono">0%</span>
+          </div>
+          <div class="progress-track">
+            <div id="progressFill" class="progress-fill"></div>
+          </div>
+        </div>
+        <div class="xp-pill" id="xpDisplay">0 XP</div>
+        <button class="btn btn-ghost" onclick="openGlossary()">قاموس المصطلحات</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="stepper" id="stepper">
+      <button class="step-btn active" data-stage="0" onclick="goStage(0)">
+        <span class="step-num">المحطة 1 • تهيئة</span>
+        <span class="step-name">طابعة المكتبة وشبكة الزوار</span>
+      </button>
+      <button class="step-btn" data-stage="1" onclick="goStage(1)">
+        <span class="step-num">المحطة 2 • Class 41</span>
+        <span class="step-name">مكونات الشبكة والرؤية للمدافع</span>
+      </button>
+      <button class="step-btn" data-stage="2" onclick="goStage(2)">
+        <span class="step-num">المحطة 3 • Class 42</span>
+        <span class="step-name">القطاعات الأمنية والتدفق والتحقق</span>
+      </button>
+      <button class="step-btn" data-stage="3" onclick="goStage(3)">
+        <span class="step-num">المحطة 4 • ورشة تطبيقية</span>
+        <span class="step-name">تحليل الثغرات واختبار التحقق</span>
+      </button>
+      <button class="step-btn" data-stage="4" onclick="goStage(4)">
+        <span class="step-num">المحطة 5 • الختام</span>
+        <span class="step-name">تذكرة الخروج والشهادة</span>
+      </button>
+    </nav>
+
+    <!-- Stage 0 -->
+    <section class="card stage-panel" id="stage-0">
+      <h2 class="section-title">بوابة الانطلاق: ماذا ترى الشبكة، ولماذا لا تتساوى الثقة؟</h2>
+      <span class="section-tag">تهيئة سريعة • ربط Class 41 (C1) و Class 42 (C2)</span>
+      <p style="color: var(--text-muted); margin: 12px 0;">
+        في تذكرة دعم أولى: حاسوب في المكتبة إعداداته سليمة لكنه لا يصل لطابعة في قطاع آخر. وفي تذكرة ثانية: جهاز زائر على شبكة الضيوف وصل لخادم ملفات الموظفين لأن الشبكتين تشتركان مبدلاً واحداً دون قاعدة فصل. ما الاستنتاج الصحيح؟
+      </p>
+      <div class="option-list" id="warmupOptions"></div>
+      <div class="feedback" id="warmupFeedback"></div>
+    </section>
+
+    <!-- Stage 1: Class 41 (Unit 5 Class 1) -->
+    <section class="card stage-panel" id="stage-1" style="display:none;">
+      <h2 class="section-title">Unit 5 · Class 1 (41): أساسيات الشبكات للمدافعين (<span class="en">Network Foundations</span>)</h2>
+      <span class="section-tag">Host → Switch → Router → Address &amp; Service → Visibility</span>
+
+      <div class="micro-grid">
+        <div class="micro-card">
+          <h4>المضيف (<span class="en">Host</span>)</h4>
+          <p>جهاز طرفي أو خادم يشغّل خدمات وينشئ أحداثاً (سجلات الدخول والأخطاء) وله عنوان شبكة خاص.</p>
+        </div>
+        <div class="micro-card">
+          <h4>المبدل (<span class="en">Switch</span>) والموجّه (<span class="en">Router</span>)</h4>
+          <p><strong>المبدل:</strong> يربط الأجهزة داخل الشبكة المحلية الواحدة. <strong>الموجّه:</strong> يربط شبكات مختلفة ويختار المسار بينها.</p>
+        </div>
+        <div class="micro-card">
+          <h4>العنوان والخدمة (<span class="en">Address &amp; Service</span>)</h4>
+          <p>العنوان يحدد موقع الجهاز، والخدمة/المنفذ (مثل <span class="mono">443</span> للويب الآمن) يحدد نوع الاتصال المتوقع.</p>
+        </div>
+        <div class="micro-card">
+          <h4>الرؤية (<span class="en">Visibility</span>)</h4>
+          <p>يرى المدافع السجلات (<span class="en">Logs</span>) والخرائط المعتمدة فقط، ولا يرى ما لم يُسجّل أو ما يقع خارج النطاق المصرّح به.</p>
+        </div>
+      </div>
+
+      <div class="sim-box">
+        <h4 style="margin-bottom: 8px;">محاكي سلسلة الشبكة: طابق كل عنصر بدوره وحدود رؤيته (تُخلط عشوائياً)</h4>
+        <div id="netMatchContainer"></div>
+        <button class="btn btn-primary" onclick="checkNetMatch()">تحقق من مطابقة عناصر الشبكة (+25 XP)</button>
+        <div class="feedback" id="fb-1"></div>
+      </div>
+    </section>
+
+    <!-- Stage 2: Class 42 (Unit 5 Class 2) -->
+    <section class="card stage-panel" id="stage-2" style="display:none;">
+      <h2 class="section-title">Unit 5 · Class 2 (42): تقسيم الشبكة والقطاعات الأمنية (<span class="en">Segmentation &amp; Security Zones</span>)</h2>
+      <span class="section-tag">Asset → Zone → Flow → Enforce → Verify</span>
+
+      <div class="micro-grid">
+        <div class="micro-card">
+          <h4>الأصل (<span class="en">Asset</span>) والقطاع (<span class="en">Zone</span>)</h4>
+          <p><strong>الأصل:</strong> أي معلومة أو خدمة أو جهاز ذو قيمة. <strong>القطاع:</strong> مجموعة أصول تشترك في نفس مستوى الثقة والقواعد (مثل فصل <span class="en">Guest Wi-Fi</span> عن <span class="en">Staff Zone</span>).</p>
+        </div>
+        <div class="micro-card">
+          <h4>التدفق (<span class="en">Flow</span>) والتطبيق (<span class="en">Enforce</span>)</h4>
+          <p><strong>التدفق:</strong> الاتصال المحدّد المسموح بعبوره بين قطاعين. <strong>التطبيق:</strong> ضابط فعلي يمنع كل ما لم يُسمح به صراحةً (قاعدة رفض افتراضية <span class="en">Deny rule</span>).</p>
+        </div>
+        <div class="micro-card">
+          <h4>التحقق (<span class="en">Verify</span>)</h4>
+          <p>الرسم على الورق لا يثبت الفصل؛ لا بد من: <strong>مراجعة القاعدة ← اختبار الاتصال المصرّح به ← فحص دليل السجل (<span class="en">Log evidence</span>)</strong>.</p>
+        </div>
+      </div>
+
+      <div class="sim-box">
+        <h4 style="margin-bottom: 6px;">محاكي فحص القطاعات والتدفقات: اختبر سياسة شبكة المدرسة</h4>
+        <div class="sim-controls">
+          <div>
+            <label class="field-label" for="zoneSource">القطاع المصدر (المُرسِل)</label>
+            <select id="zoneSource" class="field-control" onchange="simulateZoneFlow()">
+              <option value="guest">قطاع الزوار (Guest Wi-Fi Zone)</option>
+              <option value="staff">قطاع الموظفين (Staff Zone)</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label" for="zoneDest">الوجهة المطلوبة</label>
+            <select id="zoneDest" class="field-control" onchange="simulateZoneFlow()">
+              <option value="internet">الإنترنت العام (Internet)</option>
+              <option value="staff_server">خادم ملفات الموظفين (Staff File Server)</option>
+            </select>
+          </div>
+        </div>
+        <div class="output-box" id="zoneFlowOut"></div>
+        <div style="margin-top: 12px;">
+          <button class="btn btn-primary" onclick="completeStage(2, 25, 'أحسنت! استكشفت كيف تُطبّق حدود القطاعات وتُختبر قبل اعتمادها.')">
+            تأكيد تجربة محاكي القطاعات الأمنية (+25 XP)
+          </button>
+        </div>
+        <div class="feedback" id="fb-2"></div>
+      </div>
+    </section>
+
+    <!-- Stage 3: Applied Workshop (League Sign-up & Scout Tablet Cart) -->
+    <section class="card stage-panel" id="stage-3" style="display:none;">
+      <h2 class="section-title">ورشة التشخيص: حل الثغرات الشبكية واختبار التحقق (<span class="en">Closure Test</span>)</h2>
+      <span class="section-tag">مستوحاة من حالتي: صفحة تسجيل الدوري وعربة أجهزة الكشافة</span>
+
+      <div class="sim-box">
+        <div class="micro-grid">
+          <div class="micro-card">
+            <h4>الحالة أ (من Class 41): صفحة تسجيل الدوري الرياضي</h4>
+            <p>تغيّر عنوان خادم التسجيل ولم يُحدّث العنوان المحفوظ في أجهزة المكتب، فظهرت رسالة «الصفحة غير موجودة» وتأثرت الإتاحة (<span class="en">Availability</span>).</p>
+          </div>
+          <div class="micro-card">
+            <h4>الحالة ب (من Class 42): عربة أجهزة الكشافة</h4>
+            <p>الأجهزة اللوحية في نفس قطاع المكتب الرئيسي دون قاعدة تدفق، فتمكن جهاز لوحي من فتح صفحة إدارة طابعة المكتب دون تصريح (<span class="en">Confidentiality / Integrity</span>).</p>
+          </div>
+        </div>
+
+        <div class="sim-controls">
+          <div>
+            <label class="field-label" for="fixCaseA">1. ما أصغر إجراء تصحيحي آمن للحالة أ (صفحة الدوري)؟</label>
+            <select id="fixCaseA" class="field-control">
+              <option value="">اختر الحل الآمن...</option>
+              <option value="push_addr">تحديث العنوان المحفوظ في أجهزة الدوري إلى العنوان الجديد والتحقق من الوصول والسجل</option>
+              <option value="disable_wifi">إيقاف شبكة الواي فاي بالكامل عن جميع الأجهزة</option>
+              <option value="reinstall_os">إعادة تثبيت نظام التشغيل على كل الحواسيب</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label" for="fixCaseB">2. ما أصغر إجراء تصحيحي واختبار تحقق للحالة ب (أجهزة الكشافة)؟</label>
+            <select id="fixCaseB" class="field-control">
+              <option value="">اختر الحل واختبار التحقق...</option>
+              <option value="zone_print_only">نقل الأجهزة اللوحية لقطاع مستقل والسماح بالطباعة فقط، واختبار رفض صفحة الإدارة مع استمرار الطباعة</option>
+              <option value="draw_diagram">رسم مخطط جديد يظهر قطاعين منفصلين دون تغيير إعدادات الشبكة</option>
+              <option value="allow_all">منح جميع الأجهزة صلاحية الوصول الكامل لكل صفحات الإدارة</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn btn-primary" onclick="checkAppliedWorkshop()">تحقق من الحلول واختبارات الإغلاق (+25 XP)</button>
+        <div class="feedback" id="fb-3"></div>
+      </div>
+    </section>
+
+    <!-- Stage 4: Exit Ticket & Certificate -->
+    <section class="card stage-panel" id="stage-4" style="display:none;">
+      <h2 class="section-title">تذكرة الخروج (<span class="en">Exit Ticket</span>) وشهادة الإتمام</h2>
+      <span class="section-tag">تقويم ختامي • أسئلة مخلوطة عشوائياً</span>
+
+      <div id="quizContainer"></div>
+      <button class="btn btn-amber" onclick="gradeQuiz()">إرسال تذكرة الخروج وإصدار الشهادة</button>
+      <div class="feedback" id="fb-4"></div>
+
+      <div id="certificateArea" style="display: none;">
+        <div class="certificate">
+          <div class="cert-badge">شهادة إتمام مختبر تفاعلي • الوحدة 5 (Class 1 &amp; Class 2)</div>
+          <h3>يُمنح هذا الإنجاز للطالب الموهوب</h3>
+          <div class="cert-name" id="certStudentName">طالب ثانوية الموهوبين التقنية</div>
+          <p style="font-size: 0.92rem; color: var(--text-muted);">
+            لإتمامه بنجاح مختبر أساسيات الشبكات للمدافعين (Host, Switch, Router, Visibility) وتقسيم الشبكة والقطاعات الأمنية والتحقق من تطبيقها.
+          </p>
+          <div class="cert-meta">
+            <div><strong>الشعبة:</strong> <span id="certClass">-</span></div>
+            <div><strong>النقاط:</strong> <span id="certXP" class="mono">0 XP</span></div>
+            <div><strong>النتيجة:</strong> <span id="certScore" class="mono">-</span></div>
+          </div>
+          <div class="cert-meta" style="margin-top: 12px; border-top: none; padding-top: 0;">
+            <div><strong>المعلم:</strong> عِمَاد جَبَلي</div>
+            <div><strong>المنصة:</strong> emadjabali.com</div>
+          </div>
+        </div>
+        <div class="no-print" style="margin-top: 14px; text-align: center;">
+          <button class="btn btn-primary" onclick="window.print()">طباعة / حفظ الشهادة (PDF)</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="nav-footer">
+      <button class="btn btn-ghost" onclick="prevStage()">المحطة السابقة</button>
+      <button class="btn btn-primary" onclick="nextStage()">المحطة التالية</button>
+    </div>
+  </main>
+
+  <div class="modal-backdrop" id="glossaryModal" onclick="closeGlossaryBackdrop(event)">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h3>قاموس المصطلحات الثنائي اللغة (Unit 5: Class 1 – Class 2)</h3>
+        <button class="btn btn-ghost" onclick="closeGlossary()">إغلاق</button>
+      </div>
+      <div id="glossaryList"></div>
+    </div>
+  </div>
+
+  <script>
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    const state = {
+      currentStage: 0,
+      xp: 0,
+      completedStages: new Set(),
+      netDone: false,
+      workshopDone: false,
+      quizDone: false
+    };
+
+    const glossary = [
+      { ar: "المضيف", en: "Host", def: "جهاز طرفي أو خادم له عنوان شبكة خاص ويشغّل خدمات وينشئ أحداثاً." },
+      { ar: "المبدل", en: "Switch", def: "جهاز يربط الأجهزة داخل الشبكة المحلية الواحدة ويوجّه البيانات للجهاز الصحيح." },
+      { ar: "الموجّه", en: "Router", def: "جهاز يربط شبكات مختلفة ببعضها ويختار المسار بينها." },
+      { ar: "الرؤية", en: "Visibility", def: "ما يستطيع المدافع ملاحظته فعلياً عبر السجلات والأدلة المعتمدة." },
+      { ar: "حد الثقة", en: "Trust Boundary", def: "نقطة تتغير عندها درجة الثقة بين أجزاء الشبكة." },
+      { ar: "الأصل / القطاع", en: "Asset / Zone", def: "الأصل هو ما له قيمة ويحتاج حماية، والقطاع مجموعة أصول تشترك في مستوى ثقة وقواعد واحدة." },
+      { ar: "التدفق / التطبيق", en: "Flow / Enforce", def: "التدفق هو الاتصال المسموح بعبوره بين قطاعين، والتطبيق هو الضابط الفعلي الذي يمنع ما عداه." },
+      { ar: "التجزئة / قاعدة الرفض", en: "Segmentation / Deny Rule", def: "تقسيم الشبكة لقطاعات منفصلة وتطبيق قاعدة تمنع الاتصال افتراضياً إلا ما سُمح به صراحةً." }
+    ];
+
+    function renderGlossary() {
+      document.getElementById("glossaryList").innerHTML = glossary.map(g => `
+        <div class="glossary-item">
+          <div style="display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+            <strong>${g.ar}</strong>
+            <span class="en">${g.en}</span>
+          </div>
+          <p style="font-size:0.85rem; color:var(--text-muted); margin-top:4px;">${g.def}</p>
+        </div>
+      `).join("");
+    }
+
+    function openGlossary() { document.getElementById("glossaryModal").classList.add("open"); }
+    function closeGlossary() { document.getElementById("glossaryModal").classList.remove("open"); }
+    function closeGlossaryBackdrop(e) { if (e.target.id === "glossaryModal") closeGlossary(); }
+
+    const warmupOpts = shuffleArray([
+      {
+        text: "مجرد وجود اسم مختلف لشبكة الزوار أو رسم مخطط على الورق لا يحقق العزل؛ يجب تطبيق ضوابط فصل حقيقية والتحقق منها بالأدلة.",
+        ok: true,
+        explain: "صحيح! الرؤية والتحكم في الشبكة يعتمدان على الضوابط المُطبّقة فعلياً والسجلات، لا على الأسماء أو المخططات النظرية."
+      },
+      {
+        text: "كل جهاز موصول بكابل في الشبكة يكون مرئياً بالكامل للمدافع تلقائياً.",
+        ok: false,
+        explain: "غير صحيح؛ الرؤية تعتمد على ما يُسجّل فعلياً وما يقع ضمن نطاق المراقبة المعتمد."
+      },
+      {
+        text: "وضع جميع الأجهزة في شبكة واحدة مسطحة دون قطاعات يجعل الشبكة أكثر أماناً.",
+        ok: false,
+        explain: "العكس هو الصحيح؛ تقسيم الشبكة إلى قطاعات يحدّ من الوصول غير المصرّح به ويحمي الأصول الحساسة."
+      }
+    ]);
+
+    function renderWarmup() {
+      const box = document.getElementById("warmupOptions");
+      box.innerHTML = "";
+      warmupOpts.forEach(o => {
+        const btn = document.createElement("button");
+        btn.className = "choice-btn";
+        btn.textContent = o.text;
+        btn.onclick = () => {
+          document.querySelectorAll("#warmupOptions .choice-btn").forEach(b => b.classList.remove("selected"));
+          btn.classList.add("selected");
+          const fb = document.getElementById("warmupFeedback");
+          fb.className = "feedback show " + (o.ok ? "ok" : "err");
+          fb.textContent = o.explain;
+          if (o.ok) completeStage(0, 15, "");
+        };
+        box.appendChild(btn);
+      });
+    }
+
+    const netPairs = [
+      { item: "المضيف (Host)", role: "جهاز طرفي أو خادم ينشئ الأحداث وله عنوان شبكة" },
+      { item: "المبدل (Switch)", role: "يربط الأجهزة داخل الشبكة المحلية الواحدة" },
+      { item: "الموجّه (Router)", role: "يربط شبكات مختلفة ويختار المسار بينها" },
+      { item: "العنوان والخدمة (Address & Service)", role: "يحددان موقع الجهاز ونوع الاتصال أو المنفذ" }
+    ];
+
+    const shuffledNetItems = shuffleArray(netPairs);
+    const shuffledNetRoles = shuffleArray(netPairs.map(n => n.role));
+
+    function renderNetMatch() {
+      document.getElementById("netMatchContainer").innerHTML = shuffledNetItems.map(n => `
+        <div class="match-row">
+          <div><strong>${n.item}</strong></div>
+          <div>
+            <select class="field-control net-select" data-expected="${n.role}">
+              <option value="">اختر الدور الصحيح...</option>
+              ${shuffledNetRoles.map(r => `<option value="${r}">${r}</option>`).join("")}
+            </select>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function checkNetMatch() {
+      const sels = document.querySelectorAll(".net-select");
+      let ok = 0;
+      sels.forEach(s => { if (s.value === s.dataset.expected) ok++; });
+      const fb = document.getElementById("fb-1");
+      if (ok === netPairs.length) {
+        fb.className = "feedback show ok";
+        fb.textContent = "ممتاز! ميّزت بدقة بين المضيف والمبدل والموجّه والعنوان/الخدمة.";
+        if (!state.netDone) {
+          state.netDone = true;
+          completeStage(1, 25, "");
+        }
+      } else {
+        fb.className = "feedback show err";
+        fb.textContent = `أصبت في ${ok} من ${netPairs.length}. راجع الفرق بين التوصيل المحلي (Switch) والربط بين الشبكات (Router).`;
+      }
+    }
+
+    function simulateZoneFlow() {
+      const src = document.getElementById("zoneSource").value;
+      const dst = document.getElementById("zoneDest").value;
+      let status = "";
+      let detail = "";
+      if (src === "guest" && dst === "staff_server") {
+        status = "مرفوض (BLOCKED by Enforce Rule)";
+        detail = "تمنع قاعدة الفصل عبور أجهزة الزوار إلى قطاع الموظفين لحماية سرية الملفات، ويُسجّل الحدث كدليل في السجل.";
+      } else if (src === "guest" && dst === "internet") {
+        status = "مسموح (ALLOWED Flow)";
+        detail = "يسمح التدفق المحدد للزوار بالوصول إلى الإنترنت فقط دون التأثير على إتاحة الخدمة لهم.";
+      } else {
+        status = "مسموح وفق الصلاحيات (ALLOWED for Staff Zone)";
+        detail = "أجهزة قطاع الموظفين المصرّح لها تصل لخادم الملفات والإنترنت ضمن ضوابط القطاع.";
+      }
+      document.getElementById("zoneFlowOut").innerHTML = `
+        <div><strong>حالة التدفق:</strong> <span class="mono" style="color:${status.startsWith('مرفوض') ? 'var(--accent-amber)' : 'var(--success)'};">${status}</span></div>
+        <div style="margin-top:6px; font-size:0.84rem; color:var(--text-muted);">${detail}</div>
+      `;
+    }
+
+    function checkAppliedWorkshop() {
+      const a = document.getElementById("fixCaseA").value;
+      const b = document.getElementById("fixCaseB").value;
+      const fb = document.getElementById("fb-3");
+      if (a === "push_addr" && b === "zone_print_only") {
+        fb.className = "feedback show ok";
+        fb.textContent = "رائع! اخترت أصغر حل آمن لكل حالة مع اختبار التحقق (Closure Test) ودليل السجل دون تعطيل الخدمات المشروعة.";
+        if (!state.workshopDone) {
+          state.workshopDone = true;
+          completeStage(3, 25, "");
+        }
+      } else {
+        fb.className = "feedback show err";
+        fb.textContent = "تذكر: أصغر حل آمن يعالج الثغرة دون تعطيل الخدمة المشروعة، ولا يُعد منفذاً حتى يُختبر عملياً.";
+      }
+    }
+
+    const quizData = shuffleArray([
+      {
+        q: "لماذا قد يزيل إعادة تثبيت تعريف الطابعة العرض الظاهر دون حل المشكلة الشبكية؟",
+        options: shuffleArray([
+          "لأن السبب قد يكون إعداد عنوان مفقود أو منع عبور بين قطاعين (Configuration / Segmentation gap)",
+          "لأن الطابعات لا تستخدم عناوين شبكة إطلاقاً",
+          "لأن المبدل يحذف جميع التعريفات تلقائياً"
+        ]),
+        ans: "لأن السبب قد يكون إعداد عنوان مفقود أو منع عبور بين قطاعين (Configuration / Segmentation gap)"
+      },
+      {
+        q: "ما الذي يثبت أن حد القطاع الأمني (Zone Boundary) مُطبّق فعلياً؟",
+        options: shuffleArray([
+          "مراجعة القاعدة + اختبار الاتصال + وجود دليل في السجل (Log) يؤكد السماح أو المنع",
+          "وجود رسم تخطيطي يلوّن كل شبكة بلون مختلف",
+          "تسمية شبكة الواي فاي باسم Guest"
+        ]),
+        ans: "مراجعة القاعدة + اختبار الاتصال + وجود دليل في السجل (Log) يؤكد السماح أو المنع"
+      },
+      {
+        q: "ما المقصود بـ «حد الثقة» (Trust Boundary) في الشبكة؟",
+        options: shuffleArray([
+          "النقطة التي يتغير عندها مستوى الثقة وتُطبّق عندها قواعد التحكم بالتدفق",
+          "أقصى سرعة لكابل الشبكة بالأمتار",
+          "عدد الأجهزة المتصلة بالمودم المنزلي"
+        ]),
+        ans: "النقطة التي يتغير عندها مستوى الثقة وتُطبّق عندها قواعد التحكم بالتدفق"
+      }
+    ]);
+
+    function renderQuiz() {
+      document.getElementById("quizContainer").innerHTML = quizData.map((item, i) => `
+        <div class="micro-card" style="margin-bottom: 12px;">
+          <h4>سؤال ${i + 1}: ${item.q}</h4>
+          <div style="margin-top: 8px; display: grid; gap: 8px;">
+            ${item.options.map(opt => `
+              <label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-size:0.88rem;">
+                <input type="radio" name="q_${i}" value="${opt}" />
+                <span>${opt}</span>
+              </label>
+            `).join("")}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function gradeQuiz() {
+      let score = 0;
+      quizData.forEach((item, i) => {
+        const chosen = document.querySelector(`input[name="q_${i}"]:checked`);
+        if (chosen && chosen.value === item.ans) score++;
+      });
+
+      const fb = document.getElementById("fb-4");
+      fb.className = "feedback show ok";
+      fb.textContent = `أنهيت تذكرة الخروج بدرجة ${score} من ${quizData.length}. تم إصدار شهادتك أدناه.`;
+
+      if (!state.quizDone) {
+        state.quizDone = true;
+        completeStage(4, 10, "");
+      }
+
+      document.getElementById("certStudentName").textContent =
+        (document.getElementById("studentName").value || "").trim() || "طالب ثانوية الموهوبين التقنية";
+      document.getElementById("certClass").textContent =
+        (document.getElementById("studentClass").value || "").trim() || "أول ثانوي تقني";
+      document.getElementById("certXP").textContent = `${state.xp} XP`;
+      document.getElementById("certScore").textContent = `${score}/${quizData.length}`;
+      document.getElementById("certificateArea").style.display = "block";
+    }
+
+    function completeStage(stageIdx, points, msg) {
+      if (!state.completedStages.has(stageIdx)) {
+        state.completedStages.add(stageIdx);
+        state.xp += points;
+        updateHUD();
+      }
+      if (msg) {
+        const fb = document.getElementById(`fb-${stageIdx}`);
+        if (fb) {
+          fb.className = "feedback show ok";
+          fb.textContent = msg;
+        }
+      }
+    }
+
+    function updateHUD() {
+      const pct = Math.round((state.completedStages.size / 5) * 100);
+      document.getElementById("progressPct").textContent = `${pct}%`;
+      document.getElementById("progressFill").style.width = `${pct}%`;
+      document.getElementById("xpDisplay").textContent = `${state.xp} XP`;
+      document.querySelectorAll(".step-btn").forEach((btn, idx) => {
+        btn.classList.toggle("active", idx === state.currentStage);
+        btn.classList.toggle("done", state.completedStages.has(idx));
+      });
+    }
+
+    function goStage(idx) {
+      if (idx < 0 || idx > 4) return;
+      state.currentStage = idx;
+      document.querySelectorAll(".stage-panel").forEach((panel, i) => {
+        panel.style.display = i === idx ? "block" : "none";
+      });
+      updateHUD();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function nextStage() { goStage(state.currentStage + 1); }
+    function prevStage() { goStage(state.currentStage - 1); }
+
+    renderGlossary();
+    renderWarmup();
+    renderNetMatch();
+    simulateZoneFlow();
+    renderQuiz();
+    updateHUD();
+  </script>
+</body>
+</html>

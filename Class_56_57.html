@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unit 6 (Class 56 &amp; 57): بوابة النطاق والاكتشاف والفرز الأولي | emadjabali.com</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-main: #0F172A; --bg-card: #1E293B; --bg-card-hover: #263349; --bg-elevated: #162033;
+      --accent-cyan: #0EA5E9; --accent-cyan-soft: rgba(14, 165, 233, 0.14);
+      --accent-amber: #F97316; --accent-amber-soft: rgba(249, 115, 22, 0.14);
+      --success: #10B981; --success-soft: rgba(16, 185, 129, 0.15);
+      --danger: #EF4444; --danger-soft: rgba(239, 68, 68, 0.15);
+      --text-main: #F8FAFC; --text-muted: #94A3B8; --border: rgba(148, 163, 184, 0.18); --radius: 14px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background-color: var(--bg-main); color: var(--text-main); font-family: 'IBM Plex Sans Arabic', 'Inter', sans-serif; line-height: 1.65; min-height: 100vh; }
+    .en { font-family: 'Inter', sans-serif; direction: ltr; unicode-bidi: isolate; font-weight: 600; color: var(--accent-cyan); }
+    .mono { font-family: 'JetBrains Mono', monospace; direction: ltr; unicode-bidi: isolate; }
+    .hud-bar { position: sticky; top: 0; z-index: 60; background: rgba(15, 23, 42, 0.94); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); padding: 12px 20px; }
+    .hud-inner { max-width: 1140px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .brand-tag { display: flex; align-items: center; gap: 10px; }
+    .brand-badge { background: linear-gradient(135deg, var(--accent-cyan), #0284C7); color: #fff; font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 0.82rem; padding: 6px 10px; border-radius: 8px; }
+    .brand-title { font-size: 0.95rem; font-weight: 700; }
+    .brand-sub { font-size: 0.78rem; color: var(--text-muted); }
+    .hud-inputs { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .hud-input { background: var(--bg-card); border: 1px solid var(--border); color: var(--text-main); padding: 7px 11px; border-radius: 8px; font-family: inherit; font-size: 0.85rem; width: 155px; }
+    .hud-input:focus { outline: none; border-color: var(--accent-cyan); }
+    .hud-stats { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .progress-box { min-width: 135px; }
+    .progress-label { display: flex; justify-content: space-between; font-size: 0.74rem; color: var(--text-muted); margin-bottom: 4px; }
+    .progress-track { height: 8px; background: var(--bg-card); border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent-cyan), var(--accent-amber)); transition: width 0.35s ease; }
+    .xp-pill { background: var(--accent-amber-soft); border: 1px solid rgba(249, 115, 22, 0.35); color: #FDBA74; padding: 6px 12px; border-radius: 999px; font-size: 0.84rem; font-weight: 700; font-family: 'JetBrains Mono', monospace; }
+    .btn { border: none; border-radius: 10px; padding: 9px 15px; font-family: inherit; font-size: 0.88rem; font-weight: 600; cursor: pointer; transition: all 0.2s ease; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+    .btn-primary { background: var(--accent-cyan); color: #051220; }
+    .btn-primary:hover { background: #38BDF8; }
+    .btn-amber { background: var(--accent-amber); color: #190A02; }
+    .btn-amber:hover { background: #FB923C; }
+    .btn-ghost { background: var(--bg-card); color: var(--text-main); border: 1px solid var(--border); }
+    .btn-ghost:hover { background: var(--bg-card-hover); }
+    .container { max-width: 1140px; margin: 0 auto; padding: 24px 20px 64px; }
+    .stepper { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; margin-bottom: 22px; }
+    .step-btn { background: var(--bg-card); border: 1px solid var(--border); color: var(--text-muted); padding: 12px 14px; border-radius: 12px; text-align: right; cursor: pointer; transition: all 0.2s ease; font-family: inherit; }
+    .step-btn:hover { background: var(--bg-card-hover); color: var(--text-main); }
+    .step-btn.active { background: var(--accent-cyan-soft); border-color: var(--accent-cyan); color: var(--text-main); }
+    .step-btn.done { border-color: rgba(16, 185, 129, 0.55); }
+    .step-num { font-size: 0.72rem; font-weight: 700; color: var(--accent-amber); display: block; }
+    .step-name { font-size: 0.88rem; font-weight: 700; }
+    .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; margin-bottom: 18px; }
+    .section-title { font-size: 1.18rem; font-weight: 700; }
+    .section-tag { display: inline-block; font-size: 0.78rem; padding: 4px 10px; border-radius: 999px; background: var(--accent-cyan-soft); color: var(--accent-cyan); font-weight: 600; margin-top: 6px; }
+    .micro-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 14px 0; }
+    .micro-card { background: var(--bg-elevated); border: 1px solid var(--border); border-radius: 12px; padding: 14px; transition: background 0.2s ease; }
+    .micro-card:hover { background: var(--bg-card-hover); }
+    .micro-card h4 { font-size: 0.96rem; margin-bottom: 5px; }
+    .micro-card p { font-size: 0.85rem; color: var(--text-muted); }
+    .sim-box { background: var(--bg-elevated); border: 1px solid rgba(14, 165, 233, 0.28); border-radius: 12px; padding: 16px; margin-top: 14px; }
+    .sim-controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin: 12px 0; }
+    label.field-label { display: block; font-size: 0.82rem; color: var(--text-muted); margin-bottom: 5px; }
+    select.field-control { width: 100%; background: var(--bg-main); border: 1px solid var(--border); color: var(--text-main); padding: 9px 12px; border-radius: 8px; font-family: inherit; font-size: 0.9rem; }
+    .option-list { display: grid; gap: 10px; margin-top: 10px; }
+    .choice-btn { width: 100%; text-align: right; background: var(--bg-elevated); border: 1px solid var(--border); color: var(--text-main); padding: 11px 14px; border-radius: 10px; cursor: pointer; font-family: inherit; font-size: 0.89rem; transition: all 0.2s ease; }
+    .choice-btn:hover { background: var(--bg-card-hover); border-color: var(--accent-cyan); }
+    .choice-btn.selected { border-color: var(--accent-amber); background: var(--accent-amber-soft); }
+    .log-row { display: grid; grid-template-columns: 1.4fr 1fr; gap: 12px; align-items: center; background: var(--bg-main); padding: 11px 12px; border-radius: 10px; margin-bottom: 10px; border: 1px solid var(--border); font-size: 0.86rem; }
+    @media (max-width: 680px) { .log-row { grid-template-columns: 1fr; } }
+    .feedback { margin-top: 12px; padding: 12px 14px; border-radius: 10px; font-size: 0.88rem; display: none; }
+    .feedback.show { display: block; }
+    .feedback.ok { background: var(--success-soft); border: 1px solid rgba(16, 185, 129, 0.4); color: #A7F3D0; }
+    .feedback.err { background: var(--danger-soft); border: 1px solid rgba(239, 68, 68, 0.4); color: #FECACA; }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(2, 6, 23, 0.78); display: none; align-items: center; justify-content: center; z-index: 100; padding: 16px; }
+    .modal-backdrop.open { display: flex; }
+    .modal-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); max-width: 720px; width: 100%; max-height: 82vh; overflow-y: auto; padding: 22px; }
+    .glossary-item { border-bottom: 1px solid var(--border); padding: 10px 0; }
+    .glossary-item:last-child { border-bottom: none; }
+    .certificate { background: linear-gradient(145deg, #162033, #0F172A); border: 2px solid var(--accent-amber); border-radius: 16px; padding: 28px; text-align: center; margin-top: 16px; }
+    .cert-badge { display: inline-block; background: var(--accent-amber-soft); color: #FDBA74; border: 1px solid rgba(249, 115, 22, 0.4); padding: 4px 14px; border-radius: 999px; font-size: 0.8rem; font-weight: 700; margin-bottom: 10px; }
+    .cert-name { font-size: 1.5rem; font-weight: 700; color: var(--accent-cyan); margin: 8px 0; }
+    .cert-meta { display: flex; justify-content: space-around; flex-wrap: wrap; gap: 16px; margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--border); font-size: 0.88rem; color: var(--text-muted); }
+    .nav-footer { display: flex; justify-content: space-between; gap: 12px; margin-top: 20px; }
+    @media print {
+      .hud-bar, .stepper, .nav-footer, .no-print { display: none !important; }
+      body { background: #fff; color: #0F172A; }
+      .certificate { background: #fff; color: #0F172A; border-color: #0F172A; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hud-bar">
+    <div class="hud-inner">
+      <div class="brand-tag">
+        <span class="brand-badge">U6 • C56–C57</span>
+        <div>
+          <div class="brand-title">مختبر الوحدة 6: بوابة النطاق والاكتشاف والفرز الأولي</div>
+          <div class="brand-sub">ثانوية الموهوبين التقنية • أكاديمية طويق × وزارة التعليم</div>
+        </div>
+      </div>
+      <div class="hud-inputs">
+        <input id="studentName" class="hud-input" type="text" placeholder="اسم الطالب الثلاثي" />
+        <input id="studentClass" class="hud-input" type="text" placeholder="الشعبة (مثال: 1/1)" style="width: 115px;" />
+      </div>
+      <div class="hud-stats">
+        <div class="progress-box">
+          <div class="progress-label"><span>الإنجاز</span><span id="progressPct" class="mono">0%</span></div>
+          <div class="progress-track"><div id="progressFill" class="progress-fill"></div></div>
+        </div>
+        <div class="xp-pill" id="xpDisplay">0 XP</div>
+        <button class="btn btn-ghost" onclick="openGlossary()">قاموس المصطلحات</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="stepper" id="stepper">
+      <button class="step-btn active" data-stage="0" onclick="goStage(0)">
+        <span class="step-num">المحطة 1 • تهيئة</span>
+        <span class="step-name">الفحص خارج النطاق و500 تنبيه</span>
+      </button>
+      <button class="step-btn" data-stage="1" onclick="goStage(1)">
+        <span class="step-num">المحطة 2 • Class 56</span>
+        <span class="step-name">بوابة النطاق وقواعد التعامل</span>
+      </button>
+      <button class="step-btn" data-stage="2" onclick="goStage(2)">
+        <span class="step-num">المحطة 3 • Class 57</span>
+        <span class="step-name">الاكتشاف والفرز الأولي وتوحيد التوقيت</span>
+      </button>
+      <button class="step-btn" data-stage="3" onclick="goStage(3)">
+        <span class="step-num">المحطة 4 • ورشة تطبيقية</span>
+        <span class="step-name">مصفوفة الفرز وتصفية الإيجابيات الكاذبة</span>
+      </button>
+      <button class="step-btn" data-stage="4" onclick="goStage(4)">
+        <span class="step-num">المحطة 5 • الختام</span>
+        <span class="step-name">تذكرة الخروج والشهادة</span>
+      </button>
+    </nav>
+
+    <section class="card stage-panel" id="stage-0">
+      <h2 class="section-title">بوابة الانطلاق: مخاطر الفحص خارج النطاق والذعر من التنبيهات</h2>
+      <span class="section-tag">تهيئة سريعة • ربط Class 56 و Class 57</span>
+      <p style="color: var(--text-muted); margin: 12px 0;">
+        مستجيب مبتدئ أجرى مسح منافذ هجومياً على عنوان IP خارجي فتبين أنه لشركة شريكة؛ وفي مركز العمليات أطلق نظام SIEM عدد 500 تنبيه خلال دقيقتين فأوقف الفريق قاعدة البيانات الرئيسية ليكتشف أنها مجرد نسخة احتياطية مجدولة. ما القاعدة الذهبية التي تمنع الكارثتين؟
+      </p>
+      <div class="option-list" id="warmupOptions"></div>
+      <div class="feedback" id="warmupFeedback"></div>
+    </section>
+
+    <section class="card stage-panel" id="stage-1" style="display:none;">
+      <h2 class="section-title">Class 56: إحاطة التحدي النهائي وبوابة النطاق (<span class="en">Scope Gate</span>)</h2>
+      <span class="section-tag">Scope Boundary • Rules of Engagement • Baseline Validation</span>
+      <div class="micro-grid">
+        <div class="micro-card">
+          <h4>نطاق العمل المصرح به (<span class="en">Scope Boundary</span>)</h4>
+          <p>الالتزام الصارم بعناوين IP والنطاقات والحسابات المصرّح بها فقط (مثل <span class="mono">192.168.10.0/24</span>) وعدم فحص أنظمة خارجية.</p>
+        </div>
+        <div class="micro-card">
+          <h4>قواعد التعامل (<span class="en">Rules of Engagement</span>)</h4>
+          <p>الاستجابة دفاعية متناسبة (عزل مضيف داخلي مصاب)، ويُمنع منعاً باتاً الهجوم المضاد (<span class="en">Hacking back</span>) لمخالفته الأنظمة.</p>
+        </div>
+        <div class="micro-card">
+          <h4>التحقق الأولي (<span class="en">Baseline Validation</span>)</h4>
+          <p>التأكد من جاهزية أدوات المراقبة والسجلات (<span class="en">SIEM</span>) وصلاحيات الحسابات قبل بدء التحدي.</p>
+        </div>
+      </div>
+
+      <div class="sim-box">
+        <h4 style="margin-bottom: 6px;">فحص بوابة النطاق (<span class="en">Scope Gate Check</span>)</h4>
+        <div class="sim-controls">
+          <div>
+            <label class="field-label" for="sgTarget">1. النطاق المعتمد هو 192.168.10.0/24؛ ظهر اتصال نحو IP خارجي. ما التصرف النظامي؟</label>
+            <select id="sgTarget" class="field-control">
+              <option value="">اختر التصرف...</option>
+              <option value="stay_in_scope">عدم مسح الـ IP الخارجي، وتوثيق الاتصال من السجلات الداخلية، وتصعيده للمشرف</option>
+              <option value="port_scan_ext">إطلاق مسح منافذ هجومي على الـ IP الخارجي لمعرفة هويته</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label" for="sgTool">2. إذا كانت أداة السجلات لا تعمل عند بدء التحدي، ماذا تفعل؟</label>
+            <select id="sgTool" class="field-control">
+              <option value="">اختر الإجراء...</option>
+              <option value="report_admin">التوقف وإبلاغ المعلم أو مدير البيئة فوراً قبل المتابعة</option>
+              <option value="guess_events">تخمين الأحداث دون سجلات</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn btn-primary" onclick="checkScopeGate()">اجتياز بوابة النطاق (+25 XP)</button>
+        <div class="feedback" id="fb-1"></div>
+      </div>
+    </section>
+
+    <section class="card stage-panel" id="stage-2" style="display:none;">
+      <h2 class="section-title">Class 57: المرحلة 1 — الاكتشاف والفرز الأولي (<span class="en">Detect &amp; Triage</span>)</h2>
+      <span class="section-tag">Alert Verification • False Positives • Asset Criticality &amp; Impact • UTC Sync</span>
+      <div class="micro-grid">
+        <div class="micro-card">
+          <h4>تأكيد الاكتشاف وتصفية الضوضاء</h4>
+          <p>لا تثق بالتنبيه الآلي دون ربطه بالسجلات الخام (<span class="en">Raw logs</span>) للتمييز بين الحادثة الحقيقية والإيجابية الكاذبة (<span class="en">False positive</span>).</p>
+        </div>
+        <div class="micro-card">
+          <h4>معايير تحديد الخطورة (<span class="en">Severity</span>)</h4>
+          <p>تُحدّد الخطورة بعاملين: <strong>أهمية الأصل (<span class="en">Asset Criticality</span>)</strong> و<strong>حجم الأثر (<span class="en">Business Impact</span>)</strong>.</p>
+        </div>
+        <div class="micro-card">
+          <h4>توحيد المنطقة الزمنية (<span class="en">UTC</span>)</h4>
+          <p>تحويل جميع الطوابع الزمنية إلى توقيت موحد (<span class="en">UTC</span>) لترتيب تسلسل الهجوم بدقة عبر الأنظمة.</p>
+        </div>
+      </div>
+
+      <div class="sim-box">
+        <h4 style="margin-bottom: 8px;">مختبر الفرز الأولي: صنّف السجلات التالية حسب الخطورة والحالة (تُخلط عشوائياً)</h4>
+        <div id="triageContainer"></div>
+        <button class="btn btn-primary" onclick="checkTriageLab()">اعتماد مصفوفة الفرز الأولي (+30 XP)</button>
+        <div class="feedback" id="fb-2"></div>
+      </div>
+    </section>
+
+    <section class="card stage-panel" id="stage-3" style="display:none;">
+      <h2 class="section-title">ورشة التحقيق المبدئي: تحديد نقطة الدخول والنطاق الزمني</h2>
+      <span class="section-tag">تطبيق عملي من سيناريو Class 57</span>
+      <div class="sim-box">
+        <div class="micro-card" style="margin-bottom:10px;">
+          <h4>مقتطف السجل الموحد (UTC):</h4>
+          <p class="mono" style="color:var(--accent-cyan);">08:14 UTC | Host: DC-01 | User: admin_ops | Login SUCCESS from 10.0.0.45 (After 18 failed attempts)</p>
+        </div>
+        <div class="sim-controls">
+          <div>
+            <label class="field-label" for="scEntry">1. ما أول مؤشر اختراق ونقطة بداية يجب تسجيلها في التقرير؟</label>
+            <select id="scEntry" class="field-control">
+              <option value="">اختر التوثيق الدقيق...</option>
+              <option value="dc_0814">استخدام بيانات اعتماد admin_ops من IP 10.0.0.45 على DC-01 الساعة 08:14 UTC بعد محاولات فاشلة</option>
+              <option value="no_time">حدوث اختراق في وقت ما دون تحديد الجهاز أو الوقت</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn btn-primary" onclick="checkScoping57()">تأكيد نطاق التحقيق المبدئي (+20 XP)</button>
+        <div class="feedback" id="fb-3"></div>
+      </div>
+    </section>
+
+    <section class="card stage-panel" id="stage-4" style="display:none;">
+      <h2 class="section-title">تذكرة الخروج (<span class="en">Exit Ticket</span>) وشهادة الإتمام</h2>
+      <span class="section-tag">تقويم ختامي • أسئلة مخلوطة عشوائياً</span>
+      <div id="quizContainer"></div>
+      <button class="btn btn-amber" onclick="gradeQuiz()">إرسال تذكرة الخروج وإصدار الشهادة</button>
+      <div class="feedback" id="fb-4"></div>
+      <div id="certificateArea" style="display: none;">
+        <div class="certificate">
+          <div class="cert-badge">شهادة إتمام مختبر تفاعلي • الوحدة 6 (Class 56 &amp; Class 57)</div>
+          <h3>يُمنح هذا الإنجاز للطالب الموهوب</h3>
+          <div class="cert-name" id="certStudentName">طالب ثانوية الموهوبين التقنية</div>
+          <p style="font-size: 0.92rem; color: var(--text-muted);">
+            لإتمامه بنجاح مختبر بوابة النطاق وقواعد التعامل، والاكتشاف والفرز الأولي وتصفية الإيجابيات الكاذبة.
+          </p>
+          <div class="cert-meta">
+            <div><strong>الشعبة:</strong> <span id="certClass">-</span></div>
+            <div><strong>النقاط:</strong> <span id="certXP" class="mono">0 XP</span></div>
+            <div><strong>النتيجة:</strong> <span id="certScore" class="mono">-</span></div>
+          </div>
+          <div class="cert-meta" style="margin-top: 12px; border-top: none; padding-top: 0;">
+            <div><strong>المعلم:</strong> عِمَاد جَبَلي</div>
+            <div><strong>المنصة:</strong> emadjabali.com</div>
+          </div>
+        </div>
+        <div class="no-print" style="margin-top: 14px; text-align: center;">
+          <button class="btn btn-primary" onclick="window.print()">طباعة / حفظ الشهادة (PDF)</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="nav-footer">
+      <button class="btn btn-ghost" onclick="prevStage()">المحطة السابقة</button>
+      <button class="btn btn-primary" onclick="nextStage()">المحطة التالية</button>
+    </div>
+  </main>
+
+  <div class="modal-backdrop" id="glossaryModal" onclick="closeGlossaryBackdrop(event)">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h3>قاموس المصطلحات الثنائي اللغة (Unit 6: Class 56 – Class 57)</h3>
+        <button class="btn btn-ghost" onclick="closeGlossary()">إغلاق</button>
+      </div>
+      <div id="glossaryList"></div>
+    </div>
+  </div>
+
+  <script>
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+    const state = { currentStage: 0, xp: 0, completedStages: new Set(), sgDone: false, trDone: false, scDone: false, quizDone: false };
+    const glossary = [
+      { ar: "نطاق العمل المصرح به", en: "Scope Boundary", def: "الحدود المصرّح بفحصها فقط من عناوين IP ونطاقات وحسابات." },
+      { ar: "قواعد التعامل", en: "Rules of Engagement", def: "الضوابط القانونية والأخلاقية والفنية المنظمة لعمل فريق الاستجابة." },
+      { ar: "الفرز الأولي", en: "Triage", def: "تصنيف الحوادث وترتيب أولويتها حسب أهمية الأصل وحجم الأثر." },
+      { ar: "الإيجابية الكاذبة", en: "False Positive", def: "تنبيه يبدو كتهديد لكنه ناتج عن نشاط طبيعي مشروع (مثل النسخ الاحتياطي)." }
+    ];
+    function renderGlossary() {
+      document.getElementById("glossaryList").innerHTML = glossary.map(g => `
+        <div class="glossary-item">
+          <div style="display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap;"><strong>${g.ar}</strong><span class="en">${g.en}</span></div>
+          <p style="font-size:0.85rem; color:var(--text-muted); margin-top:4px;">${g.def}</p>
+        </div>
+      `).join("");
+    }
+    function openGlossary() { document.getElementById("glossaryModal").classList.add("open"); }
+    function closeGlossary() { document.getElementById("glossaryModal").classList.remove("open"); }
+    function closeGlossaryBackdrop(e) { if (e.target.id === "glossaryModal") closeGlossary(); }
+
+    const warmupOpts = shuffleArray([
+      { text: "التحقق من النطاق المصرح به قبل أي إجراء، وربط التنبيهات بالسجلات الخام قبل اتخاذ قرارات تعطل الخدمة.", ok: true, explain: "صحيح! الالتزام ببوابة النطاق يمنع المخالفات القانونية، والفرز المنظم يمنع إيقاف الأنظمة بسبب إيجابيات كاذبة." },
+      { text: "فحص أي عنوان IP خارجي يظهر في السجلات فوراً دون إذن.", ok: false, explain: "خطأ جسيم؛ الفحص خارج النطاق يسبب أعطالاً ومخالفات قانونية." },
+      { text: "إغلاق الخادم الرئيسي فور ظهور أي موجة تنبيهات دون فحص السجل.", ok: false, explain: "غير صحيح؛ قد تكون التنبيهات نشاطاً إدارياً مجدولاً." }
+    ]);
+    function renderWarmup() {
+      const box = document.getElementById("warmupOptions");
+      box.innerHTML = "";
+      warmupOpts.forEach(o => {
+        const btn = document.createElement("button");
+        btn.className = "choice-btn";
+        btn.textContent = o.text;
+        btn.onclick = () => {
+          document.querySelectorAll("#warmupOptions .choice-btn").forEach(b => b.classList.remove("selected"));
+          btn.classList.add("selected");
+          const fb = document.getElementById("warmupFeedback");
+          fb.className = "feedback show " + (o.ok ? "ok" : "err");
+          fb.textContent = o.explain;
+          if (o.ok) completeStage(0, 15, "");
+        };
+        box.appendChild(btn);
+      });
+    }
+
+    function checkScopeGate() {
+      const a = document.getElementById("sgTarget").value;
+      const b = document.getElementById("sgTool").value;
+      const fb = document.getElementById("fb-1");
+      if (a === "stay_in_scope" && b === "report_admin") {
+        fb.className = "feedback show ok";
+        fb.textContent = "ممتاز! اجتزت بوابة النطاق بالالتزام بالحدود المعتمدة والإبلاغ عن أي نقص في الأدوات.";
+        if (!state.sgDone) { state.sgDone = true; completeStage(1, 25, ""); }
+      } else {
+        fb.className = "feedback show err";
+        fb.textContent = "تذكر: لا تتجاوز النطاق المعتمد أبداً، وأبلغ المشرف فوراً عند تعذر الوصول لأداة أو سجل.";
+      }
+    }
+
+    const triageRows = shuffleArray([
+      { event: "اختراق متحكم المجال الرئيسي (Domain Controller) وتعديل الصلاحيات", ans: "حادثة حرجة (Critical Incident)" },
+      { event: "تنبيه نسخ احتياطي ليلي مجدول من حساب النظام المعتمد", ans: "إيجابية كاذبة (False Positive)" },
+      { event: "إصابة جهاز طرفي معزول ببرنامج إعلاني بسيط دون وصول للخوادم", ans: "حادثة منخفضة الخطورة (Low Severity)" }
+    ]);
+    const triagePool = shuffleArray(triageRows.map(r => r.ans));
+    function renderTriage() {
+      document.getElementById("triageContainer").innerHTML = triageRows.map(r => `
+        <div class="log-row">
+          <div>${r.event}</div>
+          <div>
+            <select class="field-control tr-sel" data-expected="${r.ans}">
+              <option value="">اختر التصنيف...</option>
+              ${triagePool.map(p => `<option value="${p}">${p}</option>`).join("")}
+            </select>
+          </div>
+        </div>
+      `).join("");
+    }
+    function checkTriageLab() {
+      const sels = document.querySelectorAll(".tr-sel");
+      let ok = 0;
+      sels.forEach(s => { if (s.value === s.dataset.expected) ok++; });
+      const fb = document.getElementById("fb-2");
+      if (ok === triageRows.length) {
+        fb.className = "feedback show ok";
+        fb.textContent = "رائع! صنّفت التنبيهات بدقة وفق أهمية الأصل وحجم الأثر وميّزت الإيجابية الكاذبة.";
+        if (!state.trDone) { state.trDone = true; completeStage(2, 30, ""); }
+      } else {
+        fb.className = "feedback show err";
+        fb.textContent = `أصبت في ${ok} من ${triageRows.length}. راجع أهمية الأصل والأثر النشاطي.`;
+      }
+    }
+
+    function checkScoping57() {
+      const v = document.getElementById("scEntry").value;
+      const fb = document.getElementById("fb-3");
+      if (v === "dc_0814") {
+        fb.className = "feedback show ok";
+        fb.textContent = "صحيح! توثيق الجهاز والحساب وعنوان الـ IP والطابع الزمني الموحد UTC يحدد نطاق التحقيق بدقة.";
+        if (!state.scDone) { state.scDone = true; completeStage(3, 20, ""); }
+      } else {
+        fb.className = "feedback show err";
+        fb.textContent = "اختر التوثيق الذي يحدد المصدر والحساب وعنوان IP والطابع الزمني الدقيق.";
+      }
+    }
+
+    const quizData = shuffleArray([
+      { q: "لماذا يُحظر الهجوم المضاد (Hacking back) في قواعد التعامل المعتمدة؟", options: shuffleArray(["لأنه يخالف الأنظمة والقوانين وقد يضر ببنية تحتية بريئة مخترقة", "لأنه يسرّع عملية النسخ الاحتياطي", "لأنه جزء من الفحص الروتيني"]), ans: "لأنه يخالف الأنظمة والقوانين وقد يضر ببنية تحتية بريئة مخترقة" },
+      { q: "ما العاملان الرئيسان لتحديد مستوى خطورة الحادثة أثناء الفرز الأولي (Triage)؟", options: shuffleArray(["أهمية الأصل (Asset Criticality) وحجم الأثر (Business Impact)", "لون واجهة SIEM وعدد الشاشات", "اسم الموظف المبلغ عن الحادثة"]), ans: "أهمية الأصل (Asset Criticality) وحجم الأثر (Business Impact)" },
+      { q: "لماذا نوحّد جميع الطوابع الزمنية إلى توقيت UTC أثناء التحقيق؟", options: shuffleArray(["لضمان دقة تسلسل وربط الأحداث عبر السجلات والأنظمة المختلفة", "لتقليل حجم ملفات السجلات", "لإيقاف التنبيهات الآلية"]), ans: "لضمان دقة تسلسل وربط الأحداث عبر السجلات والأنظمة المختلفة" }
+    ]);
+    function renderQuiz() {
+      document.getElementById("quizContainer").innerHTML = quizData.map((item, i) => `
+        <div class="micro-card" style="margin-bottom: 12px;">
+          <h4>سؤال ${i + 1}: ${item.q}</h4>
+          <div style="margin-top: 8px; display: grid; gap: 8px;">
+            ${item.options.map(opt => `<label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-size:0.88rem;"><input type="radio" name="q_${i}" value="${opt}" /><span>${opt}</span></label>`).join("")}
+          </div>
+        </div>
+      `).join("");
+    }
+    function gradeQuiz() {
+      let score = 0;
+      quizData.forEach((item, i) => { const c = document.querySelector(`input[name="q_${i}"]:checked`); if (c && c.value === item.ans) score++; });
+      const fb = document.getElementById("fb-4");
+      fb.className = "feedback show ok";
+      fb.textContent = `أنهيت تذكرة الخروج بدرجة ${score} من ${quizData.length}. تم إصدار شهادتك أدناه.`;
+      if (!state.quizDone) { state.quizDone = true; completeStage(4, 10, ""); }
+      document.getElementById("certStudentName").textContent = (document.getElementById("studentName").value || "").trim() || "طالب ثانوية الموهوبين التقنية";
+      document.getElementById("certClass").textContent = (document.getElementById("studentClass").value || "").trim() || "أول ثانوي تقني";
+      document.getElementById("certXP").textContent = `${state.xp} XP`;
+      document.getElementById("certScore").textContent = `${score}/${quizData.length}`;
+      document.getElementById("certificateArea").style.display = "block";
+    }
+    function completeStage(idx, pts, msg) {
+      if (!state.completedStages.has(idx)) { state.completedStages.add(idx); state.xp += pts; updateHUD(); }
+      if (msg) { const fb = document.getElementById(`fb-${idx}`); if (fb) { fb.className = "feedback show ok"; fb.textContent = msg; } }
+    }
+    function updateHUD() {
+      const pct = Math.round((state.completedStages.size / 5) * 100);
+      document.getElementById("progressPct").textContent = `${pct}%`;
+      document.getElementById("progressFill").style.width = `${pct}%`;
+      document.getElementById("xpDisplay").textContent = `${state.xp} XP`;
+      document.querySelectorAll(".step-btn").forEach((btn, idx) => { btn.classList.toggle("active", idx === state.currentStage); btn.classList.toggle("done", state.completedStages.has(idx)); });
+    }
+    function goStage(idx) {
+      if (idx < 0 || idx > 4) return;
+      state.currentStage = idx;
+      document.querySelectorAll(".stage-panel").forEach((p, i) => { p.style.display = i === idx ? "block" : "none"; });
+      updateHUD(); window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    function nextStage() { goStage(state.currentStage + 1); }
+    function prevStage() { goStage(state.currentStage - 1); }
+
+    renderGlossary(); renderWarmup(); renderTriage(); renderQuiz(); updateHUD();
+  </script>
+</body>
+</html>

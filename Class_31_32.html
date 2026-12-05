@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class 31 &amp; 32: أهداف التشفير والتشفير المتماثل | emadjabali.com</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-main: #0F172A;
+      --bg-card: #1E293B;
+      --bg-card-hover: #263349;
+      --bg-elevated: #162033;
+      --accent-cyan: #0EA5E9;
+      --accent-cyan-soft: rgba(14, 165, 233, 0.14);
+      --accent-amber: #F97316;
+      --accent-amber-soft: rgba(249, 115, 22, 0.14);
+      --success: #10B981;
+      --success-soft: rgba(16, 185, 129, 0.15);
+      --danger: #EF4444;
+      --danger-soft: rgba(239, 68, 68, 0.15);
+      --text-main: #F8FAFC;
+      --text-muted: #94A3B8;
+      --border: rgba(148, 163, 184, 0.18);
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      font-family: 'IBM Plex Sans Arabic', 'Inter', sans-serif;
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+
+    .en {
+      font-family: 'Inter', sans-serif;
+      direction: ltr;
+      unicode-bidi: isolate;
+      font-weight: 600;
+      color: var(--accent-cyan);
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    /* HUD */
+    .hud-bar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(15, 23, 42, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+    }
+
+    .hud-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-tag { display: flex; align-items: center; gap: 10px; }
+
+    .brand-badge {
+      background: linear-gradient(135deg, var(--accent-cyan), #0284C7);
+      color: #fff;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 6px 10px;
+      border-radius: 8px;
+    }
+
+    .brand-title { font-size: 0.95rem; font-weight: 700; }
+    .brand-sub { font-size: 0.78rem; color: var(--text-muted); }
+
+    .hud-inputs { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+    .hud-input {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 7px 11px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      width: 155px;
+    }
+
+    .hud-input:focus { outline: none; border-color: var(--accent-cyan); }
+
+    .hud-stats { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+
+    .progress-box { min-width: 135px; }
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .progress-track {
+      height: 8px;
+      background: var(--bg-card);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent-cyan), var(--accent-amber));
+      transition: width 0.35s ease;
+    }
+
+    .xp-pill {
+      background: var(--accent-amber-soft);
+      border: 1px solid rgba(249, 115, 22, 0.35);
+      color: #FDBA74;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 9px 15px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-primary { background: var(--accent-cyan); color: #051220; }
+    .btn-primary:hover { background: #38BDF8; }
+    .btn-amber { background: var(--accent-amber); color: #190A02; }
+    .btn-amber:hover { background: #FB923C; }
+    .btn-ghost {
+      background: var(--bg-card);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+    }
+    .btn-ghost:hover { background: var(--bg-card-hover); }
+
+    .container { max-width: 1140px; margin: 0 auto; padding: 24px 20px 64px; }
+
+    .stepper {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .step-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 12px 14px;
+      border-radius: 12px;
+      text-align: right;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+
+    .step-btn:hover { background: var(--bg-card-hover); color: var(--text-main); }
+    .step-btn.active {
+      background: var(--accent-cyan-soft);
+      border-color: var(--accent-cyan);
+      color: var(--text-main);
+    }
+    .step-btn.done { border-color: rgba(16, 185, 129, 0.55); }
+
+    .step-num {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--accent-amber);
+      display: block;
+    }
+
+    .step-name { font-size: 0.88rem; font-weight: 700; }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      margin-bottom: 18px;
+    }
+
+    .section-title { font-size: 1.18rem; font-weight: 700; }
+    .section-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-cyan-soft);
+      color: var(--accent-cyan);
+      font-weight: 600;
+      margin-top: 6px;
+    }
+
+    .micro-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin: 14px 0;
+    }
+
+    .micro-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      transition: background 0.2s ease;
+    }
+
+    .micro-card:hover { background: var(--bg-card-hover); }
+    .micro-card h4 { font-size: 0.96rem; margin-bottom: 5px; }
+    .micro-card p { font-size: 0.85rem; color: var(--text-muted); }
+
+    .sim-box {
+      background: var(--bg-elevated);
+      border: 1px solid rgba(14, 165, 233, 0.28);
+      border-radius: 12px;
+      padding: 16px;
+      margin-top: 14px;
+    }
+
+    .sim-controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin: 12px 0;
+    }
+
+    label.field-label {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+
+    input.field-control, select.field-control {
+      width: 100%;
+      background: var(--bg-main);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+
+    .output-box {
+      background: var(--bg-main);
+      border: 1px dashed rgba(148, 163, 184, 0.35);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-top: 10px;
+      font-size: 0.88rem;
+    }
+
+    .option-list { display: grid; gap: 10px; margin-top: 10px; }
+
+    .choice-btn {
+      width: 100%;
+      text-align: right;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 11px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.89rem;
+      transition: all 0.2s ease;
+    }
+
+    .choice-btn:hover { background: var(--bg-card-hover); border-color: var(--accent-cyan); }
+    .choice-btn.selected { border-color: var(--accent-amber); background: var(--accent-amber-soft); }
+
+    .match-row {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 12px;
+      align-items: center;
+      background: var(--bg-main);
+      padding: 12px;
+      border-radius: 10px;
+      margin-bottom: 10px;
+      border: 1px solid var(--border);
+    }
+
+    @media (max-width: 680px) { .match-row { grid-template-columns: 1fr; } }
+
+    .feedback {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      display: none;
+    }
+    .feedback.show { display: block; }
+    .feedback.ok {
+      background: var(--success-soft);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      color: #A7F3D0;
+    }
+    .feedback.err {
+      background: var(--danger-soft);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: #FECACA;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      max-width: 720px;
+      width: 100%;
+      max-height: 82vh;
+      overflow-y: auto;
+      padding: 22px;
+    }
+
+    .glossary-item { border-bottom: 1px solid var(--border); padding: 10px 0; }
+    .glossary-item:last-child { border-bottom: none; }
+
+    .certificate {
+      background: linear-gradient(145deg, #162033, #0F172A);
+      border: 2px solid var(--accent-amber);
+      border-radius: 16px;
+      padding: 28px;
+      text-align: center;
+      margin-top: 16px;
+    }
+
+    .cert-badge {
+      display: inline-block;
+      background: var(--accent-amber-soft);
+      color: #FDBA74;
+      border: 1px solid rgba(249, 115, 22, 0.4);
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .cert-name {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--accent-cyan);
+      margin: 8px 0;
+    }
+
+    .cert-meta {
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 20px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .nav-footer { display: flex; justify-content: space-between; gap: 12px; margin-top: 20px; }
+
+    @media print {
+      .hud-bar, .stepper, .nav-footer, .no-print { display: none !important; }
+      body { background: #fff; color: #0F172A; }
+      .certificate { background: #fff; color: #0F172A; border-color: #0F172A; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hud-bar">
+    <div class="hud-inner">
+      <div class="brand-tag">
+        <span class="brand-badge">U4 • C31–C32</span>
+        <div>
+          <div class="brand-title">مختبر الوحدة 4 (الحصة 1): أهداف التشفير والتشفير المتماثل</div>
+          <div class="brand-sub">ثانوية الموهوبين التقنية • أكاديمية طويق × وزارة التعليم</div>
+        </div>
+      </div>
+
+      <div class="hud-inputs">
+        <input id="studentName" class="hud-input" type="text" placeholder="اسم الطالب الثلاثي" aria-label="اسم الطالب" />
+        <input id="studentClass" class="hud-input" type="text" placeholder="الشعبة (مثال: 1/1)" aria-label="الشعبة" style="width: 115px;" />
+      </div>
+
+      <div class="hud-stats">
+        <div class="progress-box">
+          <div class="progress-label">
+            <span>الإنجاز</span>
+            <span id="progressPct" class="mono">0%</span>
+          </div>
+          <div class="progress-track">
+            <div id="progressFill" class="progress-fill"></div>
+          </div>
+        </div>
+        <div class="xp-pill" id="xpDisplay">0 XP</div>
+        <button class="btn btn-ghost" onclick="openGlossary()">قاموس المصطلحات</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="stepper" id="stepper">
+      <button class="step-btn active" data-stage="0" onclick="goStage(0)">
+        <span class="step-num">المحطة 1 • تهيئة</span>
+        <span class="step-name">رسالة الصف ومشاركة المفتاح</span>
+      </button>
+      <button class="step-btn" data-stage="1" onclick="goStage(1)">
+        <span class="step-num">المحطة 2 • Class 31</span>
+        <span class="step-name">الأهداف والآليات والادعاءات</span>
+      </button>
+      <button class="step-btn" data-stage="2" onclick="goStage(2)">
+        <span class="step-num">المحطة 3 • Class 32</span>
+        <span class="step-name">التشفير المتماثل وتوزيع المفاتيح</span>
+      </button>
+      <button class="step-btn" data-stage="3" onclick="goStage(3)">
+        <span class="step-num">المحطة 4 • ورشة تطبيقية</span>
+        <span class="step-name">مطابقة السيناريوهات (A–F)</span>
+      </button>
+      <button class="step-btn" data-stage="4" onclick="goStage(4)">
+        <span class="step-num">المحطة 5 • الختام</span>
+        <span class="step-name">تذكرة الخروج والشهادة</span>
+      </button>
+    </nav>
+
+    <!-- Stage 0 -->
+    <section class="card stage-panel" id="stage-0">
+      <h2 class="section-title">بوابة الانطلاق: كيف نحمي رسالة ونشارك المفتاح بأمان؟</h2>
+      <span class="section-tag">تهيئة سريعة • ربط Class 31 و Class 32</span>
+      <p style="color: var(--text-muted); margin: 12px 0;">
+        تمرر رسالة في الصف وتريد ألا يقرأها غير المستلم، ولا تتغير دون ملاحظة، وتُعرف هويتها؛ وفي التشفير المتماثل يملك الطرفان مفتاحاً مشتركاً واحداً. ما الخطر الأكبر عند إرسال المفتاح المشترك عبر قناة غير محمية؟
+      </p>
+      <div class="option-list" id="warmupOptions"></div>
+      <div class="feedback" id="warmupFeedback"></div>
+    </section>
+
+    <!-- Stage 1: Class 31 -->
+    <section class="card stage-panel" id="stage-1" style="display:none;">
+      <h2 class="section-title">Class 31: أهداف التشفير، الآليات، ورفض الادعاءات غير الآمنة</h2>
+      <span class="section-tag">Plaintext + Algorithm + Key → Ciphertext • لا آلية واحدة تفعل كل شيء</span>
+
+      <div class="micro-grid">
+        <div class="micro-card">
+          <h4>الترميز (<span class="en">Encoding</span>)</h4>
+          <p>يغير الصيغة للتوافق دون مفتاح، ويمكن عكسه بأي أداة مجانية (مثل <span class="mono">Base64</span>: <span class="mono">Hello → SGVsbG8=</span>). ليس أماناً.</p>
+        </div>
+        <div class="micro-card">
+          <h4>التشفير (<span class="en">Encryption</span>)</h4>
+          <p>يحقق السرية (<span class="en">Confidentiality</span>) باستخدام خوارزمية ومفتاح سري لعكس العملية.</p>
+        </div>
+        <div class="micro-card">
+          <h4>التجزئة (<span class="en">Hashing</span>)</h4>
+          <p>بصمة رقمية ثابتة الطول وأحادية الاتجاه لكشف التغيير (<span class="en">Integrity</span>) وتخزين كلمات المرور بأمان، ولا تخفي البيانات.</p>
+        </div>
+        <div class="micro-card">
+          <h4>التوقيع الرقمي (<span class="en">Digital Signature</span>)</h4>
+          <p>يُنشأ بالمفتاح الخاص ويُتحقق منه بالمفتاح العام لإثبات المصدر (<span class="en">Authenticity</span>)، السلامة، وعدم الإنكار (<span class="en">Non-repudiation</span>).</p>
+        </div>
+      </div>
+
+      <div class="sim-box">
+        <h4 style="margin-bottom: 8px;">محاكي تجريبي حي: قارن أثر الترميز مقابل التجزئة على نفس النص</h4>
+        <div class="sim-controls">
+          <div>
+            <label class="field-label" for="sampleText">اكتب نصاً تجريبياً (<span class="en">Toy Text</span>)</label>
+            <input id="sampleText" class="field-control mono" type="text" value="Hello" oninput="updateTransformDemo()" />
+          </div>
+        </div>
+        <div class="output-box" id="transformDemoOut"></div>
+      </div>
+
+      <div class="sim-box">
+        <h4 style="margin-bottom: 8px;">فحص الادعاءات الشائعة: اختر الادعاء غير الآمن أو غير الدقيق</h4>
+        <div id="c31ClaimBox" class="option-list"></div>
+        <div class="feedback" id="fb-1"></div>
+      </div>
+    </section>
+
+    <!-- Stage 2: Class 32 -->
+    <section class="card stage-panel" id="stage-2" style="display:none;">
+      <h2 class="section-title">Class 32: التشفير المتماثل (<span class="en">Symmetric Encryption</span>) وتوزيع المفاتيح</h2>
+      <span class="section-tag">مفتاح مشترك واحد • سرعة عالية • مبدأ كيركهوف • تحدي n(n-1)/2</span>
+
+      <div class="micro-grid">
+        <div class="micro-card">
+          <h4>مبدأ كيركهوف (<span class="en">Kerckhoffs's Principle</span>)</h4>
+          <p>الخوارزمية معلنة ومختبرة، والمفتاح المشترك هو السر الوحيد. أطوال مفاتيح <span class="en">AES</span> (128/192/256 بت) تجعل التخمين غير عملي.</p>
+        </div>
+        <div class="micro-card">
+          <h4>كتلي مقابل تدفقى</h4>
+          <p>الشفرة الكتلية (<span class="en">Block cipher</span> مثل <span class="en">AES</span>) تشفر كتلاً ثابتة؛ والتدفقية (<span class="en">Stream cipher</span> مثل <span class="en">ChaCha20</span>) تشفر بتاً ببت للبيانات الحية دون إعادة تيار المفتاح.</p>
+        </div>
+        <div class="micro-card">
+          <h4>عادات المفتاح المشترك</h4>
+          <p>تدوير المفاتيح دورياً، استبدالها فوراً عند التسرب، عدم كتابتها في الكود أو الدردشة، والتدرب ببيانات تجريبية (<span class="en">toy data</span>).</p>
+        </div>
+      </div>
+
+      <div class="sim-box">
+        <h4 style="margin-bottom: 6px;">محاكي تحدي توزيع المفاتيح (<span class="mono">n(n-1)/2</span>) ومقارنة الاستخدام</h4>
+        <p style="font-size: 0.84rem; color: var(--text-muted);">
+          اختر عدد المشاركين (<span class="en">n</span>) لحساب عدد المفاتيح الثنائية المطلوبة إذا امتلك كل زوج مفتاحاً خاصاً به.
+        </p>
+        <div class="sim-controls">
+          <div>
+            <label class="field-label" for="peerCount">عدد الأشخاص / الأجهزة (<span class="mono">n</span>)</label>
+            <input id="peerCount" class="field-control mono" type="number" min="2" max="200" value="10" oninput="calcKeyPairs()" />
+          </div>
+          <div>
+            <label class="field-label" for="cipherMode">نوع البيانات المستخدمة</label>
+            <select id="cipherMode" class="field-control" onchange="calcKeyPairs()">
+              <option value="bulk">ملفات وأقراص وبيانات كبيرة (AES الكتلي)</option>
+              <option value="stream">بث حي ومكالمات صوتية/مرئية (ChaCha20 التدفقى)</option>
+            </select>
+          </div>
+        </div>
+        <div class="output-box" id="keyPairsOut"></div>
+        <div style="margin-top: 12px;">
+          <button class="btn btn-primary" onclick="completeStage(2, 25, 'أحسنت! أتممت استكشاف التشفير المتماثل ومشكلة توزيع المفاتيح.')">
+            تأكيد فهم محاكي التشفير المتماثل (+25 XP)
+          </button>
+        </div>
+        <div class="feedback" id="fb-2"></div>
+      </div>
+    </section>
+
+    <!-- Stage 3: Card Matching (A-F from Class 31) -->
+    <section class="card stage-panel" id="stage-3" style="display:none;">
+      <h2 class="section-title">ورشة المطابقة: ربط السيناريوهات بالآلية والهدف الأمني</h2>
+      <span class="section-tag">مستوحاة من نشاط البطاقات (A–F) • خلط عشوائي Fisher-Yates</span>
+
+      <div class="sim-box">
+        <div id="scenarioMatchContainer"></div>
+        <button class="btn btn-primary" onclick="checkScenarioMatch()">تحقق من إجابات المطابقة (+30 XP)</button>
+        <div class="feedback" id="fb-3"></div>
+      </div>
+    </section>
+
+    <!-- Stage 4: Exit Ticket & Certificate -->
+    <section class="card stage-panel" id="stage-4" style="display:none;">
+      <h2 class="section-title">تذكرة الخروج (<span class="en">Exit Ticket</span>) وشهادة الإتمام</h2>
+      <span class="section-tag">تقويم ختامي • أسئلة مخلوطة عشوائياً</span>
+
+      <div id="quizContainer"></div>
+      <button class="btn btn-amber" onclick="gradeQuiz()">إرسال تذكرة الخروج وإصدار الشهادة</button>
+      <div class="feedback" id="fb-4"></div>
+
+      <div id="certificateArea" style="display: none;">
+        <div class="certificate">
+          <div class="cert-badge">شهادة إتمام مختبر تفاعلي • الوحدة 4 (Class 31 &amp; Class 32)</div>
+          <h3>يُمنح هذا الإنجاز للطالب الموهوب</h3>
+          <div class="cert-name" id="certStudentName">طالب ثانوية الموهوبين التقنية</div>
+          <p style="font-size: 0.92rem; color: var(--text-muted);">
+            لإتمامه بنجاح المختبر التفاعلي في أهداف التشفير ومصطلحاته والتمييز بين الآليات، والتشفير المتماثل ومبدأ كيركهوف وتحدي توزيع المفاتيح.
+          </p>
+          <div class="cert-meta">
+            <div><strong>الشعبة:</strong> <span id="certClass">-</span></div>
+            <div><strong>النقاط:</strong> <span id="certXP" class="mono">0 XP</span></div>
+            <div><strong>النتيجة:</strong> <span id="certScore" class="mono">-</span></div>
+          </div>
+          <div class="cert-meta" style="margin-top: 12px; border-top: none; padding-top: 0;">
+            <div><strong>المعلم:</strong> عِمَاد جَبَلي</div>
+            <div><strong>المنصة:</strong> emadjabali.com</div>
+          </div>
+        </div>
+        <div class="no-print" style="margin-top: 14px; text-align: center;">
+          <button class="btn btn-primary" onclick="window.print()">طباعة / حفظ الشهادة (PDF)</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="nav-footer">
+      <button class="btn btn-ghost" onclick="prevStage()">المحطة السابقة</button>
+      <button class="btn btn-primary" onclick="nextStage()">المحطة التالية</button>
+    </div>
+  </main>
+
+  <div class="modal-backdrop" id="glossaryModal" onclick="closeGlossaryBackdrop(event)">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h3>قاموس المصطلحات الثنائي اللغة (Class 31 – Class 32)</h3>
+        <button class="btn btn-ghost" onclick="closeGlossary()">إغلاق</button>
+      </div>
+      <div id="glossaryList"></div>
+    </div>
+  </div>
+
+  <script>
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    const state = {
+      currentStage: 0,
+      xp: 0,
+      completedStages: new Set(),
+      c31Done: false,
+      matchDone: false,
+      quizDone: false
+    };
+
+    const glossary = [
+      { ar: "النص الأصلي / النص المشفّر", en: "Plaintext / Ciphertext", def: "النص الأصلي هو الرسالة الواضحة، والنص المشفّر هو الناتج غير المقروء بعد التشفير." },
+      { ar: "الترميز", en: "Encoding", def: "تغيير صيغة البيانات لتوافق النقل أو العرض دون مفتاح، وهو ليس أماناً (مثل Base64)." },
+      { ar: "التشفير", en: "Encryption", def: "تحويل البيانات إلى نص مشفر باستخدام خوارزمية ومفتاح لتحقيق السرية (Confidentiality)." },
+      { ar: "التجزئة / الملخّص", en: "Hashing / Digest", def: "دالة أحادية الاتجاه تنتج بصمة ثابتة الطول لكشف التغيير (Integrity) وتخزين كلمات المرور." },
+      { ar: "التوقيع الرقمي", en: "Digital Signature", def: "يُنشأ بالمفتاح الخاص ويُتحقق منه بالمفتاح العام لإثبات المصدر والسلامة وعدم الإنكار." },
+      { ar: "التشفير المتماثل", en: "Symmetric Encryption", def: "استخدام مفتاح مشترك واحد للتشفير وفك التشفير؛ سريع جداً للبيانات الكبيرة." },
+      { ar: "مبدأ كيركهوف", en: "Kerckhoffs's Principle", def: "يبقى النظام آمناً حتى لو عُرفت الخوارزمية؛ السر يجب أن يكون في المفتاح وحده." },
+      { ar: "توزيع المفاتيح", en: "Key Distribution", def: "تحدي تسليم المفتاح المشترك بأمان عبر قناة منفصلة محمية قبل بدء المراسلة." }
+    ];
+
+    function renderGlossary() {
+      document.getElementById("glossaryList").innerHTML = glossary.map(g => `
+        <div class="glossary-item">
+          <div style="display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+            <strong>${g.ar}</strong>
+            <span class="en">${g.en}</span>
+          </div>
+          <p style="font-size:0.85rem; color:var(--text-muted); margin-top:4px;">${g.def}</p>
+        </div>
+      `).join("");
+    }
+
+    function openGlossary() { document.getElementById("glossaryModal").classList.add("open"); }
+    function closeGlossary() { document.getElementById("glossaryModal").classList.remove("open"); }
+    function closeGlossaryBackdrop(e) { if (e.target.id === "glossaryModal") closeGlossary(); }
+
+    const warmupOpts = shuffleArray([
+      {
+        text: "إذا اعترض أحد المفتاح أو نسخه أثناء النقل، أو تسرب مفتاح مشترك واحد، تنكشف جميع الرسائل المحمية به.",
+        ok: true,
+        explain: "صحيح! إرسال المفتاح مع الرسالة يشبه لصق المفتاح على صندوق مغلق، وتسرب المفتاح المشترك يعرّض كل البيانات المحمية به."
+      },
+      {
+        text: "التشفير المتماثل أبطأ بكثير من التشفير غير المتماثل في تشفير الملفات الضخمة.",
+        ok: false,
+        explain: "غير صحيح؛ التشفير المتماثل سريع جداً ومناسب للبيانات الكبيرة، بينما التحدي الأساسي فيه هو توزيع المفاتيح."
+      },
+      {
+        text: "المفتاح المشترك لا يحتاج إلى حماية لأن الخوارزمية سرية.",
+        ok: false,
+        explain: "غير صحيح؛ وفق مبدأ كيركهوف، الخوارزمية ليست السر، بل المفتاح المشترك هو السر الذي يجب حمايته."
+      }
+    ]);
+
+    function renderWarmup() {
+      const box = document.getElementById("warmupOptions");
+      box.innerHTML = "";
+      warmupOpts.forEach(o => {
+        const btn = document.createElement("button");
+        btn.className = "choice-btn";
+        btn.textContent = o.text;
+        btn.onclick = () => {
+          document.querySelectorAll("#warmupOptions .choice-btn").forEach(b => b.classList.remove("selected"));
+          btn.classList.add("selected");
+          const fb = document.getElementById("warmupFeedback");
+          fb.className = "feedback show " + (o.ok ? "ok" : "err");
+          fb.textContent = o.explain;
+          if (o.ok) completeStage(0, 15, "");
+        };
+        box.appendChild(btn);
+      });
+    }
+
+    async function updateTransformDemo() {
+      const txt = document.getElementById("sampleText").value || "";
+      let b64 = "";
+      try {
+        b64 = btoa(unescape(encodeURIComponent(txt)));
+      } catch (e) {
+        b64 = "-";
+      }
+      let hashHex = "";
+      if (window.crypto && window.crypto.subtle) {
+        const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(txt));
+        hashHex = Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+      } else {
+        hashHex = "SHA-256 Digest";
+      }
+      document.getElementById("transformDemoOut").innerHTML = `
+        <div><strong>Base64 (ترميز عكسي بلا مفتاح):</strong> <span class="mono" style="color:var(--accent-cyan);">${b64}</span></div>
+        <div style="margin-top:6px; word-break:break-all;"><strong>SHA-256 (بصمة تجزئة أحادية الاتجاه):</strong> <span class="mono" style="color:var(--accent-amber);">${hashHex}</span></div>
+      `;
+    }
+
+    const c31Claims = shuffleArray([
+      {
+        text: "«كلمة مروري محمية لأنها مشفّرة بـ Base64»",
+        ok: true,
+        explain: "أحسنت! هذا ادعاء غير آمن؛ لأن Base64 ترميز (Encoding) لتغيير الصيغة ويمكن لأي شخص فكه بسهولة ولا يوفر حماية أمنية."
+      },
+      {
+        text: "«التجزئة (Hashing) أحادية الاتجاه وتُستخدم لكشف أي تعديل على الملف أو تخزين كلمات المرور»",
+        ok: false,
+        explain: "هذه عبارة صحيحة علمياً وفق Class 31؛ نحن نبحث عن الادعاء غير الآمن."
+      },
+      {
+        text: "«التوقيع الرقمي يُنشأ بالمفتاح الخاص ويُتحقق منه بالمفتاح العام لدعم الأصالة وعدم الإنكار»",
+        ok: false,
+        explain: "هذه عبارة صحيحة علمياً؛ اختر الادعاء الذي يخلط بين الترميز والحماية الأمنية."
+      }
+    ]);
+
+    function renderC31Claims() {
+      const box = document.getElementById("c31ClaimBox");
+      box.innerHTML = "";
+      c31Claims.forEach(c => {
+        const btn = document.createElement("button");
+        btn.className = "choice-btn";
+        btn.textContent = c.text;
+        btn.onclick = () => {
+          document.querySelectorAll("#c31ClaimBox .choice-btn").forEach(b => b.classList.remove("selected"));
+          btn.classList.add("selected");
+          const fb = document.getElementById("fb-1");
+          fb.className = "feedback show " + (c.ok ? "ok" : "err");
+          fb.textContent = c.explain;
+          if (c.ok && !state.c31Done) {
+            state.c31Done = true;
+            completeStage(1, 20, c.explain);
+          }
+        };
+        box.appendChild(btn);
+      });
+    }
+
+    function calcKeyPairs() {
+      const n = Math.max(2, parseInt(document.getElementById("peerCount").value, 10) || 2);
+      const pairs = (n * (n - 1)) / 2;
+      const mode = document.getElementById("cipherMode").value;
+      const tip = mode === "bulk"
+        ? "مناسب للبيانات الكبيرة (أقراص، ملفات، حركة الشبكة) عبر شفرة كتلية مثل AES."
+        : "مناسب للبيانات الحية المتدفقة مثل المكالمات والفيديو عبر شفرة تدفقية مثل ChaCha20 دون إعادة تيار المفتاح.";
+      document.getElementById("keyPairsOut").innerHTML = `
+        <div><strong>عدد المفاتيح الثنائية المطلوبة (n(n-1)/2):</strong> <span class="mono" style="color:var(--accent-amber);">${pairs.toLocaleString()}</span> مفتاحاً لـ <span class="mono">${n}</span> مشاركين.</div>
+        <div style="margin-top:6px; font-size:0.84rem; color:var(--text-muted);">${tip}</div>
+      `;
+    }
+
+    const scenarios = [
+      { id: "A", desc: "إخفاء إجابات اختبار في ملف لا يقرؤه إلا من يملك المفتاح الصحيح", ans: "التشفير (Encryption) — السرية (Confidentiality)" },
+      { id: "B", desc: "التحقق من عدم تعديل ملف محمّل بمقارنة بصمته بقيمة موثوقة", ans: "التجزئة (Hashing) — السلامة (Integrity)" },
+      { id: "C", desc: "إثبات أن مذكرة مدرسية صادرة فعلاً عن المدير ولم تتعدل", ans: "التوقيع الرقمي (Digital Signature) — الأصالة والسلامة" },
+      { id: "D", desc: "تحويل صورة لصيغة نصية مناسبة للإرسال دون الحاجة لإخفائها", ans: "الترميز (Encoding) — التوافق (لا يحقق السرية)" },
+      { id: "E", desc: "تخزين كلمات المرور بحيث لا تنكشف الأصلية عند تسرب قاعدة البيانات", ans: "التجزئة (Hashing) — حماية كلمات المرور" },
+      { id: "F", desc: "منع المرسل من إنكار إرساله أمراً رسمياً لاحقاً", ans: "التوقيع الرقمي — عدم الإنكار (Non-repudiation)" }
+    ];
+
+    const choicesPool = shuffleArray(scenarios.map(s => s.ans));
+    const shuffledScenarios = shuffleArray(scenarios);
+
+    function renderScenarioMatch() {
+      document.getElementById("scenarioMatchContainer").innerHTML = shuffledScenarios.map(s => `
+        <div class="match-row">
+          <div><span class="mono" style="color:var(--accent-amber);">${s.id}:</span> ${s.desc}</div>
+          <div>
+            <select class="field-control scen-select" data-expected="${s.ans}">
+              <option value="">اختر الآلية والهدف...</option>
+              ${choicesPool.map(c => `<option value="${c}">${c}</option>`).join("")}
+            </select>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function checkScenarioMatch() {
+      const sels = document.querySelectorAll(".scen-select");
+      let score = 0;
+      sels.forEach(sel => { if (sel.value === sel.dataset.expected) score++; });
+      const fb = document.getElementById("fb-3");
+      if (score === scenarios.length) {
+        fb.className = "feedback show ok";
+        fb.textContent = "ممتاز! طابقت جميع السيناريوهات (A–F) بدقة مع آلياتها وأهدافها.";
+        if (!state.matchDone) {
+          state.matchDone = true;
+          completeStage(3, 30, "");
+        }
+      } else {
+        fb.className = "feedback show err";
+        fb.textContent = `أجبت بشكل صحيح على ${score} من ${scenarios.length}. انتبه للفرق بين الترميز والتشفير والتجزئة والتوقيع الرقمي.`;
+      }
+    }
+
+    const quizData = shuffleArray([
+      {
+        q: "ما المبدأ الذي ينص على أن الخوارزمية قد تكون معروفة وأن السر يكمن في المفتاح وحده؟",
+        options: shuffleArray(["مبدأ كيركهوف (Kerckhoffs's principle)", "الترميز بـ Base64", "مضاعفة عدد المفاتيح الثنائية"]),
+        ans: "مبدأ كيركهوف (Kerckhoffs's principle)"
+      },
+      {
+        q: "لماذا يُعد التشفير المتماثل خياراً شائعاً للبيانات الكبيرة مثل الملفات والأقراص؟",
+        options: shuffleArray(["لأنه سريع جداً ويستخدم قدرة حوسبية أقل", "لأنه لا يحتاج إلى مفتاح إطلاقاً", "لأنه يثبت هوية المرسل تلقائياً دون توقيع"]),
+        ans: "لأنه سريع جداً ويستخدم قدرة حوسبية أقل"
+      },
+      {
+        q: "لماذا لا تكفي آلية أمنية واحدة لتحقيق كل متطلبات الأمان؟",
+        options: shuffleArray(["لأن كل آلية تخدم هدفاً محدداً ولها حدودها الخاصة", "لأن التشفير يلغي الحاجة للسلامة والأصالة", "لأن الترميز يغني عن المفاتيح والخوارزميات"]),
+        ans: "لأن كل آلية تخدم هدفاً محدداً ولها حدودها الخاصة"
+      }
+    ]);
+
+    function renderQuiz() {
+      document.getElementById("quizContainer").innerHTML = quizData.map((item, i) => `
+        <div class="micro-card" style="margin-bottom: 12px;">
+          <h4>سؤال ${i + 1}: ${item.q}</h4>
+          <div style="margin-top: 8px; display: grid; gap: 8px;">
+            ${item.options.map(opt => `
+              <label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-size:0.88rem;">
+                <input type="radio" name="q_${i}" value="${opt}" />
+                <span>${opt}</span>
+              </label>
+            `).join("")}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function gradeQuiz() {
+      let score = 0;
+      quizData.forEach((item, i) => {
+        const chosen = document.querySelector(`input[name="q_${i}"]:checked`);
+        if (chosen && chosen.value === item.ans) score++;
+      });
+
+      const fb = document.getElementById("fb-4");
+      fb.className = "feedback show ok";
+      fb.textContent = `أنهيت تذكرة الخروج بدرجة ${score} من ${quizData.length}. تم إصدار شهادتك أدناه.`;
+
+      if (!state.quizDone) {
+        state.quizDone = true;
+        completeStage(4, 20, "");
+      }
+
+      document.getElementById("certStudentName").textContent =
+        (document.getElementById("studentName").value || "").trim() || "طالب ثانوية الموهوبين التقنية";
+      document.getElementById("certClass").textContent =
+        (document.getElementById("studentClass").value || "").trim() || "أول ثانوي تقني";
+      document.getElementById("certXP").textContent = `${state.xp} XP`;
+      document.getElementById("certScore").textContent = `${score}/${quizData.length}`;
+      document.getElementById("certificateArea").style.display = "block";
+    }
+
+    function completeStage(stageIdx, points, msg) {
+      if (!state.completedStages.has(stageIdx)) {
+        state.completedStages.add(stageIdx);
+        state.xp += points;
+        updateHUD();
+      }
+      if (msg) {
+        const fb = document.getElementById(`fb-${stageIdx}`);
+        if (fb) {
+          fb.className = "feedback show ok";
+          fb.textContent = msg;
+        }
+      }
+    }
+
+    function updateHUD() {
+      const pct = Math.round((state.completedStages.size / 5) * 100);
+      document.getElementById("progressPct").textContent = `${pct}%`;
+      document.getElementById("progressFill").style.width = `${pct}%`;
+      document.getElementById("xpDisplay").textContent = `${state.xp} XP`;
+      document.querySelectorAll(".step-btn").forEach((btn, idx) => {
+        btn.classList.toggle("active", idx === state.currentStage);
+        btn.classList.toggle("done", state.completedStages.has(idx));
+      });
+    }
+
+    function goStage(idx) {
+      if (idx < 0 || idx > 4) return;
+      state.currentStage = idx;
+      document.querySelectorAll(".stage-panel").forEach((panel, i) => {
+        panel.style.display = i === idx ? "block" : "none";
+      });
+      updateHUD();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function nextStage() { goStage(state.currentStage + 1); }
+    function prevStage() { goStage(state.currentStage - 1); }
+
+    renderGlossary();
+    renderWarmup();
+    updateTransformDemo();
+    renderC31Claims();
+    calcKeyPairs();
+    renderScenarioMatch();
+    renderQuiz();
+    updateHUD();
+  </script>
+</body>
+</html>
