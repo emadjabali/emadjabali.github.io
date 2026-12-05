@@ -150,3 +150,459 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 0.85rem;
+    }
+    .unit-box h4 {
+      font-size: 1rem;
+      color: #f3f4f6;
+      font-weight: 700;
+    }
+    .btn-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .btn {
+      display: inline-block;
+      text-align: center;
+      text-decoration: none;
+      padding: 0.55rem 0.9rem;
+      border-radius: 9px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      transition: all 0.2s ease;
+      cursor: pointer;
+      border: none;
+      font-family: inherit;
+    }
+    .btn-primary {
+      background: #e8833a;
+      color: #0f1115;
+    }
+    .btn-primary:hover {
+      background: #f5944d;
+    }
+    .btn-secondary {
+      background: rgba(232,131,58,0.12);
+      color: #e8833a;
+      border: 1px solid rgba(232,131,58,0.35);
+    }
+    .btn-secondary:hover {
+      background: rgba(232,131,58,0.22);
+    }
+
+    /* قائمة المختبرات التفاعلية داخل بطاقات الوحدات */
+    .unit-labs-panel {
+      margin-top: 0.3rem;
+      padding-top: 0.75rem;
+      border-top: 1px dashed #2b313e;
+    }
+    .unit-labs-label {
+      font-size: 0.82rem;
+      color: #cbd5e1;
+      font-weight: 700;
+      margin-bottom: 0.55rem;
+    }
+    .labs-chips {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.4rem;
+    }
+    .lab-chip {
+      display: block;
+      text-decoration: none;
+      text-align: center;
+      background: #0f1115;
+      color: #f3f4f6;
+      border: 1px solid #2b313e;
+      border-radius: 8px;
+      padding: 0.38rem 0.5rem;
+      font-size: 0.76rem;
+      font-weight: 600;
+      transition: all 0.18s ease;
+      direction: ltr;
+    }
+    .lab-chip:hover {
+      border-color: #e8833a;
+      color: #e8833a;
+      background: rgba(232, 131, 58, 0.08);
+    }
+
+    .nav-level {
+      display: none;
+    }
+    .nav-level.active {
+      display: block;
+    }
+
+    /* إبراز بطاقة المرحلة الثانوية */
+    .stage-card {
+      position: relative;
+      background: linear-gradient(145deg, rgba(232,131,58,0.14), rgba(24,27,34,0.95));
+      border: 1.5px solid rgba(232,131,58,0.65);
+      border-radius: 18px;
+      padding: 1.85rem 1.5rem;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      max-width: 490px;
+      margin: 0 auto;
+      box-shadow: 0 12px 32px rgba(232, 131, 58, 0.18);
+    }
+    .stage-card:hover {
+      border-color: #f5944d;
+      background: linear-gradient(145deg, rgba(232,131,58,0.22), rgba(30,35,45,0.98));
+      transform: translateY(-3px);
+      box-shadow: 0 16px 38px rgba(232, 131, 58, 0.28);
+    }
+    .stage-pill {
+      display: inline-block;
+      background: rgba(232,131,58,0.18);
+      color: #fdba74;
+      border: 1px solid rgba(232,131,58,0.45);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 0.2rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 0.65rem;
+    }
+    .stage-icon {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 0.65rem auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.2rem;
+      background: rgba(232,131,58,0.16);
+      border: 1px solid rgba(232,131,58,0.45);
+      border-radius: 50%;
+      box-shadow: 0 0 20px rgba(232,131,58,0.25);
+    }
+    .stage-card h3 {
+      font-size: 1.35rem;
+      color: #fff;
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+    }
+    .stage-card p {
+      font-size: 0.9rem;
+      color: #cbd5e1;
+      margin-bottom: 1rem;
+    }
+    .stage-cta {
+      display: inline-block;
+      background: #e8833a;
+      color: #0f1115;
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 0.5rem 1.25rem;
+      border-radius: 10px;
+      box-shadow: 0 6px 18px rgba(232,131,58,0.3);
+    }
+
+    .back-nav-btn {
+      background: rgba(232,131,58,0.1);
+      color: #e8833a;
+      border: 1px solid rgba(232,131,58,0.35);
+      padding: 0.45rem 0.9rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 1.1rem;
+      transition: all 0.2s ease;
+    }
+    .back-nav-btn:hover {
+      background: rgba(232,131,58,0.2);
+    }
+
+    /* قسم أرقام ومواقع تهمك */
+    .quick-refs {
+      margin-top: 1.8rem;
+      padding-top: 1.4rem;
+      border-top: 1px solid #262b36;
+      text-align: right;
+    }
+    .quick-refs-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 0.85rem;
+    }
+    .refs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+      gap: 0.75rem;
+    }
+    .ref-link {
+      display: block;
+      text-decoration: none;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid #262b36;
+      border-radius: 12px;
+      padding: 0.8rem 0.9rem;
+      color: #9ca3af;
+      font-size: 0.82rem;
+      line-height: 1.5;
+      transition: all 0.2s ease;
+    }
+    .ref-link:hover {
+      border-color: #e8833a;
+      background: rgba(232, 131, 58, 0.08);
+    }
+    .ref-link span {
+      display: block;
+      color: #e8833a;
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 0.25rem;
+    }
+
+    footer {
+      margin-top: 1.8rem;
+      font-size: 0.82rem;
+      color: #6b7280;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <div class="badge">🛡️ بوابة التعليم الرقمي والأمن السيبراني</div>
+    <img src="emad.png?v=3" alt="عِمَاد جَبَلي" class="avatar">
+    <h1>عِمَاد جَبَلي</h1>
+    <div class="subtitle">معلم ومدرب تقنية المعلومات والأمن السيبراني | أخصائي جودة التعليم الإلكتروني</div>
+    <p class="bio">منصة تعليمية وتدريبية متخصصة في تطوير المحتوى الرقمي التفاعلي، وحقائب الأمن السيبراني، والذكاء الاصطناعي وفق معايير الجودة التعليمية.</p>
+
+    <div class="top-about-wrap">
+      <a href="about.html" class="btn btn-secondary">👤 نبذة عني والسيرة الذاتية</a>
+    </div>
+
+    <!-- شريط الأخبار والتنبيهات السيبرانية -->
+    <div class="cyber-ticker" aria-label="آخر الأخبار والتنبيهات السيبرانية">
+      <span class="ticker-badge">⚡ تنبيهات وأخبار</span>
+      <div class="ticker-viewport">
+        <div class="ticker-track">
+          الرسائل النصية الاحتيالية (SMS): قم بإعادة توجيه الرسالة كما هي إلى الرقم 330330 التابع لهيئة الاتصالات والفضاء والتقنية • فعّل المصادقة الثنائية (2FA) على جميع حساباتك التعليمية والشخصية • لا تشارك كلمات المرور أو رموز التحقق مع أي شخص • احذر من الروابط المشبوهة وحدّث أنظمتك ومتصفحاتك باستمرار.
+        </div>
+      </div>
+    </div>
+
+    <section class="grid">
+      <div class="card">
+        <h3>🔐 الأمن السيبراني</h3>
+        <p>بناء وتقديم الحقائب التدريبية التفاعلية، والمبادرات الصفية، والمحاكاة التطبيقية للموهوبين.</p>
+      </div>
+      <div class="card">
+        <h3>💻 البرمجة والذكاء الاصطناعي</h3>
+        <p>تصميم تجارب تعلم رقمية في أساسيات البرمجة وتوظيف أدوات الذكاء الاصطناعي في التعليم.</p>
+      </div>
+      <div class="card">
+        <h3>🏅 جودة التعليم الإلكتروني</h3>
+        <p>تطوير الحقائب التدريبية والمقررات الرقمية وفق معايير التصميم التعليمي والاعتماد المؤسسي.</p>
+      </div>
+    </section>
+
+    <section class="units-section">
+      <!-- المستوى 1: المرحلة الدراسية -->
+      <div id="level-stage" class="nav-level active" style="display: block;">
+        <div class="stage-card" onclick="openLevel('level-course')">
+          <div class="stage-pill">🚀 بوابة المقررات والمختبرات</div>
+          <div class="stage-icon">🎓</div>
+          <h3>المرحلة الثانوية</h3>
+          <p>اضغط للدخول إلى المقررات الدراسية والمختبرات التفاعلية</p>
+          <span class="stage-cta">الدخول إلى المقررات الدراسية ←</span>
+        </div>
+      </div>
+
+      <!-- المستوى 2: المقررات الدراسية -->
+      <div id="level-course" class="nav-level" style="display: none;">
+        <button type="button" class="back-nav-btn" onclick="openLevel('level-stage')">← العودة إلى المراحل الدراسية</button>
+        <div class="stage-card" onclick="openLevel('level-units')">
+          <div class="stage-pill">🛡️ المقرر الدراسي</div>
+          <div class="stage-icon">🛡️</div>
+          <h3>مقرر أساسيات الأمن السيبراني</h3>
+          <p>اضغط لاستعراض وحدات المقرر والمختبرات التفاعلية</p>
+          <span class="stage-cta">استعراض الوحدات والمختبرات ←</span>
+        </div>
+      </div>
+
+      <!-- المستوى 3: وحدات المقرر -->
+      <div id="level-units" class="nav-level" style="display: none;">
+        <button type="button" class="back-nav-btn" onclick="openLevel('level-course')">← العودة إلى المقررات الدراسية</button>
+        <div class="units-title">📚 وحدات مقرر أساسيات الأمن السيبراني</div>
+        <div class="units-grid">
+
+          <!-- الوحدة الأولى -->
+          <div class="unit-box">
+            <h4>الوحدة الأولى</h4>
+            <div class="btn-group">
+              <a href="unit1.html" class="btn btn-primary">🗺️ خلية الأمن السيبراني</a>
+              <a href="unit1.pdf" target="_blank" class="btn btn-secondary">📄 دليل الوحدة (PDF)</a>
+            </div>
+            <div class="unit-labs-panel">
+              <div class="unit-labs-label">🧪 مختبرات الوحدة الأولى <span dir="ltr">(Class_01 – Class_10)</span></div>
+              <div class="labs-chips">
+                <a href="Class_01.html" class="lab-chip">Class_01</a>
+                <a href="Class_02.html" class="lab-chip">Class_02</a>
+                <a href="Class_03.html" class="lab-chip">Class_03</a>
+                <a href="Class_04.html" class="lab-chip">Class_04</a>
+                <a href="Class_05.html" class="lab-chip">Class_05</a>
+                <a href="Class_06.html" class="lab-chip">Class_06</a>
+                <a href="Class_07.html" class="lab-chip">Class_07</a>
+                <a href="Class_08.html" class="lab-chip">Class_08</a>
+                <a href="Class_09.html" class="lab-chip">Class_09</a>
+                <a href="Class_10.html" class="lab-chip">Class_10</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- الوحدة الثانية -->
+          <div class="unit-box">
+            <h4>الوحدة الثانية</h4>
+            <div class="btn-group">
+              <a href="unit2.html" class="btn btn-primary">🗺️ خريطة الحماية التفاعلية</a>
+              <a href="unit2.pdf" target="_blank" class="btn btn-secondary">📄 دليل الوحدة (PDF)</a>
+            </div>
+            <div class="unit-labs-panel">
+              <div class="unit-labs-label">🧪 مختبرات الوحدة الثانية <span dir="ltr">(Class_11 – Class_20)</span></div>
+              <div class="labs-chips">
+                <a href="Class_11.html" class="lab-chip">Class_11</a>
+                <a href="Class_12.html" class="lab-chip">Class_12</a>
+                <a href="Class_13.html" class="lab-chip">Class_13</a>
+                <a href="Class_14.html" class="lab-chip">Class_14</a>
+                <a href="Class_15.html" class="lab-chip">Class_15</a>
+                <a href="Class_16.html" class="lab-chip">Class_16</a>
+                <a href="Class_17.html" class="lab-chip">Class_17</a>
+                <a href="Class_18.html" class="lab-chip">Class_18</a>
+                <a href="Class_19.html" class="lab-chip">Class_19</a>
+                <a href="Class_20.html" class="lab-chip">Class_20</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- الوحدة الثالثة -->
+          <div class="unit-box">
+            <h4>الوحدة الثالثة</h4>
+            <div class="btn-group">
+              <a href="unit3.html" class="btn btn-primary">🗺️ خزنة الأمن السيبراني</a>
+              <a href="unit3.pdf" target="_blank" class="btn btn-secondary">📄 دليل الوحدة (PDF)</a>
+            </div>
+            <div class="unit-labs-panel">
+              <div class="unit-labs-label">🧪 مختبرات الوحدة الثالثة <span dir="ltr">(Class_21 – Class_30)</span></div>
+              <div class="labs-chips">
+                <a href="Class_21.html" class="lab-chip">Class_21</a>
+                <a href="Class_22.html" class="lab-chip">Class_22</a>
+                <a href="Class_23.html" class="lab-chip">Class_23</a>
+                <a href="Class_24.html" class="lab-chip">Class_24</a>
+                <a href="Class_25.html" class="lab-chip">Class_25</a>
+                <a href="Class_26.html" class="lab-chip">Class_26</a>
+                <a href="Class_27.html" class="lab-chip">Class_27</a>
+                <a href="Class_28.html" class="lab-chip">Class_28</a>
+                <a href="Class_29.html" class="lab-chip">Class_29</a>
+                <a href="Class_30.html" class="lab-chip">Class_30</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- الوحدة الرابعة -->
+          <div class="unit-box">
+            <h4>الوحدة الرابعة</h4>
+            <div class="unit-labs-panel">
+              <div class="unit-labs-label">🧪 مختبرات الوحدة الرابعة <span dir="ltr">(Class_31 – Class_40)</span></div>
+              <div class="labs-chips">
+                <a href="Class_31_32.html" class="lab-chip">Class_31_32</a>
+                <a href="Class_33_34.html" class="lab-chip">Class_33_34</a>
+                <a href="Class_35_36.html" class="lab-chip">Class_35_36</a>
+                <a href="Class_37_38.html" class="lab-chip">Class_37_38</a>
+                <a href="Class_39_40.html" class="lab-chip">Class_39_40</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- الوحدة الخامسة -->
+          <div class="unit-box">
+            <h4>الوحدة الخامسة</h4>
+            <div class="unit-labs-panel">
+              <div class="unit-labs-label">🧪 مختبرات الوحدة الخامسة <span dir="ltr">(Class_41 – Class_50)</span></div>
+              <div class="labs-chips">
+                <a href="Class_41_42.html" class="lab-chip">Class_41_42</a>
+                <a href="Class_43_44.html" class="lab-chip">Class_43_44</a>
+                <a href="Class_45_46.html" class="lab-chip">Class_45_46</a>
+                <a href="Class_47_48.html" class="lab-chip">Class_47_48</a>
+                <a href="Class_49_50.html" class="lab-chip">Class_49_50</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- الوحدة السادسة -->
+          <div class="unit-box">
+            <h4>الوحدة السادسة</h4>
+            <div class="unit-labs-panel">
+              <div class="unit-labs-label">🧪 مختبرات الوحدة السادسة <span dir="ltr">(Class_51 – Class_60)</span></div>
+              <div class="labs-chips">
+                <a href="Class_51_52.html" class="lab-chip">Class_51_52</a>
+                <a href="Class_53_54_55.html" class="lab-chip">Class_53_54_55</a>
+                <a href="Class_56_57.html" class="lab-chip">Class_56_57</a>
+                <a href="Class_58_59_60.html" class="lab-chip">Class_58_59_60</a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- قسم أرقام ومواقع تهمك -->
+      <section class="quick-refs">
+        <div class="quick-refs-title">📞 أرقام ومواقع تهمك</div>
+        <div class="refs-grid">
+          <a href="https://nca.gov.sa/ar/" target="_blank" rel="noopener noreferrer" class="ref-link">
+            <span>الأكاديمية الوطنية للأمن السيبراني</span>
+            البرامج والتدريب وبناء القدرات السيبرانية
+          </a>
+          <a href="https://filter.cst.gov.sa/ar/" target="_blank" rel="noopener noreferrer" class="ref-link">
+            <span>خدمة الترشيح السعودية (filter.sa)</span>
+            الإبلاغ عن المواقع الضارة أو غير اللائقة
+          </a>
+          <a href="https://www.absher.sa" target="_blank" rel="noopener noreferrer" class="ref-link">
+            <span>منصة أبشر</span>
+            إدارة الهوية والخدمات الرقمية
+          </a>
+          <a href="https://my.gov.sa/" target="_blank" rel="noopener noreferrer" class="ref-link">
+            <span>تطبيق توكلنا</span>
+            الخدمات الرقمية والهوية الوطنية
+          </a>
+          <a href="tel:999" class="ref-link">
+            <span>العمليات الأمنية: 999</span>
+            الطوارئ والبلاغات الأمنية
+          </a>
+          <a href="tel:911" class="ref-link">
+            <span>المركز الوطني للعمليات: 911</span>
+            الرياض ومكة المكرمة والشرقية
+          </a>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer>
+    <div>جميع الحقوق محفوظة &copy; 2026 | emadjabali.com</div>
+  </footer>
+
+  <script>
+    function openLevel(levelId) {
+      var levels = document.querySelectorAll('.nav-level');
+      for (var i = 0; i < levels.length; i++) {
+        levels[i].classList.remove('active');
+        levels[i].style.display = 'none';
+      }
+      var target = document.getElementById(levelId);
+      if (target) {
+        target.classList.add('active');
+        target.style.display = 'block';
+      }
+    }
+  </script>
+</body>
+</html>
