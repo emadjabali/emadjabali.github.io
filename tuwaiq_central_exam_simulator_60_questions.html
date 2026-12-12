@@ -1,0 +1,1350 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tuwaiq Central Exam Simulator (60 Questions) | Cybersecurity Fundamentals RP02</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bgMain: '#0F172A',
+            bgCard: '#1E293B',
+            bgInput: '#0B1120',
+            cyberEmerald: '#10B981',
+            cyberSky: '#38BDF8',
+            cyberOrange: '#F97316',
+            cyberRed: '#EF4444',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            arabic: ['"IBM Plex Sans Arabic"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #0F172A;
+      color: #F8FAFC;
+      background-image: radial-gradient(rgba(16, 185, 129, 0.09) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    .ar {
+      font-family: 'IBM Plex Sans Arabic', sans-serif;
+      direction: rtl;
+    }
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    @media print {
+      body * { visibility: hidden; }
+      #certBox, #certBox * { visibility: visible; }
+      #certBox {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        background: #0F172A !important;
+        color: #F8FAFC !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        border: 4px double #10B981 !important;
+        padding: 2.5rem !important;
+      }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body class="pt-32 sm:pt-28 pb-16 min-h-screen">
+
+  <!-- Sticky Student HUD -->
+  <header class="fixed top-0 inset-x-0 z-50 bg-bgMain/95 backdrop-blur-md border-b border-slate-700/80 shadow-xl px-4 py-2.5">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2.5">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="font-bold text-cyberEmerald text-sm sm:text-base flex items-center gap-1.5">
+          <span>🛡️</span>
+          <span>RP02 Central Exam (60 Qs)</span>
+        </span>
+        <input type="text" id="studentName" oninput="syncCertInfo()" placeholder="Student Full Name / اسم الطالب..."
+          class="bg-bgInput border border-slate-700 focus:border-cyberEmerald text-slate-100 text-xs sm:text-sm rounded-lg px-3 py-1.5 outline-none w-44 sm:w-52 transition" />
+        <input type="text" id="studentSection" oninput="syncCertInfo()" placeholder="Section / الشعبة"
+          class="bg-bgInput border border-slate-700 focus:border-cyberEmerald text-slate-100 text-xs sm:text-sm rounded-lg px-3 py-1.5 outline-none w-28 sm:w-32 transition" />
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2.5 sm:gap-3">
+        <div class="bg-bgInput border border-slate-700 px-2.5 py-1 rounded-lg text-xs font-bold mono text-cyberSky" id="hudCounter">
+          Q: 1 / 60
+        </div>
+        <div class="bg-emerald-500/15 border border-cyberEmerald px-2.5 py-1 rounded-lg text-xs font-bold mono text-emerald-300">
+          Score: <span id="hudScore">0</span>
+        </div>
+        <div class="bg-orange-500/15 border border-cyberOrange px-2.5 py-1 rounded-lg text-xs font-bold mono text-orange-300">
+          Acc: <span id="hudAcc">0%</span>
+        </div>
+        <div class="hidden md:flex items-center gap-2 w-28">
+          <div class="flex-1 h-2 bg-bgInput rounded-full overflow-hidden border border-slate-700">
+            <div id="hudProgress" class="h-full w-0 bg-gradient-to-r from-cyberEmerald to-cyberSky transition-all duration-300"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4">
+
+    <!-- Hero Banner -->
+    <section class="bg-gradient-to-br from-bgCard to-bgMain border border-slate-700 rounded-2xl p-6 mb-5 shadow-2xl">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <span class="text-xs font-semibold px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+          Tuwaiq Technical Gifted High School · Tuwaiq Academy × Ministry of Education
+        </span>
+        <span class="ar text-xs text-slate-300">
+          إشراف المعلم: <strong class="text-white">عِمَاد جَبَلي</strong> · <span class="mono text-cyberSky">emadjabali.com</span>
+        </span>
+      </div>
+      <h1 class="text-xl sm:text-2xl font-bold text-white mb-1">
+        Cybersecurity Fundamentals (Course 02 - RP02) — Comprehensive 60-Question Exam Bank
+      </h1>
+      <p class="text-slate-300 text-xs sm:text-sm">
+        Covers all <strong>60 Classes</strong> across Units 1–6 with heavy focus on the <strong>23 Core Lessons (أساسي)</strong>. Features randomized scenarios, instant conceptual rationales, on-demand Arabic hints, and a printable readiness certificate.
+      </p>
+    </section>
+
+    <!-- Filter & Action Toolbar -->
+    <section class="bg-bgCard border border-slate-700 rounded-2xl p-4 mb-5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex flex-wrap items-center gap-2.5 flex-1">
+        <select id="filterSelect" onchange="resetExam()"
+          class="bg-bgInput border border-slate-700 focus:border-cyberEmerald text-slate-100 text-xs sm:text-sm rounded-xl px-3.5 py-2.5 outline-none min-w-[230px]">
+          <option value="ALL">All Lessons (60 Questions · Units 1–6)</option>
+          <option value="CORE">23 Core Lessons Only (أساسي - Green Column)</option>
+          <option value="Unit 1">Unit 1: Principles, Ethics, Law & Risk (10 Qs)</option>
+          <option value="Unit 2">Unit 2: Threats, Vulnerabilities & Human Factors (10 Qs)</option>
+          <option value="Unit 3">Unit 3: Identity, Authentication & Access Control (10 Qs)</option>
+          <option value="Unit 4">Unit 4: Cryptography & Secure Communications (10 Qs)</option>
+          <option value="Unit 5">Unit 5: System & Network Defence (10 Qs)</option>
+          <option value="Unit 6">Unit 6: Incident Response & Defence Challenge (10 Qs)</option>
+        </select>
+
+        <button onclick="toggleArHint()" id="arToggleBtn"
+          class="ar bg-sky-500/15 hover:bg-cyberSky hover:text-bgMain border border-cyberSky text-sky-300 font-bold text-xs sm:text-sm px-4 py-2 rounded-xl transition cursor-pointer">
+          📖 ترجمة مساعدة (AR Hint)
+        </button>
+
+        <button onclick="toggleNavigator()"
+          class="bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 font-semibold text-xs sm:text-sm px-4 py-2 rounded-xl transition cursor-pointer">
+          🔢 Question Map (1–60)
+        </button>
+      </div>
+
+      <button onclick="resetExam()"
+        class="bg-cyberEmerald hover:bg-emerald-400 text-bgMain font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition cursor-pointer shadow">
+        🔀 Shuffle & Restart
+      </button>
+    </section>
+
+    <!-- Collapsible 60-Question Navigator Grid -->
+    <section id="navGridPanel" class="hidden bg-bgCard border border-slate-700 rounded-2xl p-4 mb-5">
+      <div class="flex items-center justify-between mb-3">
+        <span class="text-xs font-bold text-cyberSky">Jump to Question (Green = Correct, Red = Incorrect, Outline = Current):</span>
+        <button onclick="toggleNavigator()" class="text-xs text-slate-400 hover:text-white cursor-pointer">Close ✕</button>
+      </div>
+      <div id="navGrid" class="grid grid-cols-6 sm:grid-cols-10 md:grid-cols-15 gap-1.5"></div>
+    </section>
+
+    <!-- Active Question Card -->
+    <section id="questionCard" class="bg-bgCard border border-slate-700 rounded-2xl p-5 sm:p-7 shadow-2xl mb-6">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <div class="flex flex-wrap items-center gap-2">
+          <span id="badgeUnit" class="text-xs font-bold px-3 py-1 rounded-full bg-sky-500/15 text-sky-300 border border-sky-500/30">Unit 1</span>
+          <span id="badgeLesson" class="text-xs font-bold px-3 py-1 rounded-full bg-slate-800 text-slate-200 border border-slate-600 mono">Class 01</span>
+          <span id="badgeTier" class="text-xs font-bold px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/40">Core Lesson (أساسي)</span>
+        </div>
+        <span id="qIndexLabel" class="text-xs font-bold text-slate-400 mono">Question 1 of 60</span>
+      </div>
+
+      <!-- Scenario Box -->
+      <div class="bg-bgInput border-l-4 border-cyberSky rounded-xl p-4 mb-4">
+        <div class="text-xs font-bold text-cyberSky uppercase tracking-wider mb-1">Scenario</div>
+        <p id="scenarioText" class="text-sm sm:text-base text-slate-200 leading-relaxed"></p>
+      </div>
+
+      <!-- Question Stem -->
+      <h2 id="questionText" class="text-base sm:text-lg font-bold text-white mb-4 leading-snug"></h2>
+
+      <!-- Options Container -->
+      <div id="optionsContainer" class="grid gap-2.5"></div>
+
+      <!-- Arabic Helper Box -->
+      <div id="arBox" class="hidden ar mt-4 bg-sky-500/10 border border-dashed border-cyberSky rounded-xl p-4 text-xs sm:text-sm text-sky-100 leading-relaxed"></div>
+
+      <!-- Rationale Feedback Box -->
+      <div id="rationaleBox" class="hidden mt-4 rounded-xl p-4 text-xs sm:text-sm leading-relaxed"></div>
+
+      <!-- Bottom Navigation Controls -->
+      <div class="flex flex-wrap items-center justify-between gap-3 mt-6 pt-4 border-t border-slate-700">
+        <button id="prevBtn" onclick="stepQuestion(-1)"
+          class="bg-bgInput hover:bg-slate-800 border border-slate-600 text-slate-200 font-bold px-5 py-2.5 rounded-xl text-xs sm:text-sm transition cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed">
+          ← Previous
+        </button>
+
+        <div class="flex items-center gap-2.5">
+          <button id="finishBtn" onclick="showCertificate()"
+            class="bg-cyberOrange hover:bg-orange-400 text-white font-bold px-5 py-2.5 rounded-xl text-xs sm:text-sm transition cursor-pointer">
+            🎓 Finish & Issue Certificate
+          </button>
+          <button id="nextBtn" onclick="stepQuestion(1)"
+            class="bg-cyberEmerald hover:bg-emerald-400 text-bgMain font-bold px-5 py-2.5 rounded-xl text-xs sm:text-sm transition cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed">
+            Next Question →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Printable Completion Certificate -->
+    <section id="certBox" class="hidden bg-gradient-to-br from-bgInput to-bgCard border-4 border-double border-cyberEmerald rounded-2xl p-8 text-center shadow-2xl">
+      <div class="text-xs sm:text-sm text-slate-400 mb-1">
+        Tuwaiq Technical Gifted High School · Tuwaiq Academy × Ministry of Education
+      </div>
+      <div class="text-2xl sm:text-3xl font-bold text-cyberEmerald mb-2">
+        Central Exam Readiness Certificate
+      </div>
+      <p class="text-sm text-slate-300">This certifies that the student:</p>
+      <div id="certStudent" class="text-2xl font-bold text-cyberSky my-3 pb-1 px-8 border-b border-dashed border-slate-600 inline-block">
+        Student Name
+      </div>
+      <div class="text-sm text-slate-200 mb-3">
+        Section: <strong id="certSection">--</strong> &nbsp;|&nbsp; Final Score: <strong id="certScore" class="text-cyberEmerald mono">0 / 60</strong> (<strong id="certPct" class="text-cyberOrange mono">0%</strong>)
+      </div>
+      <p class="max-w-2xl mx-auto text-xs sm:text-sm text-slate-300 leading-relaxed mb-5">
+        Has successfully completed the 60-Question Comprehensive English Assessment for <strong>Cybersecurity Fundamentals (Course 02 - RP02)</strong> covering all 6 units and the 23 Core Lessons.
+      </p>
+      <div class="ar flex flex-wrap justify-around gap-4 pt-4 border-t border-slate-700 text-xs sm:text-sm text-slate-300">
+        <div>إشراف المعلم: <strong class="text-white">عِمَاد جَبَلي</strong></div>
+        <div>المدرسة: <strong class="text-white">ثانوية الموهوبين التقنية</strong></div>
+        <div>المنصة: <strong class="text-cyberSky mono">emadjabali.com</strong></div>
+        <div>التاريخ: <strong id="certDate" class="text-white"></strong></div>
+      </div>
+      <div class="no-print mt-6">
+        <button onclick="window.print()" class="bg-cyberSky hover:bg-sky-400 text-bgMain font-bold px-6 py-2.5 rounded-xl text-sm transition cursor-pointer">
+          🖨️ Print / Save Certificate PDF
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // Complete 60-Question Bank (10 per Unit, covering all 60 classes with heavy weighting on the 23 Core Lessons)
+    const questionBank = [
+      // ==================== UNIT 1 (10 Questions: Core Classes 2, 3, 4, 5, 8 + Supporting 1, 6, 7, 9, 10) ====================
+      {
+        unit: "Unit 1",
+        lesson: "Class 01 · Course Launch & Readiness",
+        core: false,
+        scenario: "A student finds a sticky note with a portal password on a lab desk and logs in 'just to check if it still works and help the school.'",
+        q: "Why does this action fail laboratory authorization rules?",
+        ar: "وجد طالب كلمة مرور لبوابة المدرسة على ورقة لاصقة فسجّل الدخول ليتأكد هل ما زالت تعمل بدافع المساعدة. لماذا يخالف هذا التصرف قواعد التفويض؟",
+        options: [
+          { text: "Educational or helpful intent does not create permission; authorization requires a written brief specifying target, action, and time.", correct: true },
+          { text: "Logging in is permitted as long as the student promises not to modify any files.", correct: false },
+          { text: "Finding an exposed password automatically grants permission to test the account.", correct: false },
+          { text: "Only external websites require written permission; school portals are always open for testing.", correct: false }
+        ],
+        rationale: "Technical possibility and good intentions never replace explicit written authorization."
+      },
+      {
+        unit: "Unit 1",
+        lesson: "Class 02 · Assets & CIA Triad",
+        core: true,
+        scenario: "A school's smart attendance system prevents unauthorized students from viewing records, but crashes every morning during check-in.",
+        q: "Which CIA Triad goal is failing, and what determines an asset's top CIA priority?",
+        ar: "نظام الحضور الذكي يمنع غير المصرح لهم من رؤية السجلات لكنه يتعطل كل صباح. أي هدف من أهداف CIA يتعطل، وما الذي يحدد الأولوية العليا للأصل؟",
+        options: [
+          { text: "Availability is failing; top CIA priority depends on the asset's specific purpose and context.", correct: true },
+          { text: "Confidentiality is failing; Confidentiality must always be the highest priority for every asset.", correct: false },
+          { text: "Integrity is failing; Availability is only important for public posters.", correct: false },
+          { text: "All three CIA goals are equally critical for every asset regardless of context.", correct: false }
+        ],
+        rationale: "Authorized users cannot access the service when needed (Availability failure), and CIA priorities always depend on operational context."
+      },
+      {
+        unit: "Unit 1",
+        lesson: "Class 02 · CIA Trade-Offs",
+        core: true,
+        scenario: "To protect student grades, an administrator adds three extra verification steps before teachers can open the gradebook, causing delays during busy exam periods.",
+        q: "How should a security analyst evaluate this situation?",
+        ar: "لحماية درجات الطلاب أضاف المسؤول ثلاث خطوات تحقق إضافية قبل فتح سجل الدرجات، مما سبب بطئاً أثناء الاختبارات. كيف يقيّم المحلل هذا الوضع؟",
+        options: [
+          { text: "It is a security trade-off where stronger Confidentiality reduces Availability/usability during peak times.", correct: true },
+          { text: "Any control that creates a usability trade-off is broken and must be deleted immediately.", correct: false },
+          { text: "Adding verification steps reduces Integrity while increasing Confidentiality.", correct: false },
+          { text: "Trade-offs only occur when hardware fails, never when adding security controls.", correct: false }
+        ],
+        rationale: "Controls often create trade-offs between Confidentiality and Availability/usability that must be balanced against service needs."
+      },
+      {
+        unit: "Unit 1",
+        lesson: "Class 03 · Threat, Vulnerability & Impact",
+        core: true,
+        scenario: "Every computer in the school library shares one password taped under the keyboard. A log shows: 'Login at 21:40 used the shared library account.' No corridor camera exists.",
+        q: "Which statement accurately classifies the elements in this case?",
+        ar: "تشترك حواسيب المكتبة في كلمة مرور ملصقة تحت لوحة المفاتيح، والسجل يظهر دخولاً الساعة 21:40 دون كاميرات. أي عبارة تصنّف العناصر بدقة؟",
+        options: [
+          { text: "Shared password = Vulnerability; 21:40 login = Observed Fact; 'It was a student' = Assumption.", correct: true },
+          { text: "The student = Vulnerability; 21:40 login = Assumption; Shared password = Incident.", correct: false },
+          { text: "No camera = Threat; 'It was a student' = Fact; Shared password = Control.", correct: false },
+          { text: "21:40 login = Vulnerability; Shared password = Fact; Corridors = Asset.", correct: false }
+        ],
+        rationale: "A vulnerability is the weak condition, an observed fact is recorded in logs, and guessing who acted without proof is an assumption."
+      },
+      {
+        unit: "Unit 1",
+        lesson: "Class 04 · Defence-in-Depth & Controls",
+        core: true,
+        scenario: "A school server room uses a staff keycard door lock, a CCTV camera inside, and daily offline backups for ransomware recovery.",
+        q: "How are these controls classified, and why must layered controls be independent?",
+        ar: "غرفة الخوادم تستخدم قفل بطاقة للموظفين، وكاميرا مراقبة، ونسخاً احتياطية غير متصلة. كيف تُصنّف هذه الضوابط ولماذا يجب أن تكون مستقلة؟",
+        options: [
+          { text: "Keycard = Preventive, Camera = Detective, Backup = Corrective; independent layers avoid sharing one failure mode.", correct: true },
+          { text: "Keycard = Detective, Camera = Corrective, Backup = Preventive; duplicate controls are stronger than varied ones.", correct: false },
+          { text: "All three are Preventive; independence only matters for reducing electricity usage.", correct: false },
+          { text: "Keycard = Corrective, Camera = Preventive, Backup = Detective; layers should rely on one single server.", correct: false }
+        ],
+        rationale: "Preventive blocks before harm, Detective observes activity, Corrective restores afterward, and independent layers prevent a single point of failure."
+      },
+      {
+        unit: "Unit 1",
+        lesson: "Class 05 · Authorization, Ethics & KSA PDPL",
+        core: true,
+        scenario: "While testing an approved class app, another student's real phone number and grades accidentally appear on your screen.",
+        q: "What is the required action under classroom rules and KSA's Personal Data Protection Law (PDPL)?",
+        ar: "أثناء اختبار تطبيق صفي معتمد ظهر رقم هاتف ودرجات طالب آخر بالخطأ على شاشتك. ما التصرف المطلوب وفق قواعد المختبر ونظام PDPL السعودي؟",
+        options: [
+          { text: "Stop, do not screenshot, save, or share the personal data, and report the issue through the approved channel.", correct: true },
+          { text: "Take a screenshot and share it in the class group chat so everyone knows there is a bug.", correct: false },
+          { text: "Keep a copy of the personal data in your portfolio to prove you found a real vulnerability.", correct: false },
+          { text: "Continue testing other records to see how many students are affected.", correct: false }
+        ],
+        rationale: "Responsible disclosure and KSA PDPL require stopping immediately, minimizing personal data exposure, and reporting privately."
+      },
+      {
+        unit: "Unit 1",
+        lesson: "Class 06 · Asset Inventory & Classification",
+        core: false,
+        scenario: "A school laptop is locked with a strong password, but IT records do not list any owner, custodian, or data sensitivity label.",
+        q: "Why is this asset still considered a security risk?",
+        ar: "حاسوب مدرسي محمي بكلمة مرور قوية لكن سجلات التقنية لا تحدد مالكه أو المسؤول عنه أو تصنيف بياناته. لماذا يظل هذا الأصل مصدر خطر؟",
+        options: [
+          { text: "Without an accountable owner and classification label, no one enforces handling, review, or disposal rules.", correct: true },
+          { text: "Because a strong password automatically deletes files if no owner is listed.", correct: false },
+          { text: "Because sensitivity classification depends strictly on file extensions like .pdf or .xlsx.", correct: false },
+          { text: "An asset with a password never needs lifecycle tracking or an owner.", correct: false }
+        ],
+        rationale: "Accountability requires a named owner and content-based sensitivity labels linked to concrete handling rules."
+      },
+      {
+        unit: "Unit 1",
+        lesson: "Class 07 · Threat Modelling & Attack Surface",
+        core: false,
+        scenario: "In a data-flow diagram for the TicketGo school app, data moves from the internal app across a dashed line to an external SMS gateway.",
+        q: "What does the dashed line represent, and why is it critical in threat modelling?",
+        ar: "في مخطط تدفق البيانات لتطبيق TicketGo، تنتقل البيانات عبر خط متقطع إلى بوابة رسائل خارجية. ماذا يمثل الخط المتقطع ولماذا هو مهم؟",
+        options: [
+          { text: "A trust boundary where control/trust conditions change, marking an interface that requires a security decision.", correct: true },
+          { text: "A physical fiber-optic cable that prevents all interception automatically.", correct: false },
+          { text: "The end of the system where no threats can ever occur.", correct: false },
+          { text: "A list of software bugs already patched by the external vendor.", correct: false }
+        ],
+        rationale: "Trust boundaries highlight where data crosses between different trust levels, exposing interfaces that need security controls."
+      },
+      {
+        unit: "Unit 1",
+        lesson: "Class 08 · Likelihood, Impact & Risk Rating",
+        core: true,
+        scenario: "Two analysts rate the same risk using the same qualitative matrix, but disagree because one assumed backups are tested while the other could not confirm it.",
+        q: "How should they handle the disagreement and incomplete evidence?",
+        ar: "اختلف محللان في تقييم نفس الخطر لأن أحدهما افترض اختبار النسخ الاحتياطية بينما لم يتمكن الآخر من تأكيد ذلك. كيف يتعاملان مع الاختلاف ونقص الدليل؟",
+        options: [
+          { text: "Identify the differing assumption, state confidence/uncertainty explicitly, and flag the backup test for review rather than averaging scores.", correct: true },
+          { text: "Average their two ratings so the risk register shows a single compromise number.", correct: false },
+          { text: "Lower the impact rating to 'Minor' whenever evidence is incomplete.", correct: false },
+          { text: "Cite the red color on the matrix as sufficient evidence for the score.", correct: false }
+        ],
+        rationale: "Qualitative ratings are reasoned estimates backed by evidence; uncertainty must be stated rather than hidden by averaging."
+      },
+      {
+        unit: "Unit 1",
+        lesson: "Class 09 & 10 · Risk Treatment & Residual Risk",
+        core: false,
+        scenario: "A school rejects an unknown app that asks for sensitive student data, adds MFA to its own portal, and accepts a low-impact printer delay after review.",
+        q: "Which risk treatment options were applied in order, and what is residual risk?",
+        ar: "رفضت المدرسة تطبيقاً مجهولاً يطلب بيانات حساسة، وأضافت MFA لبوابتهـا، وقبلت تأخيراً بسيطاً في الطابعة بعد المراجعة. ما خيارات المعالجة بالترتيب وما الخطر المتبقي؟",
+        options: [
+          { text: "Avoid, Reduce, Accept; residual risk is the remaining risk that still exists after treatment controls are applied.", correct: true },
+          { text: "Transfer, Avoid, Reduce; residual risk means zero risk remains after adding MFA.", correct: false },
+          { text: "Accept, Transfer, Avoid; residual risk is any risk ignored without monitoring.", correct: false },
+          { text: "Reduce, Transfer, Accept; residual risk only applies to financial insurance contracts.", correct: false }
+        ],
+        rationale: "Stopping the activity is Avoid, adding controls is Reduce, informed acceptance is Accept, and residual risk is what remains afterward."
+      },
+
+      // ==================== UNIT 2 (10 Questions: Core Classes 12, 14, 15, 16 + Supporting 11, 13, 17, 18, 19, 20) ====================
+      {
+        unit: "Unit 2",
+        lesson: "Class 11 · Threat Landscape & Evidence",
+        core: false,
+        scenario: "A security log shows: '02:14 47 failed logins (12 accounts); 02:16 1 login succeeded; 02:17 Grade 11 folder opened.'",
+        q: "What is an example of Observed evidence vs. Unknown in this log?",
+        ar: "يظهر سجل الأمان 47 محاولة فاشلة ثم دخولاً ناجحاً وفتح مجلد الصف الحادي عشر. ما المثال الصحيح للمعلومة المرصودة مقابل الأمر غير المعروف؟",
+        options: [
+          { text: "Observed: 47 failed logins and folder opened at 02:17; Unknown: the real person's identity and motive.", correct: true },
+          { text: "Observed: an external hacker stole the password; Unknown: the time the folder opened.", correct: false },
+          { text: "Observed: the motive was financial; Unknown: how many failed logins occurred.", correct: false },
+          { text: "Observed: a student guessed the password; Unknown: which folder was opened.", correct: false }
+        ],
+        rationale: "Logs record accounts, actions, and timestamps (Observed), but cannot prove the human identity or motive (Unknown)."
+      },
+      {
+        unit: "Unit 2",
+        lesson: "Class 12 · Vulnerabilities & Misconfiguration",
+        core: true,
+        scenario: "On Monday, a guest account edits library records. Staff reinstall the software, and on Thursday the guest account edits records again.",
+        q: "Why did the problem return, and what is the smallest safe correction?",
+        ar: "عدّل حساب زائر سجلات المكتبة يوم الإثنين، فأعاد الفريق تثبيت البرنامج، فعاد التعديل يوم الخميس. لماذا عادت المشكلة وما أصغر تصحيح آمن؟",
+        options: [
+          { text: "Reinstalling removed the symptom but left the misconfigured guest role intact; remove edit rights from the guest role and run a closure test.", correct: true },
+          { text: "It was a hardware failure; delete the guest role completely so visitors cannot search books.", correct: false },
+          { text: "The software needed a second reinstall; changing the setting proves closure without testing.", correct: false },
+          { text: "It was a missing control; install an antivirus without changing role permissions.", correct: false }
+        ],
+        rationale: "Fixing the root cause (removing edit permissions while preserving read/search) and verifying with a closure test resolves the misconfiguration."
+      },
+      {
+        unit: "Unit 2",
+        lesson: "Class 12 · Weakness Types",
+        core: true,
+        scenario: "A tester changes the order number in a web address and views another customer's order. The design document required an ownership check, but the developer never coded it.",
+        q: "Which weakness type is this, and why is it not a misconfiguration?",
+        ar: "غيّر مختبِر رقم الطلب في العنوان فشاهد طلب عميل آخر؛ وثيقة التصميم اشترطت التحقق من الملكية لكن المبرمج لم يكتبه في الكود. ما نوع الضعف ولماذا ليس إعداداً غير آمن؟",
+        options: [
+          { text: "Implementation flaw, because the security rule was planned in the design but built wrongly in code.", correct: true },
+          { text: "Misconfiguration, because every coding bug is a configuration setting.", correct: false },
+          { text: "Design weakness, because the rule was never included in the design document.", correct: false },
+          { text: "Missing control, because the web server lacked a physical firewall.", correct: false }
+        ],
+        rationale: "When the plan is right but the code fails to enforce it, it is an implementation flaw rather than a setting misconfiguration."
+      },
+      {
+        unit: "Unit 2",
+        lesson: "Class 13 · Advisories & Prioritization",
+        core: false,
+        scenario: "Finding A has severity 9.0 for MedStock 2.0 (not installed in the hospital). Finding B has severity 5.5 for BookIt 1.4 (installed on a public web page).",
+        q: "Which finding has higher local priority, and why?",
+        ar: "البند A شدته 9.0 لبرنامج غير مثبت لدينا، والبند B شدته 5.5 لبرنامج مثبت على صفحة ويب عامة. أيهما أعلى أولوية محلياً ولماذا؟",
+        options: [
+          { text: "Finding B, because local risk depends on whether the product is installed, exposed, and critical—not severity score alone.", correct: true },
+          { text: "Finding A, because a higher published severity number always wins regardless of environment.", correct: false },
+          { text: "Both have equal priority until a third advisory is published.", correct: false },
+          { text: "Finding A, because uninstalled software still exposes the public web page.", correct: false }
+        ],
+        rationale: "Published severity describes the flaw in isolation; local priority depends on presence, exposure, impact, and existing controls."
+      },
+      {
+        unit: "Unit 2",
+        lesson: "Class 14 · Malware Concepts & Indicators",
+        core: true,
+        scenario: "A device report shows one line: 'New file found on a school laptop: homework_final_v2.exe.' No network or account anomalies are reported.",
+        q: "How should a defender evaluate this single indicator?",
+        ar: "يظهر تقرير جهاز سطراً واحداً: وجود ملف جديد باسم homework_final_v2.exe دون أي مؤشرات شبكية أو في الحسابات. كيف يقيّم المدافع هذا المؤشر؟",
+        options: [
+          { text: "Treat it as a low-confidence clue, consider a benign alternative, and report without running or deleting the file.", correct: true },
+          { text: "Conclude with 100% certainty that it is a Trojan virus and delete it immediately.", correct: false },
+          { text: "Open the executable file to check if it displays homework questions.", correct: false },
+          { text: "Ignore it completely because host indicators never matter without network logs.", correct: false }
+        ],
+        rationale: "A filename is chosen by its author and is weak evidence on its own; preserve evidence and consider harmless explanations."
+      },
+      {
+        unit: "Unit 2",
+        lesson: "Class 14 · Correlating Indicators",
+        core: true,
+        scenario: "A clinic PC report shows: 18:02 new process 'sync_helper', 18:03 startup entry added, 18:05 connection to training.example, and 18:40 login from a new device.",
+        q: "Why does confidence increase here, and which behavior is indicated by the 18:03 entry?",
+        ar: "يظهر تقرير حاسب العيادة عملية جديدة ثم إضافة لبدء التشغيل ثم اتصالاً خارجياً ودخولاً من جهاز جديد. لماذا يرتفع مستوى الثقة هنا وما السلوك الذي يشير إليه إدخال 18:03؟",
+        options: [
+          { text: "Multiple host, network, and account clues agree in time (correlation); the startup entry indicates persistence.", correct: true },
+          { text: "The filename proves the exact malware family; the startup entry indicates disk encryption.", correct: false },
+          { text: "Confidence decreases when multiple logs agree; the startup entry indicates hardware failure.", correct: false },
+          { text: "Only the 18:40 login is valid evidence; host processes should be deleted before reporting.", correct: false }
+        ],
+        rationale: "Correlating clues across host, network, and account raises hypothesis confidence, and startup entries indicate persistence."
+      },
+      {
+        unit: "Unit 2",
+        lesson: "Class 15 · Social Engineering & Human Factors",
+        core: true,
+        scenario: "A message to a student says: 'The principal approved this request. Registration closes in ten minutes. Send your school login code now. Do not tell your teacher.'",
+        q: "What is the targeted asset, and how should the student respond?",
+        ar: "رسالة لطالب تقول: المدير وافق على الطلب، التسجيل يغلق خلال 10 دقائق، أرسل رمز الدخول الآن ولا تخبر معلمك. ما الأصل المستهدف وكيف يستجيب الطالب؟",
+        options: [
+          { text: "Targeted asset is the school account; pause, do not share the code, and verify independently through the school office.", correct: true },
+          { text: "Targeted asset is the registration form; reply to the message asking if the principal is sure.", correct: false },
+          { text: "Targeted asset is the teacher's phone; forward the login code to verify it.", correct: false },
+          { text: "Targeted asset is the Wi-Fi router; obey the urgency cue so registration is not missed.", correct: false }
+        ],
+        rationale: "Follow the requested action to the asset behind it (the account), and verify via a channel the message did not provide."
+      },
+      {
+        unit: "Unit 2",
+        lesson: "Class 16 · Phishing Recognition & Verification",
+        core: true,
+        scenario: "You receive an email claiming your school account will be suspended unless you open an attached '.html' form and enter your password.",
+        q: "Which clues indicate phishing, and what if someone already opened the attachment and entered credentials?",
+        ar: "تلقيت بريداً يهدد بإيقاف حسابك المدرسي ما لم تفتح مرفقاً وتدخل كلمة مرورك. ما علامات التصيد وما العمل إذا فتح أحدهم المرفق وأدخل بياناته؟",
+        options: [
+          { text: "Urgent threat + unexpected credential request + suspicious attachment; if opened, report immediately to recover and protect the account.", correct: true },
+          { text: "Only the attachment type matters; if opened, hide the mistake so you are not blamed.", correct: false },
+          { text: "Forward the attachment to IT and classmates via public chat to test if it works.", correct: false },
+          { text: "No action is needed unless money was requested in the email.", correct: false }
+        ],
+        rationale: "Evaluating sender, destination, request, and context reveals phishing; rapid reporting enables account recovery without blame."
+      },
+      {
+        unit: "Unit 2",
+        lesson: "Class 17 & 18 · Reporting & Vulnerability Lifecycle",
+        core: false,
+        scenario: "A student captures a screenshot of a suspicious login alert that also displays a classmate's personal phone number. Meanwhile, an admin installs a patch without testing it.",
+        q: "What must happen to the screenshot before reporting, and can the patched finding be closed?",
+        ar: "التقط طالب لقطة شاشة لتنبيه مريب يظهر فيه رقم هاتف زميله، بينما ثبّت مسؤول تحديثاً دون اختباره. ماذا يجب فعله باللقطة وهل تُغلق حالة الثغرة؟",
+        options: [
+          { text: "Remove/minimize the unneeded phone number while preserving alert facts; do NOT close the finding until verification evidence proves the fix works.", correct: true },
+          { text: "Keep the phone number visible for extra context; close the finding immediately because installing a patch proves closure.", correct: false },
+          { text: "Delete the entire alert screenshot; reopen the finding only if a user complains.", correct: false },
+          { text: "Post the screenshot publicly; skip interim safeguards while waiting for patches.", correct: false }
+        ],
+        rationale: "Data minimization removes excess personal details in reports, and vulnerability closure requires verification evidence plus residual risk notes."
+      },
+      {
+        unit: "Unit 2",
+        lesson: "Class 19 & 20 · Threat Mapping & Awareness Brief",
+        core: false,
+        scenario: "A school service has two alerts that both rely on the same single log file, and an awareness draft states: 'Cyber attacks are everywhere. Never make mistakes.'",
+        q: "What is the risk with the two alerts, and how should the awareness message be improved?",
+        ar: "خدمة مدرسية لديها تنبيهان يعتمدان على نفس السجل الواحد، ومسودة توعية تقول: الهجمات في كل مكان، لا ترتكب أخطاءً أبداً. ما مشكلة التنبيهين وكيف تُحسّن الرسالة؟",
+        options: [
+          { text: "Shared dependency (single point of failure if that log fails); replace blame with a clear audience, bounded evidence, and one feasible safe action.", correct: true },
+          { text: "Two alerts always guarantee full coverage; keep the draft scary so students feel afraid.", correct: false },
+          { text: "Add a third alert on the same log; test real students with fake phishing without authorization.", correct: false },
+          { text: "Remove all logs; tell students never to click anything on any website.", correct: false }
+        ],
+        rationale: "Controls sharing one dependency fail together, and effective awareness offers a respectful, feasible verification or reporting step."
+      },
+
+      // ==================== UNIT 3 (10 Questions: Core Classes 21, 22, 23, 25 + Supporting 24, 26, 27, 28, 29, 30) ====================
+      {
+        unit: "Unit 3",
+        lesson: "Class 21 · Identity, Authentication & Authorization",
+        core: true,
+        scenario: "In a school attendance system: (1) A user submits their ID at enrollment, (2) logs in with password + OTP, (3) is checked for role permissions, (4) downloads a file, and (5) is reviewed in logs.",
+        q: "Which stages correspond to steps (2), (3), and (5)?",
+        ar: "في نظام الحضور: (1) تقديم الهوية عند التسجيل، (2) الدخول بكلمة مرور وOTP، (3) فحص دور المستخدم، (4) تنزيل الملف، (5) مراجعة السجل. ما المراحل المقابلة للخطوات 2 و3 و5؟",
+        options: [
+          { text: "(2) Authentication, (3) Authorization, (5) Accountability / Audit.", correct: true },
+          { text: "(2) Authorization, (3) Identity proofing, (5) Encryption.", correct: false },
+          { text: "(2) Accountability, (3) Authentication, (5) Enrollment.", correct: false },
+          { text: "(2) Identity proofing, (3) Accountability, (5) Authorization.", correct: false }
+        ],
+        rationale: "Authentication proves identity at login, Authorization checks allowed actions, and Accountability audits recorded events."
+      },
+      {
+        unit: "Unit 3",
+        lesson: "Class 21 · Failed vs Denied Branches",
+        core: true,
+        scenario: "User A enters the wrong password three times and is locked out. User B logs in successfully as a student and tries to edit another student's attendance.",
+        q: "Where did each user's request stop in the trust chain?",
+        ar: "المستخدم A أدخل كلمة مرور خاطئة 3 مرات فقُفل حسابه، والمستخدم B سجل الدخول بنجاح كطالب وحاول تعديل حضور زميله. أين توقف طلب كل منهما؟",
+        options: [
+          { text: "User A failed at Authentication; User B passed Authentication but was denied at Authorization.", correct: true },
+          { text: "User A failed at Authorization; User B failed at Identity proofing.", correct: false },
+          { text: "Both users failed at Accountability because logs were disabled.", correct: false },
+          { text: "User A passed Authentication; User B failed at Enrollment.", correct: false }
+        ],
+        rationale: "Wrong credentials fail Authentication; attempting an unpermitted action after login fails Authorization."
+      },
+      {
+        unit: "Unit 3",
+        lesson: "Class 22 · Authentication Factors & Independence",
+        core: true,
+        scenario: "A student saves their unlocked password inside their phone's notes app, and also receives SMS/app OTP codes on that exact same phone.",
+        q: "What is the main security weakness in this MFA setup?",
+        ar: "يحفظ طالب كلمة مروره مكشوفة في تطبيق الملاحظات على هاتفه، ويستقبل رموز التحقق OTP على نفس الهاتف. ما نقطة الضعف الأمنية الأساسية هنا؟",
+        options: [
+          { text: "Weak independence: stealing or unlocking the single phone compromises both Knowledge and Possession factors at once.", correct: true },
+          { text: "Biometrics are too slow for mobile phones.", correct: false },
+          { text: "OTP codes belong to the Inherence factor category.", correct: false },
+          { text: "Passwords and OTPs cannot be used together in any system.", correct: false }
+        ],
+        rationale: "Strong MFA requires independent factors so compromising one device or secret does not expose the second factor."
+      },
+      {
+        unit: "Unit 3",
+        lesson: "Class 22 · Biometrics & Recovery",
+        core: true,
+        scenario: "A school tablet relies exclusively on fingerprint login with no fallback option, while another service resets MFA simply by replying to an unverified email.",
+        q: "What two MFA design principles are violated here?",
+        ar: "يعتمد جهاز لوحي على بصمة الإصبع فقط دون بديل، بينما تعيد خدمة أخرى ضبط MFA بمجرد الرد على بريد إلكتروني غير موثق. ما المبدآن المنتهكان هنا؟",
+        options: [
+          { text: "Usability/accessibility fallback for biometrics, and preventing recovery from becoming an unverified backdoor.", correct: true },
+          { text: "Key rotation and asymmetric encryption.", correct: false },
+          { text: "Default allow and password reuse.", correct: false },
+          { text: "Hashing speed and network segmentation.", correct: false }
+        ],
+        rationale: "Biometrics need a secure accessible fallback, and recovery must verify identity strongly without bypassing MFA."
+      },
+      {
+        unit: "Unit 3",
+        lesson: "Class 23 · Passphrases & Password Managers",
+        core: true,
+        scenario: "A student compares 'Tr0ub4dor&3' with 'BlueLaptop!Coffee42Mountain' stored uniquely inside an encrypted password manager vault.",
+        q: "Why is the second approach superior, and what new duty comes with using a password manager?",
+        ar: "يقارن طالب بين كلمة مرور قصيرة معقدة وعبارة مرور طويلة فريدة محفوظة في خزنة مدير كلمات المرور. لماذا الثاني أفضل وما المسؤولية الجديدة المصاحبة له؟",
+        options: [
+          { text: "Length + uniqueness resist cracking and credential stuffing while staying memorable; it adds the duty to maintain a verified vault recovery plan.", correct: true },
+          { text: "Short passwords are harder to crack; using a manager means you can reuse the vault passphrase on social media.", correct: false },
+          { text: "Password managers eliminate the need for MFA on all accounts.", correct: false },
+          { text: "Vault recovery should never require identity verification.", correct: false }
+        ],
+        rationale: "Long unique passphrases defeat guessing and reuse, while password managers require protecting the master secret and planning safe vault recovery."
+      },
+      {
+        unit: "Unit 3",
+        lesson: "Class 24 · Hashing & Protected Password Storage",
+        core: false,
+        scenario: "Two fictional users, Sara and Omar, choose the exact same password. In a breached database, Sara's record is 'salt S1 + verifier V1' and Omar's is 'salt S2 + verifier V2' using a slow KDF.",
+        q: "Why do their stored records look different, and what does a slow memory-hard KDF achieve?",
+        ar: "اختار مستخدمان افتراضيان نفس كلمة المرور، وفي قاعدة البيانات المسربة ظهر لكل منهما ملح عشوائي وقيمة تحقق مختلفة عبر دالة KDF بطيئة. لماذا اختلفت السجلات وما فائدة بطء الدالة؟",
+        options: [
+          { text: "A unique random salt makes identical passwords produce different records, and a slow KDF raises the computational cost of every guess.", correct: true },
+          { text: "The salt encrypts the password so staff can decrypt it with a master key.", correct: false },
+          { text: "A slow KDF makes login faster for attackers running offline brute-force guesses.", correct: false },
+          { text: "Using one shared salt for all accounts is safer than unique salts.", correct: false }
+        ],
+        rationale: "Salts prevent identical hashes for identical passwords, and high work factors in slow KDFs make brute-force guessing costly."
+      },
+      {
+        unit: "Unit 3",
+        lesson: "Class 25 · Least Privilege & RBAC",
+        core: true,
+        scenario: "In Al-Noor School Library, a Librarian can add books and waive fines, while a Helper only checks books in and out. During exam week, the Helper temporarily needs the overdue list.",
+        q: "How should RBAC handle the Helper's temporary need without violating least privilege?",
+        ar: "في مكتبة مدرسة النور، أمين المكتبة يضيف الكتب ويلغي الغرامات، والمساعد يسجل الإعارة فقط، ويحتاج المساعد قائمة المتأخرين أسبوع الاختبارات فقط. كيف يعالج RBAC ذلك؟",
+        options: [
+          { text: "Keep the base Helper role minimal and record a time-bound, owner-approved exception with a review trigger rather than copying Librarian rights.", correct: true },
+          { text: "Permanently assign the Librarian role to all Helpers so they never ask again.", correct: false },
+          { text: "Switch the library system from default-deny to default-allow during exam week.", correct: false },
+          { text: "Share the Librarian's login password with the Helper for one week.", correct: false }
+        ],
+        rationale: "RBAC grants minimum task permissions and handles temporary needs through documented, time-limited, owner-approved exceptions."
+      },
+      {
+        unit: "Unit 3",
+        lesson: "Class 26 · Account Lifecycle (Join, Move, Leave)",
+        core: false,
+        scenario: "A student moves from the IT Club to the Robotics Club. The admin adds Robotics access first, leaving IT Club access active, and forgets to disable a retired teacher's account.",
+        q: "Which two account-lifecycle rules were broken?",
+        ar: "انتقل طالب من نادي التقنية إلى نادي الروبوت، فأضاف المسؤول صلاحيات الروبوت دون إزالة صلاحيات التقنية، كما نسي تعطيل حساب معلم متقاعد. ما القاعدتان المنتهكتان؟",
+        options: [
+          { text: "Movers must have old access removed before/when new access is granted; Leavers must have accounts disabled promptly on departure.", correct: true },
+          { text: "Movers should keep all historical club permissions; Leaver accounts must be deleted immediately with all audit logs.", correct: false },
+          { text: "IT support should approve and verify its own access changes.", correct: false },
+          { text: "Dormant accounts unused for 150 days should remain active forever.", correct: false }
+        ],
+        rationale: "Join/Move/Leave workflows prevent privilege creep and orphaned accounts while separating approve, execute, and verify roles."
+      },
+      {
+        unit: "Unit 3",
+        lesson: "Class 27 · Access Matrices & Separation of Duties",
+        core: false,
+        scenario: "In the school canteen system, Staff A has permissions to: (1) Create supplier orders, (2) Approve payments, and (3) Edit payment records.",
+        q: "Why is this a 'toxic combination', and what is the primary fix?",
+        ar: "في نظام المقصف المدرسي يملك الموظف A صلاحيات إنشاء طلبات الموردين واعتماد المدفوعات وتعديل سجلات الدفع. لماذا تُعد هذه تركيبة خطرة وما الحل الأساسي؟",
+        options: [
+          { text: "One person can commit and hide fraud alone; apply Separation of Duties by removing conflicting permissions (Create != Approve != Audit).", correct: true },
+          { text: "Each individual permission is illegal; delete the entire payment system.", correct: false },
+          { text: "Keep all three permissions on Staff A and rely solely on passive log monitoring.", correct: false },
+          { text: "Give the exact same three permissions to Staff B so they match.", correct: false }
+        ],
+        rationale: "Separation of Duties splits sensitive workflows so no single person can execute and conceal unauthorized actions."
+      },
+      {
+        unit: "Unit 3",
+        lesson: "Class 28, 29 & 30 · Simulated Testing & Access Review",
+        core: false,
+        scenario: "A student runs only 'Allow tests' in a simulated lab (e.g., Teacher opens gradebook -> ALLOW) and skips 'Deny tests'. In another log, 't.huda' has 1 failed login at 07:58 followed by success at 07:59.",
+        q: "Why is the test plan incomplete, and how should 't.huda's' login be interpreted against the baseline?",
+        ar: "نفّذ طالب اختبارات السماح فقط وتجاهل اختبارات المنع، وفي سجل آخر ظهرت محاولة دخول فاشلة واحدة لـ t.huda الساعة 07:58 تبعها نجاح الساعة 07:59. لماذا الاختبار ناقص وكيف يُفسر السجل؟",
+        options: [
+          { text: "Allow tests alone cannot prove unauthorized actions are blocked (deny/cross-role tests are required); 1 failed login before morning success is likely a benign typo.", correct: true },
+          { text: "Passing allow tests proves 100% security; 1 failed login proves an active external attack.", correct: false },
+          { text: "Labs never need a reset point; logs prove human intent without baseline comparison.", correct: false },
+          { text: "Deny tests are only needed when using real production accounts.", correct: false }
+        ],
+        rationale: "Both allow and deny tests are needed to verify RBAC, and single log events must be compared against normal baselines before calling them incidents."
+      },
+
+      // ==================== UNIT 4 (10 Questions: Core Classes 31, 32, 33, 34 + Supporting 35, 36, 37, 38, 39, 40) ====================
+      {
+        unit: "Unit 4",
+        lesson: "Class 31 · Cryptography Goals & Vocabulary",
+        core: true,
+        scenario: "An online banking transfer of 100 SAR must remain hidden from eavesdroppers, cannot be altered to 10,000 SAR unnoticed, and must prove the customer sent it so they cannot deny it later.",
+        q: "Which four cryptographic goals are described here in order?",
+        ar: "تحويل بنكي بقيمة 100 ريال يجب أن يبقى مخفياً عن المتنصتين، وألا يُعدّل إلى 10,000 ريال دون اكتشاف، وأن يثبت هوية المرسل ويمنعه من الإنكار لاحقاً. ما الأهداف الأربعة بالترتيب؟",
+        options: [
+          { text: "Confidentiality, Integrity, Authenticity, and Non-repudiation.", correct: true },
+          { text: "Encoding, Availability, Obfuscation, and Compression.", correct: false },
+          { text: "Integrity, Confidentiality, Non-repudiation, and Availability.", correct: false },
+          { text: "Hashing, Encoding, Symmetric key, and Firewalling.", correct: false }
+        ],
+        rationale: "Cryptography supports Confidentiality (secrecy), Integrity (no undetected change), Authenticity (origin), and Non-repudiation (cannot deny sending)."
+      },
+      {
+        unit: "Unit 4",
+        lesson: "Class 31 · Mechanism-to-Goal Selection",
+        core: true,
+        scenario: "A school needs to: (A) hide exam answers in a stored file, (B) check if a downloaded installer was altered, and (C) embed an image inside an email text body without secrecy.",
+        q: "Which mechanisms match tasks (A), (B), and (C)?",
+        ar: "تحتاج المدرسة إلى: (A) إخفاء إجابات اختبار في ملف، (B) التحقق من عدم تعديل ملف مُنزّل، (C) تحويل صورة إلى نص لإرسالها بالبريد دون سرية. ما الآليات المناسبة؟",
+        options: [
+          { text: "(A) Encryption, (B) Hashing, (C) Encoding (e.g., Base64).", correct: true },
+          { text: "(A) Encoding, (B) Encryption, (C) Digital signature.", correct: false },
+          { text: "(A) Hashing, (B) Encoding, (C) Symmetric encryption.", correct: false },
+          { text: "(A) Digital signature, (B) Base64, (C) Hashing.", correct: false }
+        ],
+        rationale: "Choose the mechanism by goal first: Encryption for confidentiality, Hashing for integrity checks, and Encoding for format compatibility."
+      },
+      {
+        unit: "Unit 4",
+        lesson: "Class 32 · Symmetric Encryption",
+        core: true,
+        scenario: "A school encrypts entire laptop hard drives with BitLocker (AES-256) and protects Wi-Fi traffic with WPA3, while avoiding legacy DES (56-bit) and broken RC4.",
+        q: "Why is AES-256 preferred over DES and RC4, and what is the golden rule of key handling?",
+        ar: "تشفّر المدرسة الأقراص الصلبة بـ AES-256 وتستخدم WPA3 وتتجنب DES وRC4. لماذا يُفضّل AES-256 وما القاعدة الذهبية للتعامل مع المفتاح؟",
+        options: [
+          { text: "AES-256 is fast with a massive key space (2^256) resisting brute force; never send the shared key in the same channel as the ciphertext.", correct: true },
+          { text: "AES-256 keeps its algorithm secret; send the shared key inside the same email as the encrypted file.", correct: false },
+          { text: "DES has a larger key space than AES; reuse one symmetric key forever without rotation.", correct: false },
+          { text: "Symmetric encryption requires two different keys so it is slower than RSA.", correct: false }
+        ],
+        rationale: "Modern symmetric ciphers rely on public, peer-reviewed algorithms and huge secret key spaces delivered via protected channels."
+      },
+      {
+        unit: "Unit 4",
+        lesson: "Class 33 · Asymmetric Encryption & Key Pairs",
+        core: true,
+        scenario: "An attacker posts a fake public key claiming to be 'Ali' on a public class forum. Sara encrypts a secret note using that posted key.",
+        q: "What happens next, and how do real systems prevent this?",
+        ar: "نشر مهاجم مفتاحاً عاماً مزيفاً باسم (علي) في منتدى عام، فشفّرت سارة رسالتها السرية باستخدامه. ماذا يحدث وكيف تمنع الأنظمة الحقيقية ذلك؟",
+        options: [
+          { text: "The attacker can decrypt Sara's message with their matching private key; a trusted digital certificate (PKI) is needed to bind Ali's identity to his real public key.", correct: true },
+          { text: "Ali can still read the message because his name was written on the key.", correct: false },
+          { text: "Sara can derive Ali's private key mathematically from his public key.", correct: false },
+          { text: "Symmetric encryption solves impersonation without needing certificates.", correct: false }
+        ],
+        rationale: "A public key alone does not prove identity; Certificate Authorities and PKI bind identities to public keys."
+      },
+      {
+        unit: "Unit 4",
+        lesson: "Class 33 · Hybrid Encryption",
+        core: true,
+        scenario: "When you connect to a secure web portal, your browser and the server use public-key cryptography first, then switch to AES for the rest of the session.",
+        q: "What is this architecture called, and why is it used?",
+        ar: "عند الاتصال ببوابة ويب آمنة، يستخدم المتصفح والخادم التشفير غير المتماثل أولاً ثم ينتقلان إلى AES لبقية الجلسة. ماذا تُسمى هذه البنية ولماذا تُستخدم؟",
+        options: [
+          { text: "Hybrid encryption: asymmetric crypto safely establishes a shared session key, and fast symmetric crypto encrypts the bulk data.", correct: true },
+          { text: "Classical substitution: it hides the algorithm from the browser.", correct: false },
+          { text: "Double encoding: it converts ciphertext into Base64 twice.", correct: false },
+          { text: "Key escrow: it publishes the server's private key to all visitors.", correct: false }
+        ],
+        rationale: "Hybrid encryption combines asymmetric key establishment (solving key distribution) with symmetric speed for bulk traffic."
+      },
+      {
+        unit: "Unit 4",
+        lesson: "Class 34 · Hashes, Integrity & Digital Signatures",
+        core: true,
+        scenario: "A teacher hashes a grades PDF with SHA-256 and signs the hash using her private key. Later, a student changes a single grade digit in the PDF.",
+        q: "What happens when the school system verifies the file with the teacher's public key?",
+        ar: "قامت معلمة بتجزئة ملف الدرجات بـ SHA-256 وتوقيعه بمفتاحها الخاص، ثم عدّل طالب رقماً واحداً في الملف. ماذا يحدث عند التحقق بمفتاح المعلمة العام؟",
+        options: [
+          { text: "Due to the avalanche effect, the new SHA-256 hash completely changes and signature verification FAILS.", correct: true },
+          { text: "Verification succeeds because only one digit changed in a large PDF.", correct: false },
+          { text: "The system reverses the hash to restore the original grade automatically.", correct: false },
+          { text: "Verification fails only if the teacher's public key was kept secret.", correct: false }
+        ],
+        rationale: "Any tiny modification triggers the avalanche effect, changing the hash and invalidating the digital signature."
+      },
+      {
+        unit: "Unit 4",
+        lesson: "Class 35 · Certificates, PKI & Trust",
+        core: false,
+        scenario: "A browser connects to a website and displays 'NET::ERR_CERT_DATE_INVALID' or 'Name mismatch' because the certificate is issued to 'rnybank.sa' instead of 'mybank.sa'.",
+        q: "How does certificate validity work, and what is the safe response?",
+        ar: "يعرض المتصفح تحذير انتهاء صلاحية الشهادة أو عدم تطابق الاسم (rnybank.sa بدلاً من mybank.sa). كيف تعمل صلاحية الشهادة وما التصرف الآمن؟",
+        options: [
+          { text: "Certificate validity is conditional on all checks passing (name, dates, chain, revocation); stop, do not click 'Proceed anyway', and verify/report.", correct: true },
+          { text: "Showing a padlock icon on a phishing site proves the website is honest and safe.", correct: false },
+          { text: "Install an unknown root certificate to silence browser warnings quickly.", correct: false },
+          { text: "Root CAs sign every website directly so intermediate CAs are never used.", correct: false }
+        ],
+        rationale: "Validity requires every check in the chain (Root -> Intermediate -> Leaf) to pass; never bypass certificate warnings."
+      },
+      {
+        unit: "Unit 4",
+        lesson: "Class 36 · TLS & Secure Sessions",
+        core: false,
+        scenario: "An attacker records encrypted HTTPS (TLS 1.3) traffic today, and next year steals the website's long-term private key.",
+        q: "Can the attacker decrypt today's recorded session, and what does HTTPS NOT protect against?",
+        ar: "سجّل مهاجم حركة HTTPS (TLS 1.3) مشفرة اليوم، وفي العام القادم سرق المفتاح الخاص طويل الأمد للخادم. هل يستطيع فك تشفير جلسة اليوم، وما الذي لا يحميه HTTPS؟",
+        options: [
+          { text: "No, because TLS 1.3 provides Forward Secrecy using ephemeral session keys; TLS does NOT protect against phishing sites, malware on your PC, or server breaches.", correct: true },
+          { text: "Yes, stealing the long-term key decrypts all past TLS 1.3 traffic; HTTPS stops all malware downloads.", correct: false },
+          { text: "No, because TLS 1.3 uses SSL 3.0; HTTPS hides which domain name you connected to.", correct: false },
+          { text: "Yes, because session keys are sent in plaintext during the handshake.", correct: false }
+        ],
+        rationale: "Forward secrecy deletes temporary session keys after each session, and TLS only protects data in transit."
+      },
+      {
+        unit: "Unit 4",
+        lesson: "Class 37 & 38 · Classical Ciphers & Key Lifecycle",
+        core: false,
+        scenario: "A developer hardcodes a secret API key in public source code, while a student claims a custom Caesar shift cipher is safe because 'nobody knows our secret shift rule.'",
+        q: "Which two security principles are violated, and how must a leaked key be handled?",
+        ar: "وضع مطوّر مفتاح API سرياً داخل كود عام، وادّعى طالب أن شفرة قيصر آمنة لأن أحداً لا يعرف مقدار الإزاحة. ما المبدآن المنتهكان وكيف يُعالج المفتاح المسرب؟",
+        options: [
+          { text: "Key storage in vaults/HSMs and Kerckhoffs's principle (avoiding security through obscurity); a leaked key must be revoked, replaced, notified, verified, and recorded.", correct: true },
+          { text: "Frequency analysis (invented by Al-Kindi) supports hiding algorithms; a leaked key only needs to be hidden in another folder.", correct: false },
+          { text: "Caesar has 2^128 keys so brute force fails; one person should create, use, and approve key recovery.", correct: false },
+          { text: "Keys never need rotation or secure destruction at end of life.", correct: false }
+        ],
+        rationale: "Classical ciphers fail brute force (25 keys) and frequency analysis; real keys belong in HSMs/vaults under separation of duties and immediate revocation upon leak."
+      },
+      {
+        unit: "Unit 4",
+        lesson: "Class 39 & 40 · Secure-Communication Design & Agility",
+        core: false,
+        scenario: "A school app sends medical notes to parents. The team selects TLS 1.3 + AES-256-GCM + digital signatures, and adds a migration trigger for NIST post-quantum ML-KEM / ML-DSA.",
+        q: "What is the purpose of 'crypto agility' and recording a 'migration trigger'?",
+        ar: "يستخدم تطبيق مدرسي TLS 1.3 وAES-256-GCM والتواقيع الرقمية، ويضع محفّز انتقال لمعايير ما بعد الكم (ML-KEM / ML-DSA). ما هدف المرونة التشفيرية ومحفّز الانتقال؟",
+        options: [
+          { text: "Crypto agility enables swapping algorithms quickly when weaknesses or quantum threats emerge, guided by clear 'When X, move to Y' triggers.", correct: true },
+          { text: "Crypto agility encourages teams to invent custom ciphers for every new school app.", correct: false },
+          { text: "Migration triggers eliminate all residual risks on parents' personal phones.", correct: false },
+          { text: "Post-quantum standards are only used for classical transposition ciphers.", correct: false }
+        ],
+        rationale: "Secure designs start with requirements and threats, use proven standards, state residual risks, and plan crypto agility for future transitions."
+      },
+
+      // ==================== UNIT 5 (10 Questions: Core Classes 41, 43, 44, 46, 48 + Supporting 42, 45, 47, 49, 50) ====================
+      {
+        unit: "Unit 5",
+        lesson: "Class 41 · Network Foundations for Defenders",
+        core: true,
+        scenario: "A library laptop connects to Wi-Fi normally, but print jobs never arrive at a printer located on a separate classroom network segment because the printer's address is missing.",
+        q: "Which network device routes traffic between different networks, and how do defenders identify expected traffic?",
+        ar: "حاسوب متصل بالواي فاي بشكل طبيعي لكن مهام الطباعة لا تصل لطابعة في قطاع شبكة آخر لغياب عنوانها. أي جهاز يوجّه الحركة بين الشبكات وكيف يحدد المدافعون الاتصال المتوقع؟",
+        options: [
+          { text: "Router connects different networks; IP Address and Service/Port (e.g., port 443) identify expected traffic.", correct: true },
+          { text: "Switch connects different networks; a cabled connection guarantees visibility of everything typed on the keyboard.", correct: false },
+          { text: "Host chooses paths between external networks; reinstalling a driver fixes a missing network address.", correct: false },
+          { text: "A single log source always shows 100% of network visibility.", correct: false }
+        ],
+        rationale: "Switches forward within a local network, Routers connect different networks, and Address + Service/Port identify expected flows."
+      },
+      {
+        unit: "Unit 5",
+        lesson: "Class 41 · Visibility Limits",
+        core: true,
+        scenario: "A switch log confirms that Laptop-04 connected to port 12 at 10:15 AM, but a defender wants to know the exact password the student typed on that laptop.",
+        q: "Why can the switch log not answer this question?",
+        ar: "يثبت سجل المبدل اتصال الجهاز بالمنفذ 12 الساعة 10:15 صباحاً، لكن المدافع يريد معرفة كلمة المرور التي كتبها الطالب. لماذا لا يجيب سجل المبدل عن ذلك؟",
+        options: [
+          { text: "Visibility is always partial: a switch log records port/forwarding events, not application-level keystrokes or unlogged data.", correct: true },
+          { text: "Because switch logs are encrypted with Caesar ciphers.", correct: false },
+          { text: "Because cabled devices never generate switch logs.", correct: false },
+          { text: "Because routers delete switch logs every 5 minutes.", correct: false }
+        ],
+        rationale: "No single source tells the whole story; defenders combine approved logs within authorized scope."
+      },
+      {
+        unit: "Unit 5",
+        lesson: "Class 42 · Segmentation & Security Zones",
+        core: false,
+        scenario: "Guest Wi-Fi and Staff Wi-Fi share the same switch with no separation rule, allowing a visitor tablet to open a staff shared folder containing student grade exports.",
+        q: "What is the gap, and what proves the fix is actually enforced?",
+        ar: "تشترك شبكة الزوار والموظفين في مبدل واحد دون قاعدة فصل، مما سمح لجهاز زائر بفتح مجلد درجات الطلاب. ما الفجوة وما الذي يثبت تطبيق الإصلاح فعلياً؟",
+        options: [
+          { text: "Missing zone segmentation and enforcement; prove it with an actual test traffic check showing guest-to-staff is blocked while guest internet still works.", correct: true },
+          { text: "Drawing separate boxes on a network diagram proves the zones are enforced.", correct: false },
+          { text: "Putting all devices into one flat network is simpler and therefore always safer.", correct: false },
+          { text: "Block all internet access for staff so guests cannot reach the switch.", correct: false }
+        ],
+        rationale: "A zone boundary on paper is not security until enforced by rules and verified with live test traffic."
+      },
+      {
+        unit: "Unit 5",
+        lesson: "Class 43 · Firewalls & Access-Control Rules",
+        core: true,
+        scenario: "In a firewall rule list: Rule 2 allows all web traffic (added years ago), and Rule 9 blocks social media (added today). Students in the library still open social media.",
+        q: "Why did Rule 9 fail, and how should it be corrected and verified?",
+        ar: "في الجدار الناري: القاعدة 2 تسمح بكل الويب (قديمة) والقاعدة 9 تحظر التواصل الاجتماعي (جديدة)، ولا يزال الطلاب يفتحون التواصل الاجتماعي. لماذا فشلت القاعدة 9 وكيف تُصحح وتُختبر؟",
+        options: [
+          { text: "Firewalls read top-to-bottom and stop at the first match (Rule 2 shadowed Rule 9); move Rule 9 above Rule 2 and run positive + negative tests.", correct: true },
+          { text: "Firewalls read rules bottom-to-top; delete all rules and set the default policy to allow.", correct: false },
+          { text: "Rule 9 failed because block rules only apply to offline devices.", correct: false },
+          { text: "A positive test confirming normal web traffic works is enough to prove social media is blocked.", correct: false }
+        ],
+        rationale: "Rule order determines the outcome (first match wins); moving specific deny rules above broad allow rules and running both positive and negative tests verifies enforcement."
+      },
+      {
+        unit: "Unit 5",
+        lesson: "Class 44 · Secure Baselines, Patching & Hardening",
+        core: true,
+        scenario: "A school replaced Lab Machine #7 last term, never added it to the patch inventory, and missed a security update released in August. Meanwhile, a public web server also needs a patch.",
+        q: "What caused Lab #7 to fall behind, and how should patches be prioritized?",
+        ar: "استُبدل جهاز المعمل 7 ولم يُضف لقائمة جرد التحديثات ففاته تحديث أغسطس، بينما يحتاج خادم ويب عام لتحديث أيضاً. ما سبب تأخر الجهاز 7 وكيف تُرتب أولوية التحديثات؟",
+        options: [
+          { text: "Lack of baseline inventory tracking led to configuration drift; prioritize patches by exposure and criticality (public web server first), then verify.", correct: true },
+          { text: "Patching is a one-time task; prioritize strictly by highest severity score even on uninstalled software.", correct: false },
+          { text: "Offline lab machines are always patched before internet-facing critical servers.", correct: false },
+          { text: "Applying a patch during class hours without a rollback plan or verification test closes the gap.", correct: false }
+        ],
+        rationale: "Maintaining a secure baseline requires continuous inventory tracking, prioritizing by exposure/criticality, and verifying changes."
+      },
+      {
+        unit: "Unit 5",
+        lesson: "Class 45 · Endpoint Protection",
+        core: false,
+        scenario: "A staff laptop has 40 apps installed (only 10 used). One unused app had a known flaw, was uninstalled, but reinstalled itself after an update with no alert.",
+        q: "Which hardening and endpoint controls prevent this recurrence?",
+        ar: "حاسوب موظف عليه 40 تطبيقاً (يُستخدم 10 فقط)، وأحد التطبيقات غير المستخدمة به ثغرة أُزيل ثم أعاد تثبيت نفسه بعد التحديث دون تنبيه. ما ضوابط التحصين والنقاط الطرفية التي تمنع تكرار ذلك؟",
+        options: [
+          { text: "Define a minimal software profile, remove unused apps to shrink attack surface, enforce application control (block list), and enable endpoint alerts + recovery.", correct: true },
+          { text: "Install 20 more utility apps so the flawed app runs less frequently.", correct: false },
+          { text: "Rely on detection alerts alone without any containment or baseline recovery plan.", correct: false },
+          { text: "Allow all staff to install any software without IT approval.", correct: false }
+        ],
+        rationale: "Hardening shrinks the attack surface via minimal profiles and application control, backed by monitoring and baseline recovery."
+      },
+      {
+        unit: "Unit 5",
+        lesson: "Class 46 · Logging, Monitoring & Baselines",
+        core: true,
+        scenario: "The school baseline is 3 failed logins/hour (8 AM–4 PM). At 3:12 AM, logs record 40 failed logins in 2 minutes on 'teacher_ali', raising an alert.",
+        q: "What is the correct order from broadest occurrence to confirmed problem, and what 5 fields make a good log entry?",
+        ar: "خط الأساس هو 3 محاولات فاشلة/ساعة نهاراً، وعند 3:12 فجراً سجلت السجلات 40 محاولة فاشلة في دقيقتين وأطلقت تنبيهاً. ما الترتيب الصحيح وما الحقول الخمسة للسجل الجيد؟",
+        options: [
+          { text: "Event -> Log -> Alert -> Incident; a good log records When (timestamp), Who, What, Where, and Result.", correct: true },
+          { text: "Alert -> Event -> Incident -> Log; a good log records only the user's plaintext password.", correct: false },
+          { text: "Incident -> Alert -> Log -> Event; a deviation from baseline is automatically a final verdict.", correct: false },
+          { text: "Log -> Event -> Alert -> Incident; clocks do not need synchronization across systems.", correct: false }
+        ],
+        rationale: "Events are logged, rules trigger alerts on deviations, and confirmed harm becomes an incident; logs need When, Who, What, Where, and Result."
+      },
+      {
+        unit: "Unit 5",
+        lesson: "Class 47 · Packet Analysis with Supplied Captures",
+        core: false,
+        scenario: "You are given an approved capture 'lab_capture.pcap' with 12,480 packets and asked: 'Who looked up portal.school.local?'",
+        q: "Which display filter isolates the relevant packets, and what proves the answer?",
+        ar: "لـديك ملف التقاط معتمد يحوي 12,480 حزمة وتريد معرفة من استعلم عن portal.school.local. أي مرشح عرض يعزل الحزم المطلوبة وما الذي يثبت الإجابة؟",
+        options: [
+          { text: "Use a display filter like dns or dns.qry.name contains 'portal', then cite the packet number, query field, and source IP.", correct: true },
+          { text: "Read all 12,480 packets manually without filters and guess the user's name.", correct: false },
+          { text: "Use a capture filter on a live public network outside classroom scope.", correct: false },
+          { text: "Inspect port 443 encrypted payload bytes to read plaintext HTTPS passwords.", correct: false }
+        ],
+        rationale: "Display filters narrow approved captures to specific protocol evidence (packet number + field + meaning)."
+      },
+      {
+        unit: "Unit 5",
+        lesson: "Class 48 · Backups, Recovery & Resilience",
+        core: true,
+        scenario: "A grades server backed up every Monday at 2 AM fails on Friday at 4 PM. Separately, a staff member accidentally deletes a file on a mirrored RAID disk pair.",
+        q: "How much data is lost, why didn't disk mirroring save the deleted file, and what are RPO and RTO?",
+        ar: "تعطل خادم الدرجات الجمعة 4 عصراً وآخر نسخة احتياطية كانت الإثنين 2 فجراً، كما حُذف ملف بالخطأ على قرصين متطابقين. ما حجم الفقد ولماذا لم ينقذه التكرار وما RPO وRTO؟",
+        options: [
+          { text: "4+ days of grades lost; mirroring copies deletions instantly (need 3-2-1 offsite/offline backup + restore test); RPO = max data loss, RTO = max downtime.", correct: true },
+          { text: "Zero data lost; mirroring is a complete backup; RPO = downtime, RTO = backup storage size.", correct: false },
+          { text: "Keeping 3 backup copies on one shelf in the same server room satisfies the 3-2-1 rule.", correct: false },
+          { text: "A backup never needs a restore test until an actual disaster happens.", correct: false }
+        ],
+        rationale: "Redundancy handles hardware failure but mirrors deletions/ransomware; true resilience uses 3-2-1 backups, restore tests, and defined RPO/RTO."
+      },
+      {
+        unit: "Unit 5",
+        lesson: "Class 49 & 50 · Defence-in-Depth Architecture Sprint",
+        core: false,
+        scenario: "An attacker steals a teacher's password via phishing, but MFA blocks the login, network segmentation isolates the student Wi-Fi, and offline backups exist.",
+        q: "What are the five layers of the defence-in-depth architecture, and why is a rollback plan required in Performance Task B?",
+        ar: "سرق مهاجم كلمة مرور معلم بالتصيد، لكن MFA أوقفه وتقسيم الشبكة عزل شبكة الطلاب وتوفرت نسخ احتياطية. ما الطبقات الخمس للدفاع المتعمق ولماذا يلزم خطة تراجع (Rollback)؟",
+        options: [
+          { text: "Identity, Segmentation, Hardening, Monitoring, Recovery; a rollback plan safely undoes a control change if it breaks legitimate operations.", correct: true },
+          { text: "Encryption, Encoding, Hashing, Signing, Certificates; rollback means deleting all firewall logs.", correct: false },
+          { text: "Identify, Protect, Detect, Respond, Recover; rollback is only needed when testing fails.", correct: false },
+          { text: "Host, Switch, Router, Cable, Port; rollback replaces offline backups with RAID mirroring.", correct: false }
+        ],
+        rationale: "Coherent defence-in-depth layers Identity, Segmentation, Hardening, Monitoring, and Recovery, supported by verification tests and rollback plans."
+      },
+
+      // ==================== UNIT 6 (10 Questions: Core Class 51 + Supporting 52, 53, 54, 55, 56, 57, 58, 59, 60) ====================
+      {
+        unit: "Unit 6",
+        lesson: "Class 51 · Incident-Response Lifecycle",
+        core: true,
+        scenario: "A school server is infected with active malware. One technician suggests wiping and shutting it down immediately; another suggests disconnecting it from the network while leaving it powered on.",
+        q: "Why is network isolation better than immediate shutdown/wiping during Containment?",
+        ar: "خادم مدرسي مصاب ببرمجية خبيثة: يقترح فني مسحه وإيقافه فوراً، ويقترح آخر فصله عن الشبكة مع إبقائه يعمل. لماذا يُفضّل العزل الشبكي أثناء الاحتواء؟",
+        options: [
+          { text: "Isolation stops spread and limits harm while preserving volatile memory and logs needed to analyze scope and root cause.", correct: true },
+          { text: "Immediate wiping preserves all RAM contents and attacker traces automatically.", correct: false },
+          { text: "Incident response always moves in a strict one-way line without ever revisiting earlier phases.", correct: false },
+          { text: "Preparation and lessons-learned can be skipped once the server is wiped.", correct: false }
+        ],
+        rationale: "Containment balances stopping harm with preserving forensic evidence before Eradication and Recovery."
+      },
+      {
+        unit: "Unit 6",
+        lesson: "Class 51 · Lifecycle Ordering",
+        core: true,
+        scenario: "Consider these four incident-response actions: (B) Isolate the affected system, (C) Prepare roles, backups, and playbooks, (D) Verify an alert and investigate scope, (E) Remove root cause, restore, and monitor.",
+        q: "What is the correct chronological order of these actions?",
+        ar: "رتب إجراءات الاستجابة التالية زمنياً: (B) عزل النظام المتأثر، (C) تجهيز الأدوار والنسخ والأدلة، (D) التحقق من التنبيه وتحديد النطاق، (E) إزالة السبب والاستعادة والمراقبة.",
+        options: [
+          { text: "C -> D -> B -> E (followed by Learn & Improve).", correct: true },
+          { text: "D -> B -> C -> E.", correct: false },
+          { text: "B -> E -> D -> C.", correct: false },
+          { text: "C -> B -> E -> D.", correct: false }
+        ],
+        rationale: "The lifecycle flows through Prepare (C) -> Detect & Analyze (D) -> Contain (B) -> Eradicate & Recover (E) -> Learn & Improve."
+      },
+      {
+        unit: "Unit 6",
+        lesson: "Class 52 · Triage, Severity & Escalation",
+        core: false,
+        scenario: "Alert A has high confidence (confirmed login from wrong country) on a low-privilege account. Alert B has low confidence (unclear traffic spike) that could reach core grading servers.",
+        q: "How should these alerts be triaged regarding confidence vs. urgency?",
+        ar: "التنبيه A عالي الثقة لحساب منخفض الصلاحية، والتنبيه B منخفض الثقة لكنه قد يطال خوادم الدرجات الأساسية. كيف يُفرز التنبيهان من حيث الثقة والإلحاح؟",
+        options: [
+          { text: "Confidence and urgency are separate: Alert B still requires urgent escalation due to high potential impact on core systems.", correct: true },
+          { text: "High confidence always equals high severity, so Alert A must be escalated first while Alert B is ignored.", correct: false },
+          { text: "Analysts should investigate outside their authorized scope until uncertainty reaches zero before escalating.", correct: false },
+          { text: "Hide uncertainty in the triage record so leadership thinks you are certain.", correct: false }
+        ],
+        rationale: "Triage weighs scope, impact, confidence, and urgency separately, escalating with minimum necessary evidence within authorized scope."
+      },
+      {
+        unit: "Unit 6",
+        lesson: "Class 53 · Evidence Handling & Chain of Custody",
+        core: false,
+        scenario: "Ahmed finds a USB drive in the lab, plugs it into his PC to open files, and hands it to Teacher Mohammed, who puts it in a drawer without logging the time or source.",
+        q: "Which evidence-handling and chain-of-custody rules were broken?",
+        ar: "وجد أحمد ذاكرة USB في المعمل ففتحها على جهازه ثم أعطاها للمعلم محمد الذي وضعها في الدرج دون تسجيل الوقت أو المصدر. ما قواعد سلسلة الحيازة المنتهكة؟",
+        options: [
+          { text: "Opening the original media altered evidence integrity, and failing to record who/when/why/storage broke the chain of custody.", correct: true },
+          { text: "Calculating a SHA-256 hash on a copy would have broken the original USB.", correct: false },
+          { text: "A matching SHA-256 hash proves who created the file and their motive.", correct: false },
+          { text: "Chain of custody only applies after the investigation is closed.", correct: false }
+        ],
+        rationale: "Never work on original evidence; hash it to verify integrity and log every custody transfer (who, when, why, storage)."
+      },
+      {
+        unit: "Unit 6",
+        lesson: "Class 54 · Containment, Eradication & Recovery",
+        core: false,
+        scenario: "A responder panics during a malware alert and pulls network cables from the entire school data center, shutting down critical services instead of isolating one host.",
+        q: "What makes a containment action 'reversible', and what must happen before declaring recovery complete?",
+        ar: "فصل مستجيب كابلات مركز البيانات بالكامل بدلاً من عزل جهاز واحد. ما الذي يجعل الاحتواء قابلاً للعكس، وما المطلوب قبل إعلان اكتمال التعافي؟",
+        options: [
+          { text: "Reversible containment (like host firewall block/isolation) can be undone cleanly; recovery requires patching root cause, negative testing, monitoring, and documenting residual risk.", correct: true },
+          { text: "Wiping the hard drive is reversible; one successful login test proves full recovery.", correct: false },
+          { text: "Bring the system back online first, then patch the vulnerability next month.", correct: false },
+          { text: "Residual risk should never be mentioned once recovery finishes.", correct: false }
+        ],
+        rationale: "Targeted, reversible containment minimizes disruption, and recovery requires eradication, verification tests, and ongoing monitoring."
+      },
+      {
+        unit: "Unit 6",
+        lesson: "Class 55 · Incident Communication & Reporting",
+        core: false,
+        scenario: "During an active server outage (9:02–9:15 AM), a technician wants to post server IP addresses and guess 'probably a hacker' in a public chat for the school principal.",
+        q: "How should incident communication be tailored and protected?",
+        ar: "أثناء انقطاع خادم (9:02–9:15 ص)، أراد فني نشر عناوين IP وتخمين «ربما مخترق» في دردشة عامة لمدير المدرسة. كيف تُصاغ وتُحمى اتصالات الحوادث؟",
+        options: [
+          { text: "Match detail to audience (leadership needs impact/status, not raw IPs), state confirmed facts + confidence + next update time, and use approved need-to-know channels without blame.", correct: true },
+          { text: "Include all raw technical logs in a one-line executive update and promise an exact fix time even if unsure.", correct: false },
+          { text: "Share incident details in public group chats because it is faster than approved channels.", correct: false },
+          { text: "Blame a specific staff member early so leadership sees decisive action.", correct: false }
+        ],
+        rationale: "Good reporting separates confirmed facts from hypotheses, protects sensitive data via need-to-know channels, and avoids premature blame."
+      },
+      {
+        unit: "Unit 6",
+        lesson: "Class 56 · Final Challenge Briefing & Scope Gate",
+        core: false,
+        scenario: "During a defense challenge, a junior responder spots an external IP address in a firewall log and immediately runs an aggressive port scan against it.",
+        q: "Why is this a serious violation, and what should the responder do instead?",
+        ar: "خلال تحدي الدفاع، رصد مستجيب عنوان IP خارجياً في السجل فبدأ فوراً بفحص منافذه بقوة. لماذا يُعد ذلك مخالفة جسيمة وما التصرف الصحيح؟",
+        options: [
+          { text: "Scanning external IPs exceeds the approved Scope Boundary and Rules of Engagement; pause at the Scope Gate and escalate/report the external IP.", correct: true },
+          { text: "Hacking back or scanning external IPs is encouraged during defense challenges.", correct: false },
+          { text: "Any IP address that appears in a local log is automatically inside authorized scope.", correct: false },
+          { text: "Skip baseline validation at launch so scanning can begin immediately.", correct: false }
+        ],
+        rationale: "Responders must pass the Scope Gate and stay strictly within authorized IP ranges and Rules of Engagement."
+      },
+      {
+        unit: "Unit 6",
+        lesson: "Class 57 · Phase 1: Detect & Triage",
+        core: false,
+        scenario: "A SIEM triggers 500 alerts in 2 minutes. An analyst correlates them with raw system logs and discovers a scheduled nightly backup job caused the traffic.",
+        q: "What is this alert classification, and why is timestamp normalization (UTC) essential during triage?",
+        ar: "أطلق نظام SIEM 500 تنبيه في دقيقتين، وبمطابقتها مع السجلات الخام تبين أن السبب نسخة احتياطية مجدولة. ما تصنيف هذا التنبيه ولماذا توحيد الطوابع الزمنية مهم؟",
+        options: [
+          { text: "False positive (benign activity flagged as malicious); unified timestamps allow accurate event correlation across multiple log sources.", correct: true },
+          { text: "Critical breach; timestamps do not matter when correlating firewall and auth logs.", correct: false },
+          { text: "Indicator of compromise; shut down the core database immediately before checking logs.", correct: false },
+          { text: "Scope boundary; local time zones should never be aligned during investigation.", correct: false }
+        ],
+        rationale: "Cross-referencing alerts with raw logs filters false positives, and synchronized timestamps establish an accurate timeline."
+      },
+      {
+        unit: "Unit 6",
+        lesson: "Class 58 · Phase 2: Contain & Verify",
+        core: false,
+        scenario: "After isolating a compromised host and removing a malicious scheduled task, the team runs a negative test to confirm unauthorized access fails while legitimate service still works.",
+        q: "What is the purpose of the negative test, and why must patching occur before reconnecting the host?",
+        ar: "بعد عزل مضيف مخترق وإزالة مهمة مجدولة ضارة، نفّذ الفريق اختباراً سلبياً للتأكد من فشل الوصول غير المصرح به مع استمرار الخدمة المشروعة. ما هدف الاختبار السلبي ولماذا نُحدّث قبل إعادة الاتصال؟",
+        options: [
+          { text: "Negative testing proves the exploit/threat path is blocked; patching before reconnection prevents immediate re-infection through the same flaw.", correct: true },
+          { text: "Negative testing checks if the monitor turns off; patching can wait until after re-infection.", correct: false },
+          { text: "Negative testing replaces the need for a rollback plan.", correct: false },
+          { text: "Reconnecting before eradication helps the malware finish its logs.", correct: false }
+        ],
+        rationale: "Verification requires both positive (service works) and negative (attack blocked) tests after removing root causes."
+      },
+      {
+        unit: "Unit 6",
+        lesson: "Class 59 & 60 · Final Briefing, Viva & Closure",
+        core: false,
+        scenario: "At the end of the capstone challenge, Team B presents claims linked to log lines, timestamps, confidence levels, residual risks, and individual contributions, then resets the lab range.",
+        q: "What makes Team B's submission strong, and what is required during the individual viva and closure?",
+        ar: "في ختام التحدي، قدّم الفريق B ادعاءات مرتبطة بأسطر السجلات والأوقات ومستويات الثقة والمخاطر المتبقية والمساهمات الفردية ثم أعاد ضبط بيئة المختبر. ما الذي يجعل تقديمهم قوياً وما المطلوب في المناقشة الفردية والإغلاق؟",
+        options: [
+          { text: "Traceable evidence + honest uncertainty/limitations + individual ownership (defending personal artifacts) + proper range reset and account closure.", correct: true },
+          { text: "Repeating the team script without individual understanding and leaving test accounts open.", correct: false },
+          { text: "Hiding failed attempts and claiming 100% security with zero residual risk.", correct: false },
+          { text: "Guessing answers to reviewer challenge questions when log evidence is missing.", correct: false }
+        ],
+        rationale: "Capstone excellence combines traceable evidence, honest limitations, individual accountability in the viva, and clean lab closure."
+      }
+    ];
+
+    // Fisher-Yates Shuffle
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    let activeQuestions = [];
+    let currentIdx = 0;
+    let score = 0;
+    let userAnswers = {};
+    let arVisible = false;
+
+    function resetExam() {
+      const filter = document.getElementById('filterSelect').value;
+      let filtered = questionBank;
+      if (filter === 'CORE') {
+        filtered = questionBank.filter(q => q.core === true);
+      } else if (filter !== 'ALL') {
+        filtered = questionBank.filter(q => q.unit === filter);
+      }
+
+      activeQuestions = shuffleArray(filtered).map(q => ({
+        ...q,
+        options: shuffleArray(q.options)
+      }));
+
+      currentIdx = 0;
+      score = 0;
+      userAnswers = {};
+      document.getElementById('certBox').classList.add('hidden');
+      renderNavGrid();
+      renderQuestion();
+    }
+
+    function toggleArHint() {
+      arVisible = !arVisible;
+      document.getElementById('arBox').classList.toggle('hidden', !arVisible);
+    }
+
+    function toggleNavigator() {
+      document.getElementById('navGridPanel').classList.toggle('hidden');
+    }
+
+    function renderNavGrid() {
+      const grid = document.getElementById('navGrid');
+      grid.innerHTML = activeQuestions.map((_, i) => {
+        const ans = userAnswers[i];
+        let cls = 'bg-bgInput text-slate-400 border-slate-700 hover:border-cyberSky';
+        if (ans !== undefined) {
+          const isCorrect = activeQuestions[i].options[ans].correct;
+          cls = isCorrect
+            ? 'bg-emerald-500/20 text-emerald-300 border-cyberEmerald font-bold'
+            : 'bg-red-500/20 text-red-300 border-cyberRed font-bold';
+        }
+        if (i === currentIdx) {
+          cls += ' ring-2 ring-cyberSky';
+        }
+        return `<button onclick="jumpTo(${i})" class="border ${cls} rounded-lg py-1 text-xs mono transition cursor-pointer">${i + 1}</button>`;
+      }).join('');
+    }
+
+    function jumpTo(i) {
+      currentIdx = i;
+      renderNavGrid();
+      renderQuestion();
+    }
+
+    function stepQuestion(delta) {
+      const next = currentIdx + delta;
+      if (next >= 0 && next < activeQuestions.length) {
+        currentIdx = next;
+        renderNavGrid();
+        renderQuestion();
+      }
+    }
+
+    function renderQuestion() {
+      const item = activeQuestions[currentIdx];
+      const total = activeQuestions.length;
+      const answeredCount = Object.keys(userAnswers).length;
+      const acc = answeredCount > 0 ? Math.round((score / answeredCount) * 100) : 0;
+      const progressPct = Math.round((answeredCount / total) * 100);
+
+      // Update HUD
+      document.getElementById('hudCounter').textContent = `Q: ${currentIdx + 1} / ${total}`;
+      document.getElementById('hudScore').textContent = `${score}`;
+      document.getElementById('hudAcc').textContent = `${acc}%`;
+      document.getElementById('hudProgress').style.width = `${progressPct}%`;
+      document.getElementById('qIndexLabel').textContent = `Question ${currentIdx + 1} of ${total}`;
+
+      // Badges
+      document.getElementById('badgeUnit').textContent = item.unit;
+      document.getElementById('badgeLesson').textContent = item.lesson;
+      const tierBadge = document.getElementById('badgeTier');
+      if (item.core) {
+        tierBadge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/40';
+        tierBadge.textContent = '★ Core Lesson (أساسي)';
+      } else {
+        tierBadge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-purple-500/15 text-purple-300 border border-purple-500/40';
+        tierBadge.textContent = 'Supporting / Applied Lesson';
+      }
+
+      // Text
+      document.getElementById('scenarioText').textContent = item.scenario;
+      document.getElementById('questionText').textContent = `Q${currentIdx + 1}. ${item.q}`;
+      const arBox = document.getElementById('arBox');
+      arBox.innerHTML = `<strong>الترجمة والمساعدة السريعة:</strong> ${item.ar}`;
+      arBox.classList.toggle('hidden', !arVisible);
+
+      // Options
+      const letters = ['A', 'B', 'C', 'D'];
+      const chosen = userAnswers[currentIdx];
+      const optsContainer = document.getElementById('optionsContainer');
+      optsContainer.innerHTML = item.options.map((opt, idx) => {
+        let btnCls = 'bg-bgInput hover:bg-slate-800 border-slate-700 text-slate-100';
+        let disabledAttr = '';
+        if (chosen !== undefined) {
+          disabledAttr = 'disabled';
+          if (opt.correct) {
+            btnCls = 'bg-emerald-500/20 border-cyberEmerald text-emerald-200 font-semibold';
+          } else if (chosen === idx) {
+            btnCls = 'bg-red-500/20 border-cyberRed text-red-200 font-semibold';
+          } else {
+            btnCls = 'bg-bgInput/60 border-slate-800 text-slate-400';
+          }
+        }
+        return `
+          <button ${disabledAttr} onclick="selectOption(${idx})"
+            class="text-left border ${btnCls} rounded-xl p-3.5 text-xs sm:text-sm transition cursor-pointer flex items-start gap-2.5">
+            <span class="font-bold mono text-cyberSky shrink-0">${letters[idx]}.</span>
+            <span>${opt.text}</span>
+          </button>
+        `;
+      }).join('');
+
+      // Rationale Feedback
+      const ratBox = document.getElementById('rationaleBox');
+      if (chosen !== undefined) {
+        const isRight = item.options[chosen].correct;
+        ratBox.classList.remove('hidden');
+        ratBox.className = isRight
+          ? 'mt-4 rounded-xl p-4 text-xs sm:text-sm leading-relaxed bg-emerald-500/15 border border-cyberEmerald text-emerald-200'
+          : 'mt-4 rounded-xl p-4 text-xs sm:text-sm leading-relaxed bg-red-500/15 border border-cyberRed text-red-200';
+        ratBox.innerHTML = `<strong>${isRight ? '✅ Correct!' : '❌ Incorrect — Key Concept:'}</strong> ${item.rationale}`;
+      } else {
+        ratBox.classList.add('hidden');
+      }
+
+      // Prev / Next Buttons
+      document.getElementById('prevBtn').disabled = (currentIdx === 0);
+      document.getElementById('nextBtn').disabled = (currentIdx === total - 1);
+    }
+
+    function selectOption(optIdx) {
+      if (userAnswers[currentIdx] !== undefined) return;
+      userAnswers[currentIdx] = optIdx;
+      if (activeQuestions[currentIdx].options[optIdx].correct) {
+        score++;
+      }
+      renderNavGrid();
+      renderQuestion();
+    }
+
+    function syncCertInfo() {
+      const name = document.getElementById('studentName').value.trim();
+      const sec = document.getElementById('studentSection').value.trim();
+      document.getElementById('certStudent').textContent = name || 'Student / متدرب طويق';
+      document.getElementById('certSection').textContent = sec || '--';
+    }
+
+    function showCertificate() {
+      syncCertInfo();
+      const total = activeQuestions.length;
+      const pct = Math.round((score / total) * 100);
+      document.getElementById('certScore').textContent = `${score} / ${total}`;
+      document.getElementById('certPct').textContent = `${pct}%`;
+      document.getElementById('certDate').textContent = new Date().toLocaleDateString('en-GB');
+      const cert = document.getElementById('certBox');
+      cert.classList.remove('hidden');
+      cert.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Initialize Exam
+    resetExam();
+  </script>
+</body>
+</html>
