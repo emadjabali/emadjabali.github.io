@@ -25,7 +25,7 @@
     }
     .container {
       width: 100%;
-      max-width: 920px;
+      max-width: 860px;
       background: #181b22;
       border: 1px solid #262b36;
       border-radius: 20px;
@@ -138,7 +138,7 @@
     }
     .units-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
       gap: 0.95rem;
     }
     .unit-box {
@@ -190,6 +190,46 @@
       background: rgba(232,131,58,0.22);
     }
 
+    /* قسم محاكي الاختبار المركزي */
+    .simulator-box {
+      margin-top: 1.25rem;
+      background: linear-gradient(145deg, rgba(232,131,58,0.12), rgba(15,17,21,0.92));
+      border: 1px solid rgba(232,131,58,0.5);
+      border-radius: 14px;
+      padding: 1.2rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+    .simulator-info {
+      flex: 1;
+      min-width: 240px;
+    }
+    .simulator-badge {
+      display: inline-block;
+      background: rgba(232,131,58,0.18);
+      color: #fdba74;
+      border: 1px solid rgba(232,131,58,0.45);
+      padding: 0.2rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      margin-bottom: 0.45rem;
+    }
+    .simulator-info h4 {
+      font-size: 1.05rem;
+      color: #fff;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+    .simulator-info p {
+      font-size: 0.85rem;
+      color: #cbd5e1;
+      line-height: 1.55;
+    }
+
     /* قائمة المختبرات التفاعلية داخل بطاقات الوحدات */
     .unit-labs-panel {
       margin-top: 0.3rem;
@@ -216,10 +256,9 @@
       border: 1px solid #2b313e;
       border-radius: 8px;
       padding: 0.38rem 0.5rem;
-      font-size: 0.76rem;
+      font-size: 0.78rem;
       font-weight: 600;
       transition: all 0.18s ease;
-      direction: ltr;
     }
     .lab-chip:hover {
       border-color: #e8833a;
@@ -434,13 +473,13 @@
         <div class="units-title">📚 وحدات مقرر أساسيات الأمن السيبراني</div>
         <div class="units-grid">
 
-          <!-- الوحدة الأولى -->
           <div class="unit-box">
             <h4>الوحدة الأولى</h4>
             <div class="btn-group">
               <a href="unit1.html" class="btn btn-primary">🗺️ خلية الأمن السيبراني</a>
               <a href="unit1.pdf" target="_blank" class="btn btn-secondary">📄 دليل الوحدة (PDF)</a>
             </div>
+
             <div class="unit-labs-panel">
               <div class="unit-labs-label">🧪 مختبرات الوحدة الأولى <span dir="ltr">(Class_01 – Class_10)</span></div>
               <div class="labs-chips">
@@ -458,13 +497,13 @@
             </div>
           </div>
 
-          <!-- الوحدة الثانية -->
           <div class="unit-box">
             <h4>الوحدة الثانية</h4>
             <div class="btn-group">
               <a href="unit2.html" class="btn btn-primary">🗺️ خريطة الحماية التفاعلية</a>
               <a href="unit2.pdf" target="_blank" class="btn btn-secondary">📄 دليل الوحدة (PDF)</a>
             </div>
+
             <div class="unit-labs-panel">
               <div class="unit-labs-label">🧪 مختبرات الوحدة الثانية <span dir="ltr">(Class_11 – Class_20)</span></div>
               <div class="labs-chips">
@@ -482,13 +521,13 @@
             </div>
           </div>
 
-          <!-- الوحدة الثالثة -->
           <div class="unit-box">
             <h4>الوحدة الثالثة</h4>
             <div class="btn-group">
               <a href="unit3.html" class="btn btn-primary">🗺️ خزنة الأمن السيبراني</a>
               <a href="unit3.pdf" target="_blank" class="btn btn-secondary">📄 دليل الوحدة (PDF)</a>
             </div>
+
             <div class="unit-labs-panel">
               <div class="unit-labs-label">🧪 مختبرات الوحدة الثالثة <span dir="ltr">(Class_21 – Class_30)</span></div>
               <div class="labs-chips">
@@ -506,54 +545,24 @@
             </div>
           </div>
 
-          <!-- الوحدة الرابعة -->
-          <div class="unit-box">
-            <h4>الوحدة الرابعة</h4>
-            <div class="btn-group">
-              <a href="unit4.html" class="btn btn-primary">🗺️ دليل الوحدة الرابعة التفاعلي</a>
-              <a href="unit4.pdf" target="_blank" class="btn btn-secondary">📄 دليل الوحدة (PDF)</a>
-            </div>
-            <div class="unit-labs-panel">
-              <div class="unit-labs-label">🧪 مختبرات الوحدة الرابعة <span dir="ltr">(Class_31 – Class_40)</span></div>
-              <div class="labs-chips">
-                <a href="Class_31_32.html" class="lab-chip">Class_31_32</a>
-                <a href="Class_33_34.html" class="lab-chip">Class_33_34</a>
-                <a href="Class_35_36.html" class="lab-chip">Class_35_36</a>
-                <a href="Class_37_38.html" class="lab-chip">Class_37_38</a>
-                <a href="Class_39_40.html" class="lab-chip">Class_39_40</a>
-              </div>
-            </div>
-          </div>
-
-          <!-- الوحدة الخامسة -->
           <div class="unit-box">
             <h4>الوحدة الخامسة</h4>
-            <div class="unit-labs-panel">
-              <div class="unit-labs-label">🧪 مختبرات الوحدة الخامسة <span dir="ltr">(Class_41 – Class_50)</span></div>
-              <div class="labs-chips">
-                <a href="Class_41_42.html" class="lab-chip">Class_41_42</a>
-                <a href="Class_43_44.html" class="lab-chip">Class_43_44</a>
-                <a href="Class_45_46.html" class="lab-chip">Class_45_46</a>
-                <a href="Class_47_48.html" class="lab-chip">Class_47_48</a>
-                <a href="Class_49_50.html" class="lab-chip">Class_49_50</a>
-              </div>
+            <div class="btn-group">
+              <a href="unit5.html" class="btn btn-primary">🗺️ صفحة الوحدة الخامسة</a>
+              <a href="unit5.pdf" target="_blank" class="btn btn-secondary">📄 دليل الوحدة (PDF)</a>
             </div>
           </div>
 
-          <!-- الوحدة السادسة -->
-          <div class="unit-box">
-            <h4>الوحدة السادسة</h4>
-            <div class="unit-labs-panel">
-              <div class="unit-labs-label">🧪 مختبرات الوحدة السادسة <span dir="ltr">(Class_51 – Class_60)</span></div>
-              <div class="labs-chips">
-                <a href="Class_51_52.html" class="lab-chip">Class_51_52</a>
-                <a href="Class_53_54_55.html" class="lab-chip">Class_53_54_55</a>
-                <a href="Class_56_57.html" class="lab-chip">Class_56_57</a>
-                <a href="Class_58_59_60.html" class="lab-chip">Class_58_59_60</a>
-              </div>
-            </div>
-          </div>
+        </div>
 
+        <!-- محاكي الاختبار المركزي التجريبي -->
+        <div class="simulator-box">
+          <div class="simulator-info">
+            <span class="simulator-badge">📝 اجتهاد مساعد • يُنصح بفتحه بعد إتمام الدروس الأساسية</span>
+            <h4 dir="ltr" style="text-align: right;">60-Question Central Exam Practice Simulator</h4>
+            <p>محاكي الاختبار المركزي التجريبي (60 سؤالاً) — اجتهاد مساعد يُنصح بفتحه بعد إتمام الدروس الأساسية.</p>
+          </div>
+          <a href="tuwaiq_central_exam_simulator_60_questions.html" class="btn btn-primary">🚀 فتح محاكي الاختبار (60 سؤالاً)</a>
         </div>
       </div>
 
