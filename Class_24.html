@@ -1411,6 +1411,7 @@
                     <span>•</span>
                     <span>مجموع النقاط: <strong id="cert-student-xp" class="text-emerald-400 mono-ltr">150 XP</strong></span>
                 </div>
+                <p id="cert-sync-status" class="text-xs text-emerald-400 mt-3"></p>
             </div>
 
             <p class="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-lg mx-auto">
@@ -1438,6 +1439,38 @@
     <!-- INTERACTIVE LOGIC (JavaScript) -->
     <!-- ===================================================================== -->
     <script>
+
+        const SCORE_SHEET_URL = "https://script.google.com/macros/s/AKfycbwivuHaQ34eBViojgyE_22wjlr3s073naLfq0SJSq3aAYNa3PZjEQFiwJm9u233qgXx/exec";
+        const MODULE_NAME = "Class_24";
+        const MAX_MODULE_SCORE = 345;
+        let __scoreSentLock = false;
+
+        async function sendScoreToSheet({ studentName, classSection, moduleName, score, maxScore }) {
+            if (__scoreSentLock) {
+                return { ok: true, duplicate: true };
+            }
+            __scoreSentLock = true;
+            try {
+                await fetch(SCORE_SHEET_URL, {
+                    method: "POST",
+                    mode: "no-cors",
+                    headers: { "Content-Type": "text/plain;charset=utf-8" },
+                    body: JSON.stringify({
+                        studentName: String(studentName || "").trim(),
+                        classSection: String(classSection || "").trim(),
+                        moduleName: String(moduleName || "").trim(),
+                        score: Number(score ?? 0),
+                        maxScore: Number(maxScore ?? MAX_MODULE_SCORE)
+                    })
+                });
+                return { ok: true };
+            } catch (err) {
+                __scoreSentLock = false;
+                console.error("تعذر إرسال الدرجة:", err);
+                return { ok: false, error: err };
+            }
+        }
+
         // Application State
         const state = {
             xp: 0,
@@ -1863,7 +1896,7 @@
         }
 
         // Exit Ticket & Final Certificate
-        function completeLessonAndShowBadge() {
+        async function completeLessonAndShowBadge() {
             const saltAns = document.getElementById('exit-salt').value;
             const workAns = document.getElementById('exit-work').value;
 
@@ -1882,7 +1915,25 @@
             document.getElementById('cert-student-xp').textContent = state.xp + ' XP';
 
             document.getElementById('certificate-modal').classList.remove('hidden');
-        }
+        
+            const __rawName = document.getElementById('student-name').value.trim();
+            if (__rawName) {
+                const __syncEl = document.getElementById('cert-sync-status');
+                if (__syncEl) __syncEl.textContent = '⏳ جارٍ إرسال الدرجة إلى سجل المعلم...';
+                const __res = await sendScoreToSheet({
+                    studentName: __rawName,
+                    classSection: studentSection,
+                    moduleName: MODULE_NAME,
+                    score: Number(state.xp ?? 0),
+                    maxScore: MAX_MODULE_SCORE
+                });
+                if (__syncEl) {
+                    __syncEl.textContent = __res.ok
+                        ? `✅ تم تسجيل الدرجة (${state.xp} XP) في سجل ${studentSection} بنجاح.`
+                        : '⚠️ تعذر الإرسال التلقائي الآن؛ يمكنك طباعة الشهادة وحفظها.';
+                }
+            }
+    }
 
         function closeCertificate() {
             document.getElementById('certificate-modal').classList.add('hidden');

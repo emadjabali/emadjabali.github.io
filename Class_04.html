@@ -979,6 +979,7 @@
                     <span>•</span>
                     <span>التاريخ: <strong id="cert-date" class="text-slate-200 mono-ltr"></strong></span>
                 </div>
+                <p id="cert-sync-status" class="text-xs text-emerald-400 mt-3"></p>
             </div>
 
             <p class="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-lg mx-auto">
@@ -1006,6 +1007,38 @@
     <!-- JAVASCRIPT INTERACTIVE ENGINE WITH FISHER-YATES RANDOMIZATION -->
     <!-- ===================================================================== -->
     <script>
+
+        const SCORE_SHEET_URL = "https://script.google.com/macros/s/AKfycbwivuHaQ34eBViojgyE_22wjlr3s073naLfq0SJSq3aAYNa3PZjEQFiwJm9u233qgXx/exec";
+        const MODULE_NAME = "Class_04";
+        const MAX_MODULE_SCORE = 180;
+        let __scoreSentLock = false;
+
+        async function sendScoreToSheet({ studentName, classSection, moduleName, score, maxScore }) {
+            if (__scoreSentLock) {
+                return { ok: true, duplicate: true };
+            }
+            __scoreSentLock = true;
+            try {
+                await fetch(SCORE_SHEET_URL, {
+                    method: "POST",
+                    mode: "no-cors",
+                    headers: { "Content-Type": "text/plain;charset=utf-8" },
+                    body: JSON.stringify({
+                        studentName: String(studentName || "").trim(),
+                        classSection: String(classSection || "").trim(),
+                        moduleName: String(moduleName || "").trim(),
+                        score: Number(score ?? 0),
+                        maxScore: Number(maxScore ?? MAX_MODULE_SCORE)
+                    })
+                });
+                return { ok: true };
+            } catch (err) {
+                __scoreSentLock = false;
+                console.error("تعذر إرسال الدرجة:", err);
+                return { ok: false, error: err };
+            }
+        }
+
         // Fisher-Yates Shuffle Utility (Anti-Pattern Guarantee)
         function fisherYatesShuffle(array) {
             const arr = [...array];
@@ -1518,7 +1551,7 @@
         }
 
         // Certificate Issuance
-        function issueLabCertificate() {
+        async function issueLabCertificate() {
             const p = document.getElementById('exit-prev').value.trim();
             const d = document.getElementById('exit-det').value.trim();
             const c = document.getElementById('exit-corr').value.trim();
@@ -1541,6 +1574,31 @@
             document.getElementById('cert-date').textContent = today;
 
             document.getElementById('certificate-modal').classList.remove('hidden');
+        
+            const __sNameEl = document.getElementById('student-name');
+            const __sNameVal = (__sNameEl ? __sNameEl.value : '').trim();
+            if (!__sNameVal) {
+                showToast('اكتب اسم الطالب الثلاثي في الشريط العلوي أولاً!', 'error');
+                if (__sNameEl) __sNameEl.focus();
+                return;
+            }
+            const __sSecVal = document.getElementById('student-section') ? document.getElementById('student-section').value : '';
+            const __finalScore = Number(state.xp ?? 0);
+            const __syncEl = document.getElementById('cert-sync-status');
+            if (__syncEl) __syncEl.textContent = '⏳ جارٍ إرسال الدرجة إلى سجل المعلم...';
+            const __res = await sendScoreToSheet({
+                studentName: __sNameVal,
+                classSection: __sSecVal,
+                moduleName: MODULE_NAME,
+                score: __finalScore,
+                maxScore: MAX_MODULE_SCORE
+            });
+            if (__syncEl) {
+                __syncEl.textContent = __res.ok
+                    ? `✅ تم تسجيل الدرجة (${__finalScore} XP) في سجل ${__sSecVal} بنجاح.`
+                    : '⚠️ تعذر الإرسال التلقائي الآن؛ يمكنك طباعة الشهادة وحفظها.';
+            }
+
         }
 
         function closeCertificate() {

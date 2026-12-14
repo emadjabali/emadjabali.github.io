@@ -623,7 +623,8 @@
         <div class="flex flex-wrap justify-around gap-4 pt-4 border-t border-slate-700 text-xs sm:text-sm text-slate-300">
           <div>المعلم المشرف: <strong class="text-white">عِمَاد جَبَلي</strong></div>
           <div>المنصة التعليمية: <strong class="text-cyberCyan mono">emadjabali.com</strong></div>
-          <div>التاريخ: <strong id="certDate" class="text-white"></strong></div>
+          <div>التاريخ: <strong id="certDate" class="text-white"></strong>
+        <p id="cert-sync-status" class="text-xs text-emerald-400 mt-3" style="color:#34d399;margin-top:10px;font-size:0.85rem;"></p></div>
         </div>
         <div class="no-print mt-5">
           <button onclick="window.print()" class="bg-cyberCyan hover:bg-sky-400 text-bgMain font-bold px-5 py-2.5 rounded-xl text-sm transition cursor-pointer">
@@ -657,6 +658,38 @@
   </div>
 
   <script>
+
+        const SCORE_SHEET_URL = "https://script.google.com/macros/s/AKfycbwivuHaQ34eBViojgyE_22wjlr3s073naLfq0SJSq3aAYNa3PZjEQFiwJm9u233qgXx/exec";
+        const MODULE_NAME = "Class_19";
+        const MAX_MODULE_SCORE = 175;
+        let __scoreSentLock = false;
+
+        async function sendScoreToSheet({ studentName, classSection, moduleName, score, maxScore }) {
+            if (__scoreSentLock) {
+                return { ok: true, duplicate: true };
+            }
+            __scoreSentLock = true;
+            try {
+                await fetch(SCORE_SHEET_URL, {
+                    method: "POST",
+                    mode: "no-cors",
+                    headers: { "Content-Type": "text/plain;charset=utf-8" },
+                    body: JSON.stringify({
+                        studentName: String(studentName || "").trim(),
+                        classSection: String(classSection || "").trim(),
+                        moduleName: String(moduleName || "").trim(),
+                        score: Number(score ?? 0),
+                        maxScore: Number(maxScore ?? MAX_MODULE_SCORE)
+                    })
+                });
+                return { ok: true };
+            } catch (err) {
+                __scoreSentLock = false;
+                console.error("تعذر إرسال الدرجة:", err);
+                return { ok: false, error: err };
+            }
+        }
+
     // Fisher-Yates Shuffle Algorithm
     function shuffleArray(arr) {
       const copy = [...arr];
@@ -1023,7 +1056,7 @@
       }
     }
 
-    function generateCertificate() {
+    async function generateCertificate() {
       const name = document.getElementById('studentName').value.trim();
       const cls = document.getElementById('studentClass').value.trim();
       const t = document.getElementById('exitThreat').value.trim();
@@ -1054,6 +1087,21 @@
 
       fb.className = 'mt-4 rounded-xl p-4 text-sm bg-emerald-500/15 border border-cyberEmerald text-emerald-300';
       fb.textContent = '✅ تم توثيق تذكرة الخروج وإصدار الشهادة الرقمية بنجاح! يمكنك طباعتها أو حفظها بصيغة PDF.';
+    
+      const __syncEl = document.getElementById('cert-sync-status');
+      if (__syncEl) __syncEl.textContent = '⏳ جارٍ إرسال الدرجة إلى سجل المعلم...';
+      const __res = await sendScoreToSheet({
+        studentName: name,
+        classSection: cls || 'غير محدد',
+        moduleName: MODULE_NAME,
+        score: Number(typeof xp !== 'undefined' ? xp : (typeof state !== 'undefined' ? state.xp : 0)),
+        maxScore: MAX_MODULE_SCORE
+      });
+      if (__syncEl) {
+        __syncEl.textContent = __res.ok
+          ? `✅ تم تسجيل الدرجة (${typeof xp !== 'undefined' ? xp : state.xp} XP) في سجل ${cls || 'المعلم'} بنجاح.`
+          : '⚠️ تعذر الإرسال التلقائي الآن؛ يمكنك طباعة الشهادة وحفظها.';
+      }
     }
 
     // Initialize

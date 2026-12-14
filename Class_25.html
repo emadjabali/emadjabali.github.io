@@ -1231,6 +1231,7 @@
                     <span>•</span>
                     <span>التاريخ: <strong id="cert-date" class="text-slate-200 mono-ltr"></strong></span>
                 </div>
+                <p id="cert-sync-status" class="text-xs text-emerald-400 mt-3"></p>
             </div>
 
             <p class="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-lg mx-auto">
@@ -1258,6 +1259,38 @@
     <!-- JAVASCRIPT INTERACTIVE ENGINE -->
     <!-- ===================================================================== -->
     <script>
+
+        const SCORE_SHEET_URL = "https://script.google.com/macros/s/AKfycbwivuHaQ34eBViojgyE_22wjlr3s073naLfq0SJSq3aAYNa3PZjEQFiwJm9u233qgXx/exec";
+        const MODULE_NAME = "Class_25";
+        const MAX_MODULE_SCORE = 365;
+        let __scoreSentLock = false;
+
+        async function sendScoreToSheet({ studentName, classSection, moduleName, score, maxScore }) {
+            if (__scoreSentLock) {
+                return { ok: true, duplicate: true };
+            }
+            __scoreSentLock = true;
+            try {
+                await fetch(SCORE_SHEET_URL, {
+                    method: "POST",
+                    mode: "no-cors",
+                    headers: { "Content-Type": "text/plain;charset=utf-8" },
+                    body: JSON.stringify({
+                        studentName: String(studentName || "").trim(),
+                        classSection: String(classSection || "").trim(),
+                        moduleName: String(moduleName || "").trim(),
+                        score: Number(score ?? 0),
+                        maxScore: Number(maxScore ?? MAX_MODULE_SCORE)
+                    })
+                });
+                return { ok: true };
+            } catch (err) {
+                __scoreSentLock = false;
+                console.error("تعذر إرسال الدرجة:", err);
+                return { ok: false, error: err };
+            }
+        }
+
         const state = {
             xp: 0,
             progress: 5,
@@ -1805,7 +1838,7 @@
             }
         }
 
-        function generateCertificate() {
+        async function generateCertificate() {
             const exitTxt = document.getElementById('exit-ticket-input').value.trim();
             if (exitTxt.length < 5) {
                 showToast('اكتب إجابتك في تذكرة الخروج (Exit Ticket) أولاً لإصدار الشهادة!', 'error');
@@ -1825,7 +1858,25 @@
             document.getElementById('cert-date').textContent = today;
 
             document.getElementById('certificate-modal').classList.remove('hidden');
-        }
+        
+            const __rawName = document.getElementById('student-name').value.trim();
+            if (__rawName) {
+                const __syncEl = document.getElementById('cert-sync-status');
+                if (__syncEl) __syncEl.textContent = '⏳ جارٍ إرسال الدرجة إلى سجل المعلم...';
+                const __res = await sendScoreToSheet({
+                    studentName: __rawName,
+                    classSection: sSec,
+                    moduleName: MODULE_NAME,
+                    score: Number(state.xp ?? 0),
+                    maxScore: MAX_MODULE_SCORE
+                });
+                if (__syncEl) {
+                    __syncEl.textContent = __res.ok
+                        ? `✅ تم تسجيل الدرجة (${state.xp} XP) في سجل ${sSec} بنجاح.`
+                        : '⚠️ تعذر الإرسال التلقائي الآن؛ يمكنك طباعة الشهادة وحفظها.';
+                }
+            }
+    }
 
         function closeCertificate() {
             document.getElementById('certificate-modal').classList.add('hidden');
