@@ -800,7 +800,7 @@
     <script>
         const SCORE_SHEET_URL = "https://script.google.com/macros/s/AKfycbwivuHaQ34eBViojgyE_22wjIr3s073naLfq0SJSq3aAYNa3PZjEQFiwJm9u233qgXx/exec";
         const MODULE_NAME = "Class_01";
-        const MAX_MODULE_SCORE = 130;
+        const MAX_MODULE_SCORE = 140;
         let __scoreSentLock = false;
 
         async function sendScoreToSheet({ studentName, classSection, moduleName, score, maxScore }) {
@@ -814,11 +814,11 @@
                     mode: "no-cors",
                     headers: { "Content-Type": "application/json" },
                     body: JSON.stringify({
-                        studentName: (studentName || "").trim(),
-                        classSection: (classSection || "").trim(),
-                        moduleName: (moduleName || "").trim(),
+                        studentName: String(studentName || "").trim(),
+                        classSection: String(classSection || "").trim(),
+                        moduleName: String(moduleName || "").trim(),
                         score: Number(score ?? 0),
-                        maxScore: Number(maxScore ?? 100)
+                        maxScore: Number(maxScore ?? MAX_MODULE_SCORE)
                     })
                 });
                 return { ok: true };
@@ -1388,7 +1388,7 @@
             }
         }
 
-        // Certificate Issuance + Score Sync
+        // Certificate Issuance + Score Sync AFTER adding Exit Ticket XP
         async function issueLabCertificate() {
             const t1 = document.getElementById('exit-target').value.trim();
             const t2 = document.getElementById('exit-action').value.trim();
@@ -1406,8 +1406,10 @@
                 return;
             }
 
+            // أضف نقاط تذكرة الخروج أولاً حتى تعكس state.xp القيمة المحدّثة النهائية
             awardXP('exit_ticket_01_done', 10, 100);
 
+            const finalScore = Number(state.xp ?? 0);
             const sSec = document.getElementById('student-section').value;
             const today = new Date().toLocaleDateString('en-GB');
             const syncEl = document.getElementById('cert-sync-status');
@@ -1415,7 +1417,7 @@
             document.getElementById('cert-name').textContent = sNameInput;
             document.getElementById('cert-section').textContent = sSec;
             document.getElementById('cert-scens').textContent = `${state.solvedScenarios.size} / 6`;
-            document.getElementById('cert-xp').textContent = state.xp + ' XP';
+            document.getElementById('cert-xp').textContent = `${finalScore} / ${MAX_MODULE_SCORE} XP`;
             document.getElementById('cert-date').textContent = today;
             syncEl.textContent = '⏳ جارٍ إرسال الدرجة إلى سجل المعلم...';
 
@@ -1425,12 +1427,12 @@
                 studentName: sNameInput,
                 classSection: sSec,
                 moduleName: MODULE_NAME,
-                score: state.xp,
+                score: finalScore,
                 maxScore: MAX_MODULE_SCORE
             });
 
             if (res.ok) {
-                syncEl.textContent = `✅ تم تسجيل الدرجة (${state.xp} XP) في سجل ${sSec} بنجاح.`;
+                syncEl.textContent = `✅ تم تسجيل الدرجة (${finalScore} من ${MAX_MODULE_SCORE} XP) في سجل ${sSec} بنجاح.`;
             } else {
                 syncEl.textContent = '⚠️ تعذر الإرسال التلقائي الآن؛ يمكنك طباعة الشهادة وحفظها.';
             }
