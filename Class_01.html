@@ -798,7 +798,7 @@
     <!-- JAVASCRIPT INTERACTIVE ENGINE WITH FISHER-YATES RANDOMIZATION -->
     <!-- ===================================================================== -->
     <script>
-        const SCORE_SHEET_URL = "https://script.google.com/macros/s/AKfycbwivuHaQ34eBViojgyE_22wjIr3s073naLfq0SJSq3aAYNa3PZjEQFiwJm9u233qgXx/exec";
+        const SCORE_SHEET_URL = "https://script.google.com/macros/s/AKfycbwivuHaQ34eBViojgyE_22wjlr3s073naLfq0SJSq3aAYNa3PZjEQFiwJm9u233qgXx/exec";
         const MODULE_NAME = "Class_01";
         const MAX_MODULE_SCORE = 140;
         let __scoreSentLock = false;
@@ -812,7 +812,7 @@
                 await fetch(SCORE_SHEET_URL, {
                     method: "POST",
                     mode: "no-cors",
-                    headers: { "Content-Type": "application/json" },
+                    headers: { "Content-Type": "text/plain;charset=utf-8" },
                     body: JSON.stringify({
                         studentName: String(studentName || "").trim(),
                         classSection: String(classSection || "").trim(),
