@@ -170,6 +170,9 @@
                     <div class="flex items-center bg-slate-900 border border-slate-700 rounded-xl px-3 py-1.5 focus-within:border-sky-500 transition">
                         <i class="fa-solid fa-users-rectangle text-orange-400 ml-2 text-sm"></i>
                         <select id="student-section" onchange="saveStudentInfo()" class="bg-slate-900 text-sm text-white focus:outline-none cursor-pointer">
+                            <option value="أول ثانوي أ">أول ثانوي أ</option>
+                            <option value="أول ثانوي ب">أول ثانوي ب</option>
+                            <option value="أول ثانوي ج">أول ثانوي ج</option>
                             <option value="1-1">شعبة 1-1</option>
                             <option value="1-2">شعبة 1-2</option>
                             <option value="1-3">شعبة 1-3</option>
@@ -277,7 +280,7 @@
                 <div class="flex flex-wrap items-center justify-between gap-2">
                     <div class="flex items-center gap-2">
                         <span class="px-2.5 py-1 rounded-lg bg-orange-500 text-slate-950 font-bold text-xs">نشاط التهيئة | WARM-UP (Slide 3)</span>
-                        <h3 class="text-lg font-bold text-white">أيُّ التصرّفين مسؤول؟ (Which Action Is Responsible?)</h3>
+                        <h3 class="text-lg font-bold text-white">أيُّ التصرّفين مسؤول؟ (Which Action Is Responsible?)</h3>
                     </div>
                     <span id="warmup-badge" class="text-xs font-bold px-3 py-1 rounded-full bg-orange-500/20 text-orange-300 border border-orange-500/30">
                         <i class="fa-solid fa-hand-pointer ml-1"></i> اختر التصرف المسؤول
@@ -685,7 +688,7 @@
                 <div class="flex justify-end">
                     <button onclick="issueLabCertificate()" class="px-6 py-3 rounded-xl bg-gradient-to-l from-orange-500 to-amber-600 hover:from-orange-400 hover:to-amber-500 text-slate-950 font-bold text-sm flex items-center gap-2 shadow-lg shadow-orange-500/25 transition">
                         <i class="fa-solid fa-award text-lg"></i>
-                        <span>إصدار شهادة إتمام المختبر (Generate Completion Certificate)</span>
+                        <span>إصدار شهادة إتمام المختبر وإرسال الدرجة (Generate Certificate)</span>
                     </button>
                 </div>
             </div>
@@ -757,16 +760,17 @@
             <div class="my-5 py-4 px-6 rounded-2xl bg-slate-950/80 border border-slate-700">
                 <p id="cert-name" class="text-xl sm:text-2xl font-bold text-orange-400">طالب الأمن السيبراني</p>
                 <div class="flex flex-wrap items-center justify-center gap-3 mt-2 text-xs sm:text-sm text-slate-300">
-                    <span>الشعبة: <strong id="cert-section" class="text-sky-400">1-1</strong></span>
+                    <span>الشعبة: <strong id="cert-section" class="text-sky-400">أول ثانوي أ</strong></span>
                     <span>•</span>
                     <span>الدرس: <strong class="text-white mono-ltr">Unit 1 - Class 01</strong></span>
                     <span>•</span>
                     <span>المواقف المحلولة: <strong id="cert-scens" class="text-emerald-400 mono-ltr">6 / 6</strong></span>
                     <span>•</span>
-                    <span>النقاط: <strong id="cert-xp" class="text-amber-400 mono-ltr">100 XP</strong></span>
+                    <span>النقاط: <strong id="cert-xp" class="text-amber-400 mono-ltr">0 XP</strong></span>
                     <span>•</span>
                     <span>التاريخ: <strong id="cert-date" class="text-slate-200 mono-ltr"></strong></span>
                 </div>
+                <p id="cert-sync-status" class="text-xs text-emerald-400 mt-3"></p>
             </div>
 
             <p class="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-lg mx-auto">
@@ -794,6 +798,37 @@
     <!-- JAVASCRIPT INTERACTIVE ENGINE WITH FISHER-YATES RANDOMIZATION -->
     <!-- ===================================================================== -->
     <script>
+        const SCORE_SHEET_URL = "https://script.google.com/macros/s/AKfycbwivuHaQ34eBViojgyE_22wjIr3s073naLfq0SJSq3aAYNa3PZjEQFiwJm9u233qgXx/exec";
+        const MODULE_NAME = "Class_01";
+        const MAX_MODULE_SCORE = 130;
+        let __scoreSentLock = false;
+
+        async function sendScoreToSheet({ studentName, classSection, moduleName, score, maxScore }) {
+            if (__scoreSentLock) {
+                return { ok: true, duplicate: true };
+            }
+            __scoreSentLock = true;
+            try {
+                await fetch(SCORE_SHEET_URL, {
+                    method: "POST",
+                    mode: "no-cors",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        studentName: (studentName || "").trim(),
+                        classSection: (classSection || "").trim(),
+                        moduleName: (moduleName || "").trim(),
+                        score: Number(score ?? 0),
+                        maxScore: Number(maxScore ?? 100)
+                    })
+                });
+                return { ok: true };
+            } catch (err) {
+                __scoreSentLock = false;
+                console.error("تعذر إرسال الدرجة:", err);
+                return { ok: false, error: err };
+            }
+        }
+
         // Fisher-Yates Shuffle Utility (Anti-Pattern Guarantee)
         function fisherYatesShuffle(array) {
             const arr = [...array];
@@ -1353,8 +1388,8 @@
             }
         }
 
-        // Certificate Issuance
-        function issueLabCertificate() {
+        // Certificate Issuance + Score Sync
+        async function issueLabCertificate() {
             const t1 = document.getElementById('exit-target').value.trim();
             const t2 = document.getElementById('exit-action').value.trim();
             const t3 = document.getElementById('exit-stop').value.trim();
@@ -1364,19 +1399,41 @@
                 return;
             }
 
+            const sNameInput = document.getElementById('student-name').value.trim();
+            if (!sNameInput) {
+                showToast('اكتب اسم الطالب الثلاثي في الشريط العلوي أولاً!', 'error');
+                document.getElementById('student-name').focus();
+                return;
+            }
+
             awardXP('exit_ticket_01_done', 10, 100);
 
-            const sName = document.getElementById('student-name').value.trim() || 'بطل الأمن السيبراني (أكاديمية طويق)';
             const sSec = document.getElementById('student-section').value;
             const today = new Date().toLocaleDateString('en-GB');
+            const syncEl = document.getElementById('cert-sync-status');
 
-            document.getElementById('cert-name').textContent = sName;
+            document.getElementById('cert-name').textContent = sNameInput;
             document.getElementById('cert-section').textContent = sSec;
             document.getElementById('cert-scens').textContent = `${state.solvedScenarios.size} / 6`;
             document.getElementById('cert-xp').textContent = state.xp + ' XP';
             document.getElementById('cert-date').textContent = today;
+            syncEl.textContent = '⏳ جارٍ إرسال الدرجة إلى سجل المعلم...';
 
             document.getElementById('certificate-modal').classList.remove('hidden');
+
+            const res = await sendScoreToSheet({
+                studentName: sNameInput,
+                classSection: sSec,
+                moduleName: MODULE_NAME,
+                score: state.xp,
+                maxScore: MAX_MODULE_SCORE
+            });
+
+            if (res.ok) {
+                syncEl.textContent = `✅ تم تسجيل الدرجة (${state.xp} XP) في سجل ${sSec} بنجاح.`;
+            } else {
+                syncEl.textContent = '⚠️ تعذر الإرسال التلقائي الآن؛ يمكنك طباعة الشهادة وحفظها.';
+            }
         }
 
         function closeCertificate() {
