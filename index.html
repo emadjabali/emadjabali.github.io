@@ -38,7 +38,6 @@
       line-height: 1.7;
     }
 
-    /* الترويسة العلوية مع الشعارين بحجم واضح */
     .top-corner-bar {
       width: 100%;
       max-width: 960px;
@@ -130,7 +129,6 @@
       text-align: center;
     }
 
-    /* الشريط الإخباري والتنبيهات */
     .cyber-ticker {
       background: var(--bg-muted);
       border: 1px solid var(--primary-border);
@@ -273,7 +271,6 @@
       background: rgba(124, 58, 237, 0.16);
     }
 
-    /* قسم المراجعة التفاعلية الشاملة للاختبار المركزي */
     .simulator-box {
       margin-top: 1.35rem;
       background: linear-gradient(135deg, rgba(124, 58, 237, 0.08), rgba(79, 70, 229, 0.05));
@@ -313,7 +310,6 @@
       line-height: 1.55;
     }
 
-    /* قائمة المختبرات التفاعلية داخل بطاقات الوحدات */
     .unit-labs-panel {
       margin-top: 0.25rem;
       padding-top: 0.75rem;
@@ -356,7 +352,6 @@
       display: block;
     }
 
-    /* بطاقة المرحلة الثانوية والمقررات */
     .stage-card {
       position: relative;
       background: linear-gradient(145deg, rgba(124, 58, 237, 0.08), #ffffff);
@@ -437,7 +432,6 @@
       background: rgba(124, 58, 237, 0.16);
     }
 
-    /* قسم أرقام ومواقع تهمك */
     .quick-refs {
       margin-top: 2rem;
       padding-top: 1.5rem;
@@ -502,7 +496,6 @@
   </style>
 </head>
 <body>
-  <!-- الشعاران في الزاويتين العلويتين (يمين: أكاديمية طويق t.png | يسار: وزارة التعليم m.png) -->
   <div class="top-corner-bar" aria-label="شعارات الجهات التعليمية">
     <div class="corner-logo-box" title="أكاديمية طويق">
       <img src="t.png?v=2" alt="أكاديمية طويق">
@@ -523,7 +516,6 @@
       <a href="about.html" class="btn btn-secondary">👤 نبذة عني والسيرة الذاتية</a>
     </div>
 
-    <!-- شريط الأخبار والتنبيهات السيبرانية -->
     <div class="cyber-ticker" aria-label="آخر الأخبار والتنبيهات السيبرانية">
       <span class="ticker-badge">⚡ تنبيهات وأخبار</span>
       <div class="ticker-viewport">
@@ -549,7 +541,6 @@
     </section>
 
     <section class="units-section">
-      <!-- المستوى 1: المرحلة الدراسية -->
       <div id="level-stage" class="nav-level active" style="display: block;">
         <div class="stage-card" onclick="openLevel('level-course')">
           <div class="stage-pill">🚀 بوابة المقررات والمختبرات</div>
@@ -560,7 +551,6 @@
         </div>
       </div>
 
-      <!-- المستوى 2: المقررات الدراسية -->
       <div id="level-course" class="nav-level" style="display: none;">
         <button type="button" class="back-nav-btn" onclick="openLevel('level-stage')">← العودة إلى المراحل الدراسية</button>
         <div class="stage-card" onclick="openLevel('level-units')">
@@ -572,9 +562,8 @@
         </div>
       </div>
 
-      <!-- المستوى 3: وحدات المقرر -->
       <div id="level-units" class="nav-level" style="display: none;">
-        <button type="button" class="back-nav-btn" onclick="openLevel('level-course')">← العودة إلى المقررات الدراسية</button>
+        <button type="button" class="back-nav-btn" onclick="openLevel('level-course')">← العودة إلى المراحل الدراسية</button>
         <div class="units-title">📚 وحدات مقرر أساسيات الأمن السيبراني</div>
         <div class="units-grid">
 
@@ -708,7 +697,6 @@
 
         </div>
 
-        <!-- المراجعة التفاعلية الشاملة للاختبار المركزي -->
         <div class="simulator-box">
           <div class="simulator-info">
             <span class="simulator-badge">🎯 أساسيات الأمن السيبراني - المراجعة التفاعلية الشاملة للاختبار المركزي</span>
@@ -719,7 +707,6 @@
         </div>
       </div>
 
-      <!-- قسم أرقام ومواقع تهمك -->
       <section class="quick-refs">
         <div class="quick-refs-title">📞 أرقام ومواقع تهمك</div>
         <div class="refs-grid">
