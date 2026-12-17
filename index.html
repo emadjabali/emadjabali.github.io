@@ -58,6 +58,50 @@
     .subtitle { font-size: 1.05rem; color: #e8833a; font-weight: 600; margin-bottom: 1.3rem; }
     .bio { color: #9ca3af; font-size: 0.98rem; max-width: 600px; margin: 0 auto 1.1rem; }
 
+    /* شريط شعارات الشراكة والاعتماد */
+    .partners-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 0.85rem;
+      margin: 0 auto 1.35rem auto;
+      padding: 0.85rem 1.1rem;
+      max-width: 680px;
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid #262b36;
+      border-radius: 16px;
+    }
+    .partner-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      background: #f8fafc;
+      color: #0f172a;
+      border: 1px solid rgba(232, 131, 58, 0.45);
+      border-radius: 12px;
+      padding: 0.42rem 0.85rem;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .partner-pill:hover {
+      transform: translateY(-2px);
+      border-color: #e8833a;
+    }
+    .partner-pill img {
+      height: 36px;
+      width: auto;
+      max-width: 96px;
+      object-fit: contain;
+      display: block;
+    }
+    .partner-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #0f172a;
+      white-space: nowrap;
+    }
+
     .top-about-wrap {
       margin-bottom: 1.6rem;
       text-align: center;
@@ -190,7 +234,7 @@
       background: rgba(232,131,58,0.22);
     }
 
-    /* قسم الاختبار التجريبي */
+    /* قسم المراجعة التفاعلية الشاملة للاختبار المركزي */
     .simulator-box {
       margin-top: 1.25rem;
       background: linear-gradient(145deg, rgba(232,131,58,0.12), rgba(15,17,21,0.92));
@@ -414,6 +458,18 @@
     <div class="subtitle">معلم ومدرب تقنية المعلومات والأمن السيبراني | أخصائي جودة التعليم الإلكتروني</div>
     <p class="bio">منصة تعليمية وتدريبية متخصصة في تطوير المحتوى الرقمي التفاعلي، وحقائب الأمن السيبراني، والذكاء الاصطناعي وفق معايير الجودة التعليمية.</p>
 
+    <!-- شريط شعارات أكاديمية طويق ووزارة التعليم -->
+    <div class="partners-strip" aria-label="الجهات التعليمية والشراكة">
+      <div class="partner-pill">
+        <img src="t.png?v=1" alt="أكاديمية طويق">
+        <span class="partner-label">أكاديمية طويق</span>
+      </div>
+      <div class="partner-pill">
+        <img src="m.png?v=1" alt="وزارة التعليم">
+        <span class="partner-label">وزارة التعليم</span>
+      </div>
+    </div>
+
     <div class="top-about-wrap">
       <a href="about.html" class="btn btn-secondary">👤 نبذة عني والسيرة الذاتية</a>
     </div>
@@ -603,14 +659,14 @@
 
         </div>
 
-        <!-- الاختبار التجريبي للأمن السيبراني -->
+        <!-- المراجعة التفاعلية الشاملة للاختبار المركزي -->
         <div class="simulator-box">
           <div class="simulator-info">
-            <span class="simulator-badge">🎯 اختبار تجريبي • محاكاة معايير الاختبار المركزي</span>
-            <h4 dir="ltr" style="text-align: right;">Cybersecurity Mock Exam</h4>
-            <p>الاختبار التجريبي للأمن السيبراني — اجتهاد مساعد يُنصح بفتحه لتقييم الجاهزية.</p>
+            <span class="simulator-badge">🎯 أساسيات الأمن السيبراني - المراجعة التفاعلية الشاملة للاختبار المركزي</span>
+            <h4 dir="ltr" style="text-align: right;">Cybersecurity Central Exam Review</h4>
+            <p>أساسيات الأمن السيبراني - المراجعة التفاعلية الشاملة للاختبار المركزي — اجتهاد مساعد يُنصح بفتحه لتقييم الجاهزية.</p>
           </div>
-          <a href="https://emadjabali.com/Cybersecurity%20Mock%20Exam.html" class="btn btn-primary" target="_blank" rel="noopener">🚀 فتح الاختبار التجريبي (Mock Exam)</a>
+          <a href="Cybersecurity_Central_Exam_Review.html" class="btn btn-primary">🚀 فتح المراجعة التفاعلية الشاملة</a>
         </div>
       </div>
 
