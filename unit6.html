@@ -40,10 +40,13 @@
   </script>
   <style>
     body {
-      font-family: 'IBM Plex Sans Arabic', sans-serif;
+      font-family: 'IBM Plex Sans Arabic', 'Inter', sans-serif;
       background-color: #f8fafc;
       color: #0f172a;
       background-image: radial-gradient(circle at 50% 0%, rgba(124, 58, 237, 0.08) 0%, transparent 55%);
+    }
+    html[lang="en"] body {
+      font-family: 'Inter', 'IBM Plex Sans Arabic', sans-serif;
     }
     .en {
       font-family: 'Inter', sans-serif;
@@ -69,11 +72,9 @@
         max-width: 135px;
       }
     }
-    /* Custom scrollbar for horizontal tabs on mobile */
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-    /* Print Certificate Styles */
     @media print {
       body * { visibility: hidden; }
       #certificateArea, #certificateArea * { visibility: visible; }
@@ -101,10 +102,10 @@
   <header class="fixed top-0 inset-x-0 z-50 bg-white/95 backdrop-blur-md border-b border-borderSubtle shadow-sm px-4 py-2.5">
     <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2.5">
       <div class="flex flex-wrap items-center gap-2">
-        <a href="index.html" class="bg-brandPurple/10 hover:bg-brandPurple/20 text-brandPurple border border-brandPurple/30 px-3 py-1.5 rounded-lg text-xs font-bold transition no-underline">
+        <a href="index.html" id="homeLink" class="bg-brandPurple/10 hover:bg-brandPurple/20 text-brandPurple border border-brandPurple/30 px-3 py-1.5 rounded-lg text-xs font-bold transition no-underline">
           ← الرئيسية
         </a>
-        <span class="font-bold text-brandPurple text-sm sm:text-base flex items-center gap-1.5">
+        <span id="hudUnitLabel" class="font-bold text-brandPurple text-sm sm:text-base flex items-center gap-1.5">
           <span>🛡️</span>
           <span>الوحدة السادسة: الاستجابة للحوادث وتحدي الدفاع (51–60)</span>
         </span>
@@ -115,8 +116,13 @@
       </div>
 
       <div class="flex flex-wrap items-center gap-2.5 sm:gap-3">
+        <button onclick="toggleLang()" id="langBtn"
+          class="bg-brandIndigo/10 hover:bg-brandIndigo hover:text-white border border-brandIndigo/40 text-brandIndigo px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer">
+          🌐 English
+        </button>
+
         <div class="flex items-center gap-2 min-w-[130px] sm:min-w-[155px]">
-          <span class="text-xs text-inkMuted">التقدم:</span>
+          <span id="progressLabel" class="text-xs text-inkMuted">التقدم:</span>
           <div class="flex-1 h-2.5 bg-bgInput rounded-full overflow-hidden border border-borderSubtle">
             <div id="progressBar" class="h-full w-0 bg-gradient-to-r from-brandIndigo to-brandPurple transition-all duration-500"></div>
           </div>
@@ -127,12 +133,12 @@
           ⚡ <span id="xpCount">0</span> XP
         </div>
 
-        <button onclick="toggleGlossary(true)"
+        <button onclick="toggleGlossary(true)" id="glossaryBtn"
           class="bg-brandPurple hover:bg-brandPurpleDark text-white px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer shadow-sm">
           📖 قاموس المصطلحات
         </button>
 
-        <button onclick="resetProgress()" title="إعادة ضبط التقدم"
+        <button onclick="resetProgress()" id="resetBtn" title="إعادة ضبط التقدم"
           class="bg-bgInput hover:bg-red-500/10 border border-borderSubtle hover:border-cyberRed text-inkMuted hover:text-cyberRed px-2.5 py-1.5 rounded-lg text-xs transition cursor-pointer">
           ↺
         </button>
@@ -144,11 +150,11 @@
 
     <!-- الشعاران في الزاويتين العلويتين (يمين: أكاديمية طويق t.png | يسار: وزارة التعليم m.png) -->
     <div class="flex justify-between items-center gap-4 mb-4 px-1" aria-label="شعارات الجهات التعليمية">
-      <div class="corner-logo-box" title="أكاديمية طويق">
-        <img src="t.png?v=2" alt="أكاديمية طويق">
+      <div class="corner-logo-box" title="Tuwaiq Academy">
+        <img src="t.png?v=2" alt="Tuwaiq Academy">
       </div>
-      <div class="corner-logo-box" title="وزارة التعليم">
-        <img src="m.png?v=2" alt="وزارة التعليم">
+      <div class="corner-logo-box" title="Ministry of Education">
+        <img src="m.png?v=2" alt="Ministry of Education">
       </div>
     </div>
 
@@ -168,10 +174,10 @@
     <div class="bg-bgCard border border-brandPurple/40 rounded-2xl max-w-4xl w-full max-h-[85vh] overflow-y-auto p-6 shadow-2xl">
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-borderSubtle pb-3 mb-4">
         <div>
-          <h3 class="text-lg font-bold text-brandPurple">📖 قاموس مصطلحات الوحدة السادسة (Unit 6 Glossary)</h3>
-          <p class="text-xs text-inkMuted">المصطلحات الأساسية للدروس 51–60 باللغتين العربية والإنجليزية</p>
+          <h3 id="glossaryTitle" class="text-lg font-bold text-brandPurple">📖 قاموس مصطلحات الوحدة السادسة (Unit 6 Glossary)</h3>
+          <p id="glossarySub" class="text-xs text-inkMuted">المصطلحات الأساسية للدروس 51–60 باللغتين العربية والإنجليزية</p>
         </div>
-        <button onclick="toggleGlossary(false)" class="bg-bgInput border border-borderSubtle hover:border-brandPurple text-inkMain px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer">
+        <button onclick="toggleGlossary(false)" id="closeGlossaryBtn" class="bg-bgInput border border-borderSubtle hover:border-brandPurple text-inkMain px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer">
           إغلاق ✕
         </button>
       </div>
@@ -206,17 +212,195 @@
     }
 
     // ==================== STATE & LOCAL STORAGE ====================
-    const STORAGE_KEY = 'tuwaiq_unit6_lab_v1';
+    const STORAGE_KEY = 'tuwaiq_unit6_lab_v2';
     let state = {
+      lang: 'ar', // 'ar' | 'en'
       activeTab: 'overview',
       studentName: '',
       studentClass: '',
       xp: 0,
-      solvedLessons: [], // array of lesson numbers e.g. [51, 52]
-      examAnswers: {},   // { qIndex: optionIndex }
+      solvedLessons: [],
+      examAnswers: {},
       examScore: null,
       certIssued: false
     };
+
+    const UI = {
+      ar: {
+        docTitle: 'الوحدة السادسة: الاستجابة للحوادث وتحدي الدفاع (51–60) | أ. عِمَاد جَبَلي',
+        homeLink: '← الرئيسية',
+        hudUnitLabel: '<span>🛡️</span><span>الوحدة السادسة: الاستجابة للحوادث وتحدي الدفاع (51–60)</span>',
+        namePlaceholder: 'اسم الطالب الثلاثي...',
+        classPlaceholder: 'الشعبة (1-1)',
+        langBtn: '🌐 English',
+        progressLabel: 'التقدم:',
+        glossaryBtn: '📖 قاموس المصطلحات',
+        resetTitle: 'إعادة ضبط التقدم',
+        glossaryTitle: '📖 قاموس مصطلحات الوحدة السادسة (Unit 6 Glossary)',
+        glossarySub: 'المصطلحات الأساسية للدروس 51–60 باللغتين العربية والإنجليزية',
+        closeGlossary: 'إغلاق ✕',
+        overviewTab: '🗺️ خريطة الوحدة',
+        examTab: '📝 الاختبار الختامي والشهادة',
+        partnersBadge: 'أكاديمية طويق × وزارة التعليم',
+        courseBadge: 'Course 02 - RP02 · Unit 6',
+        teacherBadge: 'المعلم: عِمَاد جَبَلي · emadjabali.com',
+        heroTitle: 'الوحدة السادسة: الاستجابة للحوادث وتحدي الدفاع',
+        heroSub: 'Unit 6: Incident Response & Defence Challenge (Classes 51–60)',
+        heroDesc: 'تطبيق تعليمي تفاعلي يغطي الدروس العشرة بالكامل من الدرس 51 إلى الدرس 60: تسلسل الاستجابة للحوادث، الفرز الأولي، التعامل مع الأدلة وسلسلة الحيازة، الاحتواء القابل للعكس، التواصل والإبلاغ، بوابة النطاق، التحقيق، تقرير الحادثة، والمناقشة الشفهية الفردية.',
+        statLessons: '🎯 الدروس المنجزة',
+        statXp: '⚡ مجموع نقاط الخبرة',
+        statExam: '📝 حالة الاختبار الختامي',
+        examNotTaken: 'لم يُؤدَّ بعد',
+        examCompletedPrefix: 'مكتمل',
+        mapHeading: '🗺️ خريطة دروس الوحدة السادسة (انقر على أي درس للانتقال المباشر):',
+        completedTag: '✓ مكتمل',
+        coreTag: '★ أساسي',
+        advTag: 'متقدم',
+        toggleCard: 'فتح / طي ↕',
+        quickCheckBadge: '⚡ سؤال التحدي السريع (Quick Check)',
+        shuffleNote: 'خيارات مبعثرة عشوائياً (Fisher-Yates)',
+        masteredBadge: '✓ مُتقَن (+20 XP)',
+        xpRewardBadge: '+20 XP عند الإجابة الصحيحة',
+        prevMap: '→ خريطة الوحدة',
+        prevLessonPrefix: '→ الدرس',
+        nextExam: 'الانتقال للاختبار الختامي ←',
+        nextLessonPrefix: 'التالي: الدرس',
+        correctPrefix: '✅ <strong>إجابة صحيحة!</strong>',
+        wrongMsg: '❌ حاول مرة أخرى بعد مراجعة البطاقات التفاعلية أعلاه.',
+        toastMastered: (n, pts) => `أحسنت! +${pts} XP لإتقان الدرس ${n}`,
+        toastReset: 'تمت إعادة ضبط التقدم بنجاح.',
+        toastShuffle: 'تمت إعادة خلط أسئلة الاختبار الختامي.',
+        toastNeedName: 'يرجى كتابة اسم الطالب الثلاثي في الشريط العلوي أولاً!',
+        toastNeedExam: 'يرجى تصحيح الاختبار الختامي أولاً قبل إصدار الشهادة!',
+        toastCertIssued: 'تم إصدار شهادة إتمام الوحدة السادسة بنجاح!',
+        examBadge: 'التقييم الختامي الشامل · Unit 6',
+        examTitle: 'الاختبار الختامي للوحدة السادسة (10 أسئلة بالإنجليزية)',
+        examDesc: 'يغطي الدروس من 51 إلى 60 مع خلط عشوائي للأسئلة والخيارات (Fisher-Yates)',
+        reshuffleBtn: '🔀 إعادة خلط الأسئلة',
+        gradeBtn: '✅ تصحيح الاختبار الختامي',
+        issueCertBtn: '🎓 إصدار شهادة إتمام الوحدة السادسة',
+        printCertBtn: '🖨️ طباعة الشهادة / حفظ PDF',
+        needAll10: (c) => `⚠️ يرجى الإجابة عن جميع الأسئلة العشرة أولاً (أجبت عن ${c} من 10).`,
+        scoreResult: (s) => `🎯 نتيجتك في الاختبار الختامي: <strong class="mono">${s} / 10</strong> (${s * 10}%). يمكنك الآن إصدار وطباعة شهادتك الرقمية!`,
+        certSchoolLine: 'ثانوية الموهوبين التقنية · بالشراكة مع أكاديمية طويق ووزارة التعليم',
+        certMainTitle: 'شهادة إتمام الوحدة السادسة: الاستجابة للحوادث وتحدي الدفاع',
+        certGrantTo: 'تُمنح هذه الشهادة الرقمية للطالب المبدع:',
+        defaultStudent: 'اسم الطالب',
+        certSection: 'الشعبة:',
+        certScore: 'درجة الاختبار:',
+        certXp: 'نقاط الخبرة:',
+        certBody: 'لإتمامه بنجاح جميع دروس <strong>الوحدة السادسة (الدروس 51–60)</strong> من مقرر أساسيات الأمن السيبراني (Course 02 - RP02)، وتطبيقه مهارات دورة حياة الاستجابة للحوادث والفرز الأولي وسلسلة الحيازة والاحتواء والتواصل وبوابة النطاق.',
+        certSupervisor: 'المعلم المشرف:',
+        certSupervisorName: 'عِمَاد جَبَلي',
+        certSchoolLabel: 'المدرسة:',
+        certSchoolName: 'ثانوية الموهوبين التقنية',
+        certPortalLabel: 'المنصة التعليمية:',
+        certDateLabel: 'التاريخ:'
+      },
+      en: {
+        docTitle: 'Unit 6: Incident Response & Defence Challenge (51–60) | Emad Jabali',
+        homeLink: '← Portal',
+        hudUnitLabel: '<span>🛡️</span><span>Unit 6: Incident Response & Defence Challenge (51–60)</span>',
+        namePlaceholder: 'Student Full Name...',
+        classPlaceholder: 'Section (1-1)',
+        langBtn: '🌐 العربية',
+        progressLabel: 'Progress:',
+        glossaryBtn: '📖 Glossary',
+        resetTitle: 'Reset Progress',
+        glossaryTitle: '📖 Unit 6 Glossary (Classes 51–60)',
+        glossarySub: 'Core cybersecurity terms in English and Arabic for translation practice',
+        closeGlossary: 'Close ✕',
+        overviewTab: '🗺️ Unit Map',
+        examTab: '📝 Final Exam & Certificate',
+        partnersBadge: 'Tuwaiq Academy × Ministry of Education',
+        courseBadge: 'Course 02 - RP02 · Unit 6',
+        teacherBadge: 'Instructor: Emad Jabali · emadjabali.com',
+        heroTitle: 'Unit 6: Incident Response & Defence Challenge',
+        heroSub: 'Classes 51–60 · Interactive Study & Translation Lab',
+        heroDesc: 'Interactive learning lab covering Classes 51–60: Incident-Response Lifecycle, Triage & Severity, Evidence Handling & Chain of Custody, Reversible Containment, Incident Communication, Scope Gate, Investigation, Incident Report, and Individual Viva.',
+        statLessons: '🎯 Completed Lessons',
+        statXp: '⚡ Total Experience Points',
+        statExam: '📝 Final Exam Status',
+        examNotTaken: 'Not attempted yet',
+        examCompletedPrefix: 'Completed',
+        mapHeading: '🗺️ Unit 6 Lesson Map (Click any lesson to open):',
+        completedTag: '✓ Done',
+        coreTag: '★ Core',
+        advTag: 'Applied',
+        toggleCard: 'Toggle ↕',
+        quickCheckBadge: '⚡ Quick Check Challenge',
+        shuffleNote: 'Randomized options (Fisher-Yates)',
+        masteredBadge: '✓ Mastered (+20 XP)',
+        xpRewardBadge: '+20 XP on correct answer',
+        prevMap: '← Unit Map',
+        prevLessonPrefix: '← Class',
+        nextExam: 'Go to Final Exam →',
+        nextLessonPrefix: 'Next: Class',
+        correctPrefix: '✅ <strong>Correct!</strong>',
+        wrongMsg: '❌ Try again after reviewing the concept cards above.',
+        toastMastered: (n, pts) => `Great job! +${pts} XP for mastering Class ${n}`,
+        toastReset: 'Progress has been reset.',
+        toastShuffle: 'Final exam questions and options reshuffled.',
+        toastNeedName: 'Please enter the student full name in the top bar first!',
+        toastNeedExam: 'Please grade the final exam first before issuing the certificate!',
+        toastCertIssued: 'Unit 6 completion certificate issued!',
+        examBadge: 'Comprehensive Assessment · Unit 6',
+        examTitle: 'Unit 6 Final Exam (10 English Questions)',
+        examDesc: 'Covers Classes 51–60 with randomized questions and choices (Fisher-Yates)',
+        reshuffleBtn: '🔀 Reshuffle Questions',
+        gradeBtn: '✅ Grade Final Exam',
+        issueCertBtn: '🎓 Issue Unit 6 Certificate',
+        printCertBtn: '🖨️ Print Certificate / Save PDF',
+        needAll10: (c) => `⚠️ Please answer all 10 questions first (${c} of 10 answered).`,
+        scoreResult: (s) => `🎯 Your Final Exam score: <strong class="mono">${s} / 10</strong> (${s * 10}%). You can now issue and print your certificate!`,
+        certSchoolLine: 'Technical Gifted High School · In partnership with Tuwaiq Academy & Ministry of Education',
+        certMainTitle: 'Certificate of Completion: Unit 6 — Incident Response & Defence Challenge',
+        certGrantTo: 'Awarded to:',
+        defaultStudent: 'Student Name',
+        certSection: 'Section:',
+        certScore: 'Exam Score:',
+        certXp: 'XP Earned:',
+        certBody: 'For successfully completing <strong>Unit 6 (Classes 51–60)</strong> of Fundamentals of Cybersecurity (Course 02 - RP02), demonstrating incident-response lifecycle phases, triage, chain of custody, containment, communication, and scope discipline.',
+        certSupervisor: 'Instructor:',
+        certSupervisorName: 'Emad Jabali',
+        certSchoolLabel: 'School:',
+        certSchoolName: 'Technical Gifted High School',
+        certPortalLabel: 'Portal:',
+        certDateLabel: 'Date:'
+      }
+    };
+
+    function tUI() {
+      return UI[state.lang] || UI.ar;
+    }
+
+    function applyDocumentDirection() {
+      const isEn = state.lang === 'en';
+      document.documentElement.lang = isEn ? 'en' : 'ar';
+      document.documentElement.dir = isEn ? 'ltr' : 'rtl';
+      const u = tUI();
+      document.title = u.docTitle;
+      document.getElementById('homeLink').textContent = isEn ? '← Portal' : '← الرئيسية';
+      document.getElementById('hudUnitLabel').innerHTML = u.hudUnitLabel;
+      document.getElementById('studentName').placeholder = u.namePlaceholder;
+      document.getElementById('studentClass').placeholder = u.classPlaceholder;
+      document.getElementById('langBtn').textContent = u.langBtn;
+      document.getElementById('progressLabel').textContent = u.progressLabel;
+      document.getElementById('glossaryBtn').textContent = u.glossaryBtn;
+      document.getElementById('resetBtn').title = u.resetTitle;
+      document.getElementById('glossaryTitle').textContent = u.glossaryTitle;
+      document.getElementById('glossarySub').textContent = u.glossarySub;
+      document.getElementById('closeGlossaryBtn').textContent = u.closeGlossary;
+      renderGlossaryList();
+    }
+
+    function toggleLang() {
+      state.lang = state.lang === 'ar' ? 'en' : 'ar';
+      saveState();
+      applyDocumentDirection();
+      renderTabs();
+      renderActiveTab();
+    }
 
     function loadState() {
       try {
@@ -228,6 +412,7 @@
       } catch (e) {}
       document.getElementById('studentName').value = state.studentName || '';
       document.getElementById('studentClass').value = state.studentClass || '';
+      applyDocumentDirection();
     }
 
     function saveState() {
@@ -243,13 +428,13 @@
       saveState();
       const certName = document.getElementById('certStudentName');
       const certCls = document.getElementById('certStudentClass');
-      if (certName) certName.textContent = state.studentName || 'اسم الطالب';
+      if (certName) certName.textContent = state.studentName || tUI().defaultStudent;
       if (certCls) certCls.textContent = state.studentClass || '--';
     }
 
     function updateHUD() {
       document.getElementById('xpCount').textContent = state.xp;
-      const totalMilestones = 11; // 10 lessons + 1 final exam
+      const totalMilestones = 11;
       const done = state.solvedLessons.length + (state.examScore !== null ? 1 : 0);
       const pct = Math.min(100, Math.round((done / totalMilestones) * 100));
       document.getElementById('progressBar').style.width = pct + '%';
@@ -262,13 +447,15 @@
         state.xp += pts;
         saveState();
         renderTabs();
-        showToast(`أحسنت! +${pts} XP لإتقان الدرس ${lessonNum}`);
+        showToast(tUI().toastMastered(lessonNum, pts));
       }
     }
 
     function resetProgress() {
+      const currentLang = state.lang;
       localStorage.removeItem(STORAGE_KEY);
       state = {
+        lang: currentLang,
         activeTab: 'overview',
         studentName: '',
         studentClass: '',
@@ -283,327 +470,690 @@
       saveState();
       renderTabs();
       renderActiveTab();
-      showToast('تمت إعادة ضبط التقدم بنجاح.');
+      showToast(tUI().toastReset);
     }
 
     // ==================== GLOSSARY DATA ====================
     const glossaryTerms = [
-      { ar: "الاستجابة للحوادث", en: "Incident Response", def: "خطوات منظمة للتعامل مع الحوادث الأمنية والحد من أثرها." },
-      { ar: "الاحتواء", en: "Containment", def: "الحد من انتشار الضرر مع الحفاظ على الأدلة بأقل تعطيل ممكن." },
-      { ar: "العزل الشبكي", en: "Isolation", def: "فصل النظام المصاب عن الشبكة دون إيقافه أو مسح ذاكرته." },
-      { ar: "الاستئصال", en: "Eradication", def: "إزالة السبب الجذري المؤكد ومخلفات التهديد من النظام." },
-      { ar: "التعافي", en: "Recovery", def: "إعادة الأنظمة والخدمات إلى حالة موثوقة ونظيفة مع المراقبة." },
-      { ar: "الفرز الأولي", en: "Triage", def: "تقييم التنبيه غير المكتمل وتحديد خطورته وإجراءاته المناسبة." },
-      { ar: "مستوى الثقة", en: "Confidence Level", def: "مدى قوة الأدلة في دعم الادعاء أو الفرضية." },
-      { ar: "الإلحاح / الأهمية الزمنية", en: "Urgency", def: "مدى ضغط الوقت المطلوب للاستجابة السريعة." },
-      { ar: "سلسلة الحيازة", en: "Chain of Custody", def: "سجل قابل للتتبع يوثق كل من تعامل مع الدليل ومتى وأين ولماذا." },
-      { ar: "القيمة التجزئية", en: "Hash Value (SHA-256)", def: "بصمة رقمية قصيرة تثبت عدم تغيير الملف عن نسخته الأصلية." },
-      { ar: "الاحتواء القابل للعكس", en: "Reversible Containment", def: "إجراء عزل يمكن التراجع عنه بأمان إذا تسبب بتعطيل خدمة." },
-      { ar: "خطة التراجع", en: "Rollback Plan", def: "خطوات مكتوبة ومختبرة لإلغاء تغيير فاشل والعودة للحالة السابقة." },
-      { ar: "مبدأ المعرفة اللازمة", en: "Need-to-Know", def: "مشاركة الحد الأدنى الضروري من المعلومات وفق دور المستلم." },
-      { ar: "نطاق العمل المصرح به", en: "Scope Boundary", def: "الحدود الدقيقة للأنظمة والعناوين المسموح بفحصها فقط." },
-      { ar: "قواعد التعامل", en: "Rules of Engagement", def: "الضوابط والحدود القانونية والتشغيلية المعتمدة للاستجابة." },
-      { ar: "الإنذار الكاذب", en: "False Positive", def: "نشاط طبيعي صُنّف بالخطأ على أنه تهديد أو اختراق." },
-      { ar: "الاختبار السلبي", en: "Negative Testing", def: "التحقق من فشل محاولة الوصول أو الهجوم غير المصرح به." },
-      { ar: "الخطر المتبقي", en: "Residual Risk", def: "الخطر الذي يبقى قائماً بعد تنفيذ إجراءات الاحتواء والمعالجة." },
-      { ar: "الدليل القابل للتتبع", en: "Traceable Evidence", def: "ادعاء مرتبط بمصدر سجل محدد وطابع زمني ومستوى ثقة." },
-      { ar: "المناقشة الشفهية الفردية", en: "Individual Viva", def: "دفاع شفهي فردي يثبت فيه المتدرب مساهمته وقراراته التقنية." }
+      {
+        ar: "الاستجابة للحوادث", en: "Incident Response",
+        defAr: "خطوات منظمة للتعامل مع الحوادث الأمنية والحد من أثرها.",
+        defEn: "Structured steps to handle security incidents and limit their impact."
+      },
+      {
+        ar: "الاحتواء", en: "Containment",
+        defAr: "الحد من انتشار الضرر مع الحفاظ على الأدلة بأقل تعطيل ممكن.",
+        defEn: "Limiting the spread of damage while preserving evidence with minimal disruption."
+      },
+      {
+        ar: "العزل الشبكي", en: "Isolation",
+        defAr: "فصل النظام المصاب عن الشبكة دون إيقافه أو مسح ذاكرته.",
+        defEn: "Disconnecting an affected host from the network without powering off or wiping memory."
+      },
+      {
+        ar: "الاستئصال", en: "Eradication",
+        defAr: "إزالة السبب الجذري المؤكد ومخلفات التهديد من النظام.",
+        defEn: "Removing the confirmed root cause and threat artifacts from the system."
+      },
+      {
+        ar: "التعافي", en: "Recovery",
+        defAr: "إعادة الأنظمة والخدمات إلى حالة موثوقة ونظيفة مع المراقبة.",
+        defEn: "Restoring systems and services to a trusted, clean state with active monitoring."
+      },
+      {
+        ar: "الفرز الأولي", en: "Triage",
+        defAr: "تقييم التنبيه غير المكتمل وتحديد خطورته وإجراءاته المناسبة.",
+        defEn: "Evaluating incomplete alerts and prioritizing response actions based on risk."
+      },
+      {
+        ar: "مستوى الثقة", en: "Confidence Level",
+        defAr: "مدى قوة الأدلة في دعم الادعاء أو الفرضية.",
+        defEn: "How strongly available evidence supports a claim or hypothesis."
+      },
+      {
+        ar: "الإلحاح / الأهمية الزمنية", en: "Urgency",
+        defAr: "مدى ضغط الوقت المطلوب للاستجابة السريعة.",
+        defEn: "How quickly a response is needed before damage escalates."
+      },
+      {
+        ar: "سلسلة الحيازة", en: "Chain of Custody",
+        defAr: "سجل قابل للتتبع يوثق كل من تعامل مع الدليل ومتى وأين ولماذا.",
+        defEn: "Traceable log recording who handled evidence, when, where, and why."
+      },
+      {
+        ar: "القيمة التجزئية", en: "Hash Value (SHA-256)",
+        defAr: "بصمة رقمية قصيرة تثبت عدم تغيير الملف عن نسخته الأصلية.",
+        defEn: "Cryptographic digest verifying whether a file matches its original copy."
+      },
+      {
+        ar: "الاحتواء القابل للعكس", en: "Reversible Containment",
+        defAr: "إجراء عزل يمكن التراجع عنه بأمان إذا تسبب بتعطيل خدمة.",
+        defEn: "A containment action that can be safely reversed if it disrupts legitimate service."
+      },
+      {
+        ar: "خطة التراجع", en: "Rollback Plan",
+        defAr: "خطوات مكتوبة ومختبرة لإلغاء تغيير فاشل والعودة للحالة السابقة.",
+        defEn: "Documented, tested steps to revert a change back to a known-good state."
+      },
+      {
+        ar: "مبدأ المعرفة اللازمة", en: "Need-to-Know",
+        defAr: "مشاركة الحد الأدنى الضروري من المعلومات وفق دور المستلم.",
+        defEn: "Sharing only the minimum necessary details required by the recipient's role."
+      },
+      {
+        ar: "نطاق العمل المصرح به", en: "Scope Boundary",
+        defAr: "الحدود الدقيقة للأنظمة والعناوين المسموح بفحصها فقط.",
+        defEn: "Explicit boundaries of systems and addresses authorized for inspection."
+      },
+      {
+        ar: "قواعد التعامل", en: "Rules of Engagement",
+        defAr: "الضوابط والحدود القانونية والتشغيلية المعتمدة للاستجابة.",
+        defEn: "Authorized operational and ethical boundaries governing response actions."
+      },
+      {
+        ar: "الإنذار الكاذب", en: "False Positive",
+        defAr: "نشاط طبيعي صُنّف بالخطأ على أنه تهديد أو اختراق.",
+        defEn: "Benign or expected activity mistakenly flagged as a security threat."
+      },
+      {
+        ar: "الاختبار السلبي", en: "Negative Testing",
+        defAr: "التحقق من فشل محاولة الوصول أو الهجوم غير المصرح به.",
+        defEn: "Verifying that unauthorized access or attack paths are effectively blocked."
+      },
+      {
+        ar: "الخطر المتبقي", en: "Residual Risk",
+        defAr: "الخطر الذي يبقى قائماً بعد تنفيذ إجراءات الاحتواء والمعالجة.",
+        defEn: "Risk remaining after containment and remediation controls are applied."
+      },
+      {
+        ar: "الدليل القابل للتتبع", en: "Traceable Evidence",
+        defAr: "ادعاء مرتبط بمصدر سجل محدد وطابع زمني ومستوى ثقة.",
+        defEn: "A claim linked to a specific log source, timestamp, and confidence level."
+      },
+      {
+        ar: "المناقشة الشفهية الفردية", en: "Individual Viva",
+        defAr: "دفاع شفهي فردي يثبت فيه المتدرب مساهمته وقراراته التقنية.",
+        defEn: "Individual oral defense demonstrating personal ownership and technical reasoning."
+      }
     ];
+
+    function renderGlossaryList() {
+      const isEn = state.lang === 'en';
+      document.getElementById('glossaryList').innerHTML = glossaryTerms.map(t => `
+        <div class="bg-bgInput border border-borderSubtle rounded-xl p-3.5">
+          <div class="flex justify-between items-center gap-2 mb-1">
+            <strong class="text-brandPurple text-sm">${isEn ? t.en : t.ar}</strong>
+            <span class="mono text-brandIndigo text-xs font-bold">${isEn ? t.ar : t.en}</span>
+          </div>
+          <p class="text-xs text-inkMuted leading-relaxed">${isEn ? t.defEn : t.defAr}</p>
+        </div>
+      `).join('');
+    }
 
     function toggleGlossary(show) {
       document.getElementById('glossaryModal').classList.toggle('hidden', !show);
     }
 
-    // ==================== LESSONS DATA (51–60) ====================
+    // ==================== LESSONS DATA (51–60) WITH BILINGUAL CONTENT ====================
     const lessonsData = [
       {
         num: 51,
-        shortTitle: "51. دورة الاستجابة",
-        title: "الدرس 51: دورة حياة الاستجابة للحوادث",
-        enTitle: "Incident-Response Lifecycle",
-        badge: "أساسي · Core Lesson",
+        shortAr: "51. دورة الاستجابة",
+        shortEn: "51. Lifecycle",
+        titleAr: "الدرس 51: دورة حياة الاستجابة للحوادث",
+        titleEn: "Class 51: Incident-Response Lifecycle",
+        subAr: "Incident-Response Lifecycle",
+        subEn: "دورة حياة الاستجابة للحوادث",
+        badgeAr: "أساسي · Core Lesson",
+        badgeEn: "Core Lesson",
         isCore: true,
-        summary: "تتناول دورة حياة الاستجابة للحوادث المراحل الخمس المنظمة للتعامل مع أي حادثة أمنية، مع التأكيد على أنها دورة مرنة وليست قائمة خطية جامدة؛ فالأدلة الجديدة قد تعيد الفريق خطوة للخلف لإعادة التحليل.",
+        summaryAr: "تتناول دورة حياة الاستجابة للحوادث المراحل الخمس المنظمة للتعامل مع أي حادثة أمنية، مع التأكيد على أنها دورة مرنة وليست قائمة خطية جامدة؛ فالأدلة الجديدة قد تعيد الفريق خطوة للخلف لإعادة التحليل.",
+        summaryEn: "The Incident-Response Lifecycle defines five structured phases for handling security incidents. It is iterative rather than strictly linear—new evidence may send the team back to re-analyze.",
         cards: [
           {
-            title: "المراحل الخمس بالترتيب (The 5 Phases)",
-            body: "1. <strong>الاستعداد</strong> (<span class='en'>Prepare</span>): تجهيز الأدوار والأدلة والنسخ الاحتياطية وشروط التوقف.<br>2. <strong>الاكتشاف والتحليل</strong> (<span class='en'>Detect & Analyze</span>): التحقق من التنبيه وتحديد النطاق والفرضية ومستوى الثقة.<br>3. <strong>الاحتواء</strong> (<span class='en'>Contain</span>): الحد من الضرر بأفعال قابلة للعكس دون إتلاف الأدلة.<br>4. <strong>الاستئصال والتعافي</strong> (<span class='en'>Eradicate & Recover</span>): إزالة السبب الجذري، إعادة النظام لحالة موثوقة، والمراقبة.<br>5. <strong>التعلم والتحسين</strong> (<span class='en'>Learn & Improve</span>): تحديث الضوابط والسياسات والتدريب انطلاقاً من الدروس المستفادة."
+            titleAr: "المراحل الخمس بالترتيب (The 5 Phases)",
+            titleEn: "The 5 Lifecycle Phases",
+            bodyAr: "1. <strong>الاستعداد</strong> (<span class='en'>Prepare</span>): تجهيز الأدوار والأدلة والنسخ الاحتياطية وشروط التوقف.<br>2. <strong>الاكتشاف والتحليل</strong> (<span class='en'>Detect & Analyze</span>): التحقق من التنبيه وتحديد النطاق والفرضية ومستوى الثقة.<br>3. <strong>الاحتواء</strong> (<span class='en'>Contain</span>): الحد من الضرر بأفعال قابلة للعكس دون إتلاف الأدلة.<br>4. <strong>الاستئصال والتعافي</strong> (<span class='en'>Eradicate & Recover</span>): إزالة السبب الجذري، إعادة النظام لحالة موثوقة، والمراقبة.<br>5. <strong>التعلم والتحسين</strong> (<span class='en'>Learn & Improve</span>): تحديث الضوابط والسياسات والتدريب انطلاقاً من الدروس المستفادة.",
+            bodyEn: "1. <strong>Prepare</strong>: Roles, evidence readiness, backups, and stop conditions.<br>2. <strong>Detect & Analyze</strong>: Validate alerts, scope impact, form hypotheses, and set confidence.<br>3. <strong>Contain</strong>: Limit spread using reversible actions while preserving evidence.<br>4. <strong>Eradicate & Recover</strong>: Remove root cause, restore to a trusted state, and monitor.<br>5. <strong>Learn & Improve</strong>: Update controls, playbooks, and training from lessons learned."
           },
           {
-            title: "موازنة الخادم المصاب (Infected Server Trade-off)",
-            body: "<strong>الخيار 1 — الإيقاف/المسح الفوري:</strong> يوقف الضرر سريعاً لكنه <u>يُتلف الذاكرة المؤقتة (RAM) والسجلات وآثار المهاجم</u>.<br><strong>الخيار 2 — العزل الشبكي مع إبقائه يعمل (Isolate):</strong> يفصل الخادم عن الشبكة لمنع الانتشار مع <u>الحفاظ على الأدلة القيمة</u> للتحليل."
+            titleAr: "موازنة الخادم المصاب (Infected Server Trade-off)",
+            titleEn: "Infected Host Trade-off",
+            bodyAr: "<strong>الخيار 1 — الإيقاف/المسح الفوري:</strong> يوقف الضرر سريعاً لكنه <u>يُتلف الذاكرة المؤقتة (RAM) والسجلات وآثار المهاجم</u>.<br><strong>الخيار 2 — العزل الشبكي مع إبقائه يعمل (Isolate):</strong> يفصل الخادم عن الشبكة لمنع الانتشار مع <u>الحفاظ على الأدلة القيمة</u> للتحليل.",
+            bodyEn: "<strong>Option 1 — Immediate Power-off/Wipe:</strong> Stops activity fast, but <u>destroys volatile RAM, active connections, and forensic clues</u>.<br><strong>Option 2 — Network Isolation:</strong> Cuts network access to stop spread while <u>preserving evidence</u> for investigation."
           }
         ],
         quiz: {
-          q: "عند اكتشاف خادم مصاب ببرمجية خبيثة نشطة، لماذا يُفضّل عزله شبكياً بدلاً من إيقافه أو مسحه فوراً؟",
+          qAr: "عند اكتشاف خادم مصاب ببرمجية خبيثة نشطة، لماذا يُفضّل عزله شبكياً بدلاً من إيقافه أو مسحه فوراً؟",
+          qEn: "When a host shows active malware infection, why is network isolation preferred over immediate wiping?",
           options: [
-            { text: "لأن العزل يحدّ من انتشار الضرر مع الحفاظ على السجلات والذاكرة المؤقتة اللازمة للتحليل", ok: true },
-            { text: "لأن مسح الخادم فوراً يحفظ جميع آثار المهاجم في الذاكرة تلقائياً", ok: false },
-            { text: "لأن دورة الاستجابة تمنع الانتقال إلى مرحلة الاستئصال لاحقاً", ok: false },
-            { text: "لأن العزل يلغي الحاجة إلى مرحلة الاستعداد والدروس المستفادة", ok: false }
+            {
+              textAr: "لأن العزل يحدّ من انتشار الضرر مع الحفاظ على السجلات والذاكرة المؤقتة اللازمة للتحليل",
+              textEn: "It limits spread reversibly while preserving volatile memory and logs for analysis",
+              ok: true
+            },
+            {
+              textAr: "لأن مسح الخادم فوراً يحفظ جميع آثار المهاجم في الذاكرة تلقائياً",
+              textEn: "Wiping the host automatically preserves all attacker artifacts in RAM",
+              ok: false
+            },
+            {
+              textAr: "لأن دورة الاستجابة تمنع الانتقال إلى مرحلة الاستئصال لاحقاً",
+              textEn: "The lifecycle prevents moving to eradication afterward",
+              ok: false
+            },
+            {
+              textAr: "لأن العزل يلغي الحاجة إلى مرحلة الاستعداد والدروس المستفادة",
+              textEn: "Isolation eliminates the need for preparation and lessons learned",
+              ok: false
+            }
           ],
-          rationale: "الأسرع ليس دائماً الأفضل؛ العزل الشبكي يحمي الخدمة ويحفظ الأدلة الجنائية للتحقيق."
+          rationaleAr: "الأسرع ليس دائماً الأفضل؛ العزل الشبكي يحمي الخدمة ويحفظ الأدلة الجنائية للتحقيق.",
+          rationaleEn: "Fastest is not always best; network isolation contains spread while protecting forensic evidence."
         }
       },
       {
         num: 52,
-        shortTitle: "52. الفرز والتصعيد",
-        title: "الدرس 52: الفرز الأولي ودرجة الخطورة والتصعيد",
-        enTitle: "Triage, Severity & Escalation",
-        badge: "مساند · Supporting",
+        shortAr: "52. الفرز والتصعيد",
+        shortEn: "52. Triage & Escalation",
+        titleAr: "الدرس 52: الفرز الأولي ودرجة الخطورة والتصعيد",
+        titleEn: "Class 52: Triage, Severity & Escalation",
+        subAr: "Triage, Severity & Escalation",
+        subEn: "الفرز الأولي ودرجة الخطورة والتصعيد",
+        badgeAr: "مساند · Supporting",
+        badgeEn: "Supporting",
         isCore: false,
-        summary: "الفرز الأولي (Triage) هو تحويل إشارات وتنبيهات غير مكتملة إلى قرار استجابة متناسب، مع الفصل الصارم بين مستوى الثقة (Confidence) والإلحاح الزمني (Urgency) ودرجة الخطورة (Severity).",
+        summaryAr: "الفرز الأولي (Triage) هو تحويل إشارات وتنبيهات غير مكتملة إلى قرار استجابة متناسب، مع الفصل الصارم بين مستوى الثقة (Confidence) والإلحاح الزمني (Urgency) ودرجة الخطورة (Severity).",
+        summaryEn: "Triage turns incomplete signals into proportionate response decisions while separating Confidence, Urgency, and Severity.",
         cards: [
           {
-            title: "خطوات الفرز الأولي الخمس (5-Step Triage)",
-            body: "1. <strong>التحقق</strong> (<span class='en'>Validate</span>): التأكد من المصدر والطابع الزمني والأصل.<br>2. <strong>النطاق</strong> (<span class='en'>Scope</span>): تقدير الأنظمة والمستخدمين المتأثرين.<br>3. <strong>الأثر</strong> (<span class='en'>Impact</span>): تقييم الضرر على السرية والسلامة والتوافر والخصوصية.<br>4. <strong>الثقة والإلحاح</strong> (<span class='en'>Confidence + Urgency</span>): قوة الدليل مقابل ضغط الوقت.<br>5. <strong>التصعيد</strong> (<span class='en'>Escalate</span>): اختيار المسار المعتمد بأقل قدر ضروري من الأدلة."
+            titleAr: "خطوات الفرز الأولي الخمس (5-Step Triage)",
+            titleEn: "5-Step Triage Process",
+            bodyAr: "1. <strong>التحقق</strong> (<span class='en'>Validate</span>): التأكد من المصدر والطابع الزمني والأصل.<br>2. <strong>النطاق</strong> (<span class='en'>Scope</span>): تقدير الأنظمة والمستخدمين المتأثرين.<br>3. <strong>الأثر</strong> (<span class='en'>Impact</span>): تقييم الضرر على السرية والسلامة والتوافر والخصوصية.<br>4. <strong>الثقة والإلحاح</strong> (<span class='en'>Confidence + Urgency</span>): قوة الدليل مقابل ضغط الوقت.<br>5. <strong>التصعيد</strong> (<span class='en'>Escalate</span>): اختيار المسار المعتمد بأقل قدر ضروري من الأدلة.",
+            bodyEn: "1. <strong>Validate</strong>: Check source, timestamp, and provenance.<br>2. <strong>Scope</strong>: Identify affected systems and accounts.<br>3. <strong>Impact</strong>: Assess effect on confidentiality, integrity, availability, and privacy.<br>4. <strong>Confidence & Urgency</strong>: Weigh evidence strength against time pressure.<br>5. <strong>Escalate</strong>: Follow the approved escalation path with minimal necessary evidence."
           },
           {
-            title: "الحقيقة مقابل الفرضية والمجهول والافتراض",
-            body: "• <strong>حقيقة</strong> (<span class='en'>Fact</span>): «أطلق النظام التنبيه الساعة 3:47 ص وفق السجل».<br>• <strong>فرضية</strong> (<span class='en'>Hypothesis</span>): تخمين مبدئي يحتاج دليلاً لإثباته.<br>• <strong>مجهول</strong> (<span class='en'>Unknown</span>): «لا نعرف عدد الحسابات المتأثرة حتى الآن».<br>• <strong>افتراض</strong> (<span class='en'>Assumption</span>): معاملة شيء كصحيح دون دليل كافٍ."
+            titleAr: "الحقيقة مقابل الفرضية والمجهول والافتراض",
+            titleEn: "Fact vs. Hypothesis, Unknown & Assumption",
+            bodyAr: "• <strong>حقيقة</strong> (<span class='en'>Fact</span>): «أطلق النظام التنبيه الساعة 3:47 ص وفق السجل».<br>• <strong>فرضية</strong> (<span class='en'>Hypothesis</span>): تخمين مبدئي يحتاج دليلاً لإثباته.<br>• <strong>مجهول</strong> (<span class='en'>Unknown</span>): «لا نعرف عدد الحسابات المتأثرة حتى الآن».<br>• <strong>افتراض</strong> (<span class='en'>Assumption</span>): معاملة شيء كصحيح دون دليل كافٍ.",
+            bodyEn: "• <strong>Fact</strong>: Observed in a verified log at a specific timestamp.<br>• <strong>Hypothesis</strong>: Testable explanation awaiting evidence.<br>• <strong>Unknown</strong>: Explicitly acknowledged gap in current data.<br>• <strong>Assumption</strong>: Unverified premise that must be checked."
           }
         ],
         quiz: {
-          q: "إذا كان لديك تنبيه منخفض الثقة (Cause unclear) لكنه قد يطال خوادم الدرجات الأساسية، فما التصرف الصحيح؟",
+          qAr: "إذا كان لديك تنبيه منخفض الثقة (Cause unclear) لكنه قد يطال خوادم الدرجات الأساسية، فما التصرف الصحيح؟",
+          qEn: "If a low-confidence alert may affect critical grading servers, what is the right action?",
           options: [
-            { text: "تصعيده بشكل عاجل لأن الإلحاح والأثر المحتمل مرتفعان رغم انخفاض الثقة", ok: true },
-            { text: "تجاهله تماماً لأن الثقة المنخفضة تعني خطورة منعدمة دائماً", ok: false },
-            { text: "التحقيق خارج النطاق المصرح به حتى تصل الثقة إلى 100%", ok: false },
-            { text: "إخفاء عدم اليقين في التقرير لتبدو أكثر حسماً أمام الإدارة", ok: false }
+            {
+              textAr: "تصعيده بشكل عاجل لأن الإلحاح والأثر المحتمل مرتفعان رغم انخفاض الثقة",
+              textEn: "Escalate promptly because urgency and potential impact are high despite low confidence",
+              ok: true
+            },
+            {
+              textAr: "تجاهله تماماً لأن الثقة المنخفضة تعني خطورة منعدمة دائماً",
+              textEn: "Ignore it because low confidence always means zero risk",
+              ok: false
+            },
+            {
+              textAr: "التحقيق خارج النطاق المصرح به حتى تصل الثقة إلى 100%",
+              textEn: "Investigate outside authorized scope until confidence reaches 100%",
+              ok: false
+            },
+            {
+              textAr: "إخفاء عدم اليقين في التقرير لتبدو أكثر حسماً أمام الإدارة",
+              textEn: "Hide uncertainty in the report to sound more decisive",
+              ok: false
+            }
           ],
-          rationale: "مستوى الثقة يختلف عن الإلحاح ودرجة الخطورة؛ أي أثر محتمل على أنظمة حساسة يستدعي تصعيداً عاجلاً."
+          rationaleAr: "مستوى الثقة يختلف عن الإلحاح ودرجة الخطورة؛ أي أثر محتمل على أنظمة حساسة يستدعي تصعيداً عاجلاً.",
+          rationaleEn: "Confidence differs from urgency and severity; high potential impact on critical assets requires prompt escalation."
         }
       },
       {
         num: 53,
-        shortTitle: "53. الأدلة والحيازة",
-        title: "الدرس 53: التعامل مع الأدلة وسلسلة الحيازة",
-        enTitle: "Evidence Handling & Chain of Custody",
-        badge: "إثرائي · Enrichment",
+        shortAr: "53. الأدلة والحيازة",
+        shortEn: "53. Evidence & Custody",
+        titleAr: "الدرس 53: التعامل مع الأدلة وسلسلة الحيازة",
+        titleEn: "Class 53: Evidence Handling & Chain of Custody",
+        subAr: "Evidence Handling & Chain of Custody",
+        subEn: "التعامل مع الأدلة وسلسلة الحيازة",
+        badgeAr: "إثرائي · Enrichment",
+        badgeEn: "Enrichment",
         isCore: false,
-        summary: "يركز الدرس على حفظ سلامة الأدلة الرقمية (Evidence Integrity)، ومصدرها (Provenance)، والطابع الزمني الدقيق، واستخدام بصمة التجزئة (SHA-256) وتوثيق سلسلة الحيازة (Chain of Custody).",
+        summaryAr: "يركز الدرس على حفظ سلامة الأدلة الرقمية (Evidence Integrity)، ومصدرها (Provenance)، والطابع الزمني الدقيق، واستخدام بصمة التجزئة (SHA-256) وتوثيق سلسلة الحيازة (Chain of Custody).",
+        summaryEn: "Focuses on preserving evidence integrity, provenance, and accurate timestamps using SHA-256 hashes and documented chain of custody.",
         cards: [
           {
-            title: "سلسلة الحيازة (Chain of Custody)",
-            body: "يجب أن يوثّق كل انتقال للدليل 4 عناصر أساسية: <strong>من استلمه</strong> (<span class='en'>Who</span>)، <strong>متى</strong> (<span class='en'>When</span>)، <strong>لماذا</strong> (<span class='en'>Why</span>)، و<strong>كيف حُفظ</strong> (<span class='en'>How protected / Storage</span>)."
+            titleAr: "سلسلة الحيازة (Chain of Custody)",
+            titleEn: "Chain of Custody Elements",
+            bodyAr: "يجب أن يوثّق كل انتقال للدليل 4 عناصر أساسية: <strong>من استلمه</strong> (<span class='en'>Who</span>)، <strong>متى</strong> (<span class='en'>When</span>)، <strong>لماذا</strong> (<span class='en'>Why</span>)، و<strong>كيف حُفظ</strong> (<span class='en'>How protected / Storage</span>).",
+            bodyEn: "Every evidence handoff should document <strong>Who</strong> received it, <strong>When</strong>, <strong>Why</strong>, and <strong>How</strong> it is protected and stored."
           },
           {
-            title: "قيمة التجزئة (SHA-256 Hash) وحدودها",
-            body: "البصمة الرقمية تثبت أن الملف لم يتغير عن نسخته الأصلية، لكنها <strong>لا تثبت بمفردها من أنشأ الملف أو دافعه</strong>. كما يُمنع تشغيل أو تعديل الدليل الأصلي (مثل فتح فلاش USB مجهول على جهاز شخصي)."
+            titleAr: "قيمة التجزئة (SHA-256 Hash) وحدودها",
+            titleEn: "SHA-256 Hash & Its Limits",
+            bodyAr: "البصمة الرقمية تثبت أن الملف لم يتغير عن نسخته الأصلية، لكنها <strong>لا تثبت بمفردها من أنشأ الملف أو دافعه</strong>. كما يُمنع تشغيل أو تعديل الدليل الأصلي (مثل فتح فلاش USB مجهول على جهاز شخصي).",
+            bodyEn: "A matching hash proves file integrity against a reference copy, but <strong>does not by itself prove who created the file or their intent</strong>. Never run unknown files on live/personal machines."
           }
         ],
         quiz: {
-          q: "وجد طالب ذاكرة USB في المعمل ففتحها على جهازه ثم أعطاها للمعلم الذي وضعها في الدرج دون توثيق الوقت أو المصدر. ما الخطأ الأساسي؟",
+          qAr: "وجد طالب ذاكرة USB في المعمل ففتحها على جهازه ثم أعطاها للمعلم الذي وضعها في الدرج دون توثيق الوقت أو المصدر. ما الخطأ الأساسي؟",
+          qEn: "A student opens an unknown USB drive on their computer and hands it to a teacher who drops it in a drawer unlogged. What is the main flaw?",
           options: [
-            { text: "فتح الدليل الأصلي يُخل بسلامته، وغياب توثيق الوقت والمصدر يكسر سلسلة الحيازة", ok: true },
-            { text: "كان يجب حذف محتويات الذاكرة قبل تسليمها للمعلم", ok: false },
-            { text: "حساب قيمة التجزئة SHA-256 على نسخة يُتلف الدليل الأصلي", ok: false },
-            { text: "توثيق سلسلة الحيازة يبدأ فقط بعد إغلاق التحقيق تماماً", ok: false }
+            {
+              textAr: "فتح الدليل الأصلي يُخل بسلامته، وغياب توثيق الوقت والمصدر يكسر سلسلة الحيازة",
+              textEn: "Opening the original item risks altering evidence, and missing handoff logs break chain of custody",
+              ok: true
+            },
+            {
+              textAr: "كان يجب حذف محتويات الذاكرة قبل تسليمها للمعلم",
+              textEn: "Deleting files on the USB drive before handing it over",
+              ok: false
+            },
+            {
+              textAr: "حساب قيمة التجزئة SHA-256 على نسخة يُتلف الدليل الأصلي",
+              textEn: "Hashing a copy damages the original evidence",
+              ok: false
+            },
+            {
+              textAr: "توثيق سلسلة الحيازة يبدأ فقط بعد إغلاق التحقيق تماماً",
+              textEn: "Chain of custody only starts after the investigation ends",
+              ok: false
+            }
           ],
-          rationale: "يجب حماية الدليل الأصلي من أي تغيير، وتوثيق كل انتقال بدقة زمنية ومسؤولية واضحة."
+          rationaleAr: "يجب حماية الدليل الأصلي من أي تغيير، وتوثيق كل انتقال بدقة زمنية ومسؤولية واضحة.",
+          rationaleEn: "Original evidence must be protected from alteration, and every transfer must be logged accurately."
         }
       },
       {
         num: 54,
-        shortTitle: "54. الاحتواء والتعافي",
-        title: "الدرس 54: الاحتواء والاستئصال والتعافي",
-        enTitle: "Containment, Eradication & Recovery",
-        badge: "مساند · Supporting",
+        shortAr: "54. الاحتواء والتعافي",
+        shortEn: "54. Containment & Recovery",
+        titleAr: "الدرس 54: الاحتواء والاستئصال والتعافي",
+        titleEn: "Class 54: Containment, Eradication & Recovery",
+        subAr: "Containment, Eradication & Recovery",
+        subEn: "الاحتواء والاستئصال والتعافي",
+        badgeAr: "مساند · Supporting",
+        badgeEn: "Supporting",
         isCore: false,
-        summary: "المقارنة بين إجراءات الاحتواء قصيرة المدى القابلة للعكس (Reversible) وطويلة المدى، وإزالة السبب الجذري ثم استعادة الخدمة تدريجياً والتحقق منها قبل إعلان الموثوقية.",
+        summaryAr: "المقارنة بين إجراءات الاحتواء قصيرة المدى القابلة للعكس (Reversible) وطويلة المدى، وإزالة السبب الجذري ثم استعادة الخدمة تدريجياً والتحقق منها قبل إعلان الموثوقية.",
+        summaryEn: "Compares short-term reversible containment with eradication of root causes, controlled recovery, and verification before declaring trust.",
         cards: [
           {
-            title: "الاحتواء القابل للعكس (Reversible Containment)",
-            body: "مثل <strong>تعطيل حساب مشبوه</strong> أو <strong>تطبيق قاعدة جدار ناري لعزل عنوان محدد</strong>، بدلاً من الإجراءات المدمرة غير القابلة للعكس كمسح الخادم فوراً."
+            titleAr: "الاحتواء القابل للعكس (Reversible Containment)",
+            titleEn: "Reversible Containment",
+            bodyAr: "مثل <strong>تعطيل حساب مشبوه</strong> أو <strong>تطبيق قاعدة جدار ناري لعزل عنوان محدد</strong>، بدلاً من الإجراءات المدمرة غير القابلة للعكس كمسح الخادم فوراً.",
+            bodyEn: "Examples include <strong>disabling a compromised account</strong> or <strong>applying a targeted firewall block</strong> rather than irreversible destructive steps."
           },
           {
             title: "الاستئصال والتحقق قبل الإغلاق",
-            body: "لا تكفي إزالة البرمجية الخبيثة وحدها؛ يجب <strong>ترقيع الثغرة</strong> وتدوير كلمات المرور المكشوفة، واستعادة النظام من نسخة نظيفة موثوقة مع المراقبة المستمرة قبل إغلاق الحادثة."
+            titleEn: "Eradication & Verification Before Closure",
+            bodyAr: "لا تكفي إزالة البرمجية الخبيثة وحدها؛ يجب <strong>ترقيع الثغرة</strong> وتدوير كلمات المرور المكشوفة، واستعادة النظام من نسخة نظيفة موثوقة مع المراقبة المستمرة قبل إغلاق الحادثة.",
+            bodyEn: "Removing malware is not enough—<strong>patch the root vulnerability</strong>, rotate exposed credentials, restore from a clean baseline, and monitor before closing."
           }
         ],
         quiz: {
-          q: "أي من الخيارات التالية يُعد إجراء احتواء قابل للعكس (Reversible) وبأقل تعطيل للخدمة؟",
+          qAr: "أي من الخيارات التالية يُعد إجراء احتواء قابل للعكس (Reversible) وبأقل تعطيل للخدمة؟",
+          qEn: "Which action is an example of reversible containment with minimal service disruption?",
           options: [
-            { text: "تعطيل الحساب المتأثر مؤقتاً أو عزل المضيف عبر قاعدة جدار ناري", ok: true },
-            { text: "مسح القرص الصلب للخادم بالكامل دون أخذ نسخة للأدلة", ok: false },
-            { text: "فصل كابلات الطاقة عن جميع خوادم مركز البيانات دفعة واحدة", ok: false },
-            { text: "حذف جميع سجلات المصادقة لمنع المهاجم من قراءتها", ok: false }
+            {
+              textAr: "تعطيل الحساب المتأثر مؤقتاً أو عزل المضيف عبر قاعدة جدار ناري",
+              textEn: "Temporarily disabling a suspicious account or applying a targeted firewall isolation rule",
+              ok: true
+            },
+            {
+              textAr: "مسح القرص الصلب للخادم بالكامل دون أخذ نسخة للأدلة",
+              textEn: "Wiping the server disk immediately without preserving evidence",
+              ok: false
+            },
+            {
+              textAr: "فصل كابلات الطاقة عن جميع خوادم مركز البيانات دفعة واحدة",
+              textEn: "Unplugging power from all data-center servers at once",
+              ok: false
+            },
+            {
+              textAr: "حذف جميع سجلات المصادقة لمنع المهاجم من قراءتها",
+              textEn: "Deleting all authentication logs",
+              ok: false
+            }
           ],
-          rationale: "الاحتواء الموجه والقابل للعكس يوقف انتشار الضرر مع تقليل تعطيل الأعمال وحفظ الأدلة."
+          rationaleAr: "الاحتواء الموجه والقابل للعكس يوقف انتشار الضرر مع تقليل تعطيل الأعمال وحفظ الأدلة.",
+          rationaleEn: "Targeted, reversible containment stops spread while limiting disruption and preserving evidence."
         }
       },
       {
         num: 55,
-        shortTitle: "55. التواصل والإبلاغ",
-        title: "الدرس 55: التواصل والإبلاغ عن الحوادث",
-        enTitle: "Incident Communication & Reporting",
-        badge: "مساند · Supporting",
+        shortAr: "55. التواصل والإبلاغ",
+        shortEn: "55. Communication",
+        titleAr: "الدرس 55: التواصل والإبلاغ عن الحوادث",
+        titleEn: "Class 55: Incident Communication & Reporting",
+        subAr: "Incident Communication & Reporting",
+        subEn: "التواصل والإبلاغ عن الحوادث",
+        badgeAr: "مساند · Supporting",
+        badgeEn: "Supporting",
         isCore: false,
-        summary: "صياغة تحديثات دقيقة وموجهة للجمهور المناسب: تفاصيل تقنية لفرق الاستجابة وملخص تنفيذي واضح الأثر للقيادة العليا، مع الالتزام بمبدأ المعرفة اللازمة (Need-to-Know).",
+        summaryAr: "صياغة تحديثات دقيقة وموجهة للجمهور المناسب: تفاصيل تقنية لفرق الاستجابة وملخص تنفيذي واضح الأثر للقيادة العليا، مع الالتزام بمبدأ المعرفة اللازمة (Need-to-Know).",
+        summaryEn: "Tailors updates to the audience—technical details for responders and concise impact summaries for leadership—following Need-to-Know.",
         cards: [
           {
-            title: "التقرير التقني مقابل الملخص التنفيذي",
-            body: "• <strong>الفرق التقنية:</strong> تحتاج السجلات وعناوين IP والطوابع الزمنية وخطوات التراجع (<span class='en'>Rollback</span>).<br>• <strong>القيادة العليا:</strong> تحتاج الأثر على العمل، الحالة الحالية، مستوى الثقة، المخاطر المتبقية، والقرار المطلوب دون مصطلحات تقنية معقدة."
+            titleAr: "التقرير التقني مقابل الملخص التنفيذي",
+            titleEn: "Technical Details vs. Executive Summary",
+            bodyAr: "• <strong>الفرق التقنية:</strong> تحتاج السجلات وعناوين IP والطوابع الزمنية وخطوات التراجع (<span class='en'>Rollback</span>).<br>• <strong>القيادة العليا:</strong> تحتاج الأثر على العمل، الحالة الحالية، مستوى الثقة، المخاطر المتبقية، والقرار المطلوب دون مصطلحات تقنية معقدة.",
+            bodyEn: "• <strong>Technical teams:</strong> Need logs, IPs, timestamps, and rollback steps.<br>• <strong>Leadership:</strong> Needs business impact, current status, confidence level, residual risk, and required decisions."
           },
           {
             title: "الأمانة وعدم اللوم (No Blame & Uncertainty)",
-            body: "افصل الحقيقة المؤكدة عن التخمين، واذكر مستوى الثقة وموعد التحديث القادم بوضوح، واستخدم قنوات معتمدة فقط دون نشر البيانات الحساسة في دردشات عامة."
+            titleEn: "Candor, No Blame & Uncertainty",
+            bodyAr: "افصل الحقيقة المؤكدة عن التخمين، واذكر مستوى الثقة وموعد التحديث القادم بوضوح، واستخدم قنوات معتمدة فقط دون نشر البيانات الحساسة في دردشات عامة.",
+            bodyEn: "Separate verified facts from guesses, state confidence and next update time clearly, and use approved channels rather than public chats."
           }
         ],
         quiz: {
-          q: "طلب منك مدير المؤسسة تحديثاً موجزاً من سطر واحد عن انقطاع الخادم. ما الأفضل تضمينه؟",
+          qAr: "طلب منك مدير المؤسسة تحديثاً موجزاً من سطر واحد عن انقطاع الخادم. ما الأفضل تضمينه؟",
+          qEn: "A manager asks for a one-line status update during a server outage. What should you include?",
           options: [
-            { text: "الأثر الفعلي، الحالة الحالية، مستوى الثقة، وموعد التحديث القادم عبر قناة معتمدة", ok: true },
-            { text: "قائمة كاملة بعناوين IP الخام وتخمين هوية المهاجم في دردشة عامة", ok: false },
-            { text: "الوعد بوقت إصلاح مؤكد حتى لو لم تكن متأكداً منه لإرضاء الإدارة", ok: false },
-            { text: "إلقاء اللوم على أحد الموظفين قبل استكمال التحقيق", ok: false }
+            {
+              textAr: "الأثر الفعلي، الحالة الحالية، مستوى الثقة، وموعد التحديث القادم عبر قناة معتمدة",
+              textEn: "Impact, current status, confidence level, and next update time via an approved channel",
+              ok: true
+            },
+            {
+              textAr: "قائمة كاملة بعناوين IP الخام وتخمين هوية المهاجم في دردشة عامة",
+              textEn: "Raw IP dumps and guessed attacker identity in a public chat",
+              ok: false
+            },
+            {
+              textAr: "الوعد بوقت إصلاح مؤكد حتى لو لم تكن متأكداً منه لإرضاء الإدارة",
+              textEn: "A guaranteed fix time even when uncertain",
+              ok: false
+            },
+            {
+              textAr: "إلقاء اللوم على أحد الموظفين قبل استكمال التحقيق",
+              textEn: "Blaming a staff member before investigation",
+              ok: false
+            }
           ],
-          rationale: "يجب مطابقة تفاصيل الرسالة مع دور المستلم وفق مبدأ المعرفة اللازمة (Need-to-Know) والصدق في عدم اليقين."
+          rationale: "يجب مطابقة تفاصيل الرسالة مع دور المستلم وفق مبدأ المعرفة اللازمة (Need-to-Know) والصدق في عدم اليقين.",
+          rationaleEn: "Match detail to the audience under Need-to-Know and state uncertainty honestly."
         }
       },
       {
         num: 56,
-        shortTitle: "56. بوابة النطاق",
-        title: "الدرس 56: إحاطة التحدي النهائي وبوابة النطاق",
-        enTitle: "Final Challenge Briefing & Scope Gate",
-        badge: "تطبيقي · Applied",
+        shortAr: "56. بوابة النطاق",
+        shortEn: "56. Scope Gate",
+        titleAr: "الدرس 56: إحاطة التحدي النهائي وبوابة النطاق",
+        titleEn: "Class 56: Final Challenge Briefing & Scope Gate",
+        subAr: "Final Challenge Briefing & Scope Gate",
+        subEn: "إحاطة التحدي النهائي وبوابة النطاق",
+        badgeAr: "تطبيقي · Applied",
+        badgeEn: "Applied",
         isCore: false,
-        summary: "ضبط حدود النطاق المصرح به (Scope Boundary) وقواعد التعامل (Rules of Engagement) والضوابط الأخلاقية قبل بدء أي تحدٍ دفاعي أو فحص.",
+        summaryAr: "ضبط حدود النطاق المصرح به (Scope Boundary) وقواعد التعامل (Rules of Engagement) والضوابط الأخلاقية قبل بدء أي تحدٍ دفاعي أو فحص.",
+        summaryEn: "Establishes authorized Scope Boundaries, Rules of Engagement (RoE), and ethical guardrails before starting a defence challenge.",
         cards: [
           {
-            title: "حدود النطاق وقواعد التعامل (Scope & RoE)",
-            body: "اعمل حصراً داخل الشبكات والعناوين المصرح بها (مثلاً <span class='mono'>192.168.10.0/24</span>). إذا قادك التحقيق لعنوان IP خارجي خارج النطاق، <strong>توقف وبلّغ فوراً</strong>."
+            titleAr: "حدود النطاق وقواعد التعامل (Scope & RoE)",
+            titleEn: "Scope Boundary & Rules of Engagement",
+            bodyAr: "اعمل حصراً داخل الشبكات والعناوين المصرح بها (مثلاً <span class='mono'>192.168.10.0/24</span>). إذا قادك التحقيق لعنوان IP خارجي خارج النطاق، <strong>توقف وبلّغ فوراً</strong>.",
+            bodyEn: "Stay strictly within authorized subnets/hosts (e.g., <span class='mono'>192.168.10.0/24</span>). If leads point to an out-of-scope external IP, <strong>stop and escalate</strong>."
           },
           {
             title: "منع الهجوم المضاد (No Hack-Back)",
-            body: "الدفاع الأخلاقي يتطلب إجراءات متناسبة ومصرحاً بها مثل عزل المضيف داخلياً؛ ويُمنع منعاً باتاً الفحص العدواني الخارجي أو الهجوم المضاد (<span class='en'>Hack-back</span>)."
+            titleEn: "No Hack-Back Policy",
+            bodyAr: "الدفاع الأخلاقي يتطلب إجراءات متناسبة ومصرحاً بها مثل عزل المضيف داخلياً؛ ويُمنع منعاً باتاً الفحص العدواني الخارجي أو الهجوم المضاد (<span class='en'>Hack-back</span>).",
+            bodyEn: "Ethical defence uses proportionate, authorized actions such as internal host isolation—never unauthorized external scanning or hack-back."
           }
         ],
         quiz: {
-          q: "خلال تحدي الدفاع، رصدت عنوان IP خارجياً مشبوهاً لا يقع ضمن النطاق المصرح به. ما الإجراء الصحيح؟",
+          qAr: "خلال تحدي الدفاع، رصدت عنوان IP خارجياً مشبوهاً لا يقع ضمن النطاق المصرح به. ما الإجراء الصحيح؟",
+          qEn: "During a defence challenge, you spot a suspicious external IP outside your authorized scope. What should you do?",
           options: [
-            { text: "التوقف عن فحصه والالتزام بحدود النطاق وتصعيده عبر القناة المعتمدة", ok: true },
-            { text: "شن فحص منافذ عدواني عليه فوراً لتحديد هوية صاحبه", ok: false },
-            { text: "تنفيذ هجوم مضاد (Hack-back) لإيقاف الاتصال", ok: false },
-            { text: "اعتباره تلقائياً ضمن النطاق لأنه ظهر في سجل محلي", ok: false }
+            {
+              textAr: "التوقف عن فحصه والالتزام بحدود النطاق وتصعيده عبر القناة المعتمدة",
+              textEn: "Stop probing it, respect scope boundaries, and escalate through the approved channel",
+              ok: true
+            },
+            {
+              textAr: "شن فحص منافذ عدواني عليه فوراً لتحديد هوية صاحبه",
+              textEn: "Run an aggressive port scan against it immediately",
+              ok: false
+            },
+            {
+              textAr: "تنفيذ هجوم مضاد (Hack-back) لإيقاف الاتصال",
+              textEn: "Launch a hack-back against the external IP",
+              ok: false
+            },
+            {
+              textAr: "اعتباره تلقائياً ضمن النطاق لأنه ظهر في سجل محلي",
+              textEn: "Treat any IP appearing in a log as automatically in scope",
+              ok: false
+            }
           ],
-          rationale: "بوابة النطاق (Scope Gate) تلزم المستجيب بعدم تجاوز الأنظمة المصرح بها مطلقاً."
+          rationale: "بوابة النطاق (Scope Gate) تلزم المستجيب بعدم تجاوز الأنظمة المصرح بها مطلقاً.",
+          rationaleEn: "Scope gates strictly forbid acting outside authorized systems and targets."
         }
       },
       {
         num: 57,
-        shortTitle: "57. الاكتشاف والفرز",
-        title: "الدرس 57: المرحلة 1 — الاكتشاف والفرز الأولي",
-        enTitle: "Phase 1: Detect & Triage",
-        badge: "تطبيقي · Applied",
+        shortAr: "57. الاكتشاف والفرز",
+        shortEn: "57. Detect & Triage",
+        titleAr: "الدرس 57: المرحلة 1 — الاكتشاف والفرز الأولي",
+        titleEn: "Class 57: Phase 1 — Detect & Triage",
+        subAr: "Phase 1: Detect & Triage",
+        subEn: "المرحلة 1 — الاكتشاف والفرز الأولي",
+        badgeAr: "تطبيقي · Applied",
+        badgeEn: "Applied",
         isCore: false,
-        summary: "التطبيق العملي لتحليل السجلات الخام، وربط الأحداث عبر مصادر متعددة (Event Correlation)، وتصفية الإنذارات الكاذبة (False Positives)، وتوحيد الطوابع الزمنية.",
+        summaryAr: "التطبيق العملي لتحليل السجلات الخام، وربط الأحداث عبر مصادر متعددة (Event Correlation)، وتصفية الإنذارات الكاذبة (False Positives)، وتوحيد الطوابع الزمنية.",
+        summaryEn: "Hands-on log analysis, event correlation across sources, filtering false positives, and normalizing timestamps.",
         cards: [
           {
-            title: "الإنذارات الكاذبة وربط الأدلة",
-            body: "قد يُطلق نظام SIEM مئات التنبيهات بسبب مهمة نسخ احتياطي مجدولة؛ لذلك يجب مطابقة التنبيه مع <strong>السجلات الخام</strong> قبل اتخاذ أي قرار إيقاف."
+            titleAr: "الإنذارات الكاذبة وربط الأدلة",
+            titleEn: "False Positives & Log Correlation",
+            bodyAr: "قد يُطلق نظام SIEM مئات التنبيهات بسبب مهمة نسخ احتياطي مجدولة؛ لذلك يجب مطابقة التنبيه مع <strong>السجلات الخام</strong> قبل اتخاذ أي قرار إيقاف.",
+            bodyEn: "A scheduled backup can trigger hundreds of SIEM alerts; verify against <strong>raw logs</strong> before taking disruptive action."
           },
           {
-            title: "توحيد التوقيت الزمني (UTC Normalization)",
-            body: "تحويل جميع الطوابع الزمنية في السجلات إلى منطقة زمنية واحدة (مثل <span class='mono'>UTC</span>) ضروري لبناء جدول زمني دقيق وربط الأحداث."
+            titleAr: "توحيد التوقيت الزمني (UTC Normalization)",
+            titleEn: "Timestamp Normalization (UTC)",
+            bodyAr: "تحويل جميع الطوابع الزمنية في السجلات إلى منطقة زمنية واحدة (مثل <span class='mono'>UTC</span>) ضروري لبناء جدول زمني دقيق وربط الأحداث.",
+            bodyEn: "Converting logs to a common time zone such as <span class='mono'>UTC</span> is essential to correlate events accurately."
           }
         ],
         quiz: {
-          q: "أطلق نظام SIEM خمسمئة تنبيه خلال دقيقتين، وبفحص السجلات الخام تبين أنها بسبب نسخة احتياطية مجدولة. ماذا يُسمى هذا التنبيه؟",
+          qAr: "أطلق نظام SIEM خمسمئة تنبيه خلال دقيقتين، وبفحص السجلات الخام تبين أنها بسبب نسخة احتياطية مجدولة. ماذا يُسمى هذا التنبيه؟",
+          qEn: "A SIEM fires 500 alerts in two minutes caused by a scheduled backup in raw logs. What is this?",
           options: [
-            { text: "إنذار كاذب (False Positive) يجب توثيقه وعدم إيقاف قاعدة البيانات بسببه", ok: true },
-            { text: "حادثة اختراق حرجة تتطلب مسح جميع الخوادم فوراً", ok: false },
-            { text: "نقطة فشل مفردة في التشفير المتماثل", ok: false },
-            { text: "مخالفة لبوابة النطاق الأخلاقية", ok: false }
+            {
+              textAr: "إنذار كاذب (False Positive) يجب توثيقه وعدم إيقاف قاعدة البيانات بسببه",
+              textEn: "A false positive to document without taking down the database",
+              ok: true
+            },
+            {
+              textAr: "حادثة اختراق حرجة تتطلب مسح جميع الخوادم فوراً",
+              textEn: "A critical breach requiring immediate server wipes",
+              ok: false
+            },
+            {
+              textAr: "نقطة فشل مفردة في التشفير المتماثل",
+              textEn: "A symmetric encryption single point of failure",
+              ok: false
+            },
+            {
+              textAr: "مخالفة لبوابة النطاق الأخلاقية",
+              textEn: "A scope gate violation",
+              ok: false
+            }
           ],
-          rationale: "النشاط الطبيعي الذي يُرصد بالخطأ كتهديد يُعرف بالإنذار الكاذب، والتحقق بالسجلات الخام يمنع التعطيل غير المبرر."
+          rationale: "النشاط الطبيعي الذي يُرصد بالخطأ كتهديد يُعرف بالإنذار الكاذب، والتحقق بالسجلات الخام يمنع التعطيل غير المبرر.",
+          rationaleEn: "Benign activity flagged as a threat is a false positive; checking raw logs avoids unnecessary outages."
         }
       },
       {
         num: 58,
-        shortTitle: "58. الاحتواء والتحقق",
-        title: "الدرس 58: المرحلة 2 — الاحتواء والتحقق",
-        enTitle: "Phase 2: Contain & Verify",
-        badge: "تطبيقي · Applied",
+        shortAr: "58. الاحتواء والتحقق",
+        shortEn: "58. Contain & Verify",
+        titleAr: "الدرس 58: المرحلة 2 — الاحتواء والتحقق",
+        titleEn: "Class 58: Phase 2 — Contain & Verify",
+        subAr: "Phase 2: Contain & Verify",
+        subEn: "المرحلة 2 — الاحتواء والتحقق",
+        badgeAr: "تطبيقي · Applied",
+        badgeEn: "Applied",
         isCore: false,
-        summary: "تنفيذ العزل الموجه، وإزالة الاستمرارية، ثم إجراء الاختبار السلبي والإيجابي، وتوثيق خطة التراجع (Rollback Plan) والخطر المتبقي (Residual Risk).",
+        summaryAr: "تنفيذ العزل الموجه، وإزالة الاستمرارية، ثم إجراء الاختبار السلبي والإيجابي، وتوثيق خطة التراجع (Rollback Plan) والخطر المتبقي (Residual Risk).",
+        summaryEn: "Targeted isolation, removing persistence, running negative and positive tests, and documenting rollback and residual risk.",
         cards: [
           {
-            title: "الاختبار السلبي والإيجابي (Negative & Positive Testing)",
-            body: "• <strong>الاختبار السلبي:</strong> يثبت أن مسار الهجوم أو الوصول غير المصرح به أصبح <u>محظوراً</u>.<br>• <strong>الاختبار الإيجابي:</strong> يثبت أن الخدمة المشروعة لا تزال <u>تعمل</u> للمستخدمين."
+            titleAr: "الاختبار السلبي والإيجابي (Negative & Positive Testing)",
+            titleEn: "Negative & Positive Testing",
+            bodyAr: "• <strong>الاختبار السلبي:</strong> يثبت أن مسار الهجوم أو الوصول غير المصرح به أصبح <u>محظوراً</u>.<br>• <strong>الاختبار الإيجابي:</strong> يثبت أن الخدمة المشروعة لا تزال <u>تعمل</u> للمستخدمين.",
+            bodyEn: "• <strong>Negative test:</strong> Confirms unauthorized/attack traffic is <u>blocked</u>.<br>• <strong>Positive test:</strong> Confirms legitimate service still <u>works</u>."
           },
           {
             title: "خطة التراجع والخطر المتبقي",
-            body: "وثّق خطوات التراجع قبل أي تعديل، وأفصح عن أي خطر متبقٍ (مثل خادم تجريبي قديم ما زال يحتاج ترقيعاً) حتى بعد التعافي."
+            titleEn: "Rollback Plan & Residual Risk",
+            bodyAr: "وثّق خطوات التراجع قبل أي تعديل، وأفصح عن أي خطر متبقٍ (مثل خادم تجريبي قديم ما زال يحتاج ترقيعاً) حتى بعد التعافي.",
+            bodyEn: "Document rollback steps before changing controls, and disclose any residual risk (such as an unpatched test host)."
           }
         ],
         quiz: {
-          q: "ما الهدف من إجراء «الاختبار السلبي» (Negative Testing) بعد تطبيق ضابط احتواء أو عزل؟",
+          qAr: "ما الهدف من إجراء «الاختبار السلبي» (Negative Testing) بعد تطبيق ضابط احتواء أو عزل؟",
+          qEn: "What does a negative test verify after applying a containment or isolation control?",
           options: [
-            { text: "التأكد من أن محاولات الوصول غير المصرح بها أو مسار التهديد تفشل فعلياً", ok: true },
-            { text: "التأكد من إطفاء جميع الشاشات داخل مركز البيانات", ok: false },
-            { text: "إلغاء الحاجة إلى توثيق خطة التراجع أو المخاطر المتبقية", ok: false },
-            { text: "إثبات أن المهاجم لن يحتاج إلى تحديثات أمنية مستقبلاً", ok: false }
+            {
+              textAr: "التأكد من أن محاولات الوصول غير المصرح بها أو مسار التهديد تفشل فعلياً",
+              textEn: "That unauthorized access or the attack path is actually blocked",
+              ok: true
+            },
+            {
+              textAr: "التأكد من إطفاء جميع الشاشات داخل مركز البيانات",
+              textEn: "That all data-center monitors are turned off",
+              ok: false
+            },
+            {
+              textAr: "إلغاء الحاجة إلى توثيق خطة التراجع أو المخاطر المتبقية",
+              textEn: "That rollback plans and residual risks are no longer needed",
+              ok: false
+            },
+            {
+              textAr: "إثبات أن المهاجم لن يحتاج إلى تحديثات أمنية مستقبلاً",
+              textEn: "That attackers will never need updates",
+              ok: false
+            }
           ],
-          rationale: "الاختبار السلبي يبرهن أن التهديد محجوب فعلاً، بينما يضمن الإيجابي استمرار الخدمة."
+          rationale: "الاختبار السلبي يبرهن أن التهديد محجوب فعلاً، بينما يضمن الإيجابي استمرار الخدمة.",
+          rationaleEn: "Negative testing proves the threat path is blocked; positive testing confirms service availability."
         }
       },
       {
         num: 59,
-        shortTitle: "59. تقرير الحادثة",
-        title: "الدرس 59: تقرير الحادثة وإحاطة الفريق",
-        enTitle: "Incident Report & Team Briefing",
-        badge: "تطبيقي · Applied",
+        shortAr: "59. تقرير الحادثة",
+        shortEn: "59. Incident Report",
+        titleAr: "الدرس 59: تقرير الحادثة وإحاطة الفريق",
+        titleEn: "Class 59: Incident Report & Team Briefing",
+        subAr: "Incident Report & Team Briefing",
+        subEn: "تقرير الحادثة وإحاطة الفريق",
+        badgeAr: "تطبيقي · Applied",
+        badgeEn: "Applied",
         isCore: false,
-        summary: "تجميع الأدلة في تقرير متماسك يربط كل ادعاء بمصدر السجل والطابع الزمني ومستوى الثقة (Traceable Evidence)، وتقديم إحاطة موجزة تلتزم بحدود الإفصاح.",
+        summaryAr: "تجميع الأدلة في تقرير متماسك يربط كل ادعاء بمصدر السجل والطابع الزمني ومستوى الثقة (Traceable Evidence)، وتقديم إحاطة موجزة تلتزم بحدود الإفصاح.",
+        summaryEn: "Builds a coherent report linking every claim to log source, timestamp, and confidence (Traceable Evidence) with disciplined briefing.",
         cards: [
           {
-            title: "الدليل القابل للتتبع (Traceable Evidence)",
-            body: "مثال نموذجي: <em>«تم الوصول للنظام الساعة <span class='mono'>14:02 UTC</span> من العنوان <span class='mono'>10.0.0.5</span> وفق السجل <span class='mono'>auth.log</span> السطر 88 (ثقة عالية)»</em>."
+            titleAr: "الدليل القابل للتتبع (Traceable Evidence)",
+            titleEn: "Traceable Evidence Standard",
+            bodyAr: "مثال نموذجي: <em>«تم الوصول للنظام الساعة <span class='mono'>14:02 UTC</span> من العنوان <span class='mono'>10.0.0.5</span> وفق السجل <span class='mono'>auth.log</span> السطر 88 (ثقة عالية)»</em>.",
+            bodyEn: "Example: <em>«Access occurred at <span class='mono'>14:02 UTC</span> from <span class='mono'>10.0.0.5</span> per <span class='mono'>auth.log</span> line 88 (High confidence)»</em>."
           },
           {
             title: "الإجابة عن أسئلة المراجعة والتحدي",
-            body: "إذا طُرح عليك سؤال تقني لا تملك دليلاً له في السجل، فالصواب أن تقول: <strong>«لا يتوفر دليل حاسم حالياً»</strong> وتحدد وقت التحديث القادم."
+            titleEn: "Handling Tough Review Questions",
+            bodyAr: "إذا طُرح عليك سؤال تقني لا تملك دليلاً له في السجل، فالصواب أن تقول: <strong>«لا يتوفر دليل حاسم حالياً»</strong> وتحدد وقت التحديث القادم.",
+            bodyEn: "If asked something not supported by current evidence, state <strong>«No conclusive evidence yet»</strong> and give the next update time."
           }
         ],
         quiz: {
-          q: "ما العناصر الأربعة التي يجب أن تدعم كل ادعاء رئيسي في تقرير الحادثة الاحترافي؟",
+          qAr: "ما العناصر الأربعة التي يجب أن تدعم كل ادعاء رئيسي في تقرير الحادثة الاحترافي؟",
+          qEn: "Which four elements should support key claims in a strong incident report?",
           options: [
-            { text: "مصدر السجل، الطابع الزمني، مستوى الثقة، وحدود الدليل / عدم اليقين", ok: true },
-            { text: "الاسم الشخصي للموظف المتوقع، التخمين العام، ألوان العرض، ورأي الفريق فقط", ok: false },
-            { text: "كلمات المرور الخام، صور شخصية، روابط مشبوهة، وشعارات ترويجية", ok: false },
-            { text: "إخفاء الإجراءات الفاشلة والادعاء بأن النظام آمن بنسبة 100%", ok: false }
+            {
+              textAr: "مصدر السجل، الطابع الزمني، مستوى الثقة، وحدود الدليل / عدم اليقين",
+              textEn: "Log source, timestamp, confidence level, and evidence limits/uncertainty",
+              ok: true
+            },
+            {
+              textAr: "الاسم الشخصي للموظف المتوقع، التخمين العام، ألوان العرض، ورأي الفريق فقط",
+              textEn: "Guessed employee name, unsupported hunch, slide colors, and opinion only",
+              ok: false
+            },
+            {
+              textAr: "كلمات المرور الخام، صور شخصية، روابط مشبوهة، وشعارات ترويجية",
+              textEn: "Plaintext passwords, personal photos, and promo banners",
+              ok: false
+            },
+            {
+              textAr: "إخفاء الإجراءات الفاشلة والادعاء بأن النظام آمن بنسبة 100%",
+              textEn: "Hiding failed steps and claiming 100% security",
+              ok: false
+            }
           ],
-          rationale: "مصداقية التقرير تعتمد على ربط كل ادعاء بدليل قابل للتتبع ومستوى ثقة صادق."
+          rationale: "مصداقية التقرير تعتمد على ربط كل ادعاء بدليل قابل للتتبع ومستوى ثقة صادق.",
+          rationaleEn: "Credibility comes from tying each claim to traceable evidence and honest confidence."
         }
       },
       {
         num: 60,
-        shortTitle: "60. المناقشة والشهادة",
-        title: "الدرس 60: المناقشة الشفهية الفردية وإغلاق الملف",
-        enTitle: "Individual Viva, Reflection & NICE Pathway",
-        badge: "تطبيقي · Capstone",
+        shortAr: "60. المناقشة والشهادة",
+        shortEn: "60. Viva & Closure",
+        titleAr: "الدرس 60: المناقشة الشفهية الفردية وإغلاق الملف",
+        titleEn: "Class 60: Individual Viva, Reflection & NICE Pathway",
+        subAr: "Individual Viva, Reflection & NICE Pathway",
+        subEn: "المناقشة الشفهية الفردية وإغلاق الملف",
+        badgeAr: "تطبيقي · Capstone",
+        badgeEn: "Capstone",
         isCore: false,
-        summary: "إثبات الملكية الفردية للعمل والأدلة في المناقشة الشفهية (Individual Viva)، وإغلاق بيئة المختبر وإعادة ضبطها بأمان، وتحديد المسار التعليمي وفق إطار NICE السيبراني.",
+        summaryAr: "إثبات الملكية الفردية للعمل والأدلة في المناقشة الشفهية (Individual Viva)، وإغلاق بيئة المختبر وإعادة ضبطها بأمان، وتحديد المسار التعليمي وفق إطار NICE السيبراني.",
+        summaryEn: "Demonstrates individual ownership in the Viva, resets the lab environment cleanly, and defines a NICE-aligned learning goal.",
         cards: [
           {
-            title: "الملكية الفردية وإغلاق البيئة (Ownership & Range Reset)",
-            body: "ميّز مساهمتك الفردية عن عمل الفريق، وتأكد من إغلاق الحسابات التجريبية، وحفظ/حذف الأدلة وفق المعتمد، وإعادة ضبط بيئة المختبر (<span class='en'>Range Reset</span>)."
+            titleAr: "الملكية الفردية وإغلاق البيئة (Ownership & Range Reset)",
+            titleEn: "Individual Ownership & Range Reset",
+            bodyAr: "ميّز مساهمتك الفردية عن عمل الفريق، وتأكد من إغلاق الحسابات التجريبية، وحفظ/حذف الأدلة وفق المعتمد، وإعادة ضبط بيئة المختبر (<span class='en'>Range Reset</span>).",
+            bodyEn: "Clearly distinguish your personal work from team work, clean up test accounts/artifacts per policy, and reset the lab range."
           },
           {
             title: "إطار عمل NICE السيبراني",
-            body: "استفد من التأمل في الأخطاء والتعديلات لتحديد مهارة أو دور مهني مستهدف ضمن إطار <span class='en'>NICE Framework</span> مع خطة تعلم عملية قادمة."
+            titleEn: "NICE Cybersecurity Pathway",
+            bodyAr: "استفد من التأمل في الأخطاء والتعديلات لتحديد مهارة أو دور مهني مستهدف ضمن إطار <span class='en'>NICE Framework</span> مع خطة تعلم عملية قادمة.",
+            bodyEn: "Use reflections and revisions to pick a target skill or role in the <span class='en'>NICE Framework</span> with a concrete next step."
           }
         ],
         quiz: {
-          q: "ما أبرز ما يُتوقع منك في المناقشة الشفهية الفردية (Individual Viva) وإغلاق ملف الإنجاز؟",
+          qAr: "ما أبرز ما يُتوقع منك في المناقشة الشفهية الفردية (Individual Viva) وإغلاق ملف الإنجاز؟",
+          qEn: "What is expected during the Individual Viva and Portfolio Closure?",
           options: [
-            { text: "الدفاع عن قراراتك ومساهمتك الفردية بدليل قابل للتتبع وإعادة ضبط بيئة المختبر", ok: true },
-            { text: "ترديد كلام الفريق دون فهم الأدلة أو إظهار المساهمة الشخصية", ok: false },
-            { text: "ترك الحسابات التجريبية مفتوحة وإخفاء المحاولات التي فشلت سابقاً", ok: false },
-            { text: "الاكتفاء بالشكل الجمالي للتقرير دون تحديد مسار تعلم مستقبلي", ok: false }
+            {
+              textAr: "الدفاع عن قراراتك ومساهمتك الفردية بدليل قابل للتتبع وإعادة ضبط بيئة المختبر",
+              textEn: "Defend personal contributions with traceable evidence and reset the lab environment",
+              ok: true
+            },
+            {
+              textAr: "ترديد كلام الفريق دون فهم الأدلة أو إظهار المساهمة الشخصية",
+              textEn: "Repeat team talking points without personal evidence or understanding",
+              ok: false
+            },
+            {
+              textAr: "ترك الحسابات التجريبية مفتوحة وإخفاء المحاولات التي فشلت سابقاً",
+              textEn: "Leave test accounts active and hide past mistakes",
+              ok: false
+            },
+            {
+              textAr: "الاكتفاء بالشكل الجمالي للتقرير دون تحديد مسار تعلم مستقبلي",
+              textEn: "Focus only on slide styling with no future learning plan",
+              ok: false
+            }
           ],
-          rationale: "المناقشة الفردية تقيس الفهم الشخصي والصدق المهني وإتمام إغلاق بيئة التحدي بأمان."
+          rationale: "المناقشة الفردية تقيس الفهم الشخصي والصدق المهني وإتمام إغلاق بيئة التحدي بأمان.",
+          rationaleEn: "The viva tests genuine understanding, candor, and safe lab/portfolio closure."
         }
       }
     ];
@@ -723,19 +1273,22 @@
     // ==================== RENDER FUNCTIONS ====================
     function renderTabs() {
       const bar = document.getElementById('tabsBar');
+      const u = tUI();
+      const isEn = state.lang === 'en';
       const isOverview = state.activeTab === 'overview';
       const isExam = state.activeTab === 'exam';
 
       let html = `
         <button onclick="switchTab('overview')"
           class="px-3.5 py-2 rounded-xl text-xs font-bold transition cursor-pointer ${isOverview ? 'bg-brandPurple text-white shadow-sm' : 'bg-bgInput text-inkMuted hover:text-inkMain border border-borderSubtle'}">
-          🗺️ خريطة الوحدة
+          ${u.overviewTab}
         </button>
       `;
 
       lessonsData.forEach(l => {
         const active = state.activeTab === l.num;
         const done = state.solvedLessons.includes(l.num);
+        const label = isEn ? l.shortEn : l.shortAr;
         html += `
           <button onclick="switchTab(${l.num})"
             class="px-3 py-2 rounded-xl text-xs font-bold transition cursor-pointer flex items-center gap-1 ${
@@ -745,7 +1298,7 @@
                   ? 'bg-emerald-500/10 text-cyberEmerald border border-cyberEmerald/40'
                   : 'bg-bgInput text-inkMuted hover:text-inkMain border border-borderSubtle'
             }">
-            <span>${l.shortTitle}</span>
+            <span>${label}</span>
             ${done ? '<span>✓</span>' : ''}
           </button>
         `;
@@ -754,7 +1307,7 @@
       html += `
         <button onclick="switchTab('exam')"
           class="px-3.5 py-2 rounded-xl text-xs font-bold transition cursor-pointer ${isExam ? 'bg-brandIndigo text-white shadow-sm' : 'bg-brandPurple/10 text-brandPurple border border-brandPurple/30 hover:bg-brandPurple hover:text-white'}">
-          📝 الاختبار الختامي والشهادة
+          ${u.examTab}
         </button>
       `;
 
@@ -782,50 +1335,61 @@
     }
 
     function renderOverviewHTML() {
+      const u = tUI();
+      const isEn = state.lang === 'en';
       const doneCount = state.solvedLessons.length;
+      const examStatusText = state.examScore !== null
+        ? `${u.examCompletedPrefix} (${state.examScore}/10)`
+        : u.examNotTaken;
+
       return `
         <section class="bg-bgCard border border-borderSubtle rounded-2xl p-6 sm:p-8 mb-6 shadow-sm">
           <div class="flex flex-wrap gap-2 mb-3">
-            <span class="text-xs font-bold px-3 py-1 rounded-full bg-brandPurple/10 text-brandPurple border border-brandPurple/25">أكاديمية طويق × وزارة التعليم</span>
-            <span class="text-xs font-bold px-3 py-1 rounded-full bg-bgInput text-inkMain border border-borderSubtle">Course 02 - RP02 · Unit 6</span>
-            <span class="text-xs font-bold px-3 py-1 rounded-full bg-emerald-500/10 text-cyberEmerald border border-emerald-500/30">المعلم: عِمَاد جَبَلي · emadjabali.com</span>
+            <span class="text-xs font-bold px-3 py-1 rounded-full bg-brandPurple/10 text-brandPurple border border-brandPurple/25">${u.partnersBadge}</span>
+            <span class="text-xs font-bold px-3 py-1 rounded-full bg-bgInput text-inkMain border border-borderSubtle">${u.courseBadge}</span>
+            <span class="text-xs font-bold px-3 py-1 rounded-full bg-emerald-500/10 text-cyberEmerald border border-emerald-500/30">${u.teacherBadge}</span>
           </div>
-          <h1 class="text-2xl sm:text-3xl font-bold text-inkMain mb-1">الوحدة السادسة: الاستجابة للحوادث وتحدي الدفاع</h1>
-          <div class="en text-brandPurple font-semibold text-base sm:text-lg mb-3">Unit 6: Incident Response & Defence Challenge (Classes 51–60)</div>
+          <h1 class="text-2xl sm:text-3xl font-bold text-inkMain mb-1">${isEn ? u.heroTitle : u.heroTitle}</h1>
+          <div class="${isEn ? '' : 'en'} text-brandPurple font-semibold text-base sm:text-lg mb-3">${isEn ? u.heroSub : u.heroSub}</div>
           <p class="text-inkMuted text-sm sm:text-base max-w-4xl leading-relaxed mb-5">
-            تطبيق تعليمي تفاعلي يغطي الدروس العشرة بالكامل من الدرس 51 إلى الدرس 60: تسلسل الاستجابة للحوادث، الفرز الأولي، التعامل مع الأدلة وسلسلة الحيازة، الاحتواء القابل للعكس، التواصل والإبلاغ، بوابة النطاق، التحقيق، تقرير الحادثة، والمناقشة الشفهية الفردية.
+            ${isEn ? u.heroDesc : u.heroDesc}
           </p>
 
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div class="bg-bgInput border border-borderSubtle rounded-xl p-4">
-              <div class="text-brandPurple font-bold text-sm mb-1">🎯 الدروس المنجزة</div>
+              <div class="text-brandPurple font-bold text-sm mb-1">${u.statLessons}</div>
               <div class="text-2xl font-bold text-inkMain mono">${doneCount} / 10</div>
             </div>
             <div class="bg-bgInput border border-borderSubtle rounded-xl p-4">
-              <div class="text-brandIndigo font-bold text-sm mb-1">⚡ مجموع نقاط الخبرة</div>
+              <div class="text-brandIndigo font-bold text-sm mb-1">${u.statXp}</div>
               <div class="text-2xl font-bold text-brandPurple mono">${state.xp} XP</div>
             </div>
             <div class="bg-bgInput border border-borderSubtle rounded-xl p-4">
-              <div class="text-cyberEmerald font-bold text-sm mb-1">📝 حالة الاختبار الختامي</div>
-              <div class="text-xl font-bold text-cyberEmerald">${state.examScore !== null ? `مكتمل (${state.examScore}/10)` : 'لم يُؤدَّ بعد'}</div>
+              <div class="text-cyberEmerald font-bold text-sm mb-1">${u.statExam}</div>
+              <div class="text-xl font-bold text-cyberEmerald">${examStatusText}</div>
             </div>
           </div>
         </section>
 
-        <h2 class="text-lg font-bold text-inkMain mb-3">🗺️ خريطة دروس الوحدة السادسة (انقر على أي درس للانتقال المباشر):</h2>
+        <h2 class="text-lg font-bold text-inkMain mb-3">${u.mapHeading}</h2>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
           ${lessonsData.map(l => {
             const done = state.solvedLessons.includes(l.num);
+            const mainTitle = isEn ? l.titleEn.replace(/^Class \d+:\s*/, '') : l.titleAr.replace(/^الدرس \d+:\s*/, '');
+            const subTitle = isEn ? l.subEn : l.subAr;
+            const statusPill = done
+              ? `<span class="text-xs font-bold text-cyberEmerald">${u.completedTag}</span>`
+              : `<span class="text-[11px] text-inkMuted">${l.isCore ? u.coreTag : u.advTag}</span>`;
             return `
               <button onclick="switchTab(${l.num})"
-                class="text-right bg-bgCard hover:bg-bgInput border ${done ? 'border-cyberEmerald' : 'border-borderSubtle hover:border-brandPurple'} rounded-2xl p-4 transition cursor-pointer flex flex-col justify-between shadow-sm">
+                class="${isEn ? 'text-left' : 'text-right'} bg-bgCard hover:bg-bgInput border ${done ? 'border-cyberEmerald' : 'border-borderSubtle hover:border-brandPurple'} rounded-2xl p-4 transition cursor-pointer flex flex-col justify-between shadow-sm">
                 <div>
                   <div class="flex items-center justify-between mb-2">
                     <span class="mono text-xs font-bold px-2 py-0.5 rounded bg-brandPurple/10 text-brandPurple">#${l.num}</span>
-                    ${done ? '<span class="text-xs font-bold text-cyberEmerald">✓ مكتمل</span>' : `<span class="text-[11px] text-inkMuted">${l.isCore ? '★ أساسي' : 'متقدم'}</span>`}
+                    ${statusPill}
                   </div>
-                  <div class="font-bold text-sm text-inkMain mb-1">${l.title.replace(/^الدرس \d+:\s*/, '')}</div>
-                  <div class="en text-[11px] text-inkMuted">${l.enTitle}</div>
+                  <div class="font-bold text-sm text-inkMain mb-1">${mainTitle}</div>
+                  <div class="${isEn ? '' : 'en'} text-[11px] text-inkMuted">${subTitle}</div>
                 </div>
               </button>
             `;
@@ -835,8 +1399,25 @@
     }
 
     function renderLessonHTML(lesson) {
+      const u = tUI();
+      const isEn = state.lang === 'en';
       const done = state.solvedLessons.includes(lesson.num);
       const shuffledOpts = shuffleArray(lesson.quiz.options);
+
+      const title = isEn ? lesson.titleEn : lesson.titleAr;
+      const sub = isEn ? lesson.subEn : lesson.subAr;
+      const badge = isEn ? lesson.badgeEn : lesson.badgeAr;
+      const summary = isEn ? lesson.summaryEn : lesson.summaryAr;
+      const quizQ = isEn ? lesson.quiz.qEn : lesson.quiz.qAr;
+      const alignClass = isEn ? 'text-left' : 'text-right';
+
+      const prevLabel = lesson.num === 51
+        ? u.prevMap
+        : `${u.prevLessonPrefix} ${lesson.num - 1}`;
+      const nextLabel = lesson.num === 60
+        ? u.nextExam
+        : `${u.nextLessonPrefix} ${lesson.num + 1} ${isEn ? '→' : '←'}`;
+
       return `
         <section class="bg-bgCard border border-borderSubtle rounded-2xl p-6 sm:p-8 shadow-sm mb-6">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-borderSubtle pb-4 mb-5">
@@ -844,19 +1425,19 @@
               <div class="flex flex-wrap items-center gap-2 mb-1.5">
                 <span class="mono text-xs font-bold px-3 py-0.5 rounded-full bg-brandPurple text-white">Class ${lesson.num} of 60</span>
                 <span class="text-xs font-bold px-3 py-0.5 rounded-full ${lesson.isCore ? 'bg-emerald-500/10 text-cyberEmerald border border-emerald-500/30' : 'bg-brandPurple/10 text-brandPurple border border-brandPurple/25'}">
-                  ${lesson.badge}
+                  ${badge}
                 </span>
               </div>
-              <h2 class="text-xl sm:text-2xl font-bold text-inkMain">${lesson.title}</h2>
-              <div class="en text-sm text-brandPurple font-semibold">${lesson.enTitle}</div>
+              <h2 class="text-xl sm:text-2xl font-bold text-inkMain">${title}</h2>
+              <div class="${isEn ? '' : 'en'} text-sm text-brandPurple font-semibold">${sub}</div>
             </div>
             <span class="text-xs font-bold px-3 py-1 rounded-full ${done ? 'bg-emerald-500/15 text-cyberEmerald border border-cyberEmerald/40' : 'bg-brandPurple/10 text-brandPurple border border-brandPurple/30'}">
-              ${done ? '✓ مُتقَن (+20 XP)' : '+20 XP عند الإجابة الصحيحة'}
+              ${done ? u.masteredBadge : u.xpRewardBadge}
             </span>
           </div>
 
-          <p class="text-inkMain text-sm sm:text-base leading-relaxed bg-bgInput border-r-4 border-brandPurple p-4 rounded-xl mb-5">
-            ${lesson.summary}
+          <p class="text-inkMain text-sm sm:text-base leading-relaxed bg-bgInput ${isEn ? 'border-l-4' : 'border-r-4'} border-brandPurple p-4 rounded-xl mb-5">
+            ${summary}
           </p>
 
           <!-- Interactive Expandable Concept Cards -->
@@ -864,12 +1445,12 @@
             ${lesson.cards.map((c, idx) => `
               <div class="bg-bgInput border border-borderSubtle rounded-xl overflow-hidden">
                 <button onclick="document.getElementById('cardBody_${lesson.num}_${idx}').classList.toggle('hidden')"
-                  class="w-full flex items-center justify-between p-4 text-right font-bold text-sm sm:text-base text-brandPurple hover:bg-white/60 transition cursor-pointer">
-                  <span>💡 ${c.title}</span>
-                  <span class="text-xs bg-white border border-borderSubtle px-2.5 py-1 rounded-lg text-inkMuted">فتح / طي ↕</span>
+                  class="w-full flex items-center justify-between p-4 ${alignClass} font-bold text-sm sm:text-base text-brandPurple hover:bg-white/60 transition cursor-pointer">
+                  <span>💡 ${isEn ? c.titleEn : c.titleAr}</span>
+                  <span class="text-xs bg-white border border-borderSubtle px-2.5 py-1 rounded-lg text-inkMuted">${u.toggleCard}</span>
                 </button>
                 <div id="cardBody_${lesson.num}_${idx}" class="p-4 pt-0 text-xs sm:text-sm text-inkMain leading-relaxed border-t border-borderSubtle bg-white/70">
-                  <div class="pt-3">${c.body}</div>
+                  <div class="pt-3">${isEn ? c.bodyEn : c.bodyAr}</div>
                 </div>
               </div>
             `).join('')}
@@ -878,15 +1459,15 @@
           <!-- Quick Check Quiz -->
           <div class="bg-bgInput border border-brandPurple/40 rounded-2xl p-5">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-              <span class="text-xs font-bold text-brandPurple">⚡ سؤال التحدي السريع (Quick Check)</span>
-              <span class="text-[11px] text-inkMuted">خيارات مبعثرة عشوائياً (Fisher-Yates)</span>
+              <span class="text-xs font-bold text-brandPurple">${u.quickCheckBadge}</span>
+              <span class="text-[11px] text-inkMuted">${u.shuffleNote}</span>
             </div>
-            <p class="font-bold text-sm sm:text-base text-inkMain mb-3">${lesson.quiz.q}</p>
+            <p class="font-bold text-sm sm:text-base text-inkMain mb-3 ${alignClass}">${quizQ}</p>
             <div class="grid gap-2.5" id="opts_${lesson.num}">
               ${shuffledOpts.map((opt) => `
                 <button onclick="checkLessonQuiz(${lesson.num}, this, ${opt.ok})"
-                  class="text-right bg-bgCard hover:bg-brandPurple/5 border border-borderSubtle hover:border-brandPurple rounded-xl p-3.5 text-xs sm:text-sm text-inkMain transition cursor-pointer">
-                  ${opt.text}
+                  class="${alignClass} bg-bgCard hover:bg-brandPurple/5 border border-borderSubtle hover:border-brandPurple rounded-xl p-3.5 text-xs sm:text-sm text-inkMain transition cursor-pointer">
+                  ${isEn ? opt.textEn : opt.textAr}
                 </button>
               `).join('')}
             </div>
@@ -897,11 +1478,11 @@
           <div class="flex flex-wrap items-center justify-between gap-3 mt-6 pt-4 border-t border-borderSubtle">
             <button onclick="switchTab(${lesson.num === 51 ? "'overview'" : lesson.num - 1})"
               class="bg-bgInput border border-borderSubtle hover:border-brandPurple text-inkMain font-bold px-4 py-2 rounded-xl text-xs sm:text-sm transition cursor-pointer">
-              → ${lesson.num === 51 ? 'خريطة الوحدة' : `الدرس ${lesson.num - 1}`}
+              ${prevLabel}
             </button>
             <button onclick="switchTab(${lesson.num === 60 ? "'exam'" : lesson.num + 1})"
               class="bg-brandPurple hover:bg-brandPurpleDark text-white font-bold px-5 py-2.5 rounded-xl text-xs sm:text-sm transition cursor-pointer shadow-sm">
-              ${lesson.num === 60 ? 'الانتقال للاختبار الختامي ←' : `التالي: الدرس ${lesson.num + 1} ←`}
+              ${nextLabel}
             </button>
           </div>
         </section>
@@ -909,38 +1490,43 @@
     }
 
     function checkLessonQuiz(lessonNum, btn, isOk) {
+      const u = tUI();
+      const isEn = state.lang === 'en';
       const lesson = lessonsData.find(l => l.num === lessonNum);
+      const alignClass = isEn ? 'text-left' : 'text-right';
       const wrap = document.getElementById(`opts_${lessonNum}`);
       wrap.querySelectorAll('button').forEach(b => {
-        b.className = 'text-right bg-bgCard hover:bg-brandPurple/5 border border-borderSubtle hover:border-brandPurple rounded-xl p-3.5 text-xs sm:text-sm text-inkMain transition cursor-pointer';
+        b.className = `${alignClass} bg-bgCard hover:bg-brandPurple/5 border border-borderSubtle hover:border-brandPurple rounded-xl p-3.5 text-xs sm:text-sm text-inkMain transition cursor-pointer`;
       });
       const fb = document.getElementById(`fb_${lessonNum}`);
       fb.classList.remove('hidden');
 
       if (isOk) {
-        btn.className = 'text-right bg-emerald-500/10 border border-cyberEmerald rounded-xl p-3.5 text-xs sm:text-sm text-cyberEmerald font-bold transition cursor-pointer';
-        fb.className = 'mt-3.5 rounded-xl p-3.5 text-xs sm:text-sm bg-emerald-500/10 border border-cyberEmerald text-cyberEmerald leading-relaxed';
-        fb.innerHTML = `✅ <strong>إجابة صحيحة!</strong> ${lesson.quiz.rationale}`;
+        btn.className = `${alignClass} bg-emerald-500/10 border border-cyberEmerald rounded-xl p-3.5 text-xs sm:text-sm text-cyberEmerald font-bold transition cursor-pointer`;
+        fb.className = `mt-3.5 rounded-xl p-3.5 text-xs sm:text-sm bg-emerald-500/10 border border-cyberEmerald text-cyberEmerald leading-relaxed ${alignClass}`;
+        fb.innerHTML = `${u.correctPrefix} ${isEn ? lesson.quiz.rationaleEn : lesson.quiz.rationaleAr}`;
         awardLessonXP(lessonNum, 20);
       } else {
-        btn.className = 'text-right bg-red-500/10 border border-cyberRed rounded-xl p-3.5 text-xs sm:text-sm text-cyberRed font-bold transition cursor-pointer';
-        fb.className = 'mt-3.5 rounded-xl p-3.5 text-xs sm:text-sm bg-red-500/10 border border-cyberRed text-cyberRed leading-relaxed';
-        fb.innerHTML = '❌ حاول مرة أخرى بعد مراجعة البطاقات التفاعلية أعلاه.';
+        btn.className = `${alignClass} bg-red-500/10 border border-cyberRed rounded-xl p-3.5 text-xs sm:text-sm text-cyberRed font-bold transition cursor-pointer`;
+        fb.className = `mt-3.5 rounded-xl p-3.5 text-xs sm:text-sm bg-red-500/10 border border-cyberRed text-cyberRed leading-relaxed ${alignClass}`;
+        fb.innerHTML = u.wrongMsg;
       }
     }
 
     function renderExamHTML() {
       if (shuffledExamQuestions.length === 0) initExam();
+      const u = tUI();
+      const isEn = state.lang === 'en';
       return `
         <section class="bg-bgCard border border-borderSubtle rounded-2xl p-6 sm:p-8 shadow-sm mb-6">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-borderSubtle pb-4 mb-5">
             <div>
-              <span class="text-xs font-bold px-3 py-0.5 rounded-full bg-brandPurple text-white">التقييم الختامي الشامل · Unit 6</span>
-              <h2 class="text-xl sm:text-2xl font-bold text-inkMain mt-2">الاختبار الختامي للوحدة السادسة (10 أسئلة بالإنجليزية)</h2>
-              <p class="text-xs sm:text-sm text-inkMuted">يغطي الدروس من 51 إلى 60 مع خلط عشوائي للأسئلة والخيارات (Fisher-Yates)</p>
+              <span class="text-xs font-bold px-3 py-0.5 rounded-full bg-brandPurple text-white">${u.examBadge}</span>
+              <h2 class="text-xl sm:text-2xl font-bold text-inkMain mt-2">${u.examTitle}</h2>
+              <p class="text-xs sm:text-sm text-inkMuted">${u.examDesc}</p>
             </div>
             <button onclick="retakeExam()" class="bg-bgInput hover:bg-brandPurple/10 border border-borderSubtle hover:border-brandPurple text-inkMain px-3.5 py-2 rounded-xl text-xs font-bold transition cursor-pointer">
-              🔀 إعادة خلط الأسئلة
+              ${u.reshuffleBtn}
             </button>
           </div>
 
@@ -969,10 +1555,10 @@
 
           <div class="flex flex-wrap items-center gap-3">
             <button onclick="gradeExam()" class="bg-brandPurple hover:bg-brandPurpleDark text-white font-bold px-6 py-3 rounded-xl text-sm transition cursor-pointer shadow-sm">
-              ✅ تصحيح الاختبار الختامي
+              ${u.gradeBtn}
             </button>
             <button onclick="issueCertificate()" class="bg-brandIndigo hover:opacity-95 text-white font-bold px-6 py-3 rounded-xl text-sm transition cursor-pointer shadow-sm">
-              🎓 إصدار شهادة إتمام الوحدة السادسة
+              ${u.issueCertBtn}
             </button>
           </div>
           <div id="examFeedback" class="hidden mt-4 rounded-xl p-4 text-sm"></div>
@@ -980,32 +1566,32 @@
           <!-- Printable Digital Certificate -->
           <div id="certificateArea" class="${state.certIssued ? '' : 'hidden'} mt-6 bg-gradient-to-br from-bgInput to-bgCard border-4 border-double border-brandPurple rounded-2xl p-8 text-center shadow-lg">
             <div class="text-xs sm:text-sm text-inkMuted mb-1">
-              ثانوية الموهوبين التقنية · بالشراكة مع أكاديمية طويق ووزارة التعليم
+              ${u.certSchoolLine}
             </div>
             <div class="text-2xl sm:text-3xl font-bold text-brandPurple mb-2">
-              شهادة إتمام الوحدة السادسة: الاستجابة للحوادث وتحدي الدفاع
+              ${u.certMainTitle}
             </div>
-            <p class="text-sm text-inkMuted">تُمنح هذه الشهادة الرقمية للطالب المبدع:</p>
+            <p class="text-sm text-inkMuted">${u.certGrantTo}</p>
             <div id="certStudentName" class="text-2xl font-bold text-brandPurple my-3 pb-1 px-8 border-b border-dashed border-brandPurple/40 inline-block">
-              ${state.studentName || 'اسم الطالب'}
+              ${state.studentName || u.defaultStudent}
             </div>
             <div class="text-sm sm:text-base text-inkMain mb-3">
-              الشعبة: <strong id="certStudentClass">${state.studentClass || '--'}</strong> &nbsp;|&nbsp;
-              درجة الاختبار: <strong class="text-cyberEmerald mono">${state.examScore !== null ? state.examScore + ' / 10' : '--'}</strong> &nbsp;|&nbsp;
-              نقاط الخبرة: <strong class="text-brandPurple mono">${state.xp} XP</strong>
+              ${u.certSection} <strong id="certStudentClass">${state.studentClass || '--'}</strong> &nbsp;|&nbsp;
+              ${u.certScore} <strong class="text-cyberEmerald mono">${state.examScore !== null ? state.examScore + ' / 10' : '--'}</strong> &nbsp;|&nbsp;
+              ${u.certXp} <strong class="text-brandPurple mono">${state.xp} XP</strong>
             </div>
             <p class="max-w-2xl mx-auto text-xs sm:text-sm text-inkMain leading-relaxed mb-5">
-              لإتمامه بنجاح جميع دروس <strong>الوحدة السادسة (الدروس 51–60)</strong> من مقرر أساسيات الأمن السيبراني (Course 02 - RP02)، وتطبيقه مهارات دورة حياة الاستجابة للحوادث والفرز الأولي وسلسلة الحيازة والاحتواء والتواصل وبوابة النطاق.
+              ${u.certBody}
             </p>
             <div class="flex flex-wrap justify-around gap-4 pt-4 border-t border-borderSubtle text-xs sm:text-sm text-inkMuted">
-              <div>المعلم المشرف: <strong class="text-inkMain">عِمَاد جَبَلي</strong></div>
-              <div>المدرسة: <strong class="text-inkMain">ثانوية الموهوبين التقنية</strong></div>
-              <div>المنصة التعليمية: <strong class="text-brandPurple mono">emadjabali.com</strong></div>
-              <div>التاريخ: <strong id="certDate" class="text-inkMain">${new Date().toLocaleDateString('ar-SA')}</strong></div>
+              <div>${u.certSupervisor} <strong class="text-inkMain">${u.certSupervisorName}</strong></div>
+              <div>${u.certSchoolLabel} <strong class="text-inkMain">${u.certSchoolName}</strong></div>
+              <div>${u.certPortalLabel} <strong class="text-brandPurple mono">emadjabali.com</strong></div>
+              <div>${u.certDateLabel} <strong id="certDate" class="text-inkMain">${new Date().toLocaleDateString(isEn ? 'en-US' : 'ar-SA')}</strong></div>
             </div>
             <div class="no-print mt-5">
               <button onclick="window.print()" class="bg-brandPurple hover:bg-brandPurpleDark text-white font-bold px-5 py-2.5 rounded-xl text-sm transition cursor-pointer shadow-sm">
-                🖨️ طباعة الشهادة / حفظ PDF
+                ${u.printCertBtn}
               </button>
             </div>
           </div>
@@ -1025,17 +1611,18 @@
       initExam();
       saveState();
       renderActiveTab();
-      showToast('تمت إعادة خلط أسئلة الاختبار الختامي.');
+      showToast(tUI().toastShuffle);
     }
 
     function gradeExam() {
+      const u = tUI();
       const answeredCount = Object.keys(state.examAnswers).length;
       const fb = document.getElementById('examFeedback');
       fb.classList.remove('hidden');
 
       if (answeredCount < shuffledExamQuestions.length) {
         fb.className = 'mt-4 rounded-xl p-4 text-sm bg-amber-500/10 border border-amber-500/40 text-amber-800';
-        fb.textContent = `⚠️ يرجى الإجابة عن جميع الأسئلة العشرة أولاً (أجبت عن ${answeredCount} من 10).`;
+        fb.textContent = u.needAll10(answeredCount);
         return;
       }
 
@@ -1056,16 +1643,17 @@
       fb.className = score >= 8
         ? 'mt-4 rounded-xl p-4 text-sm bg-emerald-500/10 border border-cyberEmerald text-cyberEmerald'
         : 'mt-4 rounded-xl p-4 text-sm bg-amber-500/10 border border-amber-500/40 text-amber-800';
-      fb.innerHTML = `🎯 نتيجتك في الاختبار الختامي: <strong class="mono">${score} / 10</strong> (${score * 10}%). يمكنك الآن إصدار وطباعة شهادتك الرقمية!`;
+      fb.innerHTML = u.scoreResult(score);
     }
 
     function issueCertificate() {
+      const u = tUI();
       if (!state.studentName) {
-        showToast('يرجى كتابة اسم الطالب الثلاثي في الشريط العلوي أولاً!', true);
+        showToast(u.toastNeedName, true);
         return;
       }
       if (state.examScore === null) {
-        showToast('يرجى تصحيح الاختبار الختامي أولاً قبل إصدار الشهادة!', true);
+        showToast(u.toastNeedExam, true);
         return;
       }
       state.certIssued = true;
@@ -1077,20 +1665,10 @@
         document.getElementById('certStudentClass').textContent = state.studentClass || '--';
         certArea.scrollIntoView({ behavior: 'smooth' });
       }
-      showToast('تم إصدار شهادة إتمام الوحدة السادسة بنجاح!');
+      showToast(u.toastCertIssued);
     }
 
     // ==================== INITIALIZE ====================
-    document.getElementById('glossaryList').innerHTML = glossaryTerms.map(t => `
-      <div class="bg-bgInput border border-borderSubtle rounded-xl p-3.5">
-        <div class="flex justify-between items-center mb-1">
-          <strong class="text-brandPurple text-sm">${t.ar}</strong>
-          <span class="mono text-brandIndigo text-xs font-bold">${t.en}</span>
-        </div>
-        <p class="text-xs text-inkMuted leading-relaxed">${t.def}</p>
-      </div>
-    `).join('');
-
     loadState();
     initExam();
     renderTabs();
